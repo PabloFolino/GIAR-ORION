@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIAR-ORION — Informe de actualización e integridad documental</title>
+<style>
+body{max-width:1100px;margin:36px auto;padding:0 28px 60px;color:#263238;font:15px/1.58 "Segoe UI",Arial,sans-serif}
+h1,h2,h3{color:#203449;line-height:1.25}h1{margin-top:2em;padding-bottom:.35em;border-bottom:2px solid #526579}
+table{width:100%;border-collapse:collapse;margin:1em 0}th,td{border:1px solid #718096;padding:7px 9px;text-align:left;vertical-align:top}th{background:#e8eef5}
+code{font-family:Consolas,monospace;background:#eef1f4;padding:1px 4px;border-radius:3px}
+li{margin:.25em 0}@media(max-width:700px){body{padding:14px;font-size:14px}table{display:block;overflow-x:auto}}
+</style></head><body>
+<h1>GIAR-ORION — Informe de actualización e integridad documental</h1>
+<p><strong>Fecha:</strong> 14/11/2026<br><strong>Paquete:</strong> GIAR_ORION_actualizacion_v1.3.zip<br><strong>Resultado:</strong> PASS CON OBSERVACIONES PENDIENTES</p>
+<h2>Documentos actualizados</h2>
+<table><thead><tr><th>Documento</th><th>Versión anterior</th><th>Nueva versión</th><th>Contenido</th></tr></thead><tbody>
+<tr><td>REG-001 — Especificación Funcional Maestra</td><td>1.2</td><td>1.3</td><td>FE03-DEC-001 y tecnología inicial Backend M01.</td></tr>
+<tr><td>DES-M01 — Arquitectura Técnica de la Interfaz Principal</td><td>0.1</td><td>0.2</td><td>Backend Python/FastAPI/Uvicorn REST local; DT-06.</td></tr>
+<tr><td>DES-M16 — Agent Registry &amp; Configuration Management</td><td>0.4</td><td>0.5</td><td>Trazabilidad, estado de esquemas y pruebas estructurales.</td></tr>
+<tr><td>DES-M20 — Technical Design</td><td>0.6</td><td>0.7</td><td>Referencia REG-001 actualizada; M20 preservado en STAND-BY.</td></tr>
+</tbody></table>
+<h2>Decisión tecnológica FE03-DEC-001 — APROBADA</h2>
+<ul><li>Python + FastAPI + Uvicorn.</li><li>API REST local sobre HTTP; JSON.</li><li>Compatibilidad Windows 11 y Ubuntu.</li><li>Escucha inicial en <code>127.0.0.1</code>; sin exposición predeterminada a la red local.</li><li>Operación local y desacoplamiento de ORION-ROBOTICS/ <code>main_multilinea.py</code>.</li></ul>
+<p>La decisión no define endpoints ni contratos completos y no implica implementación.</p>
+<h2>Validación de esquemas</h2><ul><li>PASS — agents_registry.json contra agents_registry.schema.json (Draft 2020-12).</li><li>PASS — agents_display.json contra agents_display.schema.json (Draft 2020-12).</li><li>PASS — los seis agentes contra agent.schema.json (Draft 2020-12).</li><li>PASS — ACTIVE con entry_point null rechazado.</li><li>PASS — ACTIVE con ruta relativa no nula aceptado estructuralmente.</li><li>PASS — versión 1.0. rechazada por el patrón estricto.</li><li>ALCANCE — estas pruebas son estructurales; no verifican existencia física de rutas ni ejecución real.</li></ul>
+<h2>Hallazgos pendientes</h2>
+<h3>1. Casing del directorio de esquemas</h3><p>El ZIP contiene <code>Configuration/Schemas/</code>, mientras los documentos especifican <code>Configuration/schemas/</code>. Debe unificarse antes de instalar en Ubuntu.</p>
+<h3>2. Regla especial de ORION</h3><p>El registro mantiene <code>enabled:false</code> y <code>REGISTERED</code>, mientras la especificación exige que ORION permanezca como punto de entrada y protegido frente a deshabilitación ordinaria. La semántica debe definirse; no se modificó el JSON.</p>
+<h3>3. Contratos REST e implementación</h3><p>Endpoints, payloads, errores, autorización, versionado y pruebas siguen pendientes. No se afirma que el Backend esté implementado.</p>
+<h3>4. M20</h3><p>M20 permanece en STAND-BY. La decisión tecnológica del Backend M01 no se extiende a ORION CORE ni al Message Broker.</p>
+<h2>Resultado</h2><p><strong>Integridad documental: PASS CON OBSERVACIONES PENDIENTES.</strong> Las cuatro parejas MD/HTML fueron generadas y verificadas. Los dos hallazgos de configuración quedan explícitamente pendientes y no se resolvieron por inferencia.</p>
+</body></html>

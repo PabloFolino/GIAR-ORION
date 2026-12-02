@@ -1,0 +1,2404 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DT-BE-04 — Servicio de gestión y validación de configuración v0.2</title><style>
+:root{--navy:#123f63;--blue:#0b5d88;--line:#c8d7e3;--ink:#18344b;--accent:#12a6c5}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55}
+.page{max-width:1500px;margin:28px auto;padding:0 26px 60px}article{background:#fff;padding:34px 42px;box-shadow:0 2px 12px rgba(15,50,75,.08);border:1px solid #e0e8ee}
+h1{color:var(--navy);font-size:30px;line-height:1.2;margin:0 0 22px;padding-bottom:15px;border-bottom:4px solid var(--accent)}
+h2{color:var(--navy);font-size:23px;margin:36px 0 14px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+h3{color:var(--blue);font-size:18px;margin:25px 0 10px}p{margin:10px 0 14px}strong{color:#153e5d}
+table{width:100%;border-collapse:collapse;margin:16px 0 25px;font-size:14px}thead th{background:#e8f1f6;color:#153e5d;font-weight:700;text-align:left}
+th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top}tbody tr:nth-child(even){background:#fbfdfe}
+blockquote{margin:18px 0;padding:12px 16px;background:#f1f5f7;border-left:4px solid var(--accent);color:#29485e}
+pre{white-space:pre;overflow-x:auto;background:#f1f4f6;border-left:4px solid var(--accent);padding:17px 16px;margin:15px 0 22px;color:#18344b;font:13px/1.55 Consolas,"Courier New",monospace}
+code{font-family:Consolas,"Courier New",monospace;background:#eef3f6;padding:1px 4px;border-radius:3px;color:#173e5d}pre code{background:transparent;padding:0}
+ul,ol{padding-left:27px}li{margin:5px 0}hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+@media(max-width:800px){.page{padding:0 8px;margin:8px auto}article{padding:20px 16px}h1{font-size:24px}table{font-size:12px}th,td{padding:7px}}
+</style></head><body><div class="page"><article><h1
+id="dt-be-04-servicio-de-gestión-y-validación-de-configuración">DT-BE-04
+— Servicio de gestión y validación de configuración</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Código</strong></td>
+<td>DT-BE-04</td>
+</tr>
+<tr class="even">
+<td><strong>Título</strong></td>
+<td>Servicio de gestión y validación de configuración</td>
+</tr>
+<tr class="odd">
+<td><strong>Iniciativa</strong></td>
+<td>FE-03.1 — Backend</td>
+</tr>
+<tr class="even">
+<td><strong>Versión</strong></td>
+<td>0.2</td>
+</tr>
+<tr class="odd">
+<td><strong>Fecha</strong></td>
+<td>29/11/2026</td>
+</tr>
+<tr class="even">
+<td><strong>Estado</strong></td>
+<td><strong>APROBADO DOCUMENTALMENTE</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Documento arquitectónico de referencia</strong></td>
+<td>DT-BE-01 — Arquitectura general del Backend, v0.3</td>
+</tr>
+<tr class="even">
+<td><strong>Organización de código</strong></td>
+<td>DT-BE-02 — Organización de directorios y componentes del Backend,
+v0.1 (APROBADO)</td>
+</tr>
+<tr class="odd">
+<td><strong>Contratos de comunicación</strong></td>
+<td>DT-BE-03 — Contratos REST y modelos JSON, v0.1 (borrador para
+revisión)</td>
+</tr>
+<tr class="even">
+<td><strong>Referencias funcionales/técnicas</strong></td>
+<td>DES-M01 v0.3; DES-M16 v0.4; M01-DEC-001 a M01-DEC-005;
+FE03-DEC-001</td>
+</tr>
+<tr class="odd">
+<td><strong>Ubicación documental</strong></td>
+<td><code>GIAR-ORION/Documents/02_DESIGN/M01/FE-03_Backend/</code></td>
+</tr>
+<tr class="even">
+<td><strong>Artefacto fuente</strong></td>
+<td>Este archivo Markdown (<code>.md</code>)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Nota de estado:</strong> DT-BE-04 v0.2 fue aprobado
+integralmente en el plano documental el 29/11/2026. Las decisiones
+M01-DEC-001 a M01-DEC-005 están aprobadas funcionalmente. La revisión
+v0.2 incorpora como decisiones de diseño documental aprobadas los
+bloques P1-A (modelo de estados), P1-B (matriz y reglas de recuperación)
+y P2-A (protocolo de exclusión interproceso), aprobados conjuntamente el
+29/11/2026. Los detalles expresamente excluidos de esas aprobaciones
+continúan pendientes. La aprobación integral no acredita implementación,
+integración ejecutable, despliegue, validación técnica ni ejecución
+satisfactoria de pruebas.</p>
+</blockquote>
+<h2 id="propósito">1. Propósito</h2>
+<p>Definir el servicio del Backend responsable de gestionar la
+configuración de GIAR-ORION, con especial atención a:</p>
+<ul>
+<li>El registro general de agentes
+(<code>agents_registry.json</code>).</li>
+<li>La selección y orden de los cinco agentes especializados visibles
+(<code>agents_display.json</code>).</li>
+<li>Los esquemas globales de validación ubicados en
+<code>Interfaces/Configuration/Schemas/</code>.</li>
+<li>La lectura de configuraciones individuales de avatar y voz cuando
+corresponda, respetando su ubicación individual.</li>
+<li>La detección y evaluación de cambios realizados externamente en los
+archivos.</li>
+<li>La validación previa, aplicación dinámica, persistencia controlada y
+conservación de la última configuración válida.</li>
+<li>La comunicación con el Frontend y la trazabilidad de las operaciones
+administrativas.</li>
+</ul>
+<p>El Backend es la autoridad de lectura y escritura de la configuración
+global. El Frontend solicita operaciones mediante la API; no modifica
+directamente los archivos.</p>
+<h2 id="alcance-y-límites">2. Alcance y límites</h2>
+<h3 id="incluido">2.1 Incluido</h3>
+<ol type="1">
+<li>Responsabilidades y límites del servicio de configuración.</li>
+<li>Fuentes de configuración y sus ubicaciones aprobadas.</li>
+<li>Modelo de carga y estado efectivo.</li>
+<li>Validación sintáctica, estructural y semántica.</li>
+<li>Aplicación de cambios sin reinicio.</li>
+<li>Detección de cambios externos.</li>
+<li>Persistencia controlada y consistencia.</li>
+<li>Concurrencia y prevención de sobrescrituras accidentales.</li>
+<li>Rechazo de cambios inválidos y conservación de la última
+configuración válida.</li>
+<li>Interfaz conceptual con el Frontend.</li>
+<li>Registro de auditoría y resultados.</li>
+<li>Recuperación ante archivos inválidos, incompletos o
+inaccesibles.</li>
+</ol>
+<h3 id="fuera-del-alcance">2.2 Fuera del alcance</h3>
+<ul>
+<li>Redefinir la estructura aprobada de
+<code>Interfaces/Configuration/</code>.</li>
+<li>Definir el contenido completo de cada campo de los esquemas JSON
+cuando no esté especificado en DES-M01/DES-M16.</li>
+<li>Administrar el runtime, arranque, detención o supervisión de
+agentes: DT-BE-05 y documentos de M16.</li>
+<li>Definir el modelo completo de autenticación, autorización, roles y
+secretos: DT-BE-06.</li>
+<li>Definir la política general de logging, retención y seguridad
+operativa: DT-BE-06.</li>
+<li>Definir el framework o la lógica interna del Frontend.</li>
+<li>Modificar los archivos <code>avatar_config.json</code> o
+<code>voice_config.json</code> trasladándolos a otra ubicación.</li>
+<li>Implementar el servicio o afirmar que ya existe.</li>
+</ul>
+<h2 id="referencias-y-decisiones-aplicables">3. Referencias y decisiones
+aplicables</h2>
+<h3 id="decisiones-funcionales-aprobadas">3.1 Decisiones funcionales
+aprobadas</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Decisión</th>
+<th>Aplicación en este documento</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M01-DEC-001</td>
+<td>Configuración de los cinco agentes especializados visibles desde la
+interfaz administrativa y mediante archivos.</td>
+<td>El servicio debe gestionar la selección de cinco agentes
+visibles.</td>
+<td>APROBADA</td>
+</tr>
+<tr class="even">
+<td>M01-DEC-002</td>
+<td>Los cambios se aplican sin reiniciar la plataforma, con detección
+automática y validación.</td>
+<td>Se define el ciclo de detección, validación y aplicación
+dinámica.</td>
+<td>APROBADA</td>
+</tr>
+<tr class="odd">
+<td>M01-DEC-003</td>
+<td>La configuración global se ubica en
+<code>Interfaces/Configuration/</code>.</td>
+<td>Se conserva esa ubicación como fuente de verdad.</td>
+<td>APROBADA</td>
+</tr>
+<tr class="even">
+<td>M01-DEC-004</td>
+<td>Backend es el único responsable de modificar el registro general de
+agentes.</td>
+<td>Toda escritura administrativa del registro pasa por Backend.</td>
+<td>APROBADA</td>
+</tr>
+<tr class="odd">
+<td>M01-DEC-005</td>
+<td><code>avatar_config.json</code> y <code>voice_config.json</code>
+permanecen en la carpeta individual de cada agente.</td>
+<td>El servicio respeta esas ubicaciones; no centraliza ni duplica los
+archivos.</td>
+<td>APROBADA</td>
+</tr>
+</tbody>
+</table>
+<h3 id="restricciones-de-arquitectura">3.2 Restricciones de
+arquitectura</h3>
+<ul>
+<li>Python + FastAPI + Uvicorn, REST local, JSON, Windows 11 y Ubuntu, y
+escucha inicial en <code>127.0.0.1</code>: FE03-DEC-001, APROBADA.</li>
+<li>El código del servicio se ubica dentro de
+<code>GIAR-ORION/Interfaces/Backend/</code>, conforme a DT-BE-02
+v0.1.</li>
+<li>La configuración global no se duplica dentro del paquete
+Backend.</li>
+<li>La organización interna de los archivos de configuración no se
+altera en este documento.</li>
+<li>Los contratos HTTP de administración deben mantener coherencia con
+DT-BE-03; sus endpoints aún deben revisarse/aprobarse.</li>
+</ul>
+<h2 id="fuentes-de-configuración-y-autoridad">4. Fuentes de
+configuración y autoridad</h2>
+<h3 id="organización-global-aprobada">4.1 Organización global
+aprobada</h3>
+<pre class="text"><code>GIAR-ORION/
+└── Interfaces/
+    ├── Avatars/
+    │   ├── ORION/
+    │   ├── ORION-ROBOTICS/
+    │   ├── ORION-SOFTWARE/
+    │   ├── ORION-SECURITY/
+    │   ├── ORION-LANGUAGES/
+    │   └── ORION-MARKETING/
+    ├── Frontend/
+    ├── Backend/
+    ├── UI/
+    └── Configuration/
+        ├── agents_registry.json
+        ├── agents_display.json
+        └── Schemas/
+            ├── agent.schema.json
+            ├── agents_registry.schema.json
+            └── agents_display.schema.json</code></pre>
+<p>La estructura anterior es la ubicación de diseño aprobada. No se crea
+una segunda carpeta de configuración dentro de Backend.</p>
+<h3 id="responsabilidad-de-cada-archivo">4.2 Responsabilidad de cada
+archivo</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Responsabilidad documentada</th>
+<th>Autoridad de modificación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>agents_registry.json</code></td>
+<td>Registro general e identidad de los agentes reconocidos por la
+plataforma.</td>
+<td>Backend como único escritor autorizado.</td>
+</tr>
+<tr class="even">
+<td><code>agents_display.json</code></td>
+<td>Selección y orden de los cinco agentes especializados visibles.</td>
+<td>Backend para cambios administrativos; edición externa detectada y
+validada conforme a M01-DEC-001/002.</td>
+</tr>
+<tr class="odd">
+<td><code>Schemas/agent.schema.json</code></td>
+<td>Esquema de validación de la entidad agente.</td>
+<td>Definición/versionado controlados; mecanismo de actualización
+pendiente.</td>
+</tr>
+<tr class="even">
+<td><code>Schemas/agents_registry.schema.json</code></td>
+<td>Esquema del registro general.</td>
+<td>Definición/versionado controlados; mecanismo de actualización
+pendiente.</td>
+</tr>
+<tr class="odd">
+<td><code>Schemas/agents_display.schema.json</code></td>
+<td>Esquema de selección y orden de agentes visibles.</td>
+<td>Definición/versionado controlados; mecanismo de actualización
+pendiente.</td>
+</tr>
+<tr class="even">
+<td><code>Avatars/&lt;AGENT_ID&gt;/avatar_config.json</code></td>
+<td>Configuración individual de presentación/avatar.</td>
+<td>Permisos y flujo de edición específicos pendientes; no se centraliza
+aquí.</td>
+</tr>
+<tr class="odd">
+<td><code>Avatars/&lt;AGENT_ID&gt;/voice_config.json</code></td>
+<td>Configuración individual de voz.</td>
+<td>Permisos y flujo de edición específicos pendientes; no se centraliza
+aquí.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Límite importante:</strong> M01-DEC-004 establece
+expresamente que Backend es el único autorizado a modificar el registro
+general. No se amplía automáticamente esa decisión a todos los archivos
+individuales de avatar/voz. El servicio podrá leerlos cuando
+corresponda, pero su autoridad de escritura deberá definirse en el
+alcance funcional/técnico específico.</p>
+<h3 id="fuente-de-verdad-y-estado-efectivo">4.3 Fuente de verdad y
+estado efectivo</h3>
+<p>Se propone distinguir:</p>
+<ul>
+<li><strong>Configuración persistida:</strong> contenido actualmente
+almacenado en los archivos.</li>
+<li><strong>Configuración candidata:</strong> contenido leído o recibido
+que todavía no fue validado y aplicado.</li>
+<li><strong>Configuración efectiva:</strong> última versión validada que
+utiliza el Backend.</li>
+<li><strong>Última configuración válida recuperable:</strong> versión
+válida conservada para recuperación cuando la persistida resulte
+inválida o inaccesible.</li>
+</ul>
+<p>La configuración efectiva no debe reemplazarse hasta completar
+satisfactoriamente las validaciones y la aplicación controlada.</p>
+<h2 id="responsabilidades-del-servicio">5. Responsabilidades del
+servicio</h2>
+<p>El servicio deberá:</p>
+<ol type="1">
+<li>Resolver la ubicación de los archivos desde la raíz del
+proyecto.</li>
+<li>Leer los archivos globales y sus esquemas.</li>
+<li>Validar sintaxis JSON, estructura, tipos y reglas semánticas.</li>
+<li>Construir una representación interna consistente.</li>
+<li>Exponer operaciones de consulta a través de la capa de
+aplicación/API.</li>
+<li>Recibir solicitudes administrativas del Frontend.</li>
+<li>Verificar autorización mediante los mecanismos definidos en
+DT-BE-06.</li>
+<li>Generar una configuración candidata sin alterar inmediatamente la
+versión efectiva.</li>
+<li>Validar el conjunto afectado y sus referencias.</li>
+<li>Persistir el cambio de forma controlada.</li>
+<li>Aplicar el cambio en memoria sin reiniciar la plataforma.</li>
+<li>Detectar cambios externos y evaluarlos.</li>
+<li>Rechazar configuraciones inválidas y conservar la última
+válida.</li>
+<li>Registrar el origen, validación, resultado y versión de cada
+modificación.</li>
+<li>Comunicar al Frontend el estado de la operación.</li>
+</ol>
+<p>El servicio no decide si un agente está disponible para ejecutar
+tareas. La configuración administrativa y el estado operativo son
+dimensiones distintas.</p>
+<h2 id="modelo-de-validación">6. Modelo de validación</h2>
+<h3 id="niveles-de-validación">6.1 Niveles de validación</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Nivel</th>
+<th>Comprobación</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1 — Lectura</td>
+<td>El archivo existe, es accesible y puede leerse.</td>
+<td>Archivo inexistente, permisos insuficientes, lectura
+incompleta.</td>
+</tr>
+<tr class="even">
+<td>V2 — Sintaxis</td>
+<td>El contenido es JSON válido y codificado correctamente.</td>
+<td>Coma sobrante, comillas inválidas, codificación no admitida.</td>
+</tr>
+<tr class="odd">
+<td>V3 — Esquema</td>
+<td>Se cumplen propiedades, tipos, campos obligatorios y restricciones
+del esquema correspondiente.</td>
+<td>Campo requerido ausente, tipo incorrecto, propiedad con formato
+inválido.</td>
+</tr>
+<tr class="even">
+<td>V4 — Semántica</td>
+<td>Los datos son coherentes con las reglas funcionales.</td>
+<td>IDs duplicados, referencias desconocidas, selección visible
+inconsistente.</td>
+</tr>
+<tr class="odd">
+<td>V5 — Integridad referencial</td>
+<td>Las referencias entre archivos y recursos son coherentes.</td>
+<td>Agente visible no registrado, ID que no corresponde a una carpeta
+cuando esa referencia sea requerida.</td>
+</tr>
+<tr class="even">
+<td>V6 — Compatibilidad</td>
+<td>La versión de configuración es admitida por la versión del
+Backend.</td>
+<td>Versión de esquema futura o incompatible.</td>
+</tr>
+</tbody>
+</table>
+<p>La validación debe informar el nivel, archivo, campo o ruta lógica
+afectada y una descripción comprensible. No deberá exponer rutas
+privadas o datos sensibles innecesarios en respuestas públicas.</p>
+<h3 id="validaciones-mínimas-de-agents_registry.json">6.2 Validaciones
+mínimas de <code>agents_registry.json</code></h3>
+<p>Conforme a DES-M01, se deberá verificar al menos:</p>
+<ul>
+<li>JSON sintácticamente válido.</li>
+<li>Estructura conforme a <code>agents_registry.schema.json</code>.</li>
+<li>Entidades de agente conformes a <code>agent.schema.json</code>.</li>
+<li>Identificadores canónicos no vacíos.</li>
+<li>Ausencia de identificadores duplicados.</li>
+<li>Tipos de datos y campos obligatorios conforme al esquema
+vigente.</li>
+<li>Coherencia de referencias internas definidas por el esquema.</li>
+<li>Versión de esquema admitida.</li>
+</ul>
+<p>Los nombres de campos, enumeraciones y restricciones no reproducidos
+en las fuentes de referencia no se inventan aquí: deben obtenerse de los
+esquemas normativos aprobados.</p>
+<h3 id="validaciones-mínimas-de-agents_display.json">6.3 Validaciones
+mínimas de <code>agents_display.json</code></h3>
+<p>Se deberá verificar al menos:</p>
+<ul>
+<li>JSON sintácticamente válido.</li>
+<li>Conformidad con <code>agents_display.schema.json</code>.</li>
+<li>Identificadores de agente no vacíos.</li>
+<li>Ausencia de duplicados en la selección.</li>
+<li>Correspondencia de cada ID con un agente registrado.</li>
+<li>Cumplimiento de la selección de cinco agentes especializados y su
+orden, sujeto a la regla pendiente para agentes ausentes o
+deshabilitados.</li>
+<li>Exclusión de ORION de la selección administrativa de cinco agentes
+especializados visibles, dado que ORION es el coordinador central.</li>
+</ul>
+<p><strong>Pendiente funcional explícito:</strong> DES-M01 identifica
+que debe aclararse qué sucede si uno de los cinco agentes no está
+disponible, ausente o deshabilitado. Este documento no impone una
+política nueva ni altera silenciosamente el conjunto de cinco.</p>
+<h3 id="configuración-individual-de-avatar-y-voz">6.4 Configuración
+individual de avatar y voz</h3>
+<p>Cuando el Backend necesite leer <code>avatar_config.json</code> o
+<code>voice_config.json</code>, deberá:</p>
+<ul>
+<li>Resolverlos dentro de
+<code>Interfaces/Avatars/&lt;AGENT_ID&gt;/</code>.</li>
+<li>Validar que el ID corresponde a un agente conocido.</li>
+<li>Respetar los esquemas y contratos propios de esos archivos cuando
+estén definidos.</li>
+<li>Informar ausencia o error como incidencia de recurso individual, sin
+convertir automáticamente esa condición en corrupción del registro
+global.</li>
+<li>No trasladar los archivos a <code>Interfaces/Configuration/</code>
+ni duplicarlos en Backend.</li>
+</ul>
+<p>Los esquemas y las reglas completas de estos archivos individuales no
+quedan definidos por DT-BE-04 v0.1.</p>
+<h2 id="carga-inicial-y-construcción-del-estado-efectivo">7. Carga
+inicial y construcción del estado efectivo</h2>
+<h3 id="secuencia-propuesta">7.1 Secuencia propuesta</h3>
+<pre class="text"><code>Inicio del Backend
+       │
+       ▼
+Resolver raíz del proyecto
+       │
+       ▼
+Localizar Configuration/
+       │
+       ▼
+Leer archivos globales y esquemas
+       │
+       ▼
+Validar sintaxis y esquemas
+       │
+       ▼
+Validar coherencia semántica
+       │
+       ├── Válido ──► Construir estado efectivo
+       │                    │
+       │                    ▼
+       │              Servicio disponible
+       │
+       └── Inválido ─► Aplicar política de arranque/recuperación
+                        (pendiente DT-BE-06)</code></pre>
+<h3 id="política-ante-errores-de-arranque">7.2 Política ante errores de
+arranque</h3>
+<p>El Backend no debe tratar una configuración inválida como válida ni
+reemplazarla por valores inventados.</p>
+<p>La decisión de si el Backend: - detiene el arranque, - inicia en modo
+restringido, - recupera una última versión válida persistida, - o
+permite únicamente consultas de diagnóstico,</p>
+<p>debe formalizarse en DT-BE-06. Hasta entonces, esta política queda
+<strong>PENDIENTE</strong>.</p>
+<h2 id="flujo-de-modificación-desde-el-frontend">8. Flujo de
+modificación desde el Frontend</h2>
+<h3 id="secuencia-funcional">8.1 Secuencia funcional</h3>
+<ol type="1">
+<li>El usuario autorizado modifica una propiedad en la interfaz
+administrativa.</li>
+<li>El Frontend envía una solicitud al Backend por la API definida.</li>
+<li>Backend autentica/autoriza la operación según DT-BE-06.</li>
+<li>El servicio obtiene la versión efectiva actual.</li>
+<li>Construye una configuración candidata.</li>
+<li>Valida sintaxis, esquema, semántica e integridad referencial.</li>
+<li>Si falla, rechaza el cambio y conserva la versión válida
+actual.</li>
+<li>Si pasa, verifica que la versión base no haya cambiado desde que se
+inició la modificación.</li>
+<li>Persiste la candidata mediante el mecanismo controlado.</li>
+<li>Actualiza la configuración efectiva en memoria.</li>
+<li>Registra la operación y su resultado.</li>
+<li>Devuelve el resultado al Frontend, que actualiza la vista.</li>
+</ol>
+<h3 id="regla-de-no-aplicación-parcial">8.2 Regla de no aplicación
+parcial</h3>
+<p>Una modificación que afecte a un conjunto lógico de datos deberá
+validarse como unidad. El Backend no deberá dejar una combinación
+parcialmente actualizada de archivos globales.</p>
+<p>El principio de validación y tratamiento como unidad lógica de los
+cambios multiarchivo queda formalizado mediante P1-A y P1-B en
+§10.5–§10.8. Esto no determina por sí solo qué operaciones funcionales
+concretas afectan simultáneamente a <code>agents_registry.json</code> y
+<code>agents_display.json</code>. La identificación de esos conjuntos y
+sus reglas de negocio deberá precisarse al formalizar cada operación,
+sin reabrir el principio transaccional aprobado.</p>
+<h3 id="rechazo-de-cambios">8.3 Rechazo de cambios</h3>
+<p>Ante cualquier error de validación o persistencia:</p>
+<ul>
+<li>No se publica la configuración candidata como efectiva.</li>
+<li>Se conserva la última configuración efectiva válida.</li>
+<li>Se informa el motivo de rechazo.</li>
+<li>Se registra la incidencia.</li>
+<li>Se permite corregir y volver a enviar una nueva versión.</li>
+</ul>
+<h2 id="detección-de-cambios-externos">9. Detección de cambios
+externos</h2>
+<p>M01-DEC-002 requiere detección automática y validación de cambios en
+archivos. La tecnología concreta de observación todavía no está
+aprobada.</p>
+<h3 id="ciclo-propuesto">9.1 Ciclo propuesto</h3>
+<pre class="text"><code>Cambio externo detectado
+          │
+          ▼
+Esperar estabilidad de escritura
+          │
+          ▼
+Leer archivo completo
+          │
+          ▼
+Crear configuración candidata
+          │
+          ▼
+Validar esquema y coherencia
+          │
+       ┌──┴──┐
+       │     │
+     Válido Inválido
+       │     │
+       ▼     ▼
+Aplicar   Rechazar
+sin       y conservar
+reinicio  última válida
+       │     │
+       └──┬──┘
+          ▼
+Registrar y comunicar resultado</code></pre>
+<h3 id="mecanismo-de-observación">9.2 Mecanismo de observación</h3>
+<p>Se consideran alternativas técnicas, sin selección definitiva:</p>
+<ul>
+<li>Observador de eventos del sistema de archivos.</li>
+<li>Sondeo periódico controlado.</li>
+<li>Mecanismo híbrido: observador más verificación periódica.</li>
+</ul>
+<p>La selección deberá considerar Windows 11 y Ubuntu, consumo de
+recursos, eventos duplicados, escrituras temporales y robustez ante
+reemplazos atómicos.</p>
+<h3 id="escrituras-incompletas-y-eventos-duplicados">9.3 Escrituras
+incompletas y eventos duplicados</h3>
+<p>El servicio no debe leer ni aplicar un archivo mientras está siendo
+escrito. Se propone:</p>
+<ul>
+<li>agrupar eventos repetidos durante una ventana de estabilización
+(debounce);</li>
+<li>comprobar que el archivo permanece estable antes de leerlo;</li>
+<li>leer una versión completa;</li>
+<li>validar el conjunto;</li>
+<li>ignorar eventos que no impliquen un cambio efectivo.</li>
+</ul>
+<p>El intervalo de estabilización y la estrategia de observación quedan
+<strong>PENDIENTES</strong> de medición y aprobación.</p>
+<h3 id="cambio-externo-inválido">9.4 Cambio externo inválido</h3>
+<p>Si un archivo modificado externamente no supera las validaciones:</p>
+<ul>
+<li>se rechaza la nueva versión;</li>
+<li>la configuración efectiva en memoria no cambia;</li>
+<li>se conserva la última versión válida recuperable;</li>
+<li>se registra archivo, instante, error y resultado;</li>
+<li>se comunica la incidencia al Frontend o al canal de
+administración.</li>
+</ul>
+<p>Conforme a BE-PEND-008 T-09, el archivo físico modificado se
+conserva; el contenido se rechaza como configuración candidata y la
+configuración efectiva anterior se mantiene. No se restaura
+automáticamente el archivo físico anterior. El diagnóstico y el
+procedimiento de corrección manual del archivo inválido, junto con su
+comunicación y trazabilidad operativa, deberán formalizarse en DT-BE-06.
+Esta formalización no podrá introducir una restauración física
+automática contraria a T-09.</p>
+<h2 id="persistencia-atomicidad-y-recuperación">10. Persistencia,
+atomicidad y recuperación</h2>
+<h3 id="objetivo">10.1 Objetivo</h3>
+<p>Evitar que una interrupción durante la escritura deje un archivo
+global truncado o una combinación incoherente de configuraciones.</p>
+<h3 id="estrategia-propuesta-de-escritura-controlada">10.2 Estrategia
+propuesta de escritura controlada</h3>
+<p>Para un archivo individual, se propone:</p>
+<ol type="1">
+<li>Generar la representación JSON candidata.</li>
+<li>Escribirla en un archivo temporal en el mismo directorio y
+volumen.</li>
+<li>Vaciar buffers y cerrar el archivo correctamente.</li>
+<li>Volver a leer el temporal y validarlo.</li>
+<li>Sustituir el archivo de destino mediante una operación de reemplazo
+atómico soportada por el sistema operativo.</li>
+<li>Actualizar el estado efectivo sólo después de confirmar la
+persistencia.</li>
+<li>Registrar el resultado.</li>
+</ol>
+<p>La secuencia de escritura individual deberá ejecutarse mediante un
+adaptador de plataforma, responsable de encapsular las operaciones
+específicas del sistema operativo. El adaptador deberá contemplar la
+escritura temporal, la sincronización de los datos y metadatos que
+corresponda, la validación del temporal y el reemplazo controlado del
+destino. Esta definición no selecciona una biblioteca, API ni primitiva
+concreta.</p>
+<p>La implementación deberá verificar las garantías reales de escritura,
+sincronización y reemplazo en Windows 11 y Ubuntu conforme a T-13. Esta
+secuencia es una especificación de comportamiento, no una garantía
+técnica ya probada; los resultados deberán acreditarse mediante las
+pruebas correspondientes de DT-BE-07.</p>
+<h3 id="cambios-de-varios-archivos">10.3 Cambios de varios archivos</h3>
+<p>El reemplazo atómico de un único archivo no garantiza por sí solo una
+transacción atómica entre varios archivos.</p>
+<p>Si una operación afecta más de un archivo global, deberá definirse un
+mecanismo de transacción lógica, por ejemplo: - preparar y validar todos
+los temporales; - conservar referencias recuperables a la versión
+anterior; - aplicar el conjunto en una secuencia controlada; - verificar
+el resultado; - completar o revertir el conjunto ante fallo.</p>
+<p>La estrategia transaccional lógica se formaliza en §10.5–§10.8
+conforme a las decisiones P1 aprobadas. La implementación, las garantías
+por plataforma y las pruebas permanecen pendientes. No se afirma que el
+sistema de archivos proporcione atomicidad multiarchivo.</p>
+<h3 id="copias-de-recuperación-restauración-histórica-y-rollback">10.4
+Copias de recuperación, restauración histórica y rollback</h3>
+<p>Se propone mantener referencias a versiones anteriores recuperables
+para la reconstrucción de operaciones, conforme a T-08 y a las reglas
+P1-B. La conservación de esas versiones durante la recuperación
+transaccional no define por sí misma una política de backups ni autoriza
+una restauración histórica.</p>
+<p>La recuperación transaccional de una operación interrumpida no
+equivale a:</p>
+<ul>
+<li><strong>Restauración histórica:</strong> recuperar deliberadamente
+una versión anterior de la configuración.</li>
+<li><strong>Rollback administrativo:</strong> solicitar como operación
+nueva y controlada que la configuración vuelva a un estado
+anterior.</li>
+<li><strong>Backup y retención:</strong> conservar copias conforme a una
+política temporal y de protección.</li>
+</ul>
+<p>La restauración histórica, el rollback administrativo y la política
+de backups/retención son operaciones y políticas diferenciadas, que
+deberán formalizarse en DT-BE-06. Deben definirse, entre otros
+aspectos:</p>
+<ul>
+<li>ubicación y protección de copias;</li>
+<li>cantidad y retención de versiones;</li>
+<li>nomenclatura e integridad/hash;</li>
+<li>permisos y autorizaciones;</li>
+<li>procedimiento de restauración y rollback;</li>
+<li>tratamiento de versiones incompatibles con una versión posterior del
+esquema.</li>
+</ul>
+<p>Ninguno de estos parámetros queda fijado por P1-A/P1-B. Toda
+operación futura deberá preservar la inmutabilidad y recuperabilidad
+histórica exigidas por T-08 y respetar el modelo transaccional
+aprobado.</p>
+<h3 id="unidad-lógica-de-transacción-y-registro-de-operación">10.5
+Unidad lógica de transacción y registro de operación</h3>
+<p>Cada operación multiarchivo deberá quedar identificada mediante
+<code>operation_id</code> y conservar, como mínimo, la información
+necesaria para reconstruir:</p>
+<ul>
+<li>archivos incluidos en la unidad lógica;</li>
+<li>revisión lógica y huella de la configuración base;</li>
+<li>contenidos candidatos preparados;</li>
+<li>referencias a versiones anteriores recuperables;</li>
+<li>resultados de validación;</li>
+<li>etapas completadas y etapa en curso;</li>
+<li>resultados de persistencia y, separadamente, de publicación de
+configuración efectiva.</li>
+</ul>
+<p>El diario constituye la fuente de reconstrucción de la operación. La
+ausencia de una confirmación final no autoriza a inferir que la
+operación no produjo cambios físicos.</p>
+<h3 id="modelo-de-estados-del-diario-aprobado-p1-a">10.6 Modelo de
+estados del diario — aprobado P1-A</h3>
+<p>Los siete estados siguientes quedan aprobados como modelo documental
+inicial:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Estado</th>
+<th>Significado</th>
+<th>Condición de entrada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PREPARING</code></td>
+<td>Operación identificada; preparación de archivos candidatos en
+curso.</td>
+<td>Registro inicial de la operación.</td>
+</tr>
+<tr class="even">
+<td><code>PREPARED</code></td>
+<td>Todos los archivos candidatos fueron preparados y validados.</td>
+<td>Preparación completa y satisfactoria.</td>
+</tr>
+<tr class="odd">
+<td><code>COMMITTING</code></td>
+<td>Comenzó la publicación controlada del conjunto persistido.</td>
+<td>Autorización de publicación tras verificar la versión base.</td>
+</tr>
+<tr class="even">
+<td><code>COMMITTED</code></td>
+<td>Persistencia del conjunto verificada y transacción confirmada.</td>
+<td>Verificación satisfactoria de todos los archivos de la unidad
+lógica.</td>
+</tr>
+<tr class="odd">
+<td><code>RECOVERY_REQUIRED</code></td>
+<td>Interrupción o inconsistencia que requiere reconstrucción.</td>
+<td>No puede determinarse con seguridad el resultado.</td>
+</tr>
+<tr class="even">
+<td><code>RECOVERED</code></td>
+<td>Recuperación concluida y coherencia verificada.</td>
+<td>Resultado de recuperación documentado y comprobado.</td>
+</tr>
+<tr class="odd">
+<td><code>ABORTED</code></td>
+<td>Operación terminada sin publicar la candidata.</td>
+<td>Se verificó que no quedó una combinación parcial y que la candidata
+no fue confirmada.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="transiciones-permitidas">10.6.1 Transiciones permitidas</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Origen</th>
+<th>Destino</th>
+<th>Condición</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>—</td>
+<td><code>PREPARING</code></td>
+<td>Se registra una nueva operación.</td>
+</tr>
+<tr class="even">
+<td><code>PREPARING</code></td>
+<td><code>PREPARED</code></td>
+<td>Todos los candidatos están preparados y validados.</td>
+</tr>
+<tr class="odd">
+<td><code>PREPARING</code></td>
+<td><code>ABORTED</code></td>
+<td>La preparación falla o se cancela antes de iniciar publicación y no
+existen cambios parciales.</td>
+</tr>
+<tr class="even">
+<td><code>PREPARING</code></td>
+<td><code>RECOVERY_REQUIRED</code></td>
+<td>Una interrupción impide determinar con seguridad el resultado.</td>
+</tr>
+<tr class="odd">
+<td><code>PREPARED</code></td>
+<td><code>COMMITTING</code></td>
+<td>Se verificó inmediatamente la vigencia de la versión base y se
+autoriza publicar.</td>
+</tr>
+<tr class="even">
+<td><code>PREPARED</code></td>
+<td><code>ABORTED</code></td>
+<td>La operación se cancela antes de publicar.</td>
+</tr>
+<tr class="odd">
+<td><code>PREPARED</code></td>
+<td><code>RECOVERY_REQUIRED</code></td>
+<td>Se detecta una inconsistencia que exige reconstrucción.</td>
+</tr>
+<tr class="even">
+<td><code>COMMITTING</code></td>
+<td><code>COMMITTED</code></td>
+<td>La persistencia del conjunto completo fue verificada.</td>
+</tr>
+<tr class="odd">
+<td><code>COMMITTING</code></td>
+<td><code>RECOVERY_REQUIRED</code></td>
+<td>Interrupción o fallo durante la publicación o incertidumbre sobre su
+resultado.</td>
+</tr>
+<tr class="even">
+<td><code>COMMITTING</code></td>
+<td><code>ABORTED</code></td>
+<td>Solamente después de verificar que no quedó persistencia parcial o
+que la recuperación dejó el conjunto consistente sin publicar la
+candidata.</td>
+</tr>
+<tr class="odd">
+<td><code>RECOVERY_REQUIRED</code></td>
+<td><code>RECOVERED</code></td>
+<td>Se reconstruyó y verificó la coherencia del conjunto.</td>
+</tr>
+<tr class="even">
+<td><code>RECOVERY_REQUIRED</code></td>
+<td><code>RECOVERY_REQUIRED</code></td>
+<td>La recuperación no pudo concluir; permanece pendiente.</td>
+</tr>
+</tbody>
+</table>
+<p>No se permiten transiciones arbitrarias ni modificaciones
+retrospectivas silenciosas. <code>RECOVERED</code> no significa
+necesariamente que la candidata se haya completado: indica que el
+procedimiento de recuperación concluyó y que el resultado final quedó
+identificado y verificado. El resultado concreto (candidata persistida o
+versión anterior conservada) debe constar en el registro de
+recuperación.</p>
+<p><code>RECOVERY_REQUIRED</code> es un estado persistido del diario, no
+una mera clasificación volátil de inspección. La detección de una
+operación incompleta debe producir un registro trazable de esa condición
+antes de permitir una nueva publicación incompatible.</p>
+<p>Los estados <code>COMMITTED</code>, <code>RECOVERED</code> y
+<code>ABORTED</code> son terminales para la operación registrada. Una
+recuperación posterior se representa mediante una nueva operación
+correlacionada, sin reescribir el historial de la anterior.</p>
+<h3 id="separación-entre-persistencia-y-publicación-efectiva">10.7
+Separación entre persistencia y publicación efectiva</h3>
+<p>El estado transaccional del diario describe la persistencia del
+conjunto de archivos. La aplicación en memoria es un resultado
+independiente:</p>
+<ul>
+<li><code>COMMITTED</code> confirma persistencia, no aplicación
+efectiva.</li>
+<li>La publicación efectiva solo puede intentarse después de verificar
+la persistencia.</li>
+<li>El resultado de aplicación se registra separadamente, con
+identificación y correlación con <code>operation_id</code>.</li>
+<li>Si falla la aplicación, se conserva la última configuración efectiva
+válida; no se modifica retroactivamente el estado
+<code>COMMITTED</code>.</li>
+<li>La recuperación de persistencia y la recuperación de la
+configuración efectiva deben verificarse como dimensiones relacionadas,
+pero distintas.</li>
+</ul>
+<p>Esta separación desarrolla P1-DEC-05 y T-10; no agrega estados de
+aplicación al modelo del diario.</p>
+<h3 id="matriz-de-recuperación-aprobada-p1-b">10.8 Matriz de
+recuperación — aprobada P1-B</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Punto de interrupción</th>
+<th>Situación a reconstruir</th>
+<th>Acción requerida</th>
+<th>Resultado/condición de salida</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>REC-01</td>
+<td>Durante <code>PREPARING</code>.</td>
+<td>Preparación incompleta y temporales/artefactos existentes.</td>
+<td>Inspeccionar diario, archivos preparados y etapa alcanzada.</td>
+<td>No publicar candidata; abortar solo si se verifica ausencia de
+cambios parciales; de lo contrario, recuperación.</td>
+</tr>
+<tr class="even">
+<td>REC-02</td>
+<td>Después de <code>PREPARED</code>, antes de publicar.</td>
+<td>Candidata preparada y versión base registrada.</td>
+<td>Verificar vigencia de la operación y versión base.</td>
+<td>Continuar solo si sigue vigente; si es obsoleta, no publicar y
+registrar conflicto/aborto seguro.</td>
+</tr>
+<tr class="odd">
+<td>REC-03</td>
+<td>Durante <code>COMMITTING</code>.</td>
+<td>Puede existir reemplazo parcial de archivos.</td>
+<td>Reconstruir estado real desde diario, archivos y referencias
+recuperables.</td>
+<td>No aceptar combinación parcial; mantener
+<code>RECOVERY_REQUIRED</code> hasta obtener conjunto coherente.</td>
+</tr>
+<tr class="even">
+<td>REC-04</td>
+<td>Después de los reemplazos, antes de confirmar.</td>
+<td>Archivos posiblemente persistidos, confirmación ausente.</td>
+<td>Verificar cada archivo y la huella/conjunto esperado.</td>
+<td>Confirmar únicamente si el conjunto completo coincide y está
+verificado; en otro caso, recuperar.</td>
+</tr>
+<tr class="odd">
+<td>REC-05</td>
+<td>Después de <code>COMMITTED</code>, antes de publicar en
+memoria.</td>
+<td>Persistencia confirmada; aplicación no confirmada.</td>
+<td>Reconstruir configuración persistida y evaluar publicación
+efectiva.</td>
+<td>Mantener separadas persistencia y aplicación.</td>
+</tr>
+<tr class="even">
+<td>REC-06</td>
+<td>Durante publicación efectiva.</td>
+<td>Estado en memoria posiblemente incierto.</td>
+<td>Verificar la instantánea efectiva realmente publicada.</td>
+<td>Conservar última efectiva válida si la nueva no puede confirmarse;
+registrar resultado.</td>
+</tr>
+<tr class="odd">
+<td>REC-07</td>
+<td>Después de publicar efectivamente.</td>
+<td>Operación aparentemente concluida.</td>
+<td>Verificar diario, archivos persistidos y configuración
+efectiva.</td>
+<td>Confirmar coherencia final y trazabilidad completa.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="reglas-obligatorias">10.8.1 Reglas obligatorias</h4>
+<ol type="1">
+<li>Ninguna combinación parcial de archivos se acepta como configuración
+persistida válida.</li>
+<li>No se publica una configuración efectiva cuya persistencia no haya
+sido verificada.</li>
+<li>Las versiones anteriores recuperables no se descartan durante la
+recuperación.</li>
+<li>El historial de una operación no se modifica silenciosamente.</li>
+<li>Cada recuperación es identificable y trazable; si constituye una
+nueva operación, debe tener su propio identificador y correlación con la
+operación afectada.</li>
+<li>El resultado final verifica coherencia entre diario, archivos
+persistidos y configuración efectiva.</li>
+<li>Si el resultado no puede determinarse, la operación permanece
+identificada como pendiente de recuperación.</li>
+<li>La ausencia de un proceso no demuestra por sí sola que una operación
+haya sido abandonada.</li>
+</ol>
+<p>La aprobación no selecciona un algoritmo específico de completar o
+revertir, ni define formato, ubicación o retención física del diario o
+de las copias recuperables. Esos aspectos siguen sujetos a DT-BE-06 y a
+las formalizaciones técnicas correspondientes. Tampoco se presume
+atomicidad multiarchivo provista por el sistema de archivos.</p>
+<h2 id="concurrencia-y-control-de-versiones">11. Concurrencia y control
+de versiones</h2>
+<h3 id="riesgo">11.1 Riesgo</h3>
+<p>Pueden coincidir: - dos solicitudes administrativas del Frontend; -
+una solicitud del Frontend y una edición externa; - eventos repetidos
+del observador; - lectura mientras otro proceso reemplaza el
+archivo.</p>
+<h3 id="control-propuesto">11.2 Control propuesto</h3>
+<p>Se propone que cada configuración efectiva tenga una versión lógica o
+huella de contenido. Una solicitud administrativa indicará la versión
+sobre la que se basó. Antes de persistir, Backend comprobará que la
+versión vigente no haya cambiado.</p>
+<p>Si cambió, se rechazará la operación con conflicto y se solicitará al
+cliente recargar la configuración antes de volver a aplicar su
+modificación.</p>
+<p>La revisión lógica creciente y SHA-256 se rigen por BE-PEND-008 T-03.
+La revisión lógica y la huella deberán identificar inequívocamente la
+unidad de configuración sometida a control de concurrencia. La
+formalización receptora deberá determinar si la revisión se asigna por
+archivo, por conjunto lógico o mediante una combinación de ambos
+niveles, y establecer la relación entre las revisiones individuales y la
+identidad del conjunto. Esta precisión no adopta una representación
+canónica ni un algoritmo de composición de huellas no aprobado. La
+selección de ETag/If-Match y su semántica HTTP continúan pendientes de
+DT-BE-03; no se aprueba aquí un contrato HTTP.</p>
+<h3 id="exclusión-de-escrituras-simultáneas">11.3 Exclusión de
+escrituras simultáneas</h3>
+<p>La exclusión interproceso y la serialización de la fase crítica de
+publicación quedan formalizadas en §11.4 conforme a P2-A. La preparación
+concurrente se permite. La biblioteca, primitiva y mecanismo físico de
+bloqueo no quedan seleccionados.</p>
+<h3 id="protocolo-de-exclusión-interproceso-aprobado-p2-a">11.4
+Protocolo de exclusión interproceso — aprobado P2-A</h3>
+<p>El protocolo protege la fase crítica de publicación, sin bloquear
+indiscriminadamente todas las lecturas ni la preparación de
+candidatas.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Regla</th>
+<th>Requisito</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EXC-01</td>
+<td>Preparación concurrente</td>
+<td>Varios procesos pueden preparar y validar candidatas
+simultáneamente.</td>
+</tr>
+<tr class="even">
+<td>EXC-02</td>
+<td>Exclusión de publicación</td>
+<td>La publicación de configuraciones globales se serializa entre
+procesos.</td>
+</tr>
+<tr class="odd">
+<td>EXC-03</td>
+<td>Verificación inmediatamente anterior</td>
+<td>Antes de publicar, cada operación vuelve a verificar que la versión
+base continúa vigente.</td>
+</tr>
+<tr class="even">
+<td>EXC-04</td>
+<td>Conflicto por versión obsoleta</td>
+<td>Si la versión cambió, no se publica; se registra el conflicto, se
+preserva candidata/evidencia y se informa que requiere nueva
+evaluación.</td>
+</tr>
+<tr class="odd">
+<td>EXC-05</td>
+<td>Terminación inesperada</td>
+<td>No se presume abandono; se inspecciona diario y archivos, se
+reconstruye la operación y se impide publicación incompatible hasta
+verificar coherencia.</td>
+</tr>
+<tr class="even">
+<td>EXC-06</td>
+<td>Protección de lectores</td>
+<td>Las lecturas no se bloquean durante toda la preparación/publicación;
+utilizan instantáneas inmutables conforme a T-05.</td>
+</tr>
+<tr class="odd">
+<td>EXC-07</td>
+<td>Liberación de exclusión</td>
+<td>La exclusión se mantiene hasta un resultado identificable y seguro o
+hasta que la necesidad de recuperación quede registrada y protegida
+frente a publicación incompatible.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="secuencia-lógica">11.4.1 Secuencia lógica</h4>
+<ol type="1">
+<li>Cada proceso prepara y valida su candidata sobre una versión base
+identificada.</li>
+<li>Al solicitar publicación, obtiene la exclusión interproceso de la
+fase crítica.</li>
+<li>Inmediatamente antes de publicar, verifica la versión base contra la
+versión vigente.</li>
+<li>Si la versión cambió, registra conflicto y no publica.</li>
+</ol>
+<p>Cada lectura deberá operar sobre una instantánea inmutable
+correspondiente a una única revisión lógica del conjunto de
+configuración. Una lectura iniciada durante una publicación no podrá
+combinar archivos pertenecientes a revisiones diferentes. La
+implementación deberá garantizar esta propiedad sin exigir el bloqueo
+indiscriminado de los lectores durante toda la operación. La estrategia
+concreta de construcción y entrega de instantáneas queda sujeta a diseño
+e implementación técnica; esta regla no selecciona una primitiva
+específica. 5. Si la versión continúa vigente, ejecuta la publicación
+controlada y actualiza el diario según las transiciones permitidas. 6.
+Ante terminación inesperada, el siguiente proceso debe reconstruir el
+estado del diario y los archivos; no puede asumir que el bloqueo quedó
+disponible implica operación segura. 7. La exclusión se libera cuando el
+resultado queda seguro e identificable o la recuperación queda
+registrada y se impide una publicación incompatible.</p>
+<p>La aprobación no selecciona biblioteca, primitiva del sistema
+operativo, algoritmo de identificación del propietario, expiración,
+ubicación o formato del bloqueo. Tampoco define el mecanismo físico de
+recuperación de exclusión tras terminación inesperada. Esos detalles
+requieren diseño técnico y verificación específica para Windows 11 y
+Ubuntu conforme a T-13.</p>
+<h2 id="aplicación-dinámica-sin-reinicio">12. Aplicación dinámica sin
+reinicio</h2>
+<p>La aplicación dinámica es una decisión funcional aprobada
+(M01-DEC-002). El servicio deberá:</p>
+<ol type="1">
+<li>Validar la configuración candidata completa.</li>
+<li>Preparar las estructuras internas derivadas.</li>
+<li>Sustituir el estado efectivo de forma controlada.</li>
+<li>Notificar el nuevo estado/configuración.</li>
+<li>Mantener el Backend y el Frontend en ejecución.</li>
+</ol>
+<p>El cambio de configuración de visualización no debe reiniciar agentes
+ni alterar su estado operativo. Una modificación del registro tampoco
+implica iniciar o detener procesos, salvo que una regla de ciclo de vida
+separada y aprobada lo determine.</p>
+<h2 id="contratos-de-aplicación-y-api">13. Contratos de aplicación y
+API</h2>
+<h3 id="operaciones-conceptuales">13.1 Operaciones conceptuales</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operación</th>
+<th>Finalidad</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Consultar configuración global</td>
+<td>Obtener versión efectiva del registro y visualización.</td>
+<td>REQUERIDA funcionalmente; contrato REST pendiente de aprobación</td>
+</tr>
+<tr class="even">
+<td>Consultar registro de agentes</td>
+<td>Obtener datos del registro según permisos.</td>
+<td>REQUERIDA; contrato REST pendiente</td>
+</tr>
+<tr class="odd">
+<td>Consultar selección visible</td>
+<td>Obtener IDs y orden de agentes visibles.</td>
+<td>REQUERIDA; contrato REST pendiente</td>
+</tr>
+<tr class="even">
+<td>Validar candidata</td>
+<td>Comprobar una modificación sin aplicarla.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr class="odd">
+<td>Aplicar modificación</td>
+<td>Persistir y activar una modificación válida.</td>
+<td>REQUERIDA funcionalmente; contrato REST pendiente</td>
+</tr>
+<tr class="even">
+<td>Consultar resultado</td>
+<td>Obtener resultado de validación/aplicación.</td>
+<td>REQUERIDA funcionalmente</td>
+</tr>
+<tr class="odd">
+<td>Consultar versión efectiva</td>
+<td>Conocer versión o huella de configuración.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr class="even">
+<td>Informar cambio externo</td>
+<td>Comunicar detección, aplicación o rechazo de archivo
+modificado.</td>
+<td>REQUERIDA funcionalmente; mecanismo pendiente</td>
+</tr>
+</tbody>
+</table>
+<h3 id="endpoints-rest">13.2 Endpoints REST</h3>
+<p>DT-BE-03 v0.1 no cerró los endpoints administrativos. Para mantener
+la trazabilidad, se registran rutas candidatas, sin declararlas
+aprobadas:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Método</th>
+<th>Ruta candidata</th>
+<th>Finalidad</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CFG-API-001</td>
+<td><code>GET</code></td>
+<td><code>/api/v1/configuration</code></td>
+<td>Consultar vista consolidada de configuración global.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr class="even">
+<td>CFG-API-002</td>
+<td><code>GET</code></td>
+<td><code>/api/v1/configuration/registry</code></td>
+<td>Consultar <code>agents_registry</code>.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr class="odd">
+<td>CFG-API-003</td>
+<td><code>GET</code></td>
+<td><code>/api/v1/configuration/display</code></td>
+<td>Consultar <code>agents_display</code>.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr class="even">
+<td>CFG-API-004</td>
+<td><code>POST</code></td>
+<td><code>/api/v1/configuration/validate</code></td>
+<td>Validar una candidata sin aplicarla.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr class="odd">
+<td>CFG-API-005</td>
+<td><code>PUT</code></td>
+<td><code>/api/v1/configuration/registry</code></td>
+<td>Solicitar modificación controlada del registro.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr class="even">
+<td>CFG-API-006</td>
+<td><code>PUT</code></td>
+<td><code>/api/v1/configuration/display</code></td>
+<td>Solicitar modificación de selección visible.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr class="odd">
+<td>CFG-API-007</td>
+<td><code>GET</code></td>
+<td><code>/api/v1/configuration/status</code></td>
+<td>Consultar versión efectiva y estado de validación.</td>
+<td>PROPUESTA</td>
+</tr>
+</tbody>
+</table>
+<p>Los payloads, respuestas, códigos HTTP, autorización y control de
+concurrencia deberán consolidarse en DT-BE-03/DT-BE-06. Las rutas
+anteriores no deben implementarse como contrato definitivo sin
+aprobación.</p>
+<h3 id="relación-con-la-interfaz-del-frontend">13.3 Relación con la
+interfaz del Frontend</h3>
+<p>El Frontend: - solicita lectura y modificación al Backend; - presenta
+resultados de validación; - informa al usuario de cambios rechazados; -
+actualiza la visualización cuando recibe confirmación de aplicación; -
+no escribe archivos ni mantiene una copia editable autoritativa.</p>
+<h2 id="auditoría-y-trazabilidad">14. Auditoría y trazabilidad</h2>
+<p>Cada operación de configuración deberá registrar, cuando
+corresponda:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dato</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>operation_id</code></td>
+<td>Identificar la operación de configuración.</td>
+</tr>
+<tr class="even">
+<td><code>timestamp</code></td>
+<td>Fecha y hora de recepción, validación y aplicación.</td>
+</tr>
+<tr class="odd">
+<td><code>source</code></td>
+<td>Origen: Frontend, cambio externo o mecanismo interno
+autorizado.</td>
+</tr>
+<tr class="even">
+<td><code>actor_id</code></td>
+<td>Usuario/proceso responsable cuando esté disponible.</td>
+</tr>
+<tr class="odd">
+<td><code>config_files</code></td>
+<td>Archivos afectados.</td>
+</tr>
+<tr class="even">
+<td><code>base_version</code></td>
+<td>Versión sobre la que se preparó el cambio.</td>
+</tr>
+<tr class="odd">
+<td><code>candidate_version</code></td>
+<td>Versión candidata.</td>
+</tr>
+<tr class="even">
+<td><code>validation_result</code></td>
+<td>Resultado y errores de validación.</td>
+</tr>
+<tr class="odd">
+<td><code>apply_result</code></td>
+<td>Aplicado, rechazado, fallido o en recuperación.</td>
+</tr>
+<tr class="even">
+<td><code>reason</code></td>
+<td>Motivo resumido del cambio o rechazo.</td>
+</tr>
+</tbody>
+</table>
+<p>A efectos funcionales se distinguen dos elementos, aunque su eventual
+soporte físico no queda decidido en este documento:</p>
+<ul>
+<li><strong>Diario transaccional:</strong> conserva el estado y la
+información reconstructiva necesaria para identificar y recuperar una
+operación interrumpida, conforme a §10.5–§10.8.</li>
+<li><strong>Registro de auditoría:</strong> conserva la trazabilidad
+histórica de las operaciones, decisiones, actores disponibles y
+resultados, conforme a esta sección.</li>
+</ul>
+<p>No se presume que ambos elementos compartan archivo, formato,
+ubicación, ciclo de vida o política de retención. Su diseño físico,
+protección, permisos, rotación y retención deberán formalizarse en
+DT-BE-06, coordinando BE04-PEND-013 y los pendientes receptores
+aplicables. Los registros no deberán incluir secretos ni copiar
+innecesariamente el contenido íntegro de configuraciones sensibles.</p>
+<h2 id="errores-y-respuestas">15. Errores y respuestas</h2>
+<p>El servicio deberá distinguir al menos:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Código conceptual</th>
+<th>Situación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CONFIG_FILE_NOT_FOUND</code></td>
+<td>Falta un archivo requerido.</td>
+</tr>
+<tr class="even">
+<td><code>CONFIG_FILE_UNREADABLE</code></td>
+<td>No se puede leer el archivo.</td>
+</tr>
+<tr class="odd">
+<td><code>CONFIG_JSON_INVALID</code></td>
+<td>JSON mal formado.</td>
+</tr>
+<tr class="even">
+<td><code>CONFIG_SCHEMA_INVALID</code></td>
+<td>No cumple el esquema.</td>
+</tr>
+<tr class="odd">
+<td><code>CONFIG_SEMANTIC_INVALID</code></td>
+<td>Incumple reglas semánticas.</td>
+</tr>
+<tr class="even">
+<td><code>CONFIG_REFERENCE_INVALID</code></td>
+<td>Referencia a agente o recurso no válido.</td>
+</tr>
+<tr class="odd">
+<td><code>CONFIG_VERSION_UNSUPPORTED</code></td>
+<td>Versión de esquema no admitida.</td>
+</tr>
+<tr class="even">
+<td><code>CONFIG_CONFLICT</code></td>
+<td>La configuración cambió desde la lectura base.</td>
+</tr>
+<tr class="odd">
+<td><code>CONFIG_PERSISTENCE_FAILED</code></td>
+<td>Falló la persistencia.</td>
+</tr>
+<tr class="even">
+<td><code>CONFIG_APPLY_FAILED</code></td>
+<td>Falló la aplicación de la candidata.</td>
+</tr>
+<tr class="odd">
+<td><code>CONFIG_RECOVERY_REQUIRED</code></td>
+<td>Se requiere una acción de recuperación.</td>
+</tr>
+</tbody>
+</table>
+<p>Son códigos conceptuales; su codificación REST definitiva y
+correspondencia HTTP se coordinarán con DT-BE-03 y DT-BE-06.</p>
+<h2 id="organización-del-código-backend">16. Organización del código
+Backend</h2>
+<p>Conforme a DT-BE-02 v0.1 aprobado, la implementación se ubicará
+dentro de <code>Interfaces/Backend/</code>. La siguiente distribución es
+orientativa y no crea directorios adicionales fuera de esa
+estructura:</p>
+<pre class="text"><code>Interfaces/
+└── Backend/
+    ├── api/
+    │   ├── routes/
+    │   └── schemas/
+    ├── application/
+    │   ├── services/
+    │   └── use_cases/
+    ├── domain/
+    │   ├── entities/
+    │   ├── value_objects/
+    │   ├── ports/
+    │   └── exceptions/
+    ├── infrastructure/
+    │   ├── configuration/
+    │   ├── filesystem/
+    │   └── observability/
+    └── core/
+        ├── paths.py
+        └── dependencies.py</code></pre>
+<p>Responsabilidades propuestas: - <code>application/services/</code>:
+casos de servicio de configuración y coordinación del flujo. -
+<code>application/use_cases/</code>: consultar, validar y aplicar
+cambios. - <code>domain/</code>: entidades y reglas invariantes
+independientes del sistema de archivos. - <code>domain/ports/</code>:
+contratos requeridos para lectura/escritura y validación. -
+<code>infrastructure/configuration/</code>: carga y acceso a archivos
+globales. - <code>infrastructure/filesystem/</code>: operaciones de
+lectura, reemplazo y observación del sistema de archivos. -
+<code>api/routes/</code>: endpoints de configuración. -
+<code>api/schemas/</code>: modelos de transporte REST, no sustituyen los
+esquemas globales. - <code>core/</code>: rutas base y ensamblado de
+dependencias.</p>
+<p>Los archivos globales permanecen en
+<code>Interfaces/Configuration/</code>; no se duplican en esta
+estructura.</p>
+<h2 id="decisiones-propuestas-para-revisión">17. Decisiones propuestas
+para revisión</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID propuesto</th>
+<th>Decisión</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DTBE04-PROP-001</td>
+<td>Mantener una representación diferenciada de configuración
+persistida, candidata, efectiva y última válida recuperable.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr class="even">
+<td>DTBE04-PROP-002</td>
+<td>Aplicar validación por niveles: lectura, sintaxis, esquema,
+semántica, integridad referencial y compatibilidad.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr class="odd">
+<td>DTBE04-PROP-003</td>
+<td>Validar el conjunto lógico de archivos relacionados antes de aplicar
+cambios que afecten más de uno.</td>
+<td>FORMALIZADA EN DISEÑO DOCUMENTAL — P1-A/P1-B; identificación de
+conjuntos funcionales concretos pendiente</td>
+</tr>
+<tr class="even">
+<td>DTBE04-PROP-004</td>
+<td>Serializar publicación global y detectar conflictos mediante versión
+base.</td>
+<td>FORMALIZADA EN DISEÑO DOCUMENTAL — P2; mecanismo físico
+pendiente</td>
+</tr>
+<tr class="odd">
+<td>DTBE04-PROP-005</td>
+<td>Utilizar escritura temporal, validación y reemplazo controlado para
+archivos individuales.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr class="even">
+<td>DTBE04-PROP-006</td>
+<td>Detectar cambios externos mediante un mecanismo multiplataforma
+todavía por seleccionar.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr class="odd">
+<td>DTBE04-PROP-007</td>
+<td>Conservar la última configuración efectiva válida ante una candidata
+inválida.</td>
+<td>DERIVADA de M01-DEC-002; mecanismo técnico propuesto</td>
+</tr>
+<tr class="even">
+<td>DTBE04-PROP-008</td>
+<td>Mantener referencias a versiones anteriores recuperables para
+reconstrucción.</td>
+<td>REGLA DOCUMENTAL P1; política física/retención pendiente
+DT-BE-06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pendientes-técnicos">18. Pendientes técnicos</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Pendiente</th>
+<th>Asignación prevista</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE04-PEND-001</td>
+<td>Confirmar campos y reglas definitivas de
+<code>agent.schema.json</code>.</td>
+<td>DES-M01 / DES-M16</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-002</td>
+<td>Confirmar campos y reglas definitivas de
+<code>agents_registry.schema.json</code>.</td>
+<td>DES-M01 / DES-M16</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-003</td>
+<td>Confirmar campos y reglas definitivas de
+<code>agents_display.schema.json</code>.</td>
+<td>DES-M01 / DES-M16</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-004</td>
+<td>Resolver política cuando falte o esté deshabilitado uno de los cinco
+agentes visibles.</td>
+<td>DES-M01 / DES-M16</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-005</td>
+<td>Definir la estrategia de observación de archivos y debounce en
+Windows 11/Ubuntu.</td>
+<td>DT-BE-04</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-006</td>
+<td>Completar garantías de atomicidad individual, implementación de
+transacción lógica multiarchivo y recuperación entre escrituras.</td>
+<td>DT-BE-04 / DT-BE-06</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-007</td>
+<td>Completar la asignación de revisión por archivo, conjunto lógico o
+ambos; definir la relación entre revisiones individuales e identidad del
+conjunto y, si corresponde, la composición de la huella global;
+formalizar la representación contractual del control optimista
+(ETag/If-Match o equivalente) y ejecutar pruebas de concurrencia.</td>
+<td>DT-BE-03 / DT-BE-04</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-008</td>
+<td>Definir backups, retención, restauración y rollback.</td>
+<td>DT-BE-06</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-009</td>
+<td>Definir comportamiento de arranque ante configuración ausente o
+inválida.</td>
+<td>DT-BE-06</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-010</td>
+<td>Definir permisos y autoridad de escritura de configuraciones
+individuales de avatar/voz.</td>
+<td>DES-M01 / DT-BE-06</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-011</td>
+<td>Cerrar endpoints y payloads administrativos en la API.</td>
+<td>DT-BE-03</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-012</td>
+<td>Definir catálogo final de errores y respuestas HTTP.</td>
+<td>DT-BE-03 / DT-BE-06</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-013</td>
+<td>Definir formato, destino y retención de auditoría.</td>
+<td>DT-BE-06</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-014</td>
+<td>Formalizar diagnóstico, comunicación, trazabilidad y procedimiento
+de corrección manual de cambios externos inválidos, respetando T-09:
+conservar el archivo físico modificado, rechazarlo como candidata y no
+restaurar automáticamente el archivo físico anterior.</td>
+<td>DT-BE-06</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-015</td>
+<td>Definir comportamiento ante fallo durante la aplicación
+dinámica.</td>
+<td>DT-BE-06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="criterios-de-aprobación-documental-y-aceptación-técnica">19.
+Criterios de aprobación documental y aceptación técnica</h2>
+<p>La aprobación documental de DT-BE-04 y la aceptación técnica de su
+implementación son instancias distintas. La primera evalúa la
+suficiencia, coherencia y trazabilidad del diseño; la segunda requiere
+implementación y evidencia verificable.</p>
+<h3 id="criterios-de-aprobación-documental">19.1 Criterios de aprobación
+documental</h3>
+<p>DT-BE-04 podrá someterse a aprobación integral como documento
+cuando:</p>
+<ol type="1">
+<li>Respete la ubicación aprobada de
+<code>Interfaces/Configuration/</code>.</li>
+<li>Mantenga Backend como único escritor autorizado del registro
+general.</li>
+<li>Diferencie configuración global, configuración individual de
+avatar/voz y configuración propia del proceso Backend.</li>
+<li>Identifique los contratos y esquemas normativos disponibles, y
+registre como pendientes explícitos los campos o reglas aún no
+definidos.</li>
+<li>Formalice la validación sintáctica, estructural y semántica dentro
+del alcance documentado.</li>
+<li>Identifique como pendiente la regla de los cinco agentes visibles
+ante ausencia o deshabilitación, si aún no existe decisión funcional
+aprobada.</li>
+<li>Mantenga la regla de que una candidata inválida no sustituye la
+última configuración efectiva válida.</li>
+<li>Describa la aplicación dinámica sin reinicio sin atribuir
+capacidades técnicas no verificadas.</li>
+<li>Formalice documentalmente la transacción lógica multiarchivo, los
+estados, la recuperación y la exclusión interproceso dentro del alcance
+P1-A, P1-B y P2-A.</li>
+<li>Identifique los contratos HTTP pendientes bajo DT-BE-03 sin
+presentarlos como aprobados.</li>
+<li>Establezca trazabilidad de validación, aplicación, rechazo y
+recuperación.</li>
+<li>Mantenga separadas la configuración administrativa y la
+disponibilidad/estado operativo de los agentes.</li>
+<li>Refleje correctamente las decisiones aprobadas, las limitaciones y
+los pendientes receptores, sin contradicciones internas.</li>
+</ol>
+<p>La aprobación documental no exige declarar resueltos los pendientes
+técnicos o funcionales que se encuentren identificados, asignados y
+correctamente delimitados. Tampoco acredita implementación, integración,
+despliegue o pruebas.</p>
+<h3 id="criterios-de-aceptación-técnica">19.2 Criterios de aceptación
+técnica</h3>
+<p>La aceptación técnica de la implementación requerirá, según
+corresponda y una vez formalizados los diseños receptores:</p>
+<ol type="1">
+<li>Verificar las garantías de escritura, reemplazo, sincronización,
+bloqueo y recuperación en Windows 11 y Ubuntu.</li>
+<li>Implementar persistencia individual y transacción lógica
+multiarchivo conforme al diseño aprobado.</li>
+<li>Implementar recuperación y exclusión interproceso, incluyendo
+terminaciones inesperadas y conflictos de versión.</li>
+<li>Implementar los contratos API aprobados en DT-BE-03 y el catálogo de
+errores correspondiente.</li>
+<li>Ejecutar satisfactoriamente las pruebas formalizadas en DT-BE-07,
+con evidencias por plataforma.</li>
+<li>Verificar coherencia entre diario transaccional, archivos
+persistidos y configuración efectiva.</li>
+<li>Acreditar integración y funcionamiento en el entorno de despliegue
+previsto.</li>
+</ol>
+<p>Ninguno de estos criterios técnicos se considera cumplido por la sola
+aprobación documental de DT-BE-04. ## 20. Control de versiones</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Versión</th>
+<th>Fecha</th>
+<th>Cambios</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>14/11/2026</td>
+<td>Primera especificación técnica del servicio de gestión y validación
+de configuración. Consolida las decisiones M01-DEC-001 a M01-DEC-005,
+define fuentes, autoridad, validación, aplicación dinámica, detección
+externa, persistencia, concurrencia, auditoría, contratos conceptuales y
+pendientes.</td>
+<td>Borrador para revisión</td>
+</tr>
+<tr class="even">
+<td>0.2</td>
+<td>29/11/2026</td>
+<td>Incorpora P1-A, P1-B y P2-A aprobados en diseño documental;
+distingue persistencia y publicación efectiva; incorpora precisiones
+aprobadas sobre versionado, diario/auditoría, instantáneas y
+trazabilidad de pruebas. En la revisión de consistencia se corrigen
+HALL-04-001..007, incluidos T-09/cambios externos inválidos, el alcance
+multiarchivo, la separación entre aprobación documental y aceptación
+técnica, recuperación/restauración/rollback, cobertura de pendientes y
+adaptador de plataforma. Aprobado documentalmente en forma integral el
+29/11/2026. No acredita implementación, integración ejecutable,
+despliegue, validación técnica ni pruebas.</td>
+<td>APROBADO DOCUMENTALMENTE</td>
+</tr>
+</tbody>
+</table>
+<h2 id="auditoría-de-consistencia-contra-dt-be-integral-v3.3">21.
+Auditoría de consistencia contra DT-BE integral v3.3</h2>
+<p><strong>Identificador de revisión:</strong>
+AUD-DT-BE-04-v0.2-2026-11-29<br />
+<strong>Base auditada:</strong> DT-BE integral v3.3 (29/11/2026), Anexo
+D / DT-BE-04 v0.1 y registros vigentes de §11.39 y §12.<br />
+<strong>Resultado:</strong> CONSISTENCIA DOCUMENTAL SUFICIENTE PARA
+REVISIÓN; OBSERVACIONES TÉCNICAS Y EVIDENCIA DE IMPLEMENTACIÓN/PRUEBAS
+PENDIENTES.</p>
+<h3 id="alcance-de-la-auditoría">21.1 Alcance de la auditoría</h3>
+<p>Se cotejaron la línea base v0.1, las decisiones P1/P2 aprobadas, las
+restricciones de BE-PEND-008 (A-01..E-05 y T-01..T-14) y las
+asignaciones de pendientes consignadas en DT-BE v3.3. La auditoría
+evalúa consistencia documental; no sustituye revisión de código,
+ejecución de pruebas ni validación de garantías de sistema
+operativo.</p>
+<h3 id="matriz-de-hallazgos">21.2 Matriz de hallazgos</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Área auditada</th>
+<th>Resultado en v0.2</th>
+<th>Estado / observación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AUD-04-001</td>
+<td>Estados del diario</td>
+<td>Se formalizan siete estados, transiciones permitidas, estados
+terminales y significado de
+<code>RECOVERED</code>/<code>RECOVERY_REQUIRED</code>.</td>
+<td>RESUELTO EN DISEÑO DOCUMENTAL en el alcance P1-A.</td>
+</tr>
+<tr class="even">
+<td>AUD-04-002</td>
+<td>Recuperación multiarchivo</td>
+<td>Se incorpora unidad lógica, información reconstructiva,
+REC-01..REC-07 y reglas obligatorias.</td>
+<td>RESUELTO EN DISEÑO DOCUMENTAL en el alcance P1-B; algoritmo concreto
+de completar/revertir y verificación técnica pendientes.</td>
+</tr>
+<tr class="odd">
+<td>AUD-04-003</td>
+<td>Exclusión interproceso</td>
+<td>Se formalizan EXC-01..EXC-07, preparación concurrente, publicación
+serializada y revalidación de versión base.</td>
+<td>RESUELTO EN DISEÑO DOCUMENTAL en el alcance P2-A;
+primitiva/biblioteca y recuperación física del bloqueo pendientes.</td>
+</tr>
+<tr class="even">
+<td>AUD-04-004</td>
+<td>Persistencia vs. aplicación efectiva</td>
+<td><code>COMMITTED</code> no equivale a configuración efectiva;
+resultado de aplicación independiente.</td>
+<td>RESUELTO EN DISEÑO DOCUMENTAL; implementación y pruebas
+pendientes.</td>
+</tr>
+<tr class="odd">
+<td>AUD-04-005</td>
+<td>Versionado y huellas</td>
+<td>Se precisa que revisión y huella identifican la unidad sometida a
+control de concurrencia; queda por definir la asignación por
+archivo/conjunto y su relación.</td>
+<td>PARCIALMENTE RESUELTO; BE04-PEND-007 continúa parcialmente resuelto.
+No se adopta canonicalización ni algoritmo de composición.</td>
+</tr>
+<tr class="even">
+<td>AUD-04-006</td>
+<td>Garantías Windows 11 / Ubuntu</td>
+<td>Se conserva la exigencia de verificación por plataforma.</td>
+<td>PENDIENTE T-13 y pruebas reales; no se declaran garantías
+verificadas.</td>
+</tr>
+<tr class="odd">
+<td>AUD-04-007</td>
+<td>Diario, logs y retención</td>
+<td>Se distinguen funcionalmente diario transaccional y registro de
+auditoría; no se presume soporte físico común ni se fijan formato,
+ubicación, permisos o retención.</td>
+<td>PARCIALMENTE RESUELTO; diseño físico y coordinación con DT-BE-06
+continúan pendientes.</td>
+</tr>
+<tr class="even">
+<td>AUD-04-008</td>
+<td>Backups, restauración y rollback</td>
+<td>Se preservan referencias recuperables y la regla de no descartar
+versiones durante recuperación. No se define política física ni
+algoritmo de rollback.</td>
+<td>ABIERTO en BE04-PEND-008 / DT-BE-06.</td>
+</tr>
+<tr class="odd">
+<td>AUD-04-009</td>
+<td>Contratos HTTP y errores</td>
+<td>No se selecciona ETag/If-Match, rutas, payloads ni respuestas
+HTTP.</td>
+<td>PENDIENTE DT-BE-03; BE04-PEND-011/012 no se cierran.</td>
+</tr>
+<tr class="even">
+<td>AUD-04-010</td>
+<td>Cambios externos inválidos</td>
+<td>Se mantiene T-09: conservar archivo físico modificado, rechazarlo
+como candidata y mantener configuración efectiva previa; no se introduce
+restauración física automática.</td>
+<td>CONSISTENTE con BE-PEND-008; formalización receptora complementaria
+pendiente.</td>
+</tr>
+<tr class="odd">
+<td>AUD-04-011</td>
+<td>Instantáneas y lectores</td>
+<td>Se exige que cada lectura use una instantánea inmutable de una única
+revisión lógica y no combine archivos de revisiones distintas durante
+una publicación.</td>
+<td>REGLA DOCUMENTAL PRECISADA; estrategia de construcción,
+implementación y pruebas pendientes.</td>
+</tr>
+<tr class="even">
+<td>AUD-04-012</td>
+<td>Pruebas</td>
+<td>Se incorpora trazabilidad de escenarios REC/EXC hacia familias de
+pruebas que deberá formalizar DT-BE-07; no se reportan ejecuciones.</td>
+<td>PLANIFICADAS / NO EJECUTADAS; DT-BE-07 deberá asignar
+identificadores y evidenciar resultados.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="trazabilidad-de-escenarios-recexc-hacia-dt-be-07">21.3
+Trazabilidad de escenarios REC/EXC hacia DT-BE-07</h3>
+<p>La siguiente matriz identifica la cobertura mínima que deberá
+formalizar DT-BE-07. Es una asignación por escenario y familia de
+prueba, no un catálogo de casos ejecutables: no crea identificadores de
+prueba, no define procedimientos completos y no acredita ejecución.
+DT-BE-07 deberá establecer los identificadores definitivos,
+precondiciones, pasos, resultados esperados, evidencias y plataformas de
+ejecución.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Escenario de origen</th>
+<th>Cobertura mínima que deberá formalizar DT-BE-07</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>REC-01 — interrupción durante <code>PREPARING</code></td>
+<td>Reinicio/interrupción durante preparación; inspección de temporales
+y verificación de que no se publica una candidata incompleta.</td>
+</tr>
+<tr class="even">
+<td>REC-02 — después de <code>PREPARED</code>, antes de publicar</td>
+<td>Recuperación de candidata preparada; versión base vigente y
+obsoleta; aborto/conflicto seguro.</td>
+</tr>
+<tr class="odd">
+<td>REC-03 — durante <code>COMMITTING</code></td>
+<td>Interrupción en distintos puntos de reemplazo; detección de
+publicación parcial y recuperación a un conjunto coherente.</td>
+</tr>
+<tr class="even">
+<td>REC-04 — después de reemplazos, antes de confirmar</td>
+<td>Verificación de conjunto completo, confirmación solo con
+persistencia íntegra y recuperación ante discrepancias.</td>
+</tr>
+<tr class="odd">
+<td>REC-05 — después de <code>COMMITTED</code>, antes de publicar en
+memoria</td>
+<td>Reconstrucción desde persistencia confirmada y separación entre
+estado persistido y aplicación efectiva.</td>
+</tr>
+<tr class="even">
+<td>REC-06 — durante publicación efectiva</td>
+<td>Fallo/interrupción de aplicación; conservación de la última
+configuración efectiva válida y registro del resultado.</td>
+</tr>
+<tr class="odd">
+<td>REC-07 — después de publicar efectivamente</td>
+<td>Verificación de coherencia entre diario, archivos persistidos e
+instantánea efectiva.</td>
+</tr>
+<tr class="even">
+<td>EXC-01 / EXC-02 — preparación concurrente y publicación
+serializada</td>
+<td>Dos o más procesos preparando candidatas y compitiendo por la fase
+crítica; ausencia de publicaciones simultáneas incompatibles.</td>
+</tr>
+<tr class="odd">
+<td>EXC-03 / EXC-04 — revalidación y conflicto</td>
+<td>Cambio de versión base antes de publicar; rechazo de candidata
+obsoleta, preservación de evidencia y necesidad de reevaluación.</td>
+</tr>
+<tr class="even">
+<td>EXC-05 / EXC-07 — terminación inesperada y protección de
+publicación</td>
+<td>Terminación del proceso titular en distintas fases; reconstrucción
+del estado y bloqueo de publicaciones incompatibles hasta resultado
+seguro.</td>
+</tr>
+<tr class="odd">
+<td>EXC-06 — protección de lectores</td>
+<td>Lecturas concurrentes durante preparación/publicación; instantánea
+de una sola revisión lógica, sin mezcla de archivos de revisiones
+distintas ni bloqueo indiscriminado.</td>
+</tr>
+<tr class="even">
+<td>T-13 — garantías por plataforma</td>
+<td>Repetición de los escenarios aplicables en Windows 11 y Ubuntu, con
+registro separado de resultados por plataforma.</td>
+</tr>
+</tbody>
+</table>
+<p>La suite deberá incluir además concurrencia, fallos parciales,
+consistencia, cambios externos, reconstrucción y recuperación. Los
+escenarios de T-14 deberán relacionarse con esta matriz sin reducir su
+alcance. No se asignan identificadores porque deben respetarse la
+estructura y numeración vigentes de DT-BE-07.</p>
+<h3 id="cotejo-con-pendientes-vigentes-de-dt-be-04">21.4 Cotejo con
+pendientes vigentes de DT-BE-04</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pendiente vigente</th>
+<th>Dictamen de auditoría v0.2</th>
+<th>Tratamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE04-PEND-001</td>
+<td>PARCIALMENTE RESUELTO según DT-BE v3.3</td>
+<td>Campos obligatorios/opcionales, tipos, enumeraciones, restricciones,
+versionado y compatibilidad de <code>agent.schema.json</code> deben
+completarse y aprobarse en DES-M01/DES-M16.</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-002</td>
+<td>PARCIALMENTE RESUELTO según DT-BE v3.3</td>
+<td>Estructura exacta, claves, referencias, cardinalidades, unicidad,
+integridad referencial, migración y compatibilidad de
+<code>agents_registry.schema.json</code> continúan pendientes de
+formalización funcional.</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-003</td>
+<td>PARCIALMENTE RESUELTO según DT-BE v3.3</td>
+<td>Campos, tipos, orden, unicidad, referencias y comportamiento de
+validación de <code>agents_display.schema.json</code> requieren
+completar y aprobar su definición normativa.</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-004</td>
+<td>PARCIALMENTE RESUELTO según DT-BE v3.3</td>
+<td>Debe aprobarse la política funcional ante agentes ausentes, no
+registrados o deshabilitados, incluyendo su efecto en la selección
+visible y su representación en API/Frontend.</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-005</td>
+<td>ABIERTO</td>
+<td>Observación/debounce Windows 11 y Ubuntu no se resuelve en esta
+revisión.</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-006</td>
+<td>PARCIALMENTE RESUELTO</td>
+<td>Se formalizan estados, transacción lógica y recuperación en diseño;
+faltan garantías técnicas de escritura individual, algoritmo,
+implementación y pruebas.</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-007</td>
+<td>PARCIALMENTE RESUELTO</td>
+<td>Se formalizan la revalidación de la versión base, el conflicto
+interproceso y el requisito de que revisión/huella identifiquen la
+unidad sometida a control. Faltan decidir la asignación por
+archivo/conjunto y su relación, la composición de huella global si
+corresponde, la representación contractual HTTP y las pruebas.</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-008</td>
+<td>ABIERTO</td>
+<td>Backups, retención, restauración y rollback físico permanecen
+asignados a DT-BE-06.</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-009</td>
+<td>PARCIALMENTE RESUELTO según DT-BE v3.3</td>
+<td>No se modifica la política de arranque en esta revisión.</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-010</td>
+<td>PARCIALMENTE RESUELTO según DT-BE v3.3</td>
+<td>La autoridad de escritura, interfaz, permisos, validaciones,
+auditoría, persistencia y recuperación de cambios individuales de
+avatar/voz deben completarse en DES-M01/DT-BE-06. La presente revisión
+no amplía la autoridad de escritura del Backend sobre esos
+archivos.</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-011</td>
+<td>PARCIALMENTE RESUELTO según DT-BE v3.3</td>
+<td>Endpoints y payloads administrativos continúan bajo DT-BE-03.</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-012</td>
+<td>PARCIALMENTE RESUELTO según DT-BE v3.3</td>
+<td>Catálogo final y correspondencia HTTP continúan pendientes.</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-013</td>
+<td>ABIERTO</td>
+<td>Formato, destino y retención física de auditoría continúan en
+DT-BE-06.</td>
+</tr>
+<tr class="even">
+<td>BE04-PEND-014</td>
+<td>ABIERTO / formalización receptora pendiente</td>
+<td>Se conserva T-09; no se aprueba restauración física automática.</td>
+</tr>
+<tr class="odd">
+<td>BE04-PEND-015</td>
+<td>PARCIALMENTE RESUELTO</td>
+<td>Se formaliza separación persistencia/aplicación; faltan fallos y
+recuperación técnica de aplicación dinámica.</td>
+</tr>
+</tbody>
+</table>
+<p>Los estados citados son los que refleja DT-BE v3.3 para los
+pendientes relevantes, ajustados únicamente en la descripción de alcance
+de esta revisión. No se asignan identificadores nuevos ni se declaran
+cerrados pendientes cuyo alcance excede P1/P2.</p>
+<h3 id="cotejo-de-restricciones-be-pend-008">21.5 Cotejo de
+restricciones BE-PEND-008</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Decisión/criterio</th>
+<th>Verificación en v0.2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A-01..A-07: candidata inválida no sustituye efectiva válida</td>
+<td>Conservado; no se modifica el principio.</td>
+</tr>
+<tr class="even">
+<td>B-01..B-06: unidad lógica multiarchivo</td>
+<td>Desarrollado mediante §10.5–§10.8; garantías técnicas
+pendientes.</td>
+</tr>
+<tr class="odd">
+<td>C-01..C-06: concurrencia y control de versión</td>
+<td>Desarrollado mediante §11.4; mecanismo físico pendiente.</td>
+</tr>
+<tr class="even">
+<td>D-01..D-06: aplicación y resultados diferenciados</td>
+<td>Se mantiene separación persistencia/aplicación efectiva.</td>
+</tr>
+<tr class="odd">
+<td>E-01..E-05: multiplataforma</td>
+<td>Se conserva Windows 11/Ubuntu como plataformas objetivo; no se
+presumen garantías.</td>
+</tr>
+<tr class="even">
+<td>T-01/T-02</td>
+<td>Compatible: escritura individual por adaptador y transacción lógica
+multiarchivo.</td>
+</tr>
+<tr class="odd">
+<td>T-03/T-04</td>
+<td>Compatible: revisión/huella y publicación serializada con control
+optimista; detalles receptores pendientes.</td>
+</tr>
+<tr class="even">
+<td>T-05</td>
+<td>Compatible: instantáneas inmutables para lecturas coherentes.</td>
+</tr>
+<tr class="odd">
+<td>T-06/T-07</td>
+<td>Sin cambio: observador y reconciliación continúan pendientes.</td>
+</tr>
+<tr class="even">
+<td>T-08/T-09</td>
+<td>Compatible: versiones recuperables y regla de no restaurar
+automáticamente archivo físico inválido.</td>
+</tr>
+<tr class="odd">
+<td>T-10/T-11</td>
+<td>Compatible: preparación/publicación controlada y candidata
+identificable/inmutable.</td>
+</tr>
+<tr class="even">
+<td>T-12</td>
+<td>Se amplía el contenido lógico de trazabilidad; destino/retención y
+protección física siguen pendientes.</td>
+</tr>
+<tr class="odd">
+<td>T-13/T-14</td>
+<td>Se conservan como verificación por plataforma y suite de pruebas no
+ejecutada.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dictamen-de-la-auditoría-de-línea-base">21.6 Dictamen de la
+auditoría de línea base</h3>
+<p>La auditoría de línea base confirmó la incorporación de P1-A, P1-B y
+P2-A y la separación entre persistencia y configuración efectiva. Sus
+observaciones de consistencia fueron registradas como HALL-04-001 a
+HALL-04-005 y tratadas en la revisión posterior documentada en §21.7.
+Por ello, el resultado vigente para someter el documento a aprobación
+integral es el dictamen final de §21.7, que prevalece sobre esta
+conclusión inicial.</p>
+<p>Permanecen pendientes: selección y verificación de primitivas
+multiplataforma; formato, ubicación y retención del diario; algoritmo de
+completar/revertir; backups y restauración; contratos HTTP; destino y
+protección de auditoría; pruebas T14 y demás pruebas asignadas a
+DT-BE-07. No se acredita implementación, integración ejecutable,
+despliegue, validación técnica ni pruebas satisfactorias.</p>
+<h3 id="auditoría-final-posterior-a-los-ajustes-de-consistencia">21.7
+Auditoría final posterior a los ajustes de consistencia</h3>
+<p>Se verificaron los cinco hallazgos HALL-04-001 a HALL-04-005 y su
+reflejo en las secciones receptoras:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hallazgo</th>
+<th>Secciones verificadas</th>
+<th>Resultado de la corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HALL-04-001 — T-09 y cambios externos inválidos</td>
+<td>§§9.4, 18, 21.2 y 21.4</td>
+<td>Corregido: se conserva el archivo físico modificado, se rechaza como
+candidata y se prohíbe su restauración física automática. BE04-PEND-014
+queda limitado al procedimiento de diagnóstico/corrección manual y su
+formalización operativa.</td>
+</tr>
+<tr class="even">
+<td>HALL-04-002 — unidad lógica multiarchivo</td>
+<td>§§8.2, 10.3, 10.5–10.8, 17 y 21.5</td>
+<td>Corregido: el principio transaccional lógico queda reconocido como
+aprobado P1; la identificación de operaciones y conjuntos funcionales
+concretos permanece pendiente.</td>
+</tr>
+<tr class="odd">
+<td>HALL-04-003 — aprobación documental y aceptación técnica</td>
+<td>§19</td>
+<td>Corregido: se separan criterios de aprobación documental y criterios
+de aceptación técnica; la aprobación documental no acredita
+implementación ni pruebas.</td>
+</tr>
+<tr class="even">
+<td>HALL-04-004 — recuperación, restauración y rollback</td>
+<td>§§10.4, 10.8.1, 18 y 21.2</td>
+<td>Corregido: se diferencian recuperación transaccional, restauración
+histórica, rollback administrativo y backup/retención; la política
+física sigue en DT-BE-06.</td>
+</tr>
+<tr class="odd">
+<td>HALL-04-005 — alcance de BE04-PEND-007</td>
+<td>§§11.2, 18 y 21.4</td>
+<td>Corregido: se reconoce la formalización ya aprobada de la unidad
+sometida a control y se enumeran las decisiones aún pendientes sobre
+asignación, relación de revisiones, huella global, contrato HTTP y
+pruebas.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comprobaciones cruzadas adicionales:</strong></p>
+<ul>
+<li>P1-A, P1-B y P2-A mantienen el mismo alcance y no se alteran sus
+estados, transiciones, reglas ni exclusiones de aprobación.</li>
+<li><code>COMMITTED</code> continúa representando persistencia
+verificada y no aplicación efectiva; la aplicación en memoria conserva
+resultado separado.</li>
+<li>T-05 y EXC-06 permanecen reflejados mediante instantáneas inmutables
+y lecturas coherentes.</li>
+<li>T-08/T-09 se mantienen compatibles: conservación de versiones
+históricas recuperables y prohibición de restauración física automática
+del archivo externo inválido.</li>
+<li>T-13/T-14 continúan pendientes de verificación multiplataforma y
+ejecución de pruebas; no se declaran garantías ni resultados no
+acreditados.</li>
+<li>BE04-PEND-006/007 no se cierran íntegramente; BE04-PEND-008 y
+BE04-PEND-013 siguen asignados a DT-BE-06; los contratos HTTP continúan
+asignados a DT-BE-03.</li>
+<li>La revisión no introduce bibliotecas, primitivas de bloqueo,
+algoritmos de recuperación, formatos físicos de diario, canonicalización
+ni contratos HTTP no aprobados.</li>
+</ul>
+<p><strong>Resultado de auditoría:</strong> los cinco hallazgos de
+consistencia quedan corregidos en el texto revisado. No se identifican
+contradicciones documentales remanentes entre las secciones afectadas,
+P1-A/P1-B/P2-A, T-08/T-09 y los pendientes vigentes reflejados en este
+documento. Permanecen decisiones y verificaciones pendientes,
+correctamente identificadas y asignadas.</p>
+<p><strong>Dictamen de auditoría previo a la aprobación:</strong> el
+documento resultó consistente para aprobación integral. La aprobación
+documental integral fue otorgada expresamente el 29/11/2026 y queda
+registrada en §21.9. La aprobación no equivale a aceptación técnica,
+implementación, integración, despliegue o pruebas satisfactorias.</p>
+<h3 id="verificación-final-de-hall-04-006-y-hall-04-007">21.8
+Verificación final de HALL-04-006 y HALL-04-007</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hallazgo</th>
+<th>Sección receptora</th>
+<th>Verificación</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HALL-04-006 — cobertura completa de pendientes</td>
+<td>§21.4</td>
+<td>Se incorporan BE04-PEND-001..004 y BE04-PEND-010, con los estados
+parciales reflejados en DT-BE v3.3 y una descripción de los aspectos aún
+pendientes. Se conserva la asignación funcional/técnica correspondiente
+y no se declaran cierres.</td>
+<td>CORREGIDO</td>
+</tr>
+<tr class="even">
+<td>HALL-04-007 — adaptador de plataforma para escritura individual</td>
+<td>§10.2</td>
+<td>Se explicita que la secuencia se ejecuta mediante adaptador de
+plataforma y contempla escritura temporal, sincronización, validación y
+reemplazo controlado. No se seleccionan biblioteca/API/primitiva; la
+verificación Windows 11/Ubuntu queda condicionada a T-13 y pruebas
+DT-BE-07.</td>
+<td>CORREGIDO</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comprobación específica de §10.2:</strong> la secuencia de
+ocho pasos permanece intacta; la aclaración se agrega después de la
+secuencia sin cambiar su orden ni convertir la propuesta en garantía
+probada. El adaptador encapsula diferencias de plataforma, pero no
+implica que el reemplazo individual o la transacción multiarchivo ya
+hayan sido verificados.</p>
+<p><strong>Comprobación específica de §21.4:</strong> la matriz incluye
+ahora todos los pendientes BE04-PEND-001..015. Los estados y
+asignaciones se mantienen alineados con DT-BE v3.3; los pendientes
+parcialmente resueltos conservan explícitamente sus aspectos incompletos
+y los pendientes abiertos no se cierran por inferencia.</p>
+<p><strong>Dictamen actualizado:</strong> HALL-04-006 y HALL-04-007
+quedan corregidos documentalmente. §10.2 y §21.4 superan la comprobación
+final de consistencia. La aprobación documental integral fue otorgada
+expresamente el 29/11/2026 y se registra en §21.9. No se acredita
+implementación, integración ejecutable, despliegue, validación técnica
+ni pruebas satisfactorias.</p>
+<h3 id="registro-de-aprobación-documental-integral">21.9 Registro de
+aprobación documental integral</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Registro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Documento</td>
+<td>DT-BE-04 — Servicio de gestión y validación de configuración</td>
+</tr>
+<tr class="even">
+<td>Versión</td>
+<td>v0.2</td>
+</tr>
+<tr class="odd">
+<td>Fecha de aprobación</td>
+<td>29/11/2026</td>
+</tr>
+<tr class="even">
+<td>Tipo de aprobación</td>
+<td>APROBACIÓN DOCUMENTAL INTEGRAL</td>
+</tr>
+<tr class="odd">
+<td>Alcance</td>
+<td>Contenido funcional y técnico documentado en v0.2, incluidas las
+decisiones P1-A, P1-B y P2-A y las correcciones de consistencia
+HALL-04-001..007.</td>
+</tr>
+<tr class="even">
+<td>Estado resultante</td>
+<td><strong>APROBADO DOCUMENTALMENTE</strong></td>
+</tr>
+</tbody>
+</table>
+<p>La aprobación integral confirma la aceptación del documento como
+especificación documental del Servicio de Gestión y Validación de
+Configuración. No amplía el alcance de las decisiones aprobadas ni
+cierra automáticamente BE04-PEND-001..015. Los pendientes conservan los
+estados, asignaciones y límites indicados en §21.4.</p>
+<p>La aprobación documental no acredita implementación del servicio,
+integración ejecutable con el Backend, despliegue, validación técnica en
+Windows 11/Ubuntu ni ejecución satisfactoria de pruebas. La aceptación
+técnica permanece sujeta a los criterios de §19.2 y a las
+formalizaciones receptoras correspondientes.</p>
+<h2 id="relación-con-los-siguientes-documentos">22. Relación con los
+siguientes documentos</h2>
+<ul>
+<li><strong>DT-BE-05:</strong> Gestión de estados, disponibilidad y
+ciclo de vida de agentes.</li>
+<li><strong>DT-BE-06:</strong> Seguridad, errores, recuperación y
+operación.</li>
+<li><strong>DT-BE-07:</strong> Pruebas y validación
+multiplataforma.</li>
+</ul>
+<p>DT-BE-04 desarrolla la gestión de configuración del Backend sin
+sustituir las especificaciones funcionales de M01/M16 ni definir el
+runtime de agentes. Las decisiones técnicas propuestas deberán revisarse
+y aprobarse antes de implementación.</p>
+<hr />
+<p><strong>Fin del documento — DT-BE-04 v0.2</strong></p>
+</article></div></body></html>

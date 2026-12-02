@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DES-M16 Agent Register &amp; Configuration Management v0.1</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">DES-M16 Agent Register &amp; Configuration Management
+v0.1</h1>
+</header>
+<h1 id="giar-orion-agent-registry-configuration-management">GIAR-ORION —
+Agent Registry &amp; Configuration Management</h1>
+<p><strong>Código:</strong> DES-M16<br />
+<strong>Archivo:</strong>
+<code>DES-M16_Agent_Register_Configuration_Management_v0.1.md</code><br />
+<strong>Versión:</strong> 0.1<br />
+<strong>Fecha:</strong> 13/11/2026<br />
+<strong>Módulo:</strong> 16 — Administration &amp; Configuration
+Manager<br />
+<strong>Estado:</strong> DRAFT — diseño parcial para revisión<br />
+<strong>Trazabilidad:</strong> REG-001 v0.8, Módulo 16; decisiones
+REG-DEC-001 a REG-DEC-024.</p>
+<hr />
+<h2 id="control-de-versiones">Control de versiones</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Versión</th>
+<th>Fecha</th>
+<th>Cambios</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>13/11/2026</td>
+<td>Primera consolidación del diseño de registro, identidad, runtime,
+estados, visualización, validaciones e integridad de configuración.</td>
+<td>DRAFT</td>
+</tr>
+</tbody>
+</table>
+<h2 id="propósito">1. Propósito</h2>
+<p>Definir el diseño del alcance M16.1 — Agent Registry &amp;
+Configuration Management, responsable de mantener el registro
+administrativo de agentes de GIAR-ORION y la configuración que determina
+la presentación de los agentes especializados en la interfaz.</p>
+<p>Este documento formaliza el trabajo realizado hasta la fecha. No
+declara implementado el Backend ni completa la especificación de todo el
+Módulo 16.</p>
+<h2 id="referencias-y-trazabilidad">2. Referencias y trazabilidad</h2>
+<ul>
+<li><code>REG-001-GIAR-ORION_Especificacion_Funcional_Maestra_v0.8.md</code>,
+Módulo 16.</li>
+<li>Decisiones <code>REG-DEC-001</code> a <code>REG-DEC-024</code>.</li>
+<li><code>agent.schema.json</code> — revisión aprobada
+<code>agent.schema.revised.json</code>.</li>
+<li><code>agents_registry.schema.json</code>.</li>
+<li><code>agents_display.schema.json</code>.</li>
+<li><code>agents_registry.json</code>.</li>
+<li><code>agents_display.json</code>.</li>
+</ul>
+<p>La aprobación funcional de una decisión no implica que exista
+implementación ni que se hayan superado pruebas de integración.</p>
+<h2 id="alcance">3. Alcance</h2>
+<h3 id="incluido">3.1 Incluido</h3>
+<ol type="1">
+<li>Identidad y registro de agentes.</li>
+<li>Clasificación de agentes coordinadores y especializados.</li>
+<li>Estado administrativo y habilitación.</li>
+<li>Declaración de runtime y rutas.</li>
+<li>Declaración de capacidades, requisitos y dependencias.</li>
+<li>Configuración de visibilidad y orden de agentes especializados.</li>
+<li>Validación estructural, semántica y física.</li>
+<li>Integridad, actualización controlada y recuperación de la última
+configuración válida.</li>
+<li>Responsabilidad del Backend sobre las modificaciones del
+registro.</li>
+</ol>
+<h3 id="fuera-de-alcance">3.2 Fuera de alcance</h3>
+<p>No se especifican todavía la administración completa de modelos,
+recursos, secretos, roles, permisos, integraciones, dispositivos,
+actualizaciones ni el sistema integral de auditoría y aprobaciones. Son
+responsabilidades del Módulo 16 que requieren diseños posteriores.</p>
+<h2 id="principios-de-diseño">4. Principios de diseño</h2>
+<ul>
+<li>ORION es el coordinador central.</li>
+<li>ORION no puede deshabilitarse mediante administración
+ordinaria.</li>
+<li>El registro administrativo es centralizado.</li>
+<li>La interfaz no modifica directamente los archivos de
+configuración.</li>
+<li>El Backend valida y realiza las modificaciones del registro.</li>
+<li>Visibilidad, habilitación, ciclo de vida y estado operativo son
+conceptos independientes.</li>
+<li>Los agentes pueden estar registrados aunque aún no tengan
+implementación ejecutable.</li>
+<li>Las rutas del registro son relativas a la raíz de GIAR-ORION.</li>
+<li>Una configuración inválida no debe reemplazar ni destruir la última
+configuración válida.</li>
+<li>Los cambios deben poder aplicarse dinámicamente sin reiniciar el
+Backend; el mecanismo concreto queda pendiente.</li>
+<li>Se preservan originales y versiones aprobadas.</li>
+</ul>
+<h2 id="arquitectura-lógica-y-responsabilidades">5. Arquitectura lógica
+y responsabilidades</h2>
+<h3 id="archivos">5.1 Archivos</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>agents_registry.json</code></td>
+<td>Registro administrativo de todos los agentes reconocidos.</td>
+</tr>
+<tr class="even">
+<td><code>agents_display.json</code></td>
+<td>Selección y orden de los agentes especializados visibles.</td>
+</tr>
+<tr class="odd">
+<td><code>agent.schema.json</code></td>
+<td>Estructura de un objeto agente.</td>
+</tr>
+<tr class="even">
+<td><code>agents_registry.schema.json</code></td>
+<td>Estructura del registro completo.</td>
+</tr>
+<tr class="odd">
+<td><code>agents_display.schema.json</code></td>
+<td>Estructura de la configuración de visualización.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="responsabilidades">5.2 Responsabilidades</h3>
+<p><strong>Backend</strong> - Cargar las configuraciones. - Validar JSON
+y esquemas. - Aplicar validaciones semánticas y físicas. - Ser el único
+responsable de modificar el registro general. - Gestionar
+actualizaciones y recuperación. - Exponer operaciones mediante
+contratos/API que se definirán posteriormente.</p>
+<p><strong>Frontend</strong> - Consultar y presentar agentes y estados.
+- Enviar solicitudes administrativas al Backend. - No escribir
+directamente en los JSON ni eludir validaciones.</p>
+<p><strong>Sistema de archivos</strong> - Alojar configuraciones y
+directorios de agentes. - Resolver las rutas configuradas desde la raíz
+del proyecto GIAR-ORION.</p>
+<h2 id="modelo-de-registro-de-agentes">6. Modelo de registro de
+agentes</h2>
+<h3 id="agentes-iniciales">6.1 Agentes iniciales</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Tipo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ORION</code></td>
+<td><code>coordinator</code></td>
+<td>Coordinador central de GIAR-ORION.</td>
+</tr>
+<tr class="even">
+<td><code>ORION-ROBOTICS</code></td>
+<td><code>specialized</code></td>
+<td>Robótica, simulación, RL e investigación.</td>
+</tr>
+<tr class="odd">
+<td><code>ORION-SOFTWARE</code></td>
+<td><code>specialized</code></td>
+<td>Programación e ingeniería de software.</td>
+</tr>
+<tr class="even">
+<td><code>ORION-SECURITY</code></td>
+<td><code>specialized</code></td>
+<td>Seguridad informática y análisis de amenazas.</td>
+</tr>
+<tr class="odd">
+<td><code>ORION-LANGUAGES</code></td>
+<td><code>specialized</code></td>
+<td>Idiomas, traducción e interpretación.</td>
+</tr>
+<tr class="even">
+<td><code>ORION-MARKETING</code></td>
+<td><code>specialized</code></td>
+<td>Investigación de mercado y análisis comercial.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="campos">6.2 Campos</h3>
+<p>Obligatorios: <code>agent_id</code>, <code>agent_name</code>,
+<code>agent_version</code>, <code>agent_type</code>,
+<code>description</code>, <code>registration_date</code>,
+<code>enabled</code>, <code>lifecycle_state</code> y
+<code>runtime</code>.</p>
+<p>Opcionales: <code>capabilities</code>, <code>requirements</code> y
+<code>dependencies</code>.</p>
+<h3 id="runtime">6.3 Runtime</h3>
+<p><code>runtime</code> contiene <code>agent_root</code>,
+<code>entry_point</code>, <code>working_directory</code> y
+<code>execution_mode</code>.</p>
+<p>Las rutas se expresan relativas a la raíz GIAR-ORION. No deben
+permitir escapar del directorio raíz mediante rutas absolutas no
+autorizadas o traversal (<code>..</code>).</p>
+<p><code>entry_point</code> admite una ruta relativa o <code>null</code>
+para agentes todavía no implementados. Un agente <code>ACTIVE</code>
+debe tener un punto de entrada de tipo string y el Backend debe
+verificar su existencia física.</p>
+<p>Modos declarados: <code>local_process</code>,
+<code>local_embedded</code>, <code>remote</code> y
+<code>container</code>.</p>
+<p>La modalidad inicial prevista para los seis agentes es
+<code>local_process</code>. Es una declaración de configuración, no
+evidencia de ejecución real.</p>
+<h2 id="estados-del-agente">7. Estados del agente</h2>
+<h3 id="ciclo-de-vida-administrativo">7.1 Ciclo de vida
+administrativo</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>REGISTERED</code></td>
+<td>Agente registrado, aún no habilitado para operar.</td>
+</tr>
+<tr class="even">
+<td><code>ACTIVE</code></td>
+<td>Agente habilitado administrativamente.</td>
+</tr>
+<tr class="odd">
+<td><code>DISABLED</code></td>
+<td>Agente deshabilitado.</td>
+</tr>
+<tr class="even">
+<td><code>DEPRECATED</code></td>
+<td>Agente obsoleto, en proceso de retirada.</td>
+</tr>
+<tr class="odd">
+<td><code>RETIRED</code></td>
+<td>Agente retirado.</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas de coherencia: - <code>REGISTERED</code>,
+<code>DISABLED</code>, <code>DEPRECATED</code> y <code>RETIRED</code>
+corresponden a <code>enabled: false</code>. - <code>ACTIVE</code>
+corresponde a <code>enabled: true</code>.</p>
+<h3 id="estado-operativo">7.2 Estado operativo</h3>
+<p>El estado operativo es dinámico y lo determina el Backend; no debe
+confundirse con <code>lifecycle_state</code>.</p>
+<p>Valores: <code>INITIALIZING</code>, <code>READY</code>,
+<code>BUSY</code>, <code>DEGRADED</code>, <code>UNAVAILABLE</code> y
+<code>ERROR</code>.</p>
+<p>El mecanismo de almacenamiento, actualización y publicación de este
+estado queda pendiente de contrato técnico.</p>
+<h2 id="capacidades-requisitos-y-dependencias">8. Capacidades,
+requisitos y dependencias</h2>
+<h3 id="capacidades">8.1 Capacidades</h3>
+<p>Las capacidades se declaran estructuradamente. Tipos de operación
+definidos: <code>inference</code>, <code>execution</code>,
+<code>analysis</code>, <code>research</code>, <code>management</code> y
+<code>communication</code>.</p>
+<p>Declarar una capacidad no concede permisos para ejecutarla.</p>
+<h3 id="requisitos">8.2 Requisitos</h3>
+<p>Se contemplan requisitos de software, hardware y plataforma. Su
+esquema detallado y la política de satisfacción se definirán
+posteriormente.</p>
+<h3 id="dependencias">8.3 Dependencias</h3>
+<p>Tipos definidos: <code>component</code>, <code>agent</code>,
+<code>service</code> y <code>software</code>.</p>
+<p>Cada dependencia contempla si es requerida (<code>required</code>) y
+una restricción de versión. El Backend debe comprobar que las
+dependencias requeridas sean resolubles y detectar ciclos
+obligatorios.</p>
+<h2 id="configuración-de-visualización">9. Configuración de
+visualización</h2>
+<p><code>agents_display.json</code> determina el orden de presentación
+de los cinco agentes especializados. No controla su habilitación ni
+sustituye al registro.</p>
+<p>Orden inicial aprobado:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Orden</th>
+<th>ID</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td><code>ORION-ROBOTICS</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td><code>ORION-SOFTWARE</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td><code>ORION-SECURITY</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td><code>ORION-LANGUAGES</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td><code>ORION-MARKETING</code></td>
+</tr>
+</tbody>
+</table>
+<p>ORION no aparece en <code>visible_agents</code>: su condición de
+coordinador central se gestiona separadamente.</p>
+<p>Reglas: - exactamente cinco entradas; - IDs permitidos y únicos; -
+órdenes únicos y consecutivos del 1 al 5; - presencia de los cinco IDs
+especializados; - el Backend comprueba que cada ID exista en
+<code>agents_registry.json</code> y tenga tipo
+<code>specialized</code>.</p>
+<h2 id="validación">10. Validación</h2>
+<p>Se distinguen tres niveles.</p>
+<h3 id="estructural">10.1 Estructural</h3>
+<ul>
+<li>Sintaxis JSON.</li>
+<li>Conformidad con JSON Schema Draft 2020-12.</li>
+<li>Tipos, campos obligatorios, enumeraciones y restricciones
+declaradas.</li>
+</ul>
+<h3 id="semántica">10.2 Semántica</h3>
+<ul>
+<li>Unicidad de IDs.</li>
+<li>Coherencia entre <code>enabled</code> y
+<code>lifecycle_state</code>.</li>
+<li>Exactamente un coordinador ORION.</li>
+<li>Correspondencia entre registro y lista de visualización.</li>
+<li>Unicidad y continuidad de posiciones.</li>
+<li>Dependencias requeridas resolubles y detección de ciclos.</li>
+<li>Coherencia de versiones y tipos.</li>
+</ul>
+<h3 id="física">10.3 Física</h3>
+<ul>
+<li>Existencia de <code>agent_root</code> y
+<code>working_directory</code> cuando corresponda.</li>
+<li>Resolución segura de rutas dentro de la raíz del proyecto.</li>
+<li>Existencia del <code>entry_point</code> para agentes
+<code>ACTIVE</code>.</li>
+<li>Compatibilidad de ruta y entorno de ejecución con la
+plataforma.</li>
+</ul>
+<p>La validación estructural no sustituye a la semántica ni a la
+física.</p>
+<h2 id="carga-actualización-e-integridad">11. Carga, actualización e
+integridad</h2>
+<h3 id="carga-inicial">11.1 Carga inicial</h3>
+<p>El Backend debe cargar los archivos, validar estructura y coherencia
+y solo entonces publicar la configuración como válida para el resto de
+la plataforma.</p>
+<h3 id="actualización-dinámica">11.2 Actualización dinámica</h3>
+<p>Se requiere detectar cambios y aplicarlos sin reiniciar el Backend.
+Antes de publicar una modificación se debe validar el conjunto afectado
+y comprobar su coherencia con los demás archivos.</p>
+<p>El mecanismo de detección, sincronización, bloqueo y resolución de
+modificaciones concurrentes está pendiente.</p>
+<h3 id="transaccionalidad-y-recuperación">11.3 Transaccionalidad y
+recuperación</h3>
+<ul>
+<li>La configuración nueva se prepara y valida antes de sustituir la
+activa.</li>
+<li>Un error crítico impide publicar la configuración nueva.</li>
+<li>Se conserva la última configuración válida.</li>
+<li>La sustitución debe ser atómica o disponer de un mecanismo
+equivalente.</li>
+<li>Se registra la operación y su resultado.</li>
+<li>La recuperación no habilita agentes ni restaura permisos de forma
+implícita.</li>
+</ul>
+<p>La tecnología concreta de almacenamiento, backup y rollback queda
+pendiente.</p>
+<h2 id="clasificación-de-errores">12. Clasificación de errores</h2>
+<ul>
+<li><strong>Crítico:</strong> invalida el registro completo o compromete
+la integridad; se rechaza la nueva configuración.</li>
+<li><strong>Mayor:</strong> afecta a un agente; debe aislarse ese agente
+según las reglas de validación, sin comprometer el resto cuando sea
+seguro.</li>
+<li><strong>Menor:</strong> permite continuar con advertencia o
+degradación controlada.</li>
+</ul>
+<p>La taxonomía exhaustiva de códigos, mensajes, acciones y contratos de
+respuesta queda pendiente.</p>
+<h2 id="seguridad-autorización-y-auditoría">13. Seguridad, autorización
+y auditoría</h2>
+<p>El diseño debe integrarse con las políticas transversales de
+GIAR-ORION y el alcance completo del Módulo 16: - el Backend controla
+las escrituras; - no se permite eludir validaciones; - ORION no se
+deshabilita mediante administración ordinaria; - los cambios
+administrativos deben quedar trazables; - capacidad técnica no implica
+autorización; - cambios críticos, permisos y operaciones destructivas
+requieren autorización reforzada según REG-001.</p>
+<p>El modelo completo de roles, permisos, secretos, aprobaciones y
+estructura de auditoría no se define aquí; queda pendiente de
+especificación del Módulo 16.</p>
+<h2 id="estructura-de-archivos-y-directorios">14. Estructura de archivos
+y directorios</h2>
+<pre class="text"><code>GIAR-ORION/
+└── Interfaces/
+    └── Configuration/
+        ├── agents_registry.json
+        ├── agents_display.json
+        └── schemas/
+            ├── agent.schema.json
+            ├── agents_registry.schema.json
+            └── agents_display.schema.json</code></pre>
+<p>Directorio de agentes:</p>
+<pre class="text"><code>GIAR-ORION/
+└── Agents/
+    ├── ORION/
+    ├── ORION-LANGUAGES/
+    ├── ORION-MARKETING/
+    ├── ORION-ROBOTICS/
+    ├── ORION-SECURITY/
+    └── ORION-SOFTWARE/</code></pre>
+<p>Cada agente dispone de los subdirectorios previstos
+<code>Configuration/</code>, <code>Core/</code>,
+<code>Knowledge/</code>, <code>Logs/</code>, <code>Memory/</code> y
+<code>Tools/</code>. Su existencia no implica que contengan
+implementaciones.</p>
+<h2 id="artefactos-y-estado">15. Artefactos y estado</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Artefacto</th>
+<th>Estado documental</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>agent.schema.revised.json</code></td>
+<td>Revisión aprobada; debe instalarse con nombre/ruta coherente con la
+referencia del registro.</td>
+</tr>
+<tr class="even">
+<td><code>agents_registry.schema.json</code></td>
+<td>Generado y revisado; cerrar aprobación formal y referencia local
+definitiva.</td>
+</tr>
+<tr class="odd">
+<td><code>agents_display.schema.json</code></td>
+<td>Borrador propuesto; falta aprobación formal y validación
+completa.</td>
+</tr>
+<tr class="even">
+<td><code>agents_registry.json</code></td>
+<td>Generado y validado contra los esquemas disponibles durante el
+trabajo.</td>
+</tr>
+<tr class="odd">
+<td><code>agents_display.json</code></td>
+<td>Generado y validado contra el esquema disponible durante el
+trabajo.</td>
+</tr>
+</tbody>
+</table>
+<p>Estas validaciones corresponden a los archivos generados, no a un
+Backend implementado. La referencia <code>$ref</code> debe resolverse
+localmente con los nombres definitivos instalados en
+<code>Interfaces/Configuration/schemas/</code>.</p>
+<h2 id="contratos-e-interfaces-pendientes">16. Contratos e interfaces
+pendientes</h2>
+<p>Los contratos técnicos/API del Backend aún no están definidos. Como
+mínimo, deberán cubrir: - consultar registro y configuración de
+visualización; - consultar detalle y estado de un agente; - registrar un
+agente; - modificar metadatos y configuración permitidos; - habilitar y
+deshabilitar agentes, respetando la protección de ORION; - actualizar el
+orden de visualización; - validar una configuración antes de aplicarla;
+- obtener el resultado de una operación administrativa; - consultar
+errores y auditoría.</p>
+<p>Esta lista identifica operaciones necesarias para diseñar; no
+constituye un contrato aprobado ni una API existente.</p>
+<h2 id="criterios-de-aceptación-del-diseño">17. Criterios de aceptación
+del diseño</h2>
+<ol type="1">
+<li>Se distingue registro administrativo de configuración de
+visualización.</li>
+<li>ORION se identifica como único coordinador y queda protegido frente
+a deshabilitación ordinaria.</li>
+<li>Se registran cinco agentes especializados además de ORION.</li>
+<li>Se separan ciclo de vida y estado operativo.</li>
+<li><code>entry_point: null</code> es admisible para agentes no
+implementados; ACTIVE exige punto de entrada válido.</li>
+<li>Las rutas son relativas y se validan de forma segura.</li>
+<li>La visualización contiene exactamente los cinco IDs especializados,
+sin duplicados.</li>
+<li>Se especifican validaciones estructurales, semánticas y
+físicas.</li>
+<li>Se contempla rechazo de configuraciones inválidas y conservación de
+la última configuración válida.</li>
+<li>Se diferencian reglas aprobadas de mecanismos técnicos
+pendientes.</li>
+<li>No se afirma implementación ni pruebas de integración no
+realizadas.</li>
+</ol>
+<h2 id="pendientes-para-des-m16-v0.2-o-documentos-relacionados">18.
+Pendientes para DES-M16 v0.2 o documentos relacionados</h2>
+<ul>
+<li>Formalizar aprobación y versionado definitivo de los tres
+esquemas.</li>
+<li>Resolver la referencia <code>$ref</code> con nombres y rutas locales
+definitivos.</li>
+<li>Definir contratos/API y modelos de solicitud/respuesta.</li>
+<li>Definir transacciones, bloqueo y concurrencia.</li>
+<li>Definir observación de cambios y actualización dinámica.</li>
+<li>Definir códigos de error y políticas de aislamiento.</li>
+<li>Especificar auditoría, roles, permisos, secretos y aprobaciones en
+coordinación con M16 y M17.</li>
+<li>Definir pruebas automatizadas y de integración en Windows 11 y
+Ubuntu.</li>
+<li>Verificar comportamiento real del Backend cuando exista
+implementación.</li>
+</ul>
+<h2 id="dictamen-de-esta-versión">19. Dictamen de esta versión</h2>
+<p>DES-M16 v0.1 consolida el diseño inicial del registro de agentes y su
+configuración de visualización a partir de las decisiones y artefactos
+disponibles al 13/11/2026.</p>
+<p><strong>Estado: DRAFT.</strong> El alcance está documentado
+parcialmente. No se declara implementado, integrado ni probado en la
+plataforma. El resto del Módulo 16 permanece pendiente de
+especificación.</p>
+<hr />
+<p><strong>Fin —
+DES-M16_Agent_Register_Configuration_Management_v0.1.md</strong></p>
+</body>
+</html>

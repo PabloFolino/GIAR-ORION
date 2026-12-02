@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BE07-DT-023_Correspondencia_Resultados_Funcionales_Estados_Operativos_v0.1</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<h1
+id="be07-dt-023-correspondencia-entre-resultados-funcionales-y-estados-operativos-del-backend">BE07-DT-023
+— Correspondencia entre resultados funcionales y estados operativos del
+Backend</h1>
+<p><strong>Proyecto:</strong> GIAR-ORION<br />
+<strong>Documento de origen:</strong> BE-PEND-007 — Supervisión Runtime
+y Contrato de Salud Funcional de ORION CORE y Message Broker<br />
+<strong>Versión:</strong> 0.1<br />
+<strong>Fecha de aprobación:</strong> 29/11/2026<br />
+<strong>Estado:</strong> APROBADO — DISEÑO TÉCNICO CONCEPTUAL</p>
+<h2 id="control-documental">Control documental</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE07-DT-023</td>
+</tr>
+<tr class="even">
+<td>Título</td>
+<td>Correspondencia entre resultados funcionales y estados operativos
+del Backend</td>
+</tr>
+<tr class="odd">
+<td>Versión</td>
+<td>0.1</td>
+</tr>
+<tr class="even">
+<td>Documento rector</td>
+<td>BE-PEND-007</td>
+</tr>
+<tr class="odd">
+<td>Ámbito</td>
+<td>BP7-P-008 — correspondencia con estados operativos del Backend</td>
+</tr>
+<tr class="even">
+<td>Naturaleza</td>
+<td>Diseño técnico conceptual complementario</td>
+</tr>
+<tr class="odd">
+<td>Estado</td>
+<td>Aprobado expresamente por el usuario; pendiente de incorporación
+acumulativa al documento rector</td>
+</tr>
+<tr class="even">
+<td>Referencias principales</td>
+<td>BE07-DEC-009/010; BE07-DT-016; BE-PEND-005; BE-PEND-006 v1.1;
+DT-BE-05; DT-BE-06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="historial-de-versiones">Historial de versiones</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Versión</th>
+<th>Fecha</th>
+<th>Descripción</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>29/11/2026</td>
+<td>Formaliza las doce reglas P008-R01 a P008-R12, la matriz de
+interpretación, las responsabilidades y los límites de correspondencia
+aprobados para BP7-P-008.</td>
+<td>APROBADO</td>
+</tr>
+</tbody>
+</table>
+<h2 id="propósito">1. Propósito</h2>
+<p>Formalizar cómo los resultados y evidencias de salud funcional de
+ORION CORE y Message Broker se relacionan con la evaluación de las
+condiciones operativas del Backend, preservando la separación entre
+resultados funcionales y estados operativos globales.</p>
+<p>Este documento complementa BE-PEND-007 y sus decisiones aprobadas. No
+crea un catálogo de estados, no define transiciones y no sustituye las
+reglas de DT-BE-05 ni de BE-PEND-006.</p>
+<h2 id="alcance">2. Alcance</h2>
+<p>Este documento establece:</p>
+<ul>
+<li>la condición de los resultados funcionales como entradas de
+evaluación y no como estados operativos;</li>
+<li>la conservación independiente de evidencias de ORION CORE y Message
+Broker;</li>
+<li>la separación entre salud funcional de componentes y ejecución del
+proceso ORION;</li>
+<li>los límites para interpretar resultados satisfactorios, no
+satisfactorios y no concluyentes;</li>
+<li>la correspondencia documental con los criterios operativos ya
+aprobados;</li>
+<li>las responsabilidades y transferencias hacia los documentos
+responsables.</li>
+</ul>
+<p>No define reglas ejecutables, algoritmos de agregación, umbrales,
+temporizadores, frecuencias, guardas, transiciones nuevas, acciones
+correctivas ni parámetros técnicos.</p>
+<h2 id="referencias-y-autoridad-documental">3. Referencias y autoridad
+documental</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Referencia</th>
+<th>Alcance utilizado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE07-DEC-009</td>
+<td>Independencia de los resultados funcionales de ORION CORE y Message
+Broker; prohibición de inferir disponibilidad global a partir de una
+única comprobación.</td>
+</tr>
+<tr class="even">
+<td>BE07-DEC-010</td>
+<td>Separación entre evidencias de salud funcional y estados operativos;
+autoridad de DT-BE-05 y BE-PEND-006 sobre catálogo y transiciones.</td>
+</tr>
+<tr class="odd">
+<td>BE07-DT-016</td>
+<td>Modelo conceptual de resultados y evaluaciones funcionales.</td>
+</tr>
+<tr class="even">
+<td>BE-PEND-005</td>
+<td>Supervisión funcional y tratamiento diagnóstico que le corresponden;
+los resultados <code>NO_CONCLUYENTE</code> permanecen como información
+diagnóstica.</td>
+</tr>
+<tr class="odd">
+<td>BE-PEND-006 v1.1</td>
+<td>Estados y transiciones formales del Backend; decisiones BE06-DEC-006
+a BE06-DEC-011 y matriz operativa aprobada.</td>
+</tr>
+<tr class="even">
+<td>DT-BE-05</td>
+<td>Catálogo y reglas de estados operativos y disponibilidad dentro de
+su ámbito.</td>
+</tr>
+<tr class="odd">
+<td>DT-BE-06</td>
+<td>Persistencia, integridad, seguridad y mecanismos técnicos
+correspondientes.</td>
+</tr>
+</tbody>
+</table>
+<p>En caso de discrepancia, prevalecen las decisiones y contratos
+aprobados en sus respectivos ámbitos. BE07-DT-023 no modifica ninguna de
+las referencias anteriores.</p>
+<h2 id="separación-conceptual-obligatoria">4. Separación conceptual
+obligatoria</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Naturaleza</th>
+<th>Tratamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Resultado funcional de ORION CORE</td>
+<td>Resultado de una comprobación del componente</td>
+<td>Se conserva y evalúa independientemente.</td>
+</tr>
+<tr class="even">
+<td>Resultado funcional de Message Broker</td>
+<td>Resultado de una comprobación del componente</td>
+<td>Se conserva y evalúa independientemente.</td>
+</tr>
+<tr class="odd">
+<td>Evidencia del gestor de arranque independiente</td>
+<td>Información sobre la ejecución del proceso ORION</td>
+<td>Se mantiene separada de las evidencias funcionales de CORE y
+Broker.</td>
+</tr>
+<tr class="even">
+<td>Evaluación funcional</td>
+<td>Interpretación de resultados y evidencias según criterios
+aplicables</td>
+<td>Corresponde a Backend.</td>
+</tr>
+<tr class="odd">
+<td>Estado operativo principal</td>
+<td>Estado global del Backend conforme al catálogo aprobado</td>
+<td>Se determina exclusivamente de acuerdo con DT-BE-05 y
+BE-PEND-006.</td>
+</tr>
+<tr class="even">
+<td>Información diagnóstica</td>
+<td>Observaciones, errores y resultados no concluyentes</td>
+<td>Se conserva como información complementaria; no constituye un
+segundo estado operativo.</td>
+</tr>
+</tbody>
+</table>
+<p>Los resultados funcionales conservan las tres categorías aprobadas:
+<code>SATISFACTORIO</code>, <code>NO SATISFACTORIO</code> y
+<code>NO CONCLUYENTE</code>. Ninguna de ellas se incorpora al catálogo
+de estados operativos.</p>
+<h2 id="reglas-aprobadas-de-bp7-p-008">5. Reglas aprobadas de
+BP7-P-008</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Regla aprobada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P008-R01</td>
+<td>Los resultados funcionales de ORION CORE y Message Broker serán
+entradas de evaluación del Backend, no estados operativos.</td>
+</tr>
+<tr class="even">
+<td>P008-R02</td>
+<td>Backend conservará por separado los resultados, evidencias y
+evaluaciones correspondientes a CORE y Broker.</td>
+</tr>
+<tr class="odd">
+<td>P008-R03</td>
+<td>Ningún resultado individual permitirá inferir automáticamente la
+disponibilidad global de ORION.</td>
+</tr>
+<tr class="even">
+<td>P008-R04</td>
+<td>La información de ejecución del proceso ORION producida por el
+gestor independiente se mantendrá separada de las evidencias funcionales
+de CORE y Broker.</td>
+</tr>
+<tr class="odd">
+<td>P008-R05</td>
+<td>Los resultados <code>SATISFACTORIO</code>,
+<code>NO SATISFACTORIO</code> y <code>NO CONCLUYENTE</code> conservarán
+su semántica funcional y no se convertirán en estados operativos.</td>
+</tr>
+<tr class="even">
+<td>P008-R06</td>
+<td>Un resultado <code>NO CONCLUYENTE</code> aislado no provocará
+automáticamente <code>ERROR</code>, <code>UNAVAILABLE</code> ni otra
+transición.</td>
+</tr>
+<tr class="odd">
+<td>P008-R07</td>
+<td>Un resultado <code>NO SATISFACTORIO</code> requerirá evaluar el
+alcance de la capacidad afectada y su impacto antes de determinar
+cualquier condición operativa.</td>
+</tr>
+<tr class="even">
+<td>P008-R08</td>
+<td>La determinación de <code>READY</code> respetará BE06-DEC-009 y
+requerirá evidencia funcional satisfactoria de todas las capacidades
+esperadas para la configuración.</td>
+</tr>
+<tr class="odd">
+<td>P008-R09</td>
+<td>La evaluación de <code>DEGRADED</code> y <code>ERROR</code>
+respetará BE06-DEC-007 y la matriz operativa aprobada en
+BE-PEND-006.</td>
+</tr>
+<tr class="even">
+<td>P008-R10</td>
+<td>La evaluación de <code>BUSY</code> respetará BE06-DEC-010 y las
+reglas de admisión y tratamiento de fallos de operaciones.</td>
+</tr>
+<tr class="odd">
+<td>P008-R11</td>
+<td>La recuperación desde <code>UNAVAILABLE</code> y <code>ERROR</code>
+respetará los criterios de autorización y revalidación ya
+aprobados.</td>
+</tr>
+<tr class="even">
+<td>P008-R12</td>
+<td>Ninguna regla de P008 podrá crear, modificar o duplicar
+transiciones, guardas, umbrales o temporizadores de BE-PEND-006 o
+BE-PEND-005.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="matriz-de-interpretación-de-situaciones">6. Matriz de
+interpretación de situaciones</h2>
+<p>La siguiente matriz ilustra la conservación y evaluación de
+resultados en situaciones representativas. Es una guía de
+correspondencia documental: no constituye una matriz nueva de
+transiciones ni determina por sí misma el estado operativo
+resultante.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evidencia funcional</th>
+<th>Estado operativo existente</th>
+<th>Tratamiento aprobado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CORE satisfactorio y Broker satisfactorio</td>
+<td><code>RUNNING</code></td>
+<td>Se conservan ambas evidencias. No se declara automáticamente
+<code>READY</code>.</td>
+</tr>
+<tr class="even">
+<td>CORE satisfactorio y Broker no satisfactorio</td>
+<td><code>RUNNING</code></td>
+<td>Se evalúa el impacto de la capacidad afectada. No se cambia
+automáticamente el estado.</td>
+</tr>
+<tr class="odd">
+<td>CORE no satisfactorio y Broker satisfactorio</td>
+<td><code>RUNNING</code></td>
+<td>Se conserva la evidencia independiente del Broker y se evalúa el
+resultado de CORE.</td>
+</tr>
+<tr class="even">
+<td>CORE no concluyente y Broker satisfactorio</td>
+<td><code>RUNNING</code></td>
+<td>Se conserva la incertidumbre de CORE. No se declara automáticamente
+<code>ERROR</code> ni <code>UNAVAILABLE</code>.</td>
+</tr>
+<tr class="odd">
+<td>CORE y Broker no concluyentes</td>
+<td><code>RUNNING</code></td>
+<td>Se mantienen ambos resultados. Se aplica la política diagnóstica
+correspondiente, sin crear una transición por el mero resultado.</td>
+</tr>
+<tr class="even">
+<td>CORE y Broker satisfactorios</td>
+<td><code>INITIALIZING</code></td>
+<td>La evidencia puede contribuir a la evaluación de disponibilidad,
+pero <code>READY</code> requiere superar todas las comprobaciones
+esperadas.</td>
+</tr>
+</tbody>
+</table>
+<p>La matriz no prescribe una regla universal de agregación ni reemplaza
+la evaluación de capacidades esperadas, el criterio funcional de
+<code>DEGRADED</code>/<code>ERROR</code>, ni las reglas de admisión de
+<code>BUSY</code>.</p>
+<h2 id="correspondencia-con-decisiones-operativas-aprobadas">7.
+Correspondencia con decisiones operativas aprobadas</h2>
+<h3 id="ready-y-capacidades-esperadas">7.1 <code>READY</code> y
+capacidades esperadas</h3>
+<p>Conforme a BE06-DEC-009, <code>READY</code> se evalúa respecto de las
+capacidades declaradas y esperadas para la configuración concreta del
+agente. La ausencia de una capacidad que no corresponde a esa
+configuración no constituye por sí sola degradación. La pérdida de una
+capacidad esperada se evalúa según su impacto funcional. La
+disponibilidad de evidencias satisfactorias de CORE y Broker no autoriza
+por sí sola <code>READY</code> si existen otras capacidades esperadas
+cuya comprobación no fue superada.</p>
+<h3 id="degraded-y-error">7.2 <code>DEGRADED</code> y
+<code>ERROR</code></h3>
+<p>La evaluación respeta BE06-DEC-007: <code>DEGRADED</code> corresponde
+cuando el agente conserva capacidades para atender solicitudes
+ordinarias; <code>ERROR</code>, cuando no puede atenderlas y requiere
+tratamiento o diagnóstico. La determinación debe considerar el impacto
+funcional acreditado y las reglas de la matriz operativa aprobada. No se
+establece una conversión automática desde una categoría de resultado
+funcional hacia uno de estos estados.</p>
+<h3 id="busy-y-fallos-de-operaciones">7.3 <code>BUSY</code> y fallos de
+operaciones</h3>
+<p>Conforme a BE06-DEC-010, la admisión depende de la capacidad
+disponible, las condiciones de admisión y el contrato aplicable. Una
+solicitud no admitida no se incorpora al conjunto de operaciones
+admitidas ni cambia por sí misma el estado. Una operación admitida que
+falla tampoco determina por sí sola un cambio de estado: se evalúa si el
+fallo es individual o afecta capacidades esperadas.</p>
+<h3 id="no-concluyente">7.4 <code>NO CONCLUYENTE</code></h3>
+<p>Conforme a BE06-DEC-006 y a la interfaz documental con BE-PEND-005,
+<code>NO CONCLUYENTE</code> es información diagnóstica. Un resultado
+aislado no constituye transición ni modifica por sí solo el estado
+operativo principal. La acumulación y el tratamiento diagnóstico
+corresponden a BE-PEND-005 y no se duplican aquí.</p>
+<h3 id="recuperación-desde-unavailable-y-error">7.5 Recuperación desde
+<code>UNAVAILABLE</code> y <code>ERROR</code></h3>
+<p>La recuperación debe respetar las condiciones aprobadas en
+BE-PEND-006. La evidencia suficiente para iniciar la revalidación no
+equivale a demostrar disponibilidad funcional ni autoriza
+<code>READY</code>. La recuperación desde <code>ERROR</code> requiere
+autorización y pasa por <code>INITIALIZING</code>; la recuperación desde
+<code>UNAVAILABLE</code> respeta BE06-DEC-008 y también pasa por
+<code>INITIALIZING</code>.</p>
+<h2 id="responsabilidades">8. Responsabilidades</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Componente o documento</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ORION CORE</td>
+<td>Produce su evidencia funcional propia.</td>
+</tr>
+<tr class="even">
+<td>Message Broker</td>
+<td>Produce su evidencia funcional independiente.</td>
+</tr>
+<tr class="odd">
+<td>Adaptador Backend–ORION</td>
+<td>Intermedia y preserva las evidencias sin alterar su
+significado.</td>
+</tr>
+<tr class="even">
+<td>Backend</td>
+<td>Evalúa las evidencias y determina las condiciones operativas
+conforme a las reglas vigentes.</td>
+</tr>
+<tr class="odd">
+<td>Gestor de arranque independiente</td>
+<td>Informa las condiciones de ejecución del proceso ORION; no sustituye
+las comprobaciones funcionales.</td>
+</tr>
+<tr class="even">
+<td>DT-BE-05</td>
+<td>Define el catálogo y las reglas de estados operativos y
+disponibilidad dentro de su ámbito.</td>
+</tr>
+<tr class="odd">
+<td>BE-PEND-006</td>
+<td>Define los estados y transiciones formales del Backend.</td>
+</tr>
+<tr class="even">
+<td>BE-PEND-005</td>
+<td>Define la supervisión funcional y el tratamiento diagnóstico que le
+corresponden.</td>
+</tr>
+<tr class="odd">
+<td>BE-PEND-007</td>
+<td>Define el contrato y las evidencias funcionales de ORION CORE y
+Message Broker.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="límites-y-transferencias-documentales">9. Límites y
+transferencias documentales</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema</th>
+<th>Documento responsable</th>
+<th>Límite de BE07-DT-023</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Catálogo de estados y reglas de disponibilidad</td>
+<td>DT-BE-05</td>
+<td>No redefine ni amplía el catálogo.</td>
+</tr>
+<tr class="even">
+<td>Estados, transiciones, guardas y reglas operativas formales</td>
+<td>BE-PEND-006</td>
+<td>No crea ni modifica transiciones.</td>
+</tr>
+<tr class="odd">
+<td>Supervisión funcional y tratamiento diagnóstico</td>
+<td>BE-PEND-005</td>
+<td>No duplica su política ni sus reglas temporales.</td>
+</tr>
+<tr class="even">
+<td>Evidencias funcionales de CORE y Broker</td>
+<td>BE-PEND-007</td>
+<td>Define la entrada probatoria, no el estado global.</td>
+</tr>
+<tr class="odd">
+<td>Persistencia, integridad y seguridad</td>
+<td>DT-BE-06 y documentos ORION responsables</td>
+<td>No fija mecanismos técnicos.</td>
+</tr>
+<tr class="even">
+<td>Pruebas contractuales, técnicas y de integración</td>
+<td>DT-BE-07</td>
+<td>No declara pruebas ejecutadas ni resultados PASS.</td>
+</tr>
+</tbody>
+</table>
+<p>Cualquier modificación futura de los estados, transiciones o reglas
+de supervisión deberá tramitarse en el documento responsable y mediante
+su propio proceso de aprobación. No se considerará aprobada por
+referencia a este documento.</p>
+<h2 id="exclusiones">10. Exclusiones</h2>
+<p>Quedan expresamente fuera de alcance:</p>
+<ul>
+<li>agregar estados operativos o categorías funcionales;</li>
+<li>establecer correspondencias automáticas entre
+<code>SATISFACTORIO</code>, <code>NO SATISFACTORIO</code>,
+<code>NO CONCLUYENTE</code> y estados globales;</li>
+<li>determinar una regla universal de agregación de resultados de CORE y
+Broker;</li>
+<li>modificar la matriz de transiciones de BE-PEND-006;</li>
+<li>modificar criterios, ventanas, umbrales, temporizadores o acciones
+de BE-PEND-005;</li>
+<li>definir protocolos, endpoints, estructuras físicas, algoritmos o
+parámetros ejecutables;</li>
+<li>afirmar implementación, integración o ejecución satisfactoria de
+pruebas.</li>
+</ul>
+<h2 id="criterios-de-aceptación-documental">11. Criterios de aceptación
+documental</h2>
+<p>Se considera satisfecho el alcance documental de BP7-P-008
+cuando:</p>
+<ol type="1">
+<li>los resultados funcionales se mantienen separados de los estados
+operativos;</li>
+<li>las evidencias de CORE, Broker y gestor independiente conservan su
+independencia y alcance;</li>
+<li>se preserva la semántica de las tres categorías funcionales;</li>
+<li><code>NO CONCLUYENTE</code> no genera automáticamente una
+transición;</li>
+<li>la evaluación de <code>READY</code>, <code>DEGRADED</code>,
+<code>ERROR</code>, <code>BUSY</code> y las recuperaciones respeta las
+decisiones aprobadas en BE-PEND-006;</li>
+<li>las responsabilidades entre BE-PEND-005, BE-PEND-006, BE-PEND-007 y
+DT-BE-05 quedan delimitadas;</li>
+<li>no se duplican ni modifican transiciones, guardas, umbrales o
+temporizadores;</li>
+<li>las definiciones técnicas y las pruebas permanecen transferidas a
+sus documentos responsables.</li>
+</ol>
+<p>La aprobación documental no acredita implementación, integración ni
+ejecución satisfactoria de pruebas.</p>
+<h2 id="estado">12. Estado</h2>
+<p><strong>BP7-P-008: RESUELTO EN DISEÑO DOCUMENTAL.</strong></p>
+<p>El alcance de correspondencia entre resultados funcionales y estados
+operativos queda formalizado mediante las doce reglas P008-R01 a
+P008-R12, la matriz ilustrativa de interpretación, las responsabilidades
+y los límites de transferencia aprobados. Se preservan íntegramente el
+catálogo y las reglas de transición de DT-BE-05 y BE-PEND-006, así como
+la política diagnóstica de BE-PEND-005.</p>
+<p>La resolución no incorpora estados, transiciones, reglas de
+agregación, umbrales, temporizadores, mecanismos ejecutables ni pruebas.
+La incorporación acumulativa al documento rector BE-PEND-007 y al
+documento maestro DT-BE se realizará en la etapa de consolidación
+final.</p>
+</body>
+</html>

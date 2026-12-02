@@ -1,0 +1,7 @@
+{
+  "timestamp_utc": "2026-11-17T14:25:06.014112+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python_version": "3.13.5",
+  "sqlite_library_version": "3.46.1",
+  "sqlite_threadsafety": 3
+}

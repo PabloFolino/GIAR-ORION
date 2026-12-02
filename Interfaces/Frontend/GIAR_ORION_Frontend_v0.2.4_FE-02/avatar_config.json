@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Fotografías aportadas como referencia visual. Rutas relativas a la raíz del Frontend.",
+  "agents": {
+    "ORION": {
+      "image": "assets/avatars/orion.png",
+      "hero_image": "assets/avatars/orion_hero.png",
+      "alt": "Avatar de ORION",
+      "object_position": "50% 43%",
+      "fallback": "OR"
+    },
+    "ORION-ROBOTICS": {
+      "image": "assets/avatars/orion_robotics.png",
+      "alt": "Avatar de ORION-ROBOTICS",
+      "object_position": "50% 42%",
+      "fallback": "RB"
+    },
+    "ORION-SOFTWARE": {
+      "image": "assets/avatars/orion_software.png",
+      "alt": "Avatar de ORION-SOFTWARE",
+      "object_position": "50% 40%",
+      "fallback": "SW"
+    },
+    "ORION-SECURITY": {
+      "image": "assets/avatars/orion_security.png",
+      "alt": "Avatar de ORION-SECURITY",
+      "object_position": "50% 42%",
+      "fallback": "SE"
+    },
+    "ORION-LANGUAGES": {
+      "image": "assets/avatars/orion_languages.png",
+      "alt": "Avatar de ORION-LANGUAGES",
+      "object_position": "50% 42%",
+      "fallback": "LA"
+    },
+    "ORION-MARKETING": {
+      "image": "assets/avatars/orion_marketing.png",
+      "alt": "Avatar de ORION-MARKETING",
+      "object_position": "50% 42%",
+      "fallback": "MK"
+    }
+  }
+}

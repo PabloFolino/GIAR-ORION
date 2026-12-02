@@ -1,0 +1,4925 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>GIAR-ORION — BE-PEND-006 v0.9</title>
+  <style>html{background:#f3f6f8;color:#202a35}
+body{font:15px/1.62 "Segoe UI",Arial,sans-serif;max-width:1180px;margin:30px auto;padding:0 30px 56px;background:#fff;color:#202a35}
+h1,h2,h3,h4{color:#153e5d;line-height:1.3}
+h1{border-bottom:3px solid #16a6bf;padding-bottom:14px}
+h2{margin-top:38px;border-bottom:1px solid #cbd9e3;padding-bottom:7px}
+h3{margin-top:26px;color:#17617d}
+a{color:#087f9b}
+table{border-collapse:collapse;width:100%;margin:16px 0 24px;display:table}
+.table-wrap{width:100%;overflow-x:auto;margin:16px 0 24px}
+th,td{border:1px solid #c9d5df;padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eaf2f7;color:#173e58}
+tbody tr:nth-child(even){background:#f6f9fb}
+pre{background:#f2f6f8;border-left:4px solid #14a7bf;padding:14px;overflow:auto}
+code{background:#eef2f5;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}
+blockquote{margin:18px 0;padding:12px 18px;border-left:4px solid #16a6bf;background:#f5f9fb;color:#405466}
+#TOC{background:#f6f9fb;border:1px solid #d8e3ea;border-radius:8px;padding:18px 24px;margin:20px 0 36px}
+#TOC ul{padding-left:22px}
+img{max-width:100%;height:auto}
+@media(max-width:700px){body{margin:0;padding:14px;font-size:14px}h1{font-size:1.7em}#TOC{padding:12px}.table-wrap table{font-size:13px}}
+@media print{body{max-width:none;margin:0;padding:0;background:#fff}#TOC{page-break-after:always}.table-wrap{overflow:visible}}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">GIAR-ORION — BE-PEND-006 v0.9</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#giar-orion-be-pend-006"
+id="toc-giar-orion-be-pend-006">GIAR-ORION — BE-PEND-006</a>
+<ul>
+<li><a href="#estados-y-transiciones-formales-del-backend"
+id="toc-estados-y-transiciones-formales-del-backend">Estados y
+transiciones formales del Backend</a></li>
+<li><a href="#índice" id="toc-índice">Índice</a></li>
+<li><a href="#propósito" id="toc-propósito">1. Propósito</a></li>
+<li><a href="#prompt-rector-y-reglas-de-trabajo"
+id="toc-prompt-rector-y-reglas-de-trabajo">2. Prompt rector y reglas de
+trabajo</a>
+<ul>
+<li><a href="#prompt-rector" id="toc-prompt-rector">2.1 Prompt
+rector</a></li>
+<li><a href="#regla-de-versiones-acumulativas"
+id="toc-regla-de-versiones-acumulativas">2.2 Regla de versiones
+acumulativas</a></li>
+</ul></li>
+<li><a
+href="#regla-de-autoridad-documental-y-control-de-contradicciones"
+id="toc-regla-de-autoridad-documental-y-control-de-contradicciones">3.
+Regla de autoridad documental y control de contradicciones</a></li>
+<li><a href="#referencias-y-trazabilidad"
+id="toc-referencias-y-trazabilidad">4. Referencias y
+trazabilidad</a></li>
+<li><a href="#definición-del-pendiente-be-pend-006"
+id="toc-definición-del-pendiente-be-pend-006">5. Definición del
+pendiente BE-PEND-006</a></li>
+<li><a href="#estado-de-partida-comprobado"
+id="toc-estado-de-partida-comprobado">6. Estado de partida
+comprobado</a>
+<ul>
+<li><a href="#elementos-definidos" id="toc-elementos-definidos">6.1
+Elementos definidos</a></li>
+<li><a href="#vacíos-relacionados-identificados-en-dt-be-v2.7"
+id="toc-vacíos-relacionados-identificados-en-dt-be-v2.7">6.2 Vacíos
+relacionados identificados en DT-BE v2.7</a></li>
+<li><a href="#interpretación-de-partida"
+id="toc-interpretación-de-partida">6.3 Interpretación de
+partida</a></li>
+</ul></li>
+<li><a href="#alcance-propuesto-y-límites"
+id="toc-alcance-propuesto-y-límites">7. Alcance propuesto y límites</a>
+<ul>
+<li><a href="#incluido" id="toc-incluido">7.1 Incluido</a></li>
+<li><a href="#fuera-de-alcance" id="toc-fuera-de-alcance">7.2 Fuera de
+alcance</a></li>
+</ul></li>
+<li><a href="#estrategia-de-resolución-por-etapas"
+id="toc-estrategia-de-resolución-por-etapas">8. Estrategia de resolución
+por etapas</a>
+<ul>
+<li><a href="#etapa-0-congelamiento-de-línea-base"
+id="toc-etapa-0-congelamiento-de-línea-base">Etapa 0 — Congelamiento de
+línea base</a></li>
+<li><a href="#etapa-1-normalización-del-modelo-de-estados"
+id="toc-etapa-1-normalización-del-modelo-de-estados">Etapa 1 —
+Normalización del modelo de estados</a></li>
+<li><a href="#etapa-2-matriz-de-transiciones-administrativas"
+id="toc-etapa-2-matriz-de-transiciones-administrativas">Etapa 2 — Matriz
+de transiciones administrativas</a></li>
+<li><a href="#etapa-3-matriz-de-transiciones-operativas"
+id="toc-etapa-3-matriz-de-transiciones-operativas">Etapa 3 — Matriz de
+transiciones operativas</a></li>
+<li><a href="#etapa-4-guardas-eventos-y-errores"
+id="toc-etapa-4-guardas-eventos-y-errores">Etapa 4 — Guardas, eventos y
+errores</a></li>
+<li><a href="#etapa-5-recuperación-terminalidad-e-invariantes"
+id="toc-etapa-5-recuperación-terminalidad-e-invariantes">Etapa 5 —
+Recuperación, terminalidad e invariantes</a></li>
+<li><a href="#etapa-6-revisión-cruzada-y-aprobación"
+id="toc-etapa-6-revisión-cruzada-y-aprobación">Etapa 6 — Revisión
+cruzada y aprobación</a></li>
+<li><a href="#etapa-7-cierre-documental-y-transferencia"
+id="toc-etapa-7-cierre-documental-y-transferencia">Etapa 7 — Cierre
+documental y transferencia</a></li>
+</ul></li>
+<li><a
+href="#modelo-de-estados-dimensiones-que-deben-mantenerse-separadas"
+id="toc-modelo-de-estados-dimensiones-que-deben-mantenerse-separadas">9.
+Modelo de estados: dimensiones que deben mantenerse separadas</a></li>
+<li><a href="#matriz-de-trabajo-para-completar-las-transiciones"
+id="toc-matriz-de-trabajo-para-completar-las-transiciones">10. Matriz de
+trabajo para completar las transiciones</a>
+<ul>
+<li><a href="#esquema-mínimo-de-cada-transición"
+id="toc-esquema-mínimo-de-cada-transición">10.1 Esquema mínimo de cada
+transición</a></li>
+<li><a href="#matriz-administrativa-plantilla-sin-reglas-inventadas"
+id="toc-matriz-administrativa-plantilla-sin-reglas-inventadas">10.2
+Matriz administrativa — plantilla sin reglas inventadas</a></li>
+<li><a href="#matriz-operativa-estructura-pendiente-de-cotejo"
+id="toc-matriz-operativa-estructura-pendiente-de-cotejo">10.3 Matriz
+operativa — estructura pendiente de cotejo</a></li>
+<li><a href="#matriz-de-guardas-y-condiciones"
+id="toc-matriz-de-guardas-y-condiciones">10.4 Matriz de guardas y
+condiciones</a></li>
+</ul></li>
+<li><a href="#secuencia-de-análisis-y-artefactos-a-producir"
+id="toc-secuencia-de-análisis-y-artefactos-a-producir">11. Secuencia de
+análisis y artefactos a producir</a></li>
+<li><a href="#dependencias-interfaces-y-límites-de-responsabilidad"
+id="toc-dependencias-interfaces-y-límites-de-responsabilidad">12.
+Dependencias, interfaces y límites de responsabilidad</a></li>
+<li><a href="#criterios-propuestos-de-cierre-documental"
+id="toc-criterios-propuestos-de-cierre-documental">13. Criterios
+propuestos de cierre documental</a>
+<ul>
+<li><a href="#evaluación-de-los-criterios-al-emitir-v0.9"
+id="toc-evaluación-de-los-criterios-al-emitir-v0.9">13.1 Evaluación de
+los criterios al emitir v0.9</a></li>
+</ul></li>
+<li><a href="#riesgos-de-contradicción-y-controles"
+id="toc-riesgos-de-contradicción-y-controles">14. Riesgos de
+contradicción y controles</a>
+<ul>
+<li><a href="#protocolo-ante-contradicción"
+id="toc-protocolo-ante-contradicción">14.1 Protocolo ante
+contradicción</a></li>
+</ul></li>
+<li><a href="#registro-inicial-de-decisiones"
+id="toc-registro-inicial-de-decisiones">15. Registro inicial de
+decisiones</a></li>
+<li><a href="#matriz-de-trazabilidad-del-pendiente"
+id="toc-matriz-de-trazabilidad-del-pendiente">16. Matriz de trazabilidad
+del pendiente</a>
+<ul>
+<li><a href="#estado-de-trazabilidad-actualizado-v0.9"
+id="toc-estado-de-trazabilidad-actualizado-v0.9">16.1 Estado de
+trazabilidad actualizado — v0.9</a></li>
+</ul></li>
+<li><a href="#historial-de-versiones"
+id="toc-historial-de-versiones">17. Historial de versiones</a></li>
+<li><a href="#bitácora-de-trabajo" id="toc-bitácora-de-trabajo">18.
+Bitácora de trabajo</a></li>
+<li><a href="#auditoría-de-fuentes-y-consistencia-v0.2"
+id="toc-auditoría-de-fuentes-y-consistencia-v0.2">19. Auditoría de
+fuentes y consistencia — v0.2</a>
+<ul>
+<li><a href="#fuentes-cotejadas" id="toc-fuentes-cotejadas">19.1 Fuentes
+cotejadas</a></li>
+<li><a href="#hallazgos-documentales"
+id="toc-hallazgos-documentales">19.2 Hallazgos documentales</a></li>
+<li><a href="#reglas-de-autoridad-confirmadas"
+id="toc-reglas-de-autoridad-confirmadas">19.3 Reglas de autoridad
+confirmadas</a></li>
+</ul></li>
+<li><a href="#línea-a-matriz-administrativa-de-análisis"
+id="toc-línea-a-matriz-administrativa-de-análisis">20. Línea A — matriz
+administrativa de análisis</a>
+<ul>
+<li><a href="#hechos-respaldados" id="toc-hechos-respaldados">20.1
+Hechos respaldados</a></li>
+<li><a href="#matriz-administrativa-clasificación-consolidada-vigente"
+id="toc-matriz-administrativa-clasificación-consolidada-vigente">20.2
+Matriz administrativa — clasificación consolidada vigente</a></li>
+<li><a href="#cuestiones-por-resolver-en-línea-a"
+id="toc-cuestiones-por-resolver-en-línea-a">20.3 Cuestiones por resolver
+en línea A</a></li>
+</ul></li>
+<li><a href="#línea-b-matriz-operativa-de-análisis"
+id="toc-línea-b-matriz-operativa-de-análisis">21. Línea B — matriz
+operativa de análisis</a>
+<ul>
+<li><a href="#catálogo-operativo-preservado"
+id="toc-catálogo-operativo-preservado">21.1 Catálogo operativo
+preservado</a></li>
+<li><a
+href="#matriz-de-transiciones-operativas-propuestas-por-la-fuente"
+id="toc-matriz-de-transiciones-operativas-propuestas-por-la-fuente">21.2
+Matriz de transiciones operativas propuestas por la fuente</a></li>
+<li><a href="#límites-de-la-matriz-operativa"
+id="toc-límites-de-la-matriz-operativa">21.3 Límites de la matriz
+operativa</a></li>
+<li><a
+href="#evidencia-suficiente-para-iniciar-la-revalidación-be06-dec-008"
+id="toc-evidencia-suficiente-para-iniciar-la-revalidación-be06-dec-008">21.4
+Evidencia suficiente para iniciar la revalidación —
+BE06-DEC-008</a></li>
+<li><a
+href="#matriz-de-condiciones-de-admisión-durante-busy-be06-dec-010"
+id="toc-matriz-de-condiciones-de-admisión-durante-busy-be06-dec-010">21.5
+Matriz de condiciones de admisión durante <code>BUSY</code> —
+BE06-DEC-010</a></li>
+<li><a
+href="#matriz-de-tratamiento-de-fallos-de-operaciones-admitidas-durante-busy-be06-dec-010"
+id="toc-matriz-de-tratamiento-de-fallos-de-operaciones-admitidas-durante-busy-be06-dec-010">21.6
+Matriz de tratamiento de fallos de operaciones admitidas durante
+<code>BUSY</code> — BE06-DEC-010</a></li>
+<li><a href="#matriz-integral-de-transiciones-operativas-be06-dec-011"
+id="toc-matriz-integral-de-transiciones-operativas-be06-dec-011">21.7
+Matriz integral de transiciones operativas — BE06-DEC-011</a></li>
+<li><a href="#reglas-transversales-de-la-matriz-integral"
+id="toc-reglas-transversales-de-la-matriz-integral">21.8 Reglas
+transversales de la matriz integral</a></li>
+</ul></li>
+<li><a href="#cuestiones-transversales-y-dependencias"
+id="toc-cuestiones-transversales-y-dependencias">22. Cuestiones
+transversales y dependencias</a></li>
+<li><a href="#registro-de-decisiones-y-estado-de-aprobación"
+id="toc-registro-de-decisiones-y-estado-de-aprobación">23. Registro de
+decisiones y estado de aprobación</a>
+<ul>
+<li><a href="#límites-de-la-matriz-operativa-1"
+id="toc-límites-de-la-matriz-operativa-1">21.3 Límites de la matriz
+operativa</a></li>
+</ul></li>
+<li><a href="#actualización-de-control-documental-v0.3"
+id="toc-actualización-de-control-documental-v0.3">24. Actualización de
+control documental — v0.3</a></li>
+<li><a href="#decisión-aprobada-terminalidad-administrativa-de-retired"
+id="toc-decisión-aprobada-terminalidad-administrativa-de-retired">25.
+Decisión aprobada — terminalidad administrativa de RETIRED</a>
+<ul>
+<li><a href="#registro-formal" id="toc-registro-formal">25.1 Registro
+formal</a></li>
+<li><a href="#interpretación-normativa-acotada"
+id="toc-interpretación-normativa-acotada">25.2 Interpretación normativa
+acotada</a></li>
+<li><a href="#efecto-sobre-la-matriz-a"
+id="toc-efecto-sobre-la-matriz-a">25.3 Efecto sobre la matriz A</a></li>
+<li><a href="#cuestiones-que-permanecen-abiertas"
+id="toc-cuestiones-que-permanecen-abiertas">25.4 Cuestiones que
+permanecen abiertas</a></li>
+</ul></li>
+<li><a
+href="#decisión-aprobada-evidencia-suficiente-para-iniciar-la-revalidación"
+id="toc-decisión-aprobada-evidencia-suficiente-para-iniciar-la-revalidación">26.
+Decisión aprobada — evidencia suficiente para iniciar la
+revalidación</a>
+<ul>
+<li><a href="#registro-formal-1" id="toc-registro-formal-1">26.1
+Registro formal</a></li>
+<li><a href="#definición-aprobada" id="toc-definición-aprobada">26.2
+Definición aprobada</a></li>
+<li><a href="#principios-aprobados" id="toc-principios-aprobados">26.3
+Principios aprobados</a></li>
+<li><a href="#exclusiones-y-límites" id="toc-exclusiones-y-límites">26.4
+Exclusiones y límites</a></li>
+<li><a href="#efecto-sobre-la-secuencia-operativa"
+id="toc-efecto-sobre-la-secuencia-operativa">26.5 Efecto sobre la
+secuencia operativa</a></li>
+</ul></li>
+<li><a
+href="#interfaz-documental-con-be-pend-005-resultados-no_concluyente"
+id="toc-interfaz-documental-con-be-pend-005-resultados-no_concluyente">27.
+Interfaz documental con BE-PEND-005 — resultados NO_CONCLUYENTE</a>
+<ul>
+<li><a href="#fuente-y-alcance-de-la-interfaz"
+id="toc-fuente-y-alcance-de-la-interfaz">27.1 Fuente y alcance de la
+interfaz</a></li>
+<li><a href="#correspondencia-con-be06-dec-006"
+id="toc-correspondencia-con-be06-dec-006">27.2 Correspondencia con
+BE06-DEC-006</a></li>
+<li><a href="#límites-preservados" id="toc-límites-preservados">27.3
+Límites preservados</a></li>
+<li><a href="#estado-de-be-pend-006" id="toc-estado-de-be-pend-006">27.4
+Estado de BE-PEND-006</a></li>
+</ul></li>
+<li><a
+href="#criterios-aprobados-para-busy-admisión-y-fallos-de-operaciones"
+id="toc-criterios-aprobados-para-busy-admisión-y-fallos-de-operaciones">28.
+Criterios aprobados para BUSY — admisión y fallos de operaciones</a>
+<ul>
+<li><a href="#registro-formal-de-be06-dec-009"
+id="toc-registro-formal-de-be06-dec-009">28.1 Registro formal de
+BE06-DEC-009</a></li>
+<li><a href="#registro-formal-de-be06-dec-010"
+id="toc-registro-formal-de-be06-dec-010">28.2 Registro formal de
+BE06-DEC-010</a></li>
+<li><a href="#efectos-y-límites-aprobados"
+id="toc-efectos-y-límites-aprobados">28.3 Efectos y límites
+aprobados</a></li>
+<li><a href="#estado-documental-resultante"
+id="toc-estado-documental-resultante">28.4 Estado documental
+resultante</a></li>
+</ul></li>
+<li><a href="#actualización-de-control-documental-v0.8"
+id="toc-actualización-de-control-documental-v0.8">29. Actualización de
+control documental — v0.8</a>
+<ul>
+<li><a href="#alcance-incorporado" id="toc-alcance-incorporado">29.1
+Alcance incorporado</a></li>
+<li><a href="#estado-documental-resultante-1"
+id="toc-estado-documental-resultante-1">29.2 Estado documental
+resultante</a></li>
+</ul></li>
+<li><a
+href="#decisión-aprobada-habilitación-y-deshabilitación-administrativa"
+id="toc-decisión-aprobada-habilitación-y-deshabilitación-administrativa">30.
+Decisión aprobada — habilitación y deshabilitación administrativa</a>
+<ul>
+<li><a href="#registro-formal-2" id="toc-registro-formal-2">30.1
+Registro formal</a></li>
+<li><a href="#habilitación" id="toc-habilitación">30.2
+Habilitación</a></li>
+<li><a href="#deshabilitación" id="toc-deshabilitación">30.3
+Deshabilitación</a></li>
+<li><a href="#protección-de-orion-y-límites"
+id="toc-protección-de-orion-y-límites">30.4 Protección de ORION y
+límites</a></li>
+</ul></li>
+<li><a href="#decisión-aprobada-obsolescencia-reactivación-y-retirada"
+id="toc-decisión-aprobada-obsolescencia-reactivación-y-retirada">31.
+Decisión aprobada — obsolescencia, reactivación y retirada</a>
+<ul>
+<li><a href="#registro-formal-3" id="toc-registro-formal-3">31.1
+Registro formal</a></li>
+<li><a href="#entrada-en-deprecated" id="toc-entrada-en-deprecated">31.2
+Entrada en <code>DEPRECATED</code></a></li>
+<li><a href="#operaciones-previamente-admitidas"
+id="toc-operaciones-previamente-admitidas">31.3 Operaciones previamente
+admitidas</a></li>
+<li><a href="#reactivación-y-transiciones-no-permitidas"
+id="toc-reactivación-y-transiciones-no-permitidas">31.4 Reactivación y
+transiciones no permitidas</a></li>
+<li><a href="#retirada-y-orion" id="toc-retirada-y-orion">31.5 Retirada
+y ORION</a></li>
+</ul></li>
+<li><a
+href="#decisión-aprobada-condiciones-de-entrada-y-finalización-de-retired"
+id="toc-decisión-aprobada-condiciones-de-entrada-y-finalización-de-retired">32.
+Decisión aprobada — condiciones de entrada y finalización de
+<code>RETIRED</code></a>
+<ul>
+<li><a href="#registro-formal-4" id="toc-registro-formal-4">32.1
+Registro formal</a></li>
+<li><a href="#condiciones-aprobadas" id="toc-condiciones-aprobadas">32.2
+Condiciones aprobadas</a></li>
+<li><a href="#límites-técnicos" id="toc-límites-técnicos">32.3 Límites
+técnicos</a></li>
+</ul></li>
+<li><a
+href="#decisión-aprobada-delimitación-de-unavailable-frente-a-unknown"
+id="toc-decisión-aprobada-delimitación-de-unavailable-frente-a-unknown">33.
+Decisión aprobada — delimitación de <code>UNAVAILABLE</code> frente a
+<code>UNKNOWN</code></a>
+<ul>
+<li><a href="#registro-formal-5" id="toc-registro-formal-5">33.1
+Registro formal</a></li>
+<li><a href="#definición-aprobada-1" id="toc-definición-aprobada-1">33.2
+Definición aprobada</a></li>
+<li><a href="#criterios-de-clasificación"
+id="toc-criterios-de-clasificación">33.3 Criterios de
+clasificación</a></li>
+<li><a href="#exclusiones" id="toc-exclusiones">33.4
+Exclusiones</a></li>
+</ul></li>
+<li><a href="#decisión-aprobada-habilitación-explícita-de-transiciones"
+id="toc-decisión-aprobada-habilitación-explícita-de-transiciones">34.
+Decisión aprobada — habilitación explícita de transiciones</a>
+<ul>
+<li><a href="#registro-formal-6" id="toc-registro-formal-6">34.1
+Registro formal</a></li>
+<li><a href="#regla-aprobada" id="toc-regla-aprobada">34.2 Regla
+aprobada</a></li>
+<li><a href="#distinción-entre-ausencia-de-habilitación-y-prohibición"
+id="toc-distinción-entre-ausencia-de-habilitación-y-prohibición">34.3
+Distinción entre ausencia de habilitación y prohibición</a></li>
+</ul></li>
+<li><a href="#decisión-aprobada-asignación-de-initializing"
+id="toc-decisión-aprobada-asignación-de-initializing">35. Decisión
+aprobada — asignación de <code>INITIALIZING</code></a>
+<ul>
+<li><a href="#registro-formal-7" id="toc-registro-formal-7">35.1
+Registro formal</a></li>
+<li><a href="#criterio-aprobado" id="toc-criterio-aprobado">35.2
+Criterio aprobado</a></li>
+<li><a href="#alcance-y-límites" id="toc-alcance-y-límites">35.3 Alcance
+y límites</a></li>
+</ul></li>
+<li><a
+href="#decisión-aprobada-transiciones-efectivas-y-condiciones-de-permanencia"
+id="toc-decisión-aprobada-transiciones-efectivas-y-condiciones-de-permanencia">36.
+Decisión aprobada — transiciones efectivas y condiciones de
+permanencia</a>
+<ul>
+<li><a href="#registro-formal-8" id="toc-registro-formal-8">36.1
+Registro formal</a></li>
+<li><a href="#regla-aprobada-1" id="toc-regla-aprobada-1">36.2 Regla
+aprobada</a></li>
+<li><a href="#registros-de-permanencia-o-continuidad-identificados"
+id="toc-registros-de-permanencia-o-continuidad-identificados">36.3
+Registros de permanencia o continuidad identificados</a></li>
+</ul></li>
+<li><a href="#actualización-de-control-documental-v0.9"
+id="toc-actualización-de-control-documental-v0.9">37. Actualización de
+control documental — v0.9</a>
+<ul>
+<li><a href="#alcance-incorporado-1" id="toc-alcance-incorporado-1">37.1
+Alcance incorporado</a></li>
+<li><a href="#estado-documental-resultante-2"
+id="toc-estado-documental-resultante-2">37.2 Estado documental
+resultante</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="giar-orion-be-pend-006">GIAR-ORION — BE-PEND-006</h1>
+<h2 id="estados-y-transiciones-formales-del-backend">Estados y
+transiciones formales del Backend</h2>
+<p><strong>Código:</strong> BE-PEND-006<br />
+<strong>Documento de trabajo:</strong> Propuesta de resolución
+documental del pendiente BE-PEND-006 de DT-BE-01<br />
+<strong>Versión:</strong> 0.9<br />
+<strong>Fecha:</strong> 23/11/2026<br />
+<strong>Estado:</strong> BORRADOR DE ANÁLISIS — BE06-DEC-005 a
+BE06-DEC-018 aprobadas; Línea B RESUELTA EN DISEÑO DOCUMENTAL; Línea A
+conserva tres pares administrativos SIN DEFINIR — NO HABILITADOS;
+dependencias técnicas pendientes<br />
+<strong>Documento maestro de referencia:</strong>
+<code>DT-BE_Diseno_Tecnico_Integral_Backend_GIAR-ORION_v2.9.md</code> —
+última versión disponible y cotejada para esta actualización;
+sincronización posterior de DT-BE pendiente.<br />
+<strong>Ámbito principal:</strong> DT-BE-01 — Arquitectura general del
+Backend<br />
+<strong>Diseño especializado relacionado:</strong> DT-BE-05 — estados,
+eventos y ciclo de vida de agentes<br />
+<strong>Referencias funcionales:</strong> DES-M16 v0.6; REG-001 v1.4;
+ARC-006<br />
+<strong>Ubicación documental prevista:</strong>
+<code>GIAR-ORION/Documents/02_DESIGN/M01/FE-03_Backend/</code></p>
+<blockquote>
+<p><strong>Nota de estado y autoridad:</strong> este documento es una
+propuesta de trabajo y consolidación de BE-PEND-006. No modifica DT-BE
+v2.9, DT-BE-05 ni DES-M16. Registra exclusivamente las decisiones
+expresamente aprobadas BE06-DEC-005 a BE06-DEC-018 y mantiene
+diferenciadas las propuestas, las cuestiones sin definir y las
+dependencias técnicas. Las decisiones de origen conservan su autoridad.
+Ninguna transición, guarda, temporización, política de reintento, código
+de error o mecanismo técnico se considerará aprobado por aparecer aquí.
+La aprobación de diseño documental no acredita implementación,
+integración, despliegue ni pruebas.</p>
+</blockquote>
+<hr />
+<h2 id="índice">Índice</h2>
+<ol type="1">
+<li><a href="#1-propósito">Propósito</a></li>
+<li><a href="#2-prompt-rector-y-reglas-de-trabajo">Prompt rector y
+reglas de trabajo</a></li>
+<li><a
+href="#3-regla-de-autoridad-documental-y-control-de-contradicciones">Regla
+de autoridad documental y control de contradicciones</a></li>
+<li><a href="#4-referencias-y-trazabilidad">Referencias y
+trazabilidad</a></li>
+<li><a href="#5-definición-del-pendiente-be-pend-006">Definición del
+pendiente BE-PEND-006</a></li>
+<li><a href="#6-estado-de-partida-comprobado">Estado de partida
+comprobado</a></li>
+<li><a href="#7-alcance-propuesto-y-límites">Alcance propuesto y
+límites</a></li>
+<li><a href="#8-estrategia-de-resolución-por-etapas">Estrategia de
+resolución por etapas</a></li>
+<li><a
+href="#9-modelo-de-estados-dimensiones-que-deben-mantenerse-separadas">Modelo
+de estados: dimensiones que deben mantenerse separadas</a></li>
+<li><a
+href="#10-matriz-de-trabajo-para-completar-las-transiciones">Matriz de
+trabajo para completar las transiciones</a></li>
+<li><a
+href="#11-secuencia-de-análisis-y-artefactos-a-producir">Secuencia de
+análisis y artefactos a producir</a></li>
+<li><a
+href="#12-dependencias-interfaces-y-límites-de-responsabilidad">Dependencias,
+interfaces y límites de responsabilidad</a></li>
+<li><a href="#13-criterios-propuestos-de-cierre-documental">Criterios
+propuestos de cierre documental</a></li>
+<li><a href="#14-riesgos-de-contradicción-y-controles">Riesgos de
+contradicción y controles</a></li>
+<li><a href="#15-registro-inicial-de-decisiones">Registro inicial de
+decisiones</a></li>
+<li><a href="#16-matriz-de-trazabilidad-del-pendiente">Matriz de
+trazabilidad del pendiente</a></li>
+<li><a href="#17-historial-de-versiones">Historial de versiones</a></li>
+<li><a href="#18-bitácora-de-trabajo">Bitácora de trabajo</a></li>
+<li><a href="#19-auditoría-de-fuentes-y-consistencia--v02">Auditoría de
+fuentes y consistencia — v0.2</a></li>
+<li><a href="#20-línea-a--matriz-administrativa-de-análisis">Línea A —
+matriz administrativa de análisis</a></li>
+<li><a href="#21-línea-b--matriz-operativa-de-análisis">Línea B — matriz
+operativa de análisis</a>
+<ul>
+<li><a
+href="#matriz-integral-de-transiciones-operativas-be06-dec-011">21.7
+Matriz integral de transiciones operativas — BE06-DEC-011</a></li>
+<li><a href="#reglas-transversales-de-la-matriz-integral">21.8 Reglas
+transversales de la matriz integral</a></li>
+</ul></li>
+<li><a href="#22-cuestiones-transversales-y-dependencias">Cuestiones
+transversales y dependencias</a></li>
+<li><a href="#23-registro-de-decisiones-y-estado-de-aprobación">Registro
+de decisiones y estado de aprobación</a></li>
+<li><a href="#24-actualización-de-control-documental--v03">Actualización
+de control documental — v0.3</a></li>
+<li><a
+href="#25-decisión-aprobada--terminalidad-administrativa-de-retired">Decisión
+aprobada — terminalidad administrativa de RETIRED</a></li>
+<li><a
+href="#26-decisión-aprobada--evidencia-suficiente-para-iniciar-la-revalidación">Decisión
+aprobada — evidencia suficiente para iniciar la revalidación</a></li>
+<li><a
+href="#27-interfaz-documental-con-be-pend-005--resultados-no_concluyente">Interfaz
+documental con BE-PEND-005 — resultados NO_CONCLUYENTE</a></li>
+<li><a
+href="#28-criterios-aprobados-para-busy--admisión-y-fallos-de-operaciones">Criterios
+aprobados para BUSY — admisión y fallos de operaciones</a></li>
+<li><a href="#29-actualización-de-control-documental--v08">Actualización
+de control documental — v0.8</a></li>
+<li><a
+href="#30-decisión-aprobada--habilitación-y-deshabilitación-administrativa">Decisión
+aprobada — habilitación y deshabilitación administrativa</a></li>
+<li><a
+href="#31-decisión-aprobada--obsolescencia-reactivación-y-retirada">Decisión
+aprobada — obsolescencia, reactivación y retirada</a></li>
+<li><a
+href="#32-decisión-aprobada--condiciones-de-entrada-y-finalización-de-retired">Decisión
+aprobada — condiciones de entrada y finalización de RETIRED</a></li>
+<li><a
+href="#33-decisión-aprobada--delimitación-de-unavailable-frente-a-unknown">Decisión
+aprobada — delimitación de UNAVAILABLE frente a UNKNOWN</a></li>
+<li><a
+href="#34-decisión-aprobada--habilitación-explícita-de-transiciones">Decisión
+aprobada — habilitación explícita de transiciones</a></li>
+<li><a href="#35-decisión-aprobada--asignación-de-initializing">Decisión
+aprobada — asignación de INITIALIZING</a></li>
+<li><a
+href="#36-decisión-aprobada--transiciones-efectivas-y-condiciones-de-permanencia">Decisión
+aprobada — transiciones efectivas y condiciones de permanencia</a></li>
+<li><a href="#37-actualización-de-control-documental--v09">Actualización
+de control documental — v0.9</a></li>
+</ol>
+<hr />
+<h2 id="propósito">1. Propósito</h2>
+<p>Establecer y mantener una especificación documental verificable para
+<strong>BE-PEND-006 — Estados y transiciones formales</strong>,
+identificado inicialmente en §12 de DT-BE v2.7 y todavía registrado como
+parcialmente resuelto en DT-BE v2.9. Esta versión consolida las
+decisiones aprobadas BE06-DEC-005 a BE06-DEC-018, sin declarar cerrado
+el pendiente global ni sustituir la sincronización que debe realizarse
+en el documento maestro.</p>
+<p>El trabajo debe convertir las definiciones existentes de estados y
+dimensiones en una especificación coherente de transiciones: origen y
+destino, disparadores, precondiciones, guardas, eventos, condiciones de
+error y estados terminales, sin inventar reglas que no estén respaldadas
+por decisiones aprobadas o que no reciban aprobación expresa durante
+este proceso.</p>
+<p>El resultado esperado es una especificación documental completa y
+trazable que permita declarar el pendiente <strong>RESUELTO EN DISEÑO
+DOCUMENTAL</strong>, manteniendo separados los trabajos técnicos, de
+seguridad, integración y pruebas que correspondan a otros
+documentos.</p>
+<h2 id="prompt-rector-y-reglas-de-trabajo">2. Prompt rector y reglas de
+trabajo</h2>
+<h3 id="prompt-rector">2.1 Prompt rector</h3>
+<p>Resolver BE-PEND-006 a partir de la línea base histórica DT-BE v2.7,
+las actualizaciones posteriores del documento maestro (hasta DT-BE v2.9,
+última versión cotejada) y las fuentes normativas relacionadas, mediante
+un proceso incremental de análisis, propuesta, revisión y aprobación
+expresa. Cada versión de este documento debe ser autocontenida y
+acumulativa: conservar todo el contenido válido de la versión anterior,
+incorporar lo nuevo y modificar contenido previo únicamente cuando
+exista una razón documentada, trazabilidad y aprobación cuando
+corresponda.</p>
+<p>Antes de incorporar cualquier cambio se deberá:</p>
+<ol type="1">
+<li>Identificar las fuentes y decisiones que gobiernan el tema.</li>
+<li>Distinguir hechos documentados, decisiones aprobadas, propuestas y
+cuestiones desconocidas.</li>
+<li>Verificar compatibilidad con todas las decisiones aprobadas y con
+los límites de otros pendientes.</li>
+<li>Detectar y explicar cualquier contradicción, sin resolverla por
+inferencia.</li>
+<li>Proponer una salida y solicitar aprobación cuando la decisión
+corresponda al usuario.</li>
+<li>Actualizar simultáneamente matrices, registro de decisiones,
+referencias cruzadas, historial y bitácora.</li>
+<li>Comprobar que Markdown y HTML representan el mismo contenido y que
+el HTML conserva el estilo de referencia de BE-PEND-006 v0.1.</li>
+<li>Cuando se modifique el documento maestro
+<code>DT-BE_Diseno_Tecnico_Integral_Backend_GIAR-ORION</code> y se
+genere una nueva versión HTML, conservar el diseño visual y la hoja de
+estilos (<code>style</code>/CSS) del HTML de la versión inmediatamente
+anterior. El HTML nuevo debe partir del HTML anterior como referencia de
+presentación: mantener tipografías, colores, márgenes, encabezados,
+tablas, contenedores, espaciados, navegación y demás reglas visuales;
+actualizar únicamente el contenido documental, el título y los metadatos
+que correspondan. No sustituir el diseño por el estilo predeterminado de
+Pandoc ni introducir cambios visuales no solicitados. Antes de entregar,
+verificar que la hoja de estilos se conserva y que el título visible, el
+índice, las tablas y el contenido corresponden a la nueva versión
+Markdown. Si el HTML anterior no está disponible, solicitarlo antes de
+generar el nuevo HTML; no reconstruir ni aproximar el estilo por
+inferencia.</li>
+</ol>
+<p>No inventar estados, transiciones, guardas, eventos, umbrales,
+temporizadores, reintentos, códigos, responsabilidades ni aprobaciones.
+No presentar ejemplos ilustrativos como reglas normativas. No afirmar
+implementación, integración o pruebas sin evidencia.</p>
+<p>Además:</p>
+<ul>
+<li>Cuando sea técnicamente posible, desarrollar en paralelo líneas de
+análisis independientes, manteniendo explícitos sus límites,
+dependencias y puntos de integración.</li>
+<li>Antes de cada nueva versión del documento maestro, auditar
+contradicciones con decisiones aprobadas y fuentes vigentes.</li>
+<li>Si una cuestión indispensable excede el alcance de BE-PEND-006,
+registrar la necesidad, justificarla y analizar impactos antes de
+proponer una actualización del documento rector.</li>
+<li>Una anomalía de metadatos en una fuente se registra como tal; no
+autoriza a modificarla ni a descartar automáticamente su contenido.</li>
+<li>Las reproducciones históricas de documentos fuente se preservan
+íntegras; las precisiones vigentes se incorporan mediante una capa
+consolidada identificada y trazable.</li>
+</ul>
+<h3 id="regla-de-versiones-acumulativas">2.2 Regla de versiones
+acumulativas</h3>
+<ul>
+<li><code>BE-PEND-006_v0.1.md</code> y <code>.html</code> constituyen la
+línea base de trabajo.</li>
+<li>Cada revisión posterior incrementará la versión: v0.2, v0.3,
+etc.</li>
+<li>Cada versión será autocontenida; no dependerá de consultar versiones
+anteriores para comprender el diseño vigente.</li>
+<li>Se preservarán los antecedentes y decisiones reemplazados en el
+historial cuando sea necesario para trazabilidad.</li>
+<li>No se sobrescribirán archivos de versiones anteriores.</li>
+<li>Antes de generar cada versión se realizará una auditoría de
+coherencia contra la versión anterior y las fuentes vigentes.</li>
+</ul>
+<h2 id="regla-de-autoridad-documental-y-control-de-contradicciones">3.
+Regla de autoridad documental y control de contradicciones</h2>
+<ol type="1">
+<li>Las decisiones aprobadas en sus fuentes de origen mantienen
+autoridad.</li>
+<li>Este documento desarrolla BE-PEND-006, pero no modifica
+unilateralmente DT-BE, DT-BE-05, DES-M16 ni REG-001.</li>
+<li>La presencia de una propuesta en una versión no equivale a
+aprobación.</li>
+<li>Si dos fuentes parecen incompatibles, se registrará la discrepancia
+con ubicación y alcance; la regla afectada quedará suspendida hasta
+resolverla.</li>
+<li>No se extenderá el alcance de BE-PEND-006 para absorber pendientes
+independientes.</li>
+<li>Una aprobación de diseño documental no equivale a implementación,
+integración ejecutable, despliegue ni validación PASS.</li>
+<li>Los cambios que afecten otros pendientes se propondrán como
+interfaces o transferencias explícitas, sin declarar resueltos esos
+pendientes.</li>
+</ol>
+<h2 id="referencias-y-trazabilidad">4. Referencias y trazabilidad</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fuente</th>
+<th>Alcance relevante</th>
+<th>Tratamiento inicial</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DT-BE v2.9, §12 y Matriz Maestra</td>
+<td>Identifica BE-PEND-006 y mantiene su estado parcialmente resuelto;
+incorpora v0.6 como referencia histórica en Anexo N y la interfaz de
+§11.35.</td>
+<td>Fuente maestra vigente cotejada; la sincronización con v0.9 queda
+pendiente.</td>
+</tr>
+<tr class="even">
+<td>DT-BE v2.9, matriz de subpendientes DT-BE-05</td>
+<td>Desglosa BE05-PEND-002, BE05-PEND-003 y BE05-PEND-014.</td>
+<td>Base de dependencias; conserva pendientes técnicos y de
+integración.</td>
+</tr>
+<tr class="odd">
+<td>DT-BE-05, apartados 3, 4 y 5</td>
+<td>Catálogos, dimensiones, estados y elegibilidad.</td>
+<td>Fuente técnica especializada que debe cotejarse en su versión
+íntegra.</td>
+</tr>
+<tr class="even">
+<td>DES-M16 v0.6</td>
+<td>Ciclo administrativo, estados operativos y separación de
+visibilidad/habilitación.</td>
+<td>Fuente funcional de estados administrativos y operativos.</td>
+</tr>
+<tr class="odd">
+<td>REG-001 v1.4</td>
+<td>Visión, papel de ORION y marco funcional de agentes.</td>
+<td>Fuente funcional general.</td>
+</tr>
+<tr class="even">
+<td>ARC-006</td>
+<td>Contrato común mínimo de agentes, incluida la dimensión de
+estados.</td>
+<td>Restricción arquitectónica aprobada.</td>
+</tr>
+<tr class="odd">
+<td>BE-PEND-005 v2.7</td>
+<td>Gestor de arranque, límites de autoridad Backend/ORION y tratamiento
+diagnóstico de resultados <code>NO_CONCLUYENTE</code> durante
+<code>RUNNING</code> (BE05-DEC-030).</td>
+<td>Referencia de frontera; conservar la separación entre estado
+operativo principal e información diagnóstica; no duplicar la regla ni
+reabrir el alcance de BE-PEND-005.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reserva histórica:</strong> las referencias a DT-BE v2.7 y
+v2.8 en las secciones de línea base y auditorías anteriores describen
+las fuentes consultadas en esas etapas; no deben interpretarse como
+identificación del documento maestro vigente. Para v0.9 se cotejó DT-BE
+v2.9, cuya §11.35 y Anexo N todavía remiten a BE-PEND-006 v0.6. La
+actualización del documento maestro para reflejar esta v0.9 permanece
+pendiente.</p>
+<h2 id="definición-del-pendiente-be-pend-006">5. Definición del
+pendiente BE-PEND-006</h2>
+<p><strong>Descripción en DT-BE v2.7:</strong> “Estados y transiciones
+formales”.</p>
+<p><strong>Estado en §12:</strong> PARCIALMENTE RESUELTO.</p>
+<p><strong>Trabajo expresamente pendiente:</strong> completar y aprobar
+la matriz completa de transiciones, guardas, condiciones, eventos y
+transiciones de error; posteriormente incorporar referencias normativas
+precisas y evidencia de validación cuando corresponda.</p>
+<p>La matriz de subpendientes del documento maestro precisa que:</p>
+<ul>
+<li><code>BE-PEND-006.a</code>: catálogo de estados administrativos y
+operativos — DEFINIDO.</li>
+<li><code>BE-PEND-006.b</code>: separación entre registro, visibilidad,
+ciclo administrativo, disponibilidad, runtime y actividad —
+DEFINIDO.</li>
+<li><code>BE-PEND-006.c</code>: matriz completa de transiciones
+origen/destino, guardas, condiciones, eventos y transiciones de error —
+PARCIAL.</li>
+</ul>
+<p>El objetivo de este trabajo es cerrar el componente pendiente sin
+reescribir ni duplicar las partes ya definidas.</p>
+<h2 id="estado-de-partida-comprobado">6. Estado de partida
+comprobado</h2>
+<h3 id="elementos-definidos">6.1 Elementos definidos</h3>
+<p>Según la matriz de trazabilidad de DT-BE v2.7:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Subcomponente</th>
+<th>Estado registrado</th>
+<th>Fuente indicada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE-PEND-006.a — Catálogo de estados administrativos y
+operativos</td>
+<td>DEFINIDO</td>
+<td>DES-M16 v0.6 y DT-BE-05, apartados 3 y 4.</td>
+</tr>
+<tr class="even">
+<td>BE-PEND-006.b — Separación de dimensiones</td>
+<td>DEFINIDO</td>
+<td>DT-BE-05, apartado 4.</td>
+</tr>
+<tr class="odd">
+<td>BE-PEND-006.c — Matriz integral de transiciones</td>
+<td>PARCIAL</td>
+<td>BE05-PEND-002 y BE05-PEND-014.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vacíos-relacionados-identificados-en-dt-be-v2.7">6.2 Vacíos
+relacionados identificados en DT-BE v2.7</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Referencia</th>
+<th>Vacío pendiente</th>
+<th>Relación con BE-PEND-006</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE05-PEND-002.b</td>
+<td>Separación de dimensiones y criterios generales de
+elegibilidad.</td>
+<td>Completar solo lo necesario para que las guardas no mezclen
+dimensiones.</td>
+</tr>
+<tr class="even">
+<td>BE05-PEND-002.c</td>
+<td>Matriz origen/destino, disparadores, precondiciones, guardas y
+estados terminales.</td>
+<td>Núcleo directo del pendiente.</td>
+</tr>
+<tr class="odd">
+<td>BE05-PEND-002.d</td>
+<td>Transiciones por timeout, degradación, error, recuperación y
+runtime.</td>
+<td>Núcleo directo, sujeto a dependencias de runtime y umbrales.</td>
+</tr>
+<tr class="even">
+<td>BE05-PEND-003</td>
+<td>Tratamiento de <code>UNKNOWN</code>, exposición y elegibilidad.</td>
+<td>Interfaz necesaria; no debe resolverse por suposición dentro de este
+documento.</td>
+</tr>
+<tr class="odd">
+<td>BE05-PEND-004/005</td>
+<td>Health check, intervalos, timeouts, reintentos y umbrales.</td>
+<td>Proporcionan señales y parámetros; sus valores no se inventarán
+aquí.</td>
+</tr>
+<tr class="even">
+<td>BE05-PEND-006</td>
+<td>Supervisión por modalidad runtime.</td>
+<td>Aporta condiciones específicas por modalidad; permanece con su
+alcance propio.</td>
+</tr>
+<tr class="odd">
+<td>BE05-PEND-012</td>
+<td>Reason codes, errores y exposición diagnóstica.</td>
+<td>Requiere coordinación; no crear un catálogo paralelo.</td>
+</tr>
+<tr class="even">
+<td>BE05-PEND-014.b</td>
+<td>Transiciones administrativas permitidas y precondiciones.</td>
+<td>Núcleo directo del ciclo administrativo.</td>
+</tr>
+<tr class="odd">
+<td>BE05-PEND-014.c</td>
+<td>Protección especial de ORION y coherencia con M16.</td>
+<td>Restricción obligatoria para transiciones administrativas.</td>
+</tr>
+<tr class="even">
+<td>BE05-PEND-014.d</td>
+<td>Autorización, auditoría y pruebas.</td>
+<td>Seguridad y pruebas conservan sus responsables documentales.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interpretación-de-partida">6.3 Interpretación de partida</h3>
+<p>La existencia de un catálogo de estados no demuestra que las
+transiciones entre ellos estén definidas. Del mismo modo, la existencia
+de categorías generales de error no acredita que cada transición de
+error, su disparador y su recuperación estén especificados.</p>
+<p>Por tanto, no se considera correcto declarar resuelto BE-PEND-006
+únicamente reproduciendo las listas de estados existentes.</p>
+<h2 id="alcance-propuesto-y-límites">7. Alcance propuesto y límites</h2>
+<h3 id="incluido">7.1 Incluido</h3>
+<ol type="1">
+<li>Consolidar el catálogo de estados ya definido, con referencia a su
+fuente.</li>
+<li>Mantener separadas las dimensiones administrativas, operativas, de
+registro, visibilidad, runtime y actividad.</li>
+<li>Completar las transiciones administrativas entre estados de ciclo de
+vida.</li>
+<li>Completar las transiciones operativas y sus condiciones.</li>
+<li>Identificar disparadores, precondiciones, guardas, resultado, evento
+asociado y tratamiento de error.</li>
+<li>Identificar transiciones de recuperación y condiciones de
+terminalidad cuando estén respaldadas.</li>
+<li>Definir cómo se relacionan las dimensiones sin colapsarlas en un
+único estado.</li>
+<li>Establecer invariantes y reglas de consistencia.</li>
+<li>Trazar dependencias con runtime, health checks, errores,
+autorización, auditoría y pruebas.</li>
+<li>Elaborar criterios documentales de cierre.</li>
+</ol>
+<h3 id="fuera-de-alcance">7.2 Fuera de alcance</h3>
+<ul>
+<li>Definir el contrato de salud específico de ORION CORE y Message
+Broker (BE-PEND-007 / BE05-PEND-009).</li>
+<li>Definir intervalos, timeouts, reintentos o umbrales numéricos aún no
+aprobados (BE05-PEND-005).</li>
+<li>Diseñar el protocolo/payload completo de health check por modalidad
+(BE05-PEND-004).</li>
+<li>Resolver toda la supervisión, aislamiento, permisos, cierre y
+recuperación de cada runtime (BE05-PEND-006 y pendientes
+asociados).</li>
+<li>Definir el mecanismo de autenticación/autorización, secretos y
+endurecimiento (DT-BE-06).</li>
+<li>Crear un catálogo completo alternativo de errores o su mapeo HTTP
+(BE05-PEND-012 y DT-BE-03/06).</li>
+<li>Definir persistencia/retención del historial de estados
+(BE05-PEND-013).</li>
+<li>Ejecutar pruebas o declarar resultados de conformidad
+(DT-BE-07).</li>
+<li>Definir la política global de inicio/apagado del gestor
+independiente ya tratada por BE-PEND-005.</li>
+</ul>
+<h2 id="estrategia-de-resolución-por-etapas">8. Estrategia de resolución
+por etapas</h2>
+<h3 id="etapa-0-congelamiento-de-línea-base">Etapa 0 — Congelamiento de
+línea base</h3>
+<ul>
+<li>Registrar las versiones exactas de DT-BE v2.7, DT-BE-05, DES-M16 y
+REG-001 usadas.</li>
+<li>Extraer las definiciones vigentes de estados, dimensiones,
+invariantes y decisiones.</li>
+<li>Identificar divergencias de nomenclatura o semántica.</li>
+<li>Resultado: inventario de fuentes y línea base aprobada para
+análisis; no se crean reglas nuevas.</li>
+</ul>
+<h3 id="etapa-1-normalización-del-modelo-de-estados">Etapa 1 —
+Normalización del modelo de estados</h3>
+<ul>
+<li>Consolidar cada dimensión por separado.</li>
+<li>Para cada estado registrar: identificador, dimensión, significado,
+autoridad que lo determina, fuente, persistencia/publicación si están
+definidas y restricciones.</li>
+<li>Marcar expresamente lo no definido.</li>
+<li>Resultado: catálogo trazado sin duplicaciones ni estados
+inventados.</li>
+</ul>
+<h3 id="etapa-2-matriz-de-transiciones-administrativas">Etapa 2 — Matriz
+de transiciones administrativas</h3>
+<ul>
+<li>Analizar el ciclo <code>REGISTERED</code>, <code>ACTIVE</code>,
+<code>DISABLED</code>, <code>DEPRECATED</code>,
+<code>RETIRED</code>.</li>
+<li>Para cada par origen/destino determinar si la transición está
+permitida, prohibida o aún no decidida.</li>
+<li>Identificar actor autorizado, precondiciones, guardas, efectos y
+auditoría.</li>
+<li>Tratar explícitamente las protecciones de ORION, sin inferir
+excepciones.</li>
+<li>Resultado: matriz administrativa completa o lista explícita de
+decisiones pendientes para aprobación.</li>
+</ul>
+<h3 id="etapa-3-matriz-de-transiciones-operativas">Etapa 3 — Matriz de
+transiciones operativas</h3>
+<ul>
+<li>Analizar los estados operativos existentes en DT-BE-05/DES-M16.</li>
+<li>Separar señales observadas, estado derivado y ausencia de
+evidencia.</li>
+<li>Definir transiciones de inicialización, disponibilidad, ocupación,
+degradación, indisponibilidad, error y recuperación solo cuando las
+fuentes permitan hacerlo.</li>
+<li>Relacionar cada transición con el runtime correspondiente sin asumir
+un mecanismo de health check no aprobado.</li>
+<li>Resultado: matriz operativa con trazabilidad y parámetros externos
+referenciados, no inventados.</li>
+</ul>
+<h3 id="etapa-4-guardas-eventos-y-errores">Etapa 4 — Guardas, eventos y
+errores</h3>
+<ul>
+<li>Para cada transición documentar disparador, precondiciones, guarda,
+evento, resultado y posibles fallos.</li>
+<li>Reutilizar las categorías/catálogos de error existentes; solicitar
+ampliaciones en el documento responsable si faltan códigos.</li>
+<li>Determinar qué aspectos son internos del Backend y cuáles se exponen
+al Frontend, respetando BE05-PEND-003 y DT-BE-03.</li>
+<li>Resultado: contratos conceptuales completos y dependencias
+claramente asignadas.</li>
+</ul>
+<h3 id="etapa-5-recuperación-terminalidad-e-invariantes">Etapa 5 —
+Recuperación, terminalidad e invariantes</h3>
+<ul>
+<li>Verificar qué estados son terminales y si admiten reactivación o
+sustitución.</li>
+<li>Documentar condiciones de recuperación sin asumir reintentos o
+tiempos.</li>
+<li>Formular invariantes entre dimensiones: por ejemplo, que visibilidad
+no sea interpretada como habilitación, ni actividad como
+disponibilidad.</li>
+<li>Resultado: reglas de consistencia y límites de transición.</li>
+</ul>
+<h3 id="etapa-6-revisión-cruzada-y-aprobación">Etapa 6 — Revisión
+cruzada y aprobación</h3>
+<ul>
+<li>Auditar compatibilidad con DES-M16, REG-001, ARC-006, DT-BE-05 y
+BE-PEND-005.</li>
+<li>Resolver contradicciones antes de proponer aprobación.</li>
+<li>Presentar las decisiones una por una o por bloques claramente
+delimitados.</li>
+<li>Resultado: registro de decisiones aprobado y matriz normativa
+consolidada.</li>
+</ul>
+<h3 id="etapa-7-cierre-documental-y-transferencia">Etapa 7 — Cierre
+documental y transferencia</h3>
+<ul>
+<li>Completar matriz de trazabilidad, criterios de cierre, bitácora e
+historial.</li>
+<li>Asignar explícitamente los mecanismos y pruebas que sigan pendientes
+a DT-BE-05/06/07 y sus subpendientes responsables.</li>
+<li>Preparar la futura incorporación controlada a DT-BE, sin modificarlo
+desde este documento.</li>
+<li>Resultado esperado: BE-PEND-006 RESUELTO EN DISEÑO DOCUMENTAL, si se
+cumplen todos los criterios.</li>
+</ul>
+<h2 id="modelo-de-estados-dimensiones-que-deben-mantenerse-separadas">9.
+Modelo de estados: dimensiones que deben mantenerse separadas</h2>
+<p>La matriz de DT-BE v2.7 identifica como definidas las dimensiones de
+registro, visibilidad, ciclo administrativo, disponibilidad, runtime y
+actividad. La siguiente tabla es una guía de separación, no una
+redefinición de sus valores.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimensión</th>
+<th>Pregunta que responde</th>
+<th>Tratamiento requerido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Registro</td>
+<td>¿El agente está incorporado al registro administrativo?</td>
+<td>No confundir existencia registral con habilitación o ejecución.</td>
+</tr>
+<tr class="even">
+<td>Visibilidad</td>
+<td>¿Debe mostrarse en la interfaz?</td>
+<td>No inferir disponibilidad ni autorización.</td>
+</tr>
+<tr class="odd">
+<td>Ciclo administrativo</td>
+<td>¿Cuál es su condición administrativa?</td>
+<td>Usar el catálogo definido en DES-M16 v0.6.</td>
+</tr>
+<tr class="even">
+<td>Disponibilidad/estado operativo</td>
+<td>¿Puede aceptar trabajo según la evaluación operativa?</td>
+<td>Usar catálogo vigente; resolver UNKNOWN según BE05-PEND-003.</td>
+</tr>
+<tr class="odd">
+<td>Runtime</td>
+<td>¿Qué modalidad de ejecución/conexión se declara o detecta?</td>
+<td>No confundir modalidad configurada con evidencia de proceso
+vivo.</td>
+</tr>
+<tr class="even">
+<td>Actividad</td>
+<td>¿Está ejecutando/atendiendo trabajo?</td>
+<td>No equiparar BUSY con salud ni con habilitación administrativa.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regla de prudencia:</strong> no se propone en v0.1 una tabla
+de transiciones concreta con estados operativos porque primero debe
+cotejarse el catálogo íntegro y la semántica normativa de DT-BE-05. La
+matriz de trabajo del apartado 10 especifica qué campos deben
+completarse.</p>
+<h2 id="matriz-de-trabajo-para-completar-las-transiciones">10. Matriz de
+trabajo para completar las transiciones</h2>
+<h3 id="esquema-mínimo-de-cada-transición">10.1 Esquema mínimo de cada
+transición</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Definición que deberá documentarse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ID</td>
+<td>Identificador único y estable de la transición.</td>
+</tr>
+<tr class="even">
+<td>Dimensión</td>
+<td>Administrativa, operativa u otra dimensión formalmente
+reconocida.</td>
+</tr>
+<tr class="odd">
+<td>Estado origen</td>
+<td>Estado exacto de origen, o condición inicial si la fuente la
+define.</td>
+</tr>
+<tr class="even">
+<td>Estado destino</td>
+<td>Estado exacto de destino.</td>
+</tr>
+<tr class="odd">
+<td>Disparador</td>
+<td>Acción, evento o señal que inicia la evaluación.</td>
+</tr>
+<tr class="even">
+<td>Precondiciones</td>
+<td>Condiciones que deben cumplirse antes de evaluar la guarda.</td>
+</tr>
+<tr class="odd">
+<td>Guarda</td>
+<td>Expresión lógica verificable que habilita la transición.</td>
+</tr>
+<tr class="even">
+<td>Actor/autoridad</td>
+<td>Componente o principal autorizado para solicitar/ejecutar el
+cambio.</td>
+</tr>
+<tr class="odd">
+<td>Efectos</td>
+<td>Cambios de estado y efectos laterales autorizados.</td>
+</tr>
+<tr class="even">
+<td>Evento emitido</td>
+<td>Evento de dominio correspondiente, con referencia a su
+contrato.</td>
+</tr>
+<tr class="odd">
+<td>Error/rechazo</td>
+<td>Condición de rechazo y referencia al catálogo de errores
+responsable.</td>
+</tr>
+<tr class="even">
+<td>Recuperación</td>
+<td>Condición para reintentar, revertir o recuperar, solo si está
+definida.</td>
+</tr>
+<tr class="odd">
+<td>Auditoría</td>
+<td>Datos mínimos y responsable, conforme al diseño de
+seguridad/auditoría.</td>
+</tr>
+<tr class="even">
+<td>Fuente/decisión</td>
+<td>Referencia normativa exacta y decisión aprobatoria.</td>
+</tr>
+<tr class="odd">
+<td>Estado documental</td>
+<td>DEFINIDO, PARCIAL, PENDIENTE o PROPUESTO.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="matriz-administrativa-plantilla-sin-reglas-inventadas">10.2
+Matriz administrativa — plantilla sin reglas inventadas</h3>
+<p>Estados existentes: <code>REGISTERED</code>, <code>ACTIVE</code>,
+<code>DISABLED</code>, <code>DEPRECATED</code>,
+<code>RETIRED</code>.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Origen</th>
+<th>Destino</th>
+<th>Estado de definición en v0.1</th>
+<th>Trabajo necesario</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>REGISTERED</td>
+<td>ACTIVE</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Verificar precondiciones y autoridad.</td>
+</tr>
+<tr class="even">
+<td>REGISTERED</td>
+<td>DISABLED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Confirmar si está permitido y bajo qué condición.</td>
+</tr>
+<tr class="odd">
+<td>REGISTERED</td>
+<td>DEPRECATED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Confirmar semántica y legitimidad de la transición.</td>
+</tr>
+<tr class="even">
+<td>REGISTERED</td>
+<td>RETIRED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Confirmar si puede retirarse directamente.</td>
+</tr>
+<tr class="odd">
+<td>ACTIVE</td>
+<td>REGISTERED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>No asumir reversibilidad.</td>
+</tr>
+<tr class="even">
+<td>ACTIVE</td>
+<td>DISABLED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Definir autorización y efectos.</td>
+</tr>
+<tr class="odd">
+<td>ACTIVE</td>
+<td>DEPRECATED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Definir política de retirada.</td>
+</tr>
+<tr class="even">
+<td>ACTIVE</td>
+<td>RETIRED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Confirmar restricciones y pasos intermedios.</td>
+</tr>
+<tr class="odd">
+<td>DISABLED</td>
+<td>REGISTERED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Confirmar reingreso a estado registrado.</td>
+</tr>
+<tr class="even">
+<td>DISABLED</td>
+<td>ACTIVE</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Definir reactivación y validaciones.</td>
+</tr>
+<tr class="odd">
+<td>DISABLED</td>
+<td>DEPRECATED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Confirmar transición permitida.</td>
+</tr>
+<tr class="even">
+<td>DISABLED</td>
+<td>RETIRED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Confirmar condiciones de retiro.</td>
+</tr>
+<tr class="odd">
+<td>DEPRECATED</td>
+<td>REGISTERED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>No asumir reversibilidad.</td>
+</tr>
+<tr class="even">
+<td>DEPRECATED</td>
+<td>ACTIVE</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Requiere decisión explícita sobre reactivación.</td>
+</tr>
+<tr class="odd">
+<td>DEPRECATED</td>
+<td>DISABLED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Confirmar si ambos estados son compatibles/secuenciales.</td>
+</tr>
+<tr class="even">
+<td>DEPRECATED</td>
+<td>RETIRED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Confirmar condición de cierre.</td>
+</tr>
+<tr class="odd">
+<td>RETIRED</td>
+<td>REGISTERED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Tratar como cuestión crítica; no asumir reactivación.</td>
+</tr>
+<tr class="even">
+<td>RETIRED</td>
+<td>ACTIVE</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Tratar como cuestión crítica; no asumir reactivación.</td>
+</tr>
+<tr class="odd">
+<td>RETIRED</td>
+<td>DISABLED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Confirmar si existe transición posterior al retiro.</td>
+</tr>
+<tr class="even">
+<td>RETIRED</td>
+<td>DEPRECATED</td>
+<td>PENDIENTE DE MATRIZ</td>
+<td>Confirmar si existe transición posterior al retiro.</td>
+</tr>
+</tbody>
+</table>
+<p>La tabla enumera pares para revisión, no declara que todos sean
+transiciones válidas. Los pares no permitidos deberán quedar registrados
+como PROHIBIDOS únicamente después de confirmar la regla en una fuente
+aprobada o mediante decisión expresa.</p>
+<h3 id="matriz-operativa-estructura-pendiente-de-cotejo">10.3 Matriz
+operativa — estructura pendiente de cotejo</h3>
+<p>La matriz operativa se construirá usando exclusivamente los
+identificadores y significados de estado que figuren en la versión
+normativa de DT-BE-05 y DES-M16. No se agregan aquí nombres de estados
+ni relaciones origen/destino no verificadas.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Grupo de escenarios</th>
+<th>Casos que deben analizarse</th>
+<th>Dependencias</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inicialización</td>
+<td>Entrada a inicialización, resultado satisfactorio y fallido.</td>
+<td>Runtime y contrato de agente.</td>
+</tr>
+<tr class="even">
+<td>Disponibilidad</td>
+<td>Señal positiva, señal negativa y ausencia de evidencia.</td>
+<td>BE05-PEND-003/004/005.</td>
+</tr>
+<tr class="odd">
+<td>Actividad</td>
+<td>Inicio y finalización de trabajo; relación con BUSY.</td>
+<td>Contrato común y Task Manager.</td>
+</tr>
+<tr class="even">
+<td>Degradación</td>
+<td>Condición, señal y recuperación.</td>
+<td>BE05-PEND-004/005/006/012.</td>
+</tr>
+<tr class="odd">
+<td>Error</td>
+<td>Error recuperable/no recuperable, clasificación y exposición.</td>
+<td>BE05-PEND-012; DT-BE-06.</td>
+</tr>
+<tr class="even">
+<td>Recuperación</td>
+<td>Retorno a estado operativo conocido y verificación posterior.</td>
+<td>BE05-PEND-004/005/006/013.</td>
+</tr>
+<tr class="odd">
+<td>Terminalidad</td>
+<td>Estados finales y posibilidad de reactivación.</td>
+<td>BE05-PEND-002/014.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="matriz-de-guardas-y-condiciones">10.4 Matriz de guardas y
+condiciones</h3>
+<p>Cada transición deberá expresar guardas comprobables, evitando
+fórmulas vagas como “si corresponde”, “si está bien” o “cuando esté
+disponible”. Si la guarda depende de un umbral, timeout o política aún
+no definida, la matriz deberá referenciar el pendiente propietario y
+conservar el parámetro como PENDIENTE; no asignará un valor por
+conveniencia.</p>
+<h2 id="secuencia-de-análisis-y-artefactos-a-producir">11. Secuencia de
+análisis y artefactos a producir</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Orden</th>
+<th>Artefacto</th>
+<th>Contenido</th>
+<th>Condición para avanzar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>Inventario de estados</td>
+<td>Catálogo por dimensión, significado y fuente.</td>
+<td>Cotejo con DT-BE-05 y DES-M16.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>Mapa de dimensiones</td>
+<td>Relación y límites entre estados/dimensiones.</td>
+<td>Sin solapamientos semánticos.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>Matriz administrativa</td>
+<td>Pares origen/destino, prohibiciones, guardas y actor.</td>
+<td>Revisión BE05-PEND-014 y protección ORION.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>Matriz operativa</td>
+<td>Transiciones de estados operativos y escenarios de
+fallo/recuperación.</td>
+<td>Revisión BE05-PEND-002/003 y dependencias runtime.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>Catálogo de eventos asociados</td>
+<td>Referencia a eventos ya definidos y campos requeridos.</td>
+<td>No duplicar contratos ni inventar eventos.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>Matriz de errores/rechazos</td>
+<td>Condiciones y referencia al catálogo responsable.</td>
+<td>Coordinación BE05-PEND-012 y DT-BE-06.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>Invariantes y terminalidad</td>
+<td>Reglas entre dimensiones y estados finales.</td>
+<td>Revisión integral de coherencia.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td>Auditoría de trazabilidad</td>
+<td>Fuente, decisión, estado y evidencia por regla.</td>
+<td>Cobertura completa.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td>Criterios de cierre</td>
+<td>Verificación de completitud documental.</td>
+<td>Aprobación expresa del usuario.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dependencias-interfaces-y-límites-de-responsabilidad">12.
+Dependencias, interfaces y límites de responsabilidad</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dependencia</th>
+<th>Aporte esperado</th>
+<th>Límite de BE-PEND-006</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE05-PEND-003</td>
+<td>Tratamiento interno y exposición de UNKNOWN, mapeo API y
+elegibilidad.</td>
+<td>Respetar BE06-DEC-015: UNKNOWN no se incorpora al catálogo operativo
+ni se publica al Frontend; no diseñar aquí su representación técnica
+interna.</td>
+</tr>
+<tr class="even">
+<td>BE05-PEND-004</td>
+<td>Protocolo y payload de health check.</td>
+<td>Consumir señales definidas; no diseñar un protocolo paralelo.</td>
+</tr>
+<tr class="odd">
+<td>BE05-PEND-005</td>
+<td>Intervalos, timeouts, reintentos y umbrales.</td>
+<td>No asignar números ni política temporal.</td>
+</tr>
+<tr class="even">
+<td>BE05-PEND-006</td>
+<td>Supervisión por modalidad runtime.</td>
+<td>No resolver aislamiento/recuperación de cada runtime.</td>
+</tr>
+<tr class="odd">
+<td>BE05-PEND-010</td>
+<td>Concurrencia, capacidad, reservas, colas, backpressure y admisión
+técnica.</td>
+<td>BE06-DEC-010 fija solo criterios conceptuales; los mecanismos
+técnicos permanecen en este pendiente.</td>
+</tr>
+<tr class="even">
+<td>BE05-PEND-012</td>
+<td>Reason codes y exposición de errores.</td>
+<td>Referenciar catálogo común.</td>
+</tr>
+<tr class="odd">
+<td>BE05-PEND-013</td>
+<td>Persistencia e historial.</td>
+<td>No definir retención ni almacenamiento.</td>
+</tr>
+<tr class="even">
+<td>BE05-PEND-014</td>
+<td>Transiciones administrativas, protección ORION, autorización y
+auditoría.</td>
+<td>Coordinar y transferir mecanismos de seguridad/prueba.</td>
+</tr>
+<tr class="odd">
+<td>DT-BE-06</td>
+<td>Identidad, permisos, autorización y auditoría.</td>
+<td>No inventar roles, credenciales o controles.</td>
+</tr>
+<tr class="even">
+<td>DT-BE-07</td>
+<td>Plan y evidencia de pruebas.</td>
+<td>No declarar PASS sin resultados.</td>
+</tr>
+<tr class="odd">
+<td>BE-PEND-005</td>
+<td>Límites de autoridad del gestor externo, Backend y ORION.</td>
+<td>No alterar el diseño ya cerrado documentalmente.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="criterios-propuestos-de-cierre-documental">13. Criterios
+propuestos de cierre documental</h2>
+<p>El cierre solo podrá proponerse cuando se cumplan todos los criterios
+aplicables:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Criterio</th>
+<th>Evidencia documental requerida</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C-01</td>
+<td>Catálogo y dimensiones consolidados sin duplicación.</td>
+<td>Tabla de estados con fuentes exactas.</td>
+</tr>
+<tr class="even">
+<td>C-02</td>
+<td>Separación semántica de dimensiones.</td>
+<td>Definiciones e invariantes coherentes.</td>
+</tr>
+<tr class="odd">
+<td>C-03</td>
+<td>Transiciones administrativas completas.</td>
+<td>Matriz origen/destino, permitidas/prohibidas/condicionadas, guardas
+y autoridad.</td>
+</tr>
+<tr class="even">
+<td>C-04</td>
+<td>Transiciones operativas completas dentro del alcance.</td>
+<td>Matriz operativa con disparadores, precondiciones, guardas, eventos
+y errores.</td>
+</tr>
+<tr class="odd">
+<td>C-05</td>
+<td>Transiciones de error y recuperación tratadas.</td>
+<td>Escenarios y referencias a dependencias responsables.</td>
+</tr>
+<tr class="even">
+<td>C-06</td>
+<td>Protección de ORION preservada.</td>
+<td>Cotejo explícito con DES-M16/REG-001 y decisiones aplicables.</td>
+</tr>
+<tr class="odd">
+<td>C-07</td>
+<td>Dependencias externas delimitadas.</td>
+<td>Matriz de transferencias sin absorber otros pendientes.</td>
+</tr>
+<tr class="even">
+<td>C-08</td>
+<td>Trazabilidad completa.</td>
+<td>Cada regla vinculada a fuente o decisión aprobada.</td>
+</tr>
+<tr class="odd">
+<td>C-09</td>
+<td>Coherencia cruzada.</td>
+<td>Auditoría sin contradicciones abiertas que afecten el diseño.</td>
+</tr>
+<tr class="even">
+<td>C-10</td>
+<td>Aprobación expresa.</td>
+<td>Registro de aprobación del usuario y estado actualizado.</td>
+</tr>
+<tr class="odd">
+<td>C-11</td>
+<td>Documentación autocontenida y sincronizada.</td>
+<td>MD/HTML equivalentes, historial, índice, matrices y bitácora
+actualizados.</td>
+</tr>
+</tbody>
+</table>
+<p>La ejecución de pruebas puede ser una actividad posterior gestionada
+por DT-BE-07; no se afirmará realizada ni se exigirá como evidencia de
+diseño documental salvo que una fuente normativa lo establezca
+expresamente. El cierre no acreditará implementación ni conformidad
+ejecutable.</p>
+<h3 id="evaluación-de-los-criterios-al-emitir-v0.9">13.1 Evaluación de
+los criterios al emitir v0.9</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Estado en v0.9</th>
+<th>Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C-01</td>
+<td>CUMPLIDO EN DISEÑO DOCUMENTAL</td>
+<td>Se conserva el catálogo de estados y sus dimensiones
+diferenciadas.</td>
+</tr>
+<tr class="even">
+<td>C-02</td>
+<td>CUMPLIDO EN DISEÑO DOCUMENTAL</td>
+<td>Se mantienen separados ciclo administrativo, estado operativo,
+runtime, actividad y diagnóstico.</td>
+</tr>
+<tr class="odd">
+<td>C-03</td>
+<td>PARCIAL</td>
+<td>La matriz administrativa incorpora las transiciones aprobadas; A-10,
+A-11 y A-12 siguen SIN DEFINIR — NO HABILITADAS.</td>
+</tr>
+<tr class="even">
+<td>C-04</td>
+<td>CUMPLIDO EN DISEÑO DOCUMENTAL</td>
+<td>La matriz operativa de 26 registros está aprobada por BE06-DEC-011;
+no acredita contratos ni ejecución técnica.</td>
+</tr>
+<tr class="odd">
+<td>C-05</td>
+<td>CUMPLIDO EN DISEÑO CONCEPTUAL; TÉCNICA PENDIENTE</td>
+<td>Se documentan criterios de error y recuperación; señales,
+parámetros, mecanismos y pruebas siguen en documentos responsables.</td>
+</tr>
+<tr class="even">
+<td>C-06</td>
+<td>CUMPLIDO EN DISEÑO DOCUMENTAL</td>
+<td>Se preservan las protecciones estructurales de ORION sin extenderlas
+por inferencia.</td>
+</tr>
+<tr class="odd">
+<td>C-07</td>
+<td>CUMPLIDO EN DOCUMENTACIÓN</td>
+<td>Las dependencias y límites de responsabilidad están identificados en
+§12 y §22.</td>
+</tr>
+<tr class="even">
+<td>C-08</td>
+<td>CUMPLIDO EN DOCUMENTACIÓN</td>
+<td>Las decisiones BE06-DEC-005 a BE06-DEC-018 están registradas; las
+propuestas iniciales conservan su clasificación.</td>
+</tr>
+<tr class="odd">
+<td>C-09</td>
+<td>CUMPLIDO EN LA AUDITORÍA DOCUMENTAL REALIZADA</td>
+<td>No se identificó contradicción que obligue a reabrir las decisiones
+aprobadas; la sincronización con DT-BE v2.9 sigue pendiente.</td>
+</tr>
+<tr class="even">
+<td>C-10</td>
+<td>CUMPLIDO PARA LAS DECISIONES REGISTRADAS</td>
+<td>Las decisiones hasta BE06-DEC-018 están aprobadas; no existe
+aprobación de cierre global de BE-PEND-006.</td>
+</tr>
+<tr class="odd">
+<td>C-11</td>
+<td>PARCIAL</td>
+<td>Markdown y HTML de v0.9 se verifican como equivalentes y el CSS se
+conserva; DT-BE aún debe sincronizarse en una actualización
+independiente.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="riesgos-de-contradicción-y-controles">14. Riesgos de
+contradicción y controles</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Riesgo</th>
+<th>Control obligatorio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Confundir ciclo administrativo con estado operativo.</td>
+<td>Mantener matrices y campos separados.</td>
+</tr>
+<tr class="even">
+<td>Inferir disponibilidad a partir de <code>enabled</code>, visibilidad
+o registro.</td>
+<td>Definir invariantes explícitos y validar cada transición.</td>
+</tr>
+<tr class="odd">
+<td>Tratar <code>UNKNOWN</code> como un estado operativo publicado o
+como equivalente a <code>UNAVAILABLE</code>.</td>
+<td>Aplicar BE06-DEC-015: no incorporarlo al catálogo ni publicarlo al
+Frontend; mantener diferenciada la ausencia de determinación de la
+indisponibilidad acreditada.</td>
+</tr>
+<tr class="even">
+<td>Crear temporizadores, umbrales o reintentos.</td>
+<td>Referenciar BE05-PEND-005; no asignar valores.</td>
+</tr>
+<tr class="odd">
+<td>Crear reason codes paralelos.</td>
+<td>Reutilizar BE05-PEND-012 o solicitar su ampliación.</td>
+</tr>
+<tr class="even">
+<td>Permitir una transición administrativa de ORION incompatible con su
+protección.</td>
+<td>Cotejar DES-M16 y registrar guardas específicas solo con
+respaldo.</td>
+</tr>
+<tr class="odd">
+<td>Duplicar el ciclo de inicio/apagado del gestor externo.</td>
+<td>Respetar BE-PEND-005 v2.6.</td>
+</tr>
+<tr class="even">
+<td>Confundir evento de estado con evento de inferencia de M20.</td>
+<td>Verificar contratos y no reutilizar nombres/campos sin cotejo.</td>
+</tr>
+<tr class="odd">
+<td>Declarar pruebas superadas por tener una matriz completa.</td>
+<td>Separar diseño documental y resultados DT-BE-07.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="protocolo-ante-contradicción">14.1 Protocolo ante
+contradicción</h3>
+<p>Cuando una propuesta nueva contradiga una decisión aprobada o una
+fuente normativa:</p>
+<ol type="1">
+<li>Detener la incorporación de la regla afectada.</li>
+<li>Identificar ambas formulaciones y sus referencias exactas.</li>
+<li>Explicar el impacto sobre las transiciones, estados y documentos
+relacionados.</li>
+<li>Presentar una solución compatible o alternativas claramente
+diferenciadas.</li>
+<li>Solicitar decisión expresa.</li>
+<li>Registrar resolución, alcance y versión en que se incorpora.</li>
+</ol>
+<h2 id="registro-inicial-de-decisiones">15. Registro inicial de
+decisiones</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Tema</th>
+<th>Estado</th>
+<th>Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE06-DEC-001</td>
+<td>Adopción del método incremental, acumulativo y con auditoría
+previa.</td>
+<td>PROPUESTA</td>
+<td>Se somete a confirmación como regla de trabajo documental.</td>
+</tr>
+<tr class="even">
+<td>BE06-DEC-002</td>
+<td>Mantener separadas las dimensiones de estado identificadas en DT-BE
+v2.7.</td>
+<td>RESPALDADA POR FUENTE</td>
+<td>La separación figura como definida; no se crea una decisión nueva
+sobre su contenido.</td>
+</tr>
+<tr class="odd">
+<td>BE06-DEC-003</td>
+<td>No inventar transiciones ni parámetros temporales; mantener
+pendientes los elementos sin fuente.</td>
+<td>PROPUESTA DE CONTROL</td>
+<td>Deriva de la regla de autoridad documental; requiere aceptación como
+regla operativa de este documento.</td>
+</tr>
+</tbody>
+</table>
+<p>No se registra ninguna aprobación nueva en esta v0.1.</p>
+<h2 id="matriz-de-trazabilidad-del-pendiente">16. Matriz de trazabilidad
+del pendiente</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento original</th>
+<th>Estado en DT-BE v2.7</th>
+<th>Tratamiento en BE-PEND-006 v0.1</th>
+<th>Próximo paso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE-PEND-006.a — Catálogo de estados</td>
+<td>DEFINIDO</td>
+<td>Se preserva y se remite a fuentes.</td>
+<td>Cotejar literalidad y versión.</td>
+</tr>
+<tr class="even">
+<td>BE-PEND-006.b — Separación de dimensiones</td>
+<td>DEFINIDO</td>
+<td>Se organiza como principio de no colapso semántico.</td>
+<td>Cotejar reglas e invariantes.</td>
+</tr>
+<tr class="odd">
+<td>BE-PEND-006.c — Matriz integral de transiciones</td>
+<td>PARCIAL</td>
+<td>Se define método y estructura de matrices; no se inventan
+reglas.</td>
+<td>Completar matrices con fuentes y aprobaciones.</td>
+</tr>
+<tr class="even">
+<td>Guardas y precondiciones</td>
+<td>PARCIAL/PENDIENTE según subpendiente</td>
+<td>Se define plantilla de especificación.</td>
+<td>Resolver por transición.</td>
+</tr>
+<tr class="odd">
+<td>Eventos asociados</td>
+<td>Pendiente de cotejo contractual</td>
+<td>Se exige referencia al catálogo existente.</td>
+<td>Auditar DT-BE-05 y contratos relacionados.</td>
+</tr>
+<tr class="even">
+<td>Transiciones de error/recuperación</td>
+<td>PENDIENTE según dependencias</td>
+<td>Se identifican escenarios y propietarios.</td>
+<td>Resolver con BE05-PEND-004/005/006/012.</td>
+</tr>
+<tr class="odd">
+<td>Referencias normativas precisas</td>
+<td>Pendiente</td>
+<td>Se inicia trazabilidad.</td>
+<td>Añadir sección/decisión exacta por regla.</td>
+</tr>
+<tr class="even">
+<td>Evidencia de validación</td>
+<td>No acreditada</td>
+<td>No se declara.</td>
+<td>Planificar/ejecutar bajo DT-BE-07 cuando corresponda.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="estado-de-trazabilidad-actualizado-v0.9">16.1 Estado de
+trazabilidad actualizado — v0.9</h3>
+<p>La tabla anterior conserva el estado de partida y el tratamiento
+histórico de v0.1. La situación consolidada al emitir v0.9 es la
+siguiente:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Estado actual</th>
+<th>Evidencia / límite</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Catálogos administrativos y operativos</td>
+<td>DEFINIDOS</td>
+<td>DES-M16 v0.6 y DT-BE-05; no se amplían los catálogos.</td>
+</tr>
+<tr class="even">
+<td>Separación de dimensiones</td>
+<td>DEFINIDA</td>
+<td>DT-BE v2.9 §11.34 y fuentes especializadas.</td>
+</tr>
+<tr class="odd">
+<td>Matriz administrativa</td>
+<td>PARCIALMENTE RESUELTA EN DISEÑO DOCUMENTAL</td>
+<td>Transiciones aprobadas en §20.2; A-10/A-11/A-12 permanecen sin
+definir y no habilitadas.</td>
+</tr>
+<tr class="even">
+<td>Matriz operativa</td>
+<td>RESUELTA EN DISEÑO DOCUMENTAL</td>
+<td>BE06-DEC-011; 26 registros INT-E01 a INT-E26 conservados.</td>
+</tr>
+<tr class="odd">
+<td>Semántica <code>UNAVAILABLE</code> / <code>UNKNOWN</code></td>
+<td>RESUELTA CONCEPTUALMENTE</td>
+<td>BE06-DEC-015; representación técnica interna de UNKNOWN
+pendiente.</td>
+</tr>
+<tr class="even">
+<td>Transiciones operativas no enumeradas</td>
+<td>NO HABILITADAS</td>
+<td>BE06-DEC-016; no equivale a prohibición definitiva.</td>
+</tr>
+<tr class="odd">
+<td>Asignación de <code>INITIALIZING</code></td>
+<td>RESUELTA CONCEPTUALMENTE</td>
+<td>BE06-DEC-017; mecanismo de inicio pendiente.</td>
+</tr>
+<tr class="even">
+<td>Condiciones de permanencia</td>
+<td>RESUELTAS CONCEPTUALMENTE</td>
+<td>BE06-DEC-018; no se crean nuevas transiciones.</td>
+</tr>
+<tr class="odd">
+<td>Guardas técnicas, eventos y contratos</td>
+<td>PENDIENTES SEGÚN RESPONSABLE</td>
+<td>BE05-PEND-004/005/006/010/012 y contratos aplicables.</td>
+</tr>
+<tr class="even">
+<td>Autorización, auditoría, persistencia y pruebas</td>
+<td>PENDIENTES SEGÚN RESPONSABLE</td>
+<td>BE05-PEND-013/014.d, DT-BE-06 y DT-BE-07.</td>
+</tr>
+<tr class="odd">
+<td>Sincronización del documento maestro</td>
+<td>PENDIENTE</td>
+<td>DT-BE v2.9 conserva Anexo N con v0.6 y §11.35 con la referencia
+histórica.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="historial-de-versiones">17. Historial de versiones</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Versión</th>
+<th>Fecha</th>
+<th>Cambios</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>23/11/2026</td>
+<td>Apertura del documento temporal. Se analiza el alcance de
+BE-PEND-006 según DT-BE v2.7; se distingue lo definido de lo parcial; se
+propone un camino por etapas, plantillas de matrices, dependencias,
+controles de contradicción y criterios de cierre. No se incorporan
+transiciones normativas nuevas ni se declara aprobación.</td>
+<td>PROPUESTA INICIAL PARA REVISIÓN</td>
+</tr>
+<tr class="even">
+<td>0.2</td>
+<td>23/11/2026</td>
+<td>Incorpora auditoría de DT-BE v2.8 y DES-M16 v0.6; registra la
+anomalía de metadatos sin alterar la fuente; desarrolla la línea A con
+el catálogo y restricciones de ORION; extrae la matriz operativa
+propuesta de DT-BE-05 §11.2 sin elevarla a decisión; actualiza
+dependencias, cuestiones transversales y registro de decisiones. No
+aprueba transiciones, guardas, parámetros ni pruebas.</td>
+<td>BORRADOR DE ANÁLISIS — decisiones pendientes</td>
+</tr>
+<tr class="odd">
+<td>0.3</td>
+<td>23/11/2026</td>
+<td>Amplía el prompt rector con una regla obligatoria de continuidad
+visual para futuras versiones HTML de DT-BE: conservar el CSS y el
+diseño del HTML inmediatamente anterior, actualizar el título y
+verificar la correspondencia con Markdown. No modifica matrices ni
+aprueba transiciones.</td>
+<td>BORRADOR DE ANÁLISIS — regla de presentación incorporada</td>
+</tr>
+<tr class="even">
+<td>0.4</td>
+<td>23/11/2026</td>
+<td>Registra BE06-DEC-005, aprobada expresamente por el usuario:
+<code>RETIRED</code> es terminal y no admite transiciones
+administrativas salientes ordinarias. Actualiza la clasificación de los
+cuatro pares salientes desde <code>RETIRED</code>, manteniendo sin
+definir cualquier procedimiento extraordinario y sin autorizar
+transiciones de entrada.</td>
+<td>BORRADOR DE ANÁLISIS — decisión administrativa registrada; línea B
+pendiente</td>
+</tr>
+<tr class="odd">
+<td>0.5</td>
+<td>23/11/2026</td>
+<td>Incorpora BE06-DEC-008, aprobada expresamente por el usuario: define
+la evidencia suficiente para iniciar la revalidación tras recuperar
+comunicación. Distingue evidencia de recuperación de comunicación de
+evidencia habilitante para revalidación; incorpora cuatro principios,
+exclusiones y dependencias técnicas sin fijar protocolos ni parámetros.
+Consolida en el registro las decisiones operativas previas BE06-DEC-006
+y BE06-DEC-007.</td>
+<td>BORRADOR DE ANÁLISIS — criterio conceptual de evidencia aprobado;
+línea B pendiente</td>
+</tr>
+<tr class="even">
+<td>0.6</td>
+<td>23/11/2026</td>
+<td>Incorpora una interfaz documental con BE-PEND-005 v2.7 y
+BE05-DEC-030: los resultados <code>NO_CONCLUYENTE</code> durante
+<code>RUNNING</code> se tratan como información diagnóstica y no como un
+estado operativo adicional ni como transición automática. Se explicita
+la correspondencia con BE06-DEC-006, que mantiene separado el estado
+operativo principal de la información diagnóstica. No se duplica la
+política ni se aprueban nuevas transiciones, guardas, parámetros o
+acciones en BE-PEND-006. Se conserva el estado parcialmente resuelto de
+las líneas A y B.</td>
+<td>BORRADOR DE ANÁLISIS — interfaz documental incorporada; líneas A/B
+pendientes</td>
+</tr>
+<tr class="odd">
+<td>0.7</td>
+<td>23/11/2026</td>
+<td>Incorpora BE06-DEC-009 y BE06-DEC-010, aprobadas expresamente por el
+usuario. Amplía la Línea B con matrices de condiciones de admisión y
+tratamiento de fallos de operaciones durante <code>BUSY</code>;
+explicita los efectos sobre el conjunto de operaciones admitidas y el
+estado principal; vincula la evaluación funcional con las capacidades
+esperadas para la configuración y con los criterios
+<code>DEGRADED</code>/<code>ERROR</code>. Mantiene fuera de alcance la
+implementación de concurrencia, atomicidad, colas, backpressure,
+reintentos, rollback y recuperación técnica. La matriz general de
+transiciones sigue parcialmente pendiente.</td>
+<td>BORRADOR DE ANÁLISIS — criterios BUSY aprobados; Línea B
+parcialmente desarrollada</td>
+</tr>
+<tr class="even">
+<td>0.8</td>
+<td>23/11/2026</td>
+<td>Incorpora BE06-DEC-011, aprobada expresamente por el usuario:
+consolida la matriz integral de transiciones operativas y sus reglas
+transversales en §21.7–§21.8, integrando los criterios previamente
+aprobados BE06-DEC-006 a BE06-DEC-010. Precisa que <code>DEGRADED</code>
+prevalece sobre <code>BUSY</code> cuando existe degradación funcional
+acreditada, sin establecer precedencia universal entre
+<code>DEGRADED</code> y <code>ERROR</code>; establece que la
+recuperación desde <code>ERROR</code> requiere autorización y pasa por
+<code>INITIALIZING</code>. Se preservan los límites técnicos, las
+dependencias y el estado parcial global de BE-PEND-006. No acredita
+implementación, integración ni pruebas.</td>
+<td>BORRADOR DE ANÁLISIS — matriz operativa aprobada en diseño
+documental; Línea A y dependencias técnicas pendientes</td>
+</tr>
+<tr class="odd">
+<td>0.9</td>
+<td>23/11/2026</td>
+<td>Incorpora BE06-DEC-012 a BE06-DEC-018 aprobadas expresamente;
+consolida la matriz administrativa; mantiene A-10/A-11/A-12 como SIN
+DEFINIR — NO HABILITADAS; actualiza la semántica de
+<code>UNAVAILABLE</code>, la habilitación explícita de transiciones, la
+asignación de <code>INITIALIZING</code> y la clasificación de
+condiciones de permanencia. Conserva íntegramente los 26 registros de la
+matriz operativa. Actualiza el registro de decisiones, dependencias y
+control documental; no modifica DT-BE v2.9 ni acredita implementación,
+integración o pruebas.</td>
+<td>BORRADOR DE ANÁLISIS — Línea B resuelta en diseño documental; Línea
+A y dependencias técnicas parcialmente pendientes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bitácora-de-trabajo">18. Bitácora de trabajo</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fecha</th>
+<th>Actividad</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>23/11/2026</td>
+<td>Lectura y búsqueda dirigida en DT-BE v2.7 y fuentes asociadas;
+identificación del alcance de BE-PEND-006, subcomponentes y
+dependencias.</td>
+<td>Línea base documental inicial.</td>
+</tr>
+<tr class="even">
+<td>23/11/2026</td>
+<td>Elaboración de BE-PEND-006 v0.1 en Markdown y HTML.</td>
+<td>Propuesta de ruta de resolución; pendiente de revisión y
+aprobación.</td>
+</tr>
+<tr class="odd">
+<td>23/11/2026</td>
+<td>Auditoría cruzada de DT-BE v2.8, DES-M16 v0.6 y DT-BE-05 v0.1
+reproducido en Anexo E.</td>
+<td>Hallazgos de metadatos y consistencia registrados; se preservan
+fuentes históricas.</td>
+</tr>
+<tr class="even">
+<td>23/11/2026</td>
+<td>Desarrollo paralelo inicial de líneas A y B.</td>
+<td>Línea A: matriz administrativa continúa pendiente; protección
+explícita de ORION preservada. Línea B: diez transiciones conceptuales
+extraídas como propuestas, no aprobadas.</td>
+</tr>
+<tr class="odd">
+<td>23/11/2026</td>
+<td>Actualización de BE-PEND-006 v0.3 a solicitud del usuario.</td>
+<td>Se incorpora al prompt rector la obligación de conservar en cada
+nuevo HTML de DT-BE el estilo/CSS del HTML inmediatamente anterior, con
+verificación del título visible y de la correspondencia
+Markdown–HTML.</td>
+</tr>
+<tr class="even">
+<td>23/11/2026</td>
+<td>Aprobación expresa del usuario sobre <code>RETIRED</code>.</td>
+<td>Se registra BE06-DEC-005: <code>RETIRED</code> es terminal, sin
+transiciones administrativas salientes ordinarias. Se clasifican como
+prohibidos en el régimen ordinario los cuatro pares salientes; no se
+define ni presume una vía extraordinaria.</td>
+</tr>
+<tr class="odd">
+<td>23/11/2026</td>
+<td>Aprobación expresa del usuario de la definición de «evidencia
+suficiente» para iniciar la revalidación.</td>
+<td>Se registra BE06-DEC-008: se distinguen la evidencia de recuperación
+de comunicación y la evidencia suficiente para iniciar revalidación; se
+aprueban los principios de identidad, actualidad/verificabilidad,
+correspondencia con runtime y habilitación de la revalidación. No se
+fijan protocolos ni parámetros técnicos.</td>
+</tr>
+<tr class="even">
+<td>23/11/2026</td>
+<td>Auditoría de interfaz con BE-PEND-005 v2.7 y actualización
+acumulativa a v0.6.</td>
+<td>Se incorpora una referencia cruzada a BE05-DEC-030:
+<code>NO_CONCLUYENTE</code> durante <code>RUNNING</code> permanece como
+información diagnóstica, separada del estado operativo principal
+conforme a BE06-DEC-006. No se define una nueva transición ni se
+duplican umbrales, ventanas o acciones de supervisión. El estado
+parcialmente resuelto de BE-PEND-006 se conserva.</td>
+</tr>
+<tr class="odd">
+<td>23/11/2026</td>
+<td>Análisis y aprobación de criterios de admisión y fallos de
+operaciones durante <code>BUSY</code>; consolidación acumulativa en
+v0.7.</td>
+<td>Se registra BE06-DEC-009 sobre <code>READY</code> y capacidades
+esperadas y BE06-DEC-010 sobre admisión y fallos de operaciones. Se
+incorporan las matrices BUSY-ADM y BUSY-FAIL, preservando la distinción
+entre fallo individual y afectación funcional del agente. Se mantienen
+en BE05-PEND-010 los mecanismos técnicos de concurrencia, atomicidad,
+colas y backpressure.</td>
+</tr>
+<tr class="even">
+<td>23/11/2026</td>
+<td>Aprobación expresa de la matriz integral de transiciones operativas
+y consolidación acumulativa en v0.8.</td>
+<td>Se registra BE06-DEC-011. Se incorporan §21.7 y §21.8 con
+transiciones desde <code>INITIALIZING</code>, <code>READY</code>,
+<code>BUSY</code>, <code>DEGRADED</code>, <code>UNAVAILABLE</code> y
+<code>ERROR</code>, reglas transversales y límites de autoridad. Se
+mantiene abierta la Línea A y las dependencias técnicas; no se declaran
+implementación ni pruebas.</td>
+</tr>
+<tr class="odd">
+<td>23/11/2026</td>
+<td>Auditoría integral de coherencia y consolidación de decisiones
+BE06-DEC-012 a BE06-DEC-018; preparación acumulativa de v0.9 y revisión
+de referencias frente a DT-BE v2.9.</td>
+<td>Línea B resuelta en diseño documental; matriz administrativa
+consolidada con tres transiciones aún no habilitadas; dependencias
+técnicas preservadas.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Cierre histórico de la versión 0.1:</strong> BE-PEND-006
+continuaba <strong>PARCIALMENTE RESUELTO</strong> en DT-BE v2.7. La
+versión 0.1 constituyó una propuesta de método y estructura; no cerró el
+pendiente ni introdujo decisiones de transición aprobadas.</p>
+<h2 id="auditoría-de-fuentes-y-consistencia-v0.2">19. Auditoría de
+fuentes y consistencia — v0.2</h2>
+<h3 id="fuentes-cotejadas">19.1 Fuentes cotejadas</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fuente</th>
+<th>Contenido cotejado</th>
+<th>Resultado para BE-PEND-006</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DT-BE v2.8</td>
+<td>§7, §11.34, §12 y Anexo E (DT-BE-05 v0.1 reproducido).</td>
+<td>§11.34 incorpora la auditoría y la precisión consolidada de ORION.
+La fila BE-PEND-006 permanece PARCIALMENTE RESUELTO. El Anexo E se
+conserva como reproducción histórica; sus formulaciones no se
+reescriben.</td>
+</tr>
+<tr class="even">
+<td>DES-M16 v0.6, HTML consultado el 23/11/2026</td>
+<td>§§4, 6.3, 7.1–7.2, 20.6–20.7 y 34.</td>
+<td>Catálogos y reglas de ORION cotejados. La matriz administrativa
+completa no está definida en el contenido revisado.</td>
+</tr>
+<tr class="odd">
+<td>DT-BE-05 v0.1, Anexo E de DT-BE v2.8</td>
+<td>§§5.3, 6.1–6.3, 7.2–7.3, 11.1–11.2, 13.4, 20–22.</td>
+<td>La matriz administrativa se declara pendiente. La matriz operativa
+de §11.2 es expresamente propuesta, no normativa aprobada.</td>
+</tr>
+<tr class="even">
+<td>DT-BE v2.8, matriz §12</td>
+<td>BE-PEND-006.a–c y BE05-PEND-002/014.</td>
+<td>Catálogos y separación de dimensiones definidos; matriz completa de
+transiciones parcial; transiciones administrativas y operativas
+requieren desarrollo.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hallazgos-documentales">19.2 Hallazgos documentales</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Hallazgo</th>
+<th>Tratamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AUD-BE06-01</td>
+<td>DT-BE-05 v0.1 conserva referencias a DES-M16 v0.4, mientras que
+DT-BE v2.8 y la matriz de pendientes identifican DES-M16 v0.6.</td>
+<td>No reescribir el Anexo E histórico. Utilizar §11.34 de DT-BE v2.8
+como precisión consolidada vigente para este trabajo.</td>
+</tr>
+<tr class="even">
+<td>AUD-BE06-02</td>
+<td>DES-M16 identificado como v0.6 presenta metadatos internos no
+sincronizados: metadato de versión 0.5 y cierre histórico v0.4; sección
+34 rotulada actualización v0.6.</td>
+<td>Registrar la anomalía. No modificar DES-M16 ni asumir que la
+anomalía invalida §34.</td>
+</tr>
+<tr class="odd">
+<td>AUD-BE06-03</td>
+<td>DT-BE-05 §4.1 declara dimensiones independientes, pero §4.2 presenta
+un diagrama secuencial.</td>
+<td>Adoptar para la lectura consolidada el criterio de dimensiones
+paralelas y elegibilidad como evaluación derivada, conforme a DT-BE v2.8
+§11.34.</td>
+</tr>
+<tr class="even">
+<td>AUD-BE06-04</td>
+<td>La condición arquitectónica de ORION puede confundirse con una ruta
+ejecutable disponible.</td>
+<td>Mantener separados el rol permanente de ORION y
+<code>runtime.entry_point</code>, que permanece <code>null</code> hasta
+definición e implementación de la ruta real.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reglas-de-autoridad-confirmadas">19.3 Reglas de autoridad
+confirmadas</h3>
+<ol type="1">
+<li>Los catálogos administrativos y operativos no se amplían en
+v0.2.</li>
+<li>La protección de ORION impide su deshabilitación o eliminación
+mediante operaciones administrativas ordinarias. No se extrapola esa
+prohibición a transiciones administrativas distintas que la fuente no
+resuelve.</li>
+<li>El usuario puede abrir conversaciones directas con agentes
+especializados; la protección de ORION no las bloquea ni
+intercepta.</li>
+<li>El gestor de arranque independiente inicia Backend y ORION como
+procesos separados. Backend supervisa disponibilidad de ORION y se
+comunica mediante adaptador; no inicia ORION como módulo interno.</li>
+<li><code>UNKNOWN</code> sigue siendo propuesta interna no publicada; no
+se agrega al catálogo ni se define su exposición.</li>
+<li>BE05-PEND-013 (persistencia/retención de historial) permanece fuera
+del alcance.</li>
+</ol>
+<h2 id="línea-a-matriz-administrativa-de-análisis">20. Línea A — matriz
+administrativa de análisis</h2>
+<h3 id="hechos-respaldados">20.1 Hechos respaldados</h3>
+<p>El catálogo administrativo documentado contiene
+<code>REGISTERED</code>, <code>ACTIVE</code>, <code>DISABLED</code>,
+<code>DEPRECATED</code> y <code>RETIRED</code>. La correspondencia con
+<code>enabled</code> es: <code>REGISTERED</code>, <code>DISABLED</code>,
+<code>DEPRECATED</code> y <code>RETIRED</code> → <code>false</code>;
+<code>ACTIVE</code> → <code>true</code>. Esta correspondencia es una
+regla de coherencia de datos, no una matriz de transiciones.</p>
+<p>DT-BE-05 §5.3 expresa que no se dispone de una matriz completa de
+transiciones administrativas; la autorización y las restricciones
+corresponden a M16 y DT-BE-06. BE05-PEND-014.b permanece PARCIAL.
+BE05-PEND-014.d (autorización, auditoría y pruebas) permanece PENDIENTE.
+Por decisión expresa del usuario registrada como
+<strong>BE06-DEC-005</strong>, <code>RETIRED</code> se considera estado
+terminal: no admite transiciones administrativas salientes ordinarias.
+Esta decisión completa una regla de la matriz A, pero no define ni
+aprueba un procedimiento extraordinario de recuperación.</p>
+<h3 id="matriz-administrativa-clasificación-consolidada-vigente">20.2
+Matriz administrativa — clasificación consolidada vigente</h3>
+<p>La siguiente matriz incorpora las decisiones aprobadas BE06-DEC-005,
+BE06-DEC-012, BE06-DEC-013 y BE06-DEC-014. La clasificación describe el
+estado del diseño documental y no acredita que los mecanismos de
+autorización, persistencia o ejecución estén implementados.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Origen</th>
+<th>Destino</th>
+<th>Clasificación vigente</th>
+<th>Fuente / alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>REGISTERED</code></td>
+<td><code>ACTIVE</code></td>
+<td>PERMITIDA BAJO VALIDACIONES — BE06-DEC-012</td>
+<td>Validaciones estructurales, semánticas, físicas y de dependencias
+aplicables a la configuración; no acredita <code>READY</code>.</td>
+</tr>
+<tr class="even">
+<td><code>REGISTERED</code></td>
+<td><code>DISABLED</code></td>
+<td>SIN DEFINIR — NO HABILITADA</td>
+<td>No se ha aprobado ni prohibido expresamente.</td>
+</tr>
+<tr class="odd">
+<td><code>REGISTERED</code></td>
+<td><code>DEPRECATED</code></td>
+<td>PERMITIDA — BE06-DEC-013</td>
+<td>La entrada en <code>DEPRECATED</code> establece
+<code>enabled:false</code>; no admite nuevas operaciones
+ordinarias.</td>
+</tr>
+<tr class="even">
+<td><code>REGISTERED</code></td>
+<td><code>RETIRED</code></td>
+<td>PROHIBIDA como transición directa ordinaria — BE06-DEC-014</td>
+<td>La entrada ordinaria en <code>RETIRED</code> solo se alcanza desde
+<code>DEPRECATED</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>ACTIVE</code></td>
+<td><code>REGISTERED</code></td>
+<td>SIN DEFINIR — NO HABILITADA</td>
+<td>No se ha aprobado ni prohibido expresamente.</td>
+</tr>
+<tr class="even">
+<td><code>ACTIVE</code></td>
+<td><code>DISABLED</code></td>
+<td>PERMITIDA — BE06-DEC-012</td>
+<td>Independiente del estado operativo; no detiene forzosamente procesos
+ni cancela operaciones admitidas.</td>
+</tr>
+<tr class="odd">
+<td><code>ACTIVE</code></td>
+<td><code>DEPRECATED</code></td>
+<td>PERMITIDA — BE06-DEC-013</td>
+<td>La entrada en <code>DEPRECATED</code> establece
+<code>enabled:false</code>; no admite nuevas operaciones
+ordinarias.</td>
+</tr>
+<tr class="even">
+<td><code>ACTIVE</code></td>
+<td><code>RETIRED</code></td>
+<td>PROHIBIDA como transición directa ordinaria — BE06-DEC-014</td>
+<td>La entrada ordinaria en <code>RETIRED</code> solo se alcanza desde
+<code>DEPRECATED</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>DISABLED</code></td>
+<td><code>REGISTERED</code></td>
+<td>SIN DEFINIR — NO HABILITADA</td>
+<td>No se ha aprobado ni prohibido expresamente.</td>
+</tr>
+<tr class="even">
+<td><code>DISABLED</code></td>
+<td><code>ACTIVE</code></td>
+<td>PERMITIDA BAJO VALIDACIONES — BE06-DEC-012</td>
+<td>Requiere volver a ejecutar las validaciones aplicables; no se
+presume vigencia de validaciones anteriores.</td>
+</tr>
+<tr class="odd">
+<td><code>DISABLED</code></td>
+<td><code>DEPRECATED</code></td>
+<td>PERMITIDA — BE06-DEC-013</td>
+<td>La entrada en <code>DEPRECATED</code> establece
+<code>enabled:false</code>; no admite nuevas operaciones
+ordinarias.</td>
+</tr>
+<tr class="even">
+<td><code>DISABLED</code></td>
+<td><code>RETIRED</code></td>
+<td>PROHIBIDA como transición directa ordinaria — BE06-DEC-014</td>
+<td>La entrada ordinaria en <code>RETIRED</code> solo se alcanza desde
+<code>DEPRECATED</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>DEPRECATED</code></td>
+<td><code>REGISTERED</code></td>
+<td>PROHIBIDA en régimen ordinario — BE06-DEC-013</td>
+<td>No se habilita retorno ordinario a condición de registro.</td>
+</tr>
+<tr class="even">
+<td><code>DEPRECATED</code></td>
+<td><code>ACTIVE</code></td>
+<td>REACTIVACIÓN EXCEPCIONAL — BE06-DEC-013</td>
+<td>Revisión expresa, justificación, autorización específica y
+validaciones satisfactorias.</td>
+</tr>
+<tr class="odd">
+<td><code>DEPRECATED</code></td>
+<td><code>DISABLED</code></td>
+<td>NO PERMITIDA como transición ordinaria — BE06-DEC-013</td>
+<td>No se define una conversión ordinaria a <code>DISABLED</code>.</td>
+</tr>
+<tr class="even">
+<td><code>DEPRECATED</code></td>
+<td><code>RETIRED</code></td>
+<td>PERMITIDA BAJO CONDICIONES — BE06-DEC-014</td>
+<td>Requiere <code>enabled:false</code>, ausencia de operaciones
+admitidas pendientes, confirmación administrativa, autorización,
+registro auditable y evaluación del impacto sobre dependencias.</td>
+</tr>
+<tr class="odd">
+<td><code>RETIRED</code></td>
+<td><code>REGISTERED</code></td>
+<td>PROHIBIDA — BE06-DEC-005</td>
+<td>Estado administrativo terminal en régimen ordinario.</td>
+</tr>
+<tr class="even">
+<td><code>RETIRED</code></td>
+<td><code>ACTIVE</code></td>
+<td>PROHIBIDA — BE06-DEC-005</td>
+<td>Estado administrativo terminal en régimen ordinario.</td>
+</tr>
+<tr class="odd">
+<td><code>RETIRED</code></td>
+<td><code>DISABLED</code></td>
+<td>PROHIBIDA — BE06-DEC-005</td>
+<td>Estado administrativo terminal en régimen ordinario.</td>
+</tr>
+<tr class="even">
+<td><code>RETIRED</code></td>
+<td><code>DEPRECATED</code></td>
+<td>PROHIBIDA — BE06-DEC-005</td>
+<td>Estado administrativo terminal en régimen ordinario.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reglas de lectura:</strong></p>
+<ol type="1">
+<li><strong>SIN DEFINIR — NO HABILITADA</strong> no equivale a
+PROHIBIDA; expresa que el diseño vigente no autoriza ejecutar esa
+transición y tampoco contiene una prohibición expresa.</li>
+<li><strong>PROHIBIDA</strong> identifica una restricción expresa en el
+régimen indicado; no debe extenderse fuera de ese régimen.</li>
+<li><strong>PERMITIDA BAJO VALIDACIONES/CONDICIONES</strong> no
+significa ejecución automática ni acredita que las validaciones,
+autorizaciones o registros técnicos estén implementados.</li>
+<li><code>DEPRECATED → RETIRED</code> es la única entrada ordinaria
+aprobada a <code>RETIRED</code>; no se infiere una vía
+extraordinaria.</li>
+<li>La protección especial de ORION se mantiene: las operaciones
+ordinarias de habilitación/deshabilitación o retirada de agentes
+especializados no se aplican a ORION como a un especializado más. Esto
+no prohíbe indiscriminadamente todas las modificaciones administrativas
+de ORION ni define una vía extraordinaria.</li>
+<li>La clasificación de la matriz no altera el estado operativo, no
+implica detención forzosa de procesos y no cancela automáticamente
+operaciones admitidas.</li>
+</ol>
+<h3 id="cuestiones-por-resolver-en-línea-a">20.3 Cuestiones por resolver
+en línea A</h3>
+<p>La matriz administrativa está consolidada para las transiciones que
+cuentan con decisión aprobada. Permanecen expresamente sin habilitar y
+sin clasificación de prohibición las siguientes tres cuestiones:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID de análisis</th>
+<th>Transición</th>
+<th>Estado</th>
+<th>Cuestión conservada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A-10</td>
+<td><code>REGISTERED → DISABLED</code></td>
+<td>SIN DEFINIR — NO HABILITADA</td>
+<td>Determinar si tiene sentido deshabilitar administrativamente un
+agente que nunca ha sido habilitado.</td>
+</tr>
+<tr class="even">
+<td>A-11</td>
+<td><code>ACTIVE → REGISTERED</code></td>
+<td>SIN DEFINIR — NO HABILITADA</td>
+<td>Determinar si debe poder revertirse el alta administrativa de un
+agente habilitado.</td>
+</tr>
+<tr class="odd">
+<td>A-12</td>
+<td><code>DISABLED → REGISTERED</code></td>
+<td>SIN DEFINIR — NO HABILITADA</td>
+<td>Determinar si un agente deshabilitado puede volver a la condición
+inicial de registro.</td>
+</tr>
+</tbody>
+</table>
+<p>No se incorporan estas transiciones a la matriz como permitidas ni
+como prohibidas. Su resolución requiere análisis específico y aprobación
+expresa. La ausencia de habilitación se mantiene como estado documental
+SIN DEFINIR — NO HABILITADA hasta que exista análisis y decisión
+expresa. BE06-DEC-016 regula las transiciones operativas y no se
+extiende a la matriz administrativa.</p>
+<p>Permanecen además pendientes, en sus documentos responsables, los
+mecanismos de autorización, permisos efectivos, auditoría, persistencia,
+atomicidad y pruebas. La protección estructural de ORION se conserva
+conforme a DES-M16 y a las decisiones aprobadas, sin ampliar su alcance
+por inferencia.</p>
+<h2 id="línea-b-matriz-operativa-de-análisis">21. Línea B — matriz
+operativa de análisis</h2>
+<h3 id="catálogo-operativo-preservado">21.1 Catálogo operativo
+preservado</h3>
+<p>Se mantienen exactamente los estados <code>INITIALIZING</code>,
+<code>READY</code>, <code>BUSY</code>, <code>DEGRADED</code>,
+<code>UNAVAILABLE</code> y <code>ERROR</code>. La siguiente matriz
+reproduce las transiciones conceptuales propuestas en DT-BE-05 §11.2. Su
+presencia en la fuente no las convierte en decisiones aprobadas: el
+propio documento declara que son propuestas y que las condiciones
+exactas, eventos y clasificación deben cerrarse con el contrato común de
+agentes.</p>
+<h3 id="matriz-de-transiciones-operativas-propuestas-por-la-fuente">21.2
+Matriz de transiciones operativas propuestas por la fuente</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Estado actual</th>
+<th>Evento/evidencia descrito en DT-BE-05</th>
+<th>Estado siguiente propuesto</th>
+<th>Estado documental</th>
+<th>Información aún no cerrada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>INITIALIZING</code></td>
+<td>Comprobación funcional satisfactoria</td>
+<td><code>READY</code></td>
+<td>PROPUESTA DE DT-BE-05</td>
+<td>Contrato de salud, evidencia mínima, identidad y guarda.</td>
+</tr>
+<tr class="even">
+<td><code>INITIALIZING</code></td>
+<td>Fallo de inicialización</td>
+<td><code>ERROR</code></td>
+<td>PROPUESTA DE DT-BE-05</td>
+<td>Clasificación del fallo, condición de error y evento.</td>
+</tr>
+<tr class="odd">
+<td><code>INITIALIZING</code></td>
+<td>Timeout de inicialización</td>
+<td><code>UNAVAILABLE</code> o <code>ERROR</code></td>
+<td>PROPUESTA DE DT-BE-05</td>
+<td>Diferenciación pendiente; no se define timeout ni umbral.</td>
+</tr>
+<tr class="even">
+<td><code>READY</code></td>
+<td>Se admite una operación</td>
+<td><code>BUSY</code></td>
+<td>PROPUESTA DE DT-BE-05</td>
+<td>Relación con concurrencia y capacidad del agente.</td>
+</tr>
+<tr class="odd">
+<td><code>BUSY</code></td>
+<td>Finalizan operaciones y salud satisfactoria</td>
+<td><code>READY</code></td>
+<td>PROPUESTA DE DT-BE-05</td>
+<td>Regla para múltiples operaciones concurrentes y evidencia de
+salud.</td>
+</tr>
+<tr class="even">
+<td><code>BUSY</code></td>
+<td>Capacidad parcial o dependencia degradada</td>
+<td><code>DEGRADED</code></td>
+<td>PROPUESTA DE DT-BE-05</td>
+<td>Definición de capacidad afectada y clasificación de
+degradación.</td>
+</tr>
+<tr class="odd">
+<td><code>READY</code> / <code>BUSY</code></td>
+<td>Pérdida confirmada de comunicación</td>
+<td><code>UNAVAILABLE</code></td>
+<td>PROPUESTA DE DT-BE-05</td>
+<td>Confirmación, señales y umbrales pendientes.</td>
+</tr>
+<tr class="even">
+<td>Cualquier estado operativo</td>
+<td>Error recuperable/no recuperable</td>
+<td><code>DEGRADED</code> o <code>ERROR</code></td>
+<td>PROPUESTA DE DT-BE-05</td>
+<td>Clasificación recuperable/no recuperable y reason codes.</td>
+</tr>
+<tr class="odd">
+<td><code>UNAVAILABLE</code></td>
+<td>Recuperación confirmada</td>
+<td><code>INITIALIZING</code></td>
+<td>PROPUESTA DE DT-BE-05</td>
+<td>Evidencia de recuperación por modalidad runtime.</td>
+</tr>
+<tr class="even">
+<td><code>ERROR</code></td>
+<td>Recuperación o reinicialización autorizada</td>
+<td><code>INITIALIZING</code></td>
+<td>PROPUESTA DE DT-BE-05</td>
+<td>Autoridad y mecanismo de reinicialización; no se concede autoridad
+al Backend por inferencia.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="límites-de-la-matriz-operativa">21.3 Límites de la matriz
+operativa</h3>
+<ol type="1">
+<li>La matriz de §21.7 constituye la matriz integral aprobada en diseño
+documental por BE06-DEC-011; su aprobación no acredita implementación,
+integración ni pruebas.</li>
+<li>El catálogo operativo conserva exactamente seis estados:
+<code>INITIALIZING</code>, <code>READY</code>, <code>BUSY</code>,
+<code>DEGRADED</code>, <code>UNAVAILABLE</code> y <code>ERROR</code>.
+<code>UNKNOWN</code> no se incorpora al catálogo.</li>
+<li>Conforme a BE06-DEC-015, <code>UNAVAILABLE</code> representa una
+condición acreditada de indisponibilidad de comunicación con el agente
+esperado, por la cual el Backend no puede confirmar que pueda recibir y
+atender solicitudes ordinarias. Su declaración requiere evidencia
+suficiente para clasificar esa indisponibilidad y distinguirla de
+ausencia de determinación, comprobación no concluyente o falta temporal
+de información.</li>
+<li>La falta de respuesta, la falta de información o una comprobación no
+concluyente no permiten declarar <code>UNAVAILABLE</code> por sí solas.
+<code>UNKNOWN</code> se conserva únicamente como observación interna
+propuesta para expresar que el estado todavía no se ha determinado; su
+incorporación al catálogo y su publicación al Frontend no están
+aprobadas.</li>
+<li>Si se identifica un error que impide atender solicitudes ordinarias
+y requiere tratamiento o diagnóstico, se aplica el criterio de
+<code>ERROR</code> de BE06-DEC-007. No se establece una precedencia
+universal entre <code>DEGRADED</code> y <code>ERROR</code>.</li>
+<li>La recuperación desde <code>UNAVAILABLE</code> requiere la evidencia
+aprobada en BE06-DEC-008 y conduce a <code>INITIALIZING</code>; no
+directamente a <code>READY</code>.</li>
+<li>La recuperación desde <code>ERROR</code> requiere autorización y
+conduce a <code>INITIALIZING</code>, conforme a BE06-DEC-011. La
+transición no concede por sí misma autoridad para ejecutar acciones
+correctivas.</li>
+<li>Conforme a BE06-DEC-016, únicamente las transiciones expresamente
+enumeradas en la matriz integral se consideran habilitadas por el diseño
+documental. La ausencia de una transición en la matriz no la convierte
+automáticamente en prohibida, pero tampoco autoriza su ejecución.</li>
+<li>La recepción de un evento o la detección de una condición no
+contemplada no autoriza por sí misma un cambio del estado operativo
+principal. La situación se conserva como información de observación o
+diagnóstico y se remite al mecanismo responsable de su clasificación,
+sin inventar una transición ni una acción correctiva.</li>
+<li>Los timeouts, intervalos, reintentos, umbrales, señales, protocolos
+y payloads siguen siendo responsabilidad de BE05-PEND-004/005/006 y de
+los contratos técnicos aplicables.</li>
+</ol>
+<h3
+id="evidencia-suficiente-para-iniciar-la-revalidación-be06-dec-008">21.4
+Evidencia suficiente para iniciar la revalidación — BE06-DEC-008</h3>
+<p>Por decisión expresa del usuario registrada como
+<strong>BE06-DEC-008</strong>, se aprueba el criterio conceptual de
+suficiencia de evidencia para habilitar el inicio de la revalidación de
+un agente que se encuentra en <code>UNAVAILABLE</code>.</p>
+<p>La decisión distingue dos niveles que no deben confundirse:</p>
+<ol type="1">
+<li><strong>Evidencia de recuperación de comunicación:</strong> permite
+comprobar que el agente esperado vuelve a comunicarse. Por sí sola no
+demuestra que el agente pueda ejecutar correctamente sus funciones ni
+habilita automáticamente el paso a <code>READY</code>.</li>
+<li><strong>Evidencia suficiente para iniciar la revalidación:</strong>
+conjunto de observaciones positivas, actuales, verificables y
+atribuibles al agente y a su instancia de ejecución esperada, obtenidas
+mediante el adaptador correspondiente, que permiten confirmar la
+recuperación de la comunicación y habilitan el inicio de las
+comprobaciones funcionales. Esta evidencia no demuestra por sí misma que
+el agente esté funcionalmente disponible ni autoriza su transición a
+<code>READY</code>.</li>
+</ol>
+<p>La evidencia suficiente debe satisfacer estos cuatro principios
+conceptuales:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Principio</th>
+<th>Criterio aprobado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identidad</td>
+<td>Identifica al agente y corresponde a su instancia de ejecución
+esperada.</td>
+</tr>
+<tr class="even">
+<td>Actualidad y verificabilidad</td>
+<td>Es actual y puede verificarse; no basta una observación antigua o
+almacenada.</td>
+</tr>
+<tr class="odd">
+<td>Correspondencia con runtime</td>
+<td>Se obtiene mediante el mecanismo de integración correspondiente a la
+modalidad runtime del agente.</td>
+</tr>
+<tr class="even">
+<td>Habilitación de la revalidación</td>
+<td>Permite iniciar las comprobaciones funcionales; no presume que estas
+ya hayan sido superadas.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regla de transición conceptual:</strong> mientras no se reúna
+evidencia suficiente para iniciar la revalidación, el agente permanece
+en <code>UNAVAILABLE</code>. Cuando se reúna, podrá iniciarse la
+transición <code>UNAVAILABLE → INITIALIZING</code>. La transición
+posterior a <code>READY</code> requiere que las comprobaciones
+funcionales resulten satisfactorias y se rige por el contrato
+correspondiente.</p>
+<p>No constituyen evidencia suficiente por sí solas: el estado
+administrativo <code>ACTIVE</code>, la existencia del punto de entrada,
+la creación o presencia de un proceso, la apertura de un puerto, una
+comprobación superficial del proceso ni una respuesta antigua. La mera
+recuperación de comunicación tampoco basta si no puede atribuirse de
+forma verificable al agente y a la instancia esperada o no habilita la
+revalidación funcional.</p>
+<p>La decisión es conceptual. No selecciona protocolos, señales
+concretas, payloads, cantidad de observaciones, frecuencia, duración,
+timeouts, reintentos, umbrales ni tecnologías. Esos aspectos permanecen
+sujetos a BE05-PEND-004, BE05-PEND-005 y BE05-PEND-006. No acredita
+implementación ni pruebas.</p>
+<h3
+id="matriz-de-condiciones-de-admisión-durante-busy-be06-dec-010">21.5
+Matriz de condiciones de admisión durante <code>BUSY</code> —
+BE06-DEC-010</h3>
+<p>Esta matriz desarrolla el criterio de admisión para un agente que ya
+se encuentra en <code>BUSY</code>. Distingue la capacidad efectiva de
+admisión del estado operativo principal. No define el mecanismo técnico
+de reserva ni la política de colas.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Situación</th>
+<th>Criterio aprobado</th>
+<th>Consecuencia conceptual</th>
+<th>Límite / dependencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BUSY-ADM-01</td>
+<td>Existe capacidad disponible.</td>
+<td>Se cumplen las condiciones de admisión y el contrato del agente
+permite concurrencia para la operación solicitada.</td>
+<td>El agente puede admitir la operación y permanece en
+<code>BUSY</code>.</td>
+<td>La capacidad y los límites concretos dependen del contrato
+aplicable.</td>
+</tr>
+<tr class="even">
+<td>BUSY-ADM-02</td>
+<td>Capacidad agotada.</td>
+<td>No existe capacidad disponible para admitir otra operación en ese
+momento.</td>
+<td>La solicitud queda <strong>NO ADMITIDA EN ESE MOMENTO</strong>.</td>
+<td>La política operativa determinará si se rechaza o se encola.</td>
+</tr>
+<tr class="odd">
+<td>BUSY-ADM-03</td>
+<td>Capacidad desconocida.</td>
+<td>No existe información suficiente para determinar si el agente puede
+admitir otra operación.</td>
+<td>No se presume capacidad disponible; la solicitud no se admite en ese
+momento.</td>
+<td>No se define aquí cómo obtener ni actualizar la información de
+capacidad.</td>
+</tr>
+<tr class="even">
+<td>BUSY-ADM-04</td>
+<td>Recursos insuficientes.</td>
+<td>Los recursos necesarios para la operación no están disponibles.</td>
+<td>La solicitud no se admite en ese momento.</td>
+<td>La evaluación concreta de recursos corresponde al contrato y diseño
+operativo.</td>
+</tr>
+<tr class="odd">
+<td>BUSY-ADM-05</td>
+<td>Capacidad incompatible.</td>
+<td>La operación requiere una capacidad o modalidad que el agente no
+puede proporcionar para su configuración.</td>
+<td>La solicitud no se admite por incompatibilidad.</td>
+<td>No se prescribe aquí el formato de rechazo ni su código.</td>
+</tr>
+<tr class="even">
+<td>BUSY-ADM-06</td>
+<td>Solicitudes simultáneas.</td>
+<td>La admisión concurrente debe respetar la capacidad efectiva del
+agente y no sobrepasar sus límites.</td>
+<td>Solo se consideran admitidas las operaciones cuya admisión haya sido
+efectivamente confirmada.</td>
+<td>Reserva, atomicidad y resolución de carreras pertenecen a
+BE05-PEND-010.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reglas de efecto sobre el estado y el conjunto de
+operaciones:</strong></p>
+<ol type="1">
+<li>La admisión efectiva de una nueva operación mientras el agente está
+<code>BUSY</code> no genera una transición adicional: el agente
+permanece en <code>BUSY</code>.</li>
+<li>Una solicitud no admitida no se incorpora al conjunto de operaciones
+admitidas y no modifica por sí misma el estado operativo.</li>
+<li>Una solicitud encolada tampoco se considera operación admitida ni
+altera por sí misma el estado operativo; su admisión efectiva, si
+posteriormente ocurre, se evalúa en ese momento.</li>
+<li>La falta de capacidad para admitir una solicitud no constituye por
+sí sola un fallo funcional del agente ni determina <code>DEGRADED</code>
+o <code>ERROR</code>.</li>
+<li>El retorno a <code>READY</code> requiere que no queden operaciones
+admitidas pendientes y que se satisfagan las condiciones funcionales
+aplicables. La matriz general de transición <code>BUSY → READY</code>
+continúa pendiente de completar.</li>
+</ol>
+<p><strong>Límite de alcance:</strong> BE-PEND-006 fija el criterio
+conceptual de admisión, pero no define reserva de capacidad,
+sincronización, atomicidad, backpressure, política de colas, rechazo
+técnico ni valores cuantitativos. Estos elementos permanecen en
+BE05-PEND-010, que DT-BE v2.8 mantiene ABIERTO.</p>
+<h3
+id="matriz-de-tratamiento-de-fallos-de-operaciones-admitidas-durante-busy-be06-dec-010">21.6
+Matriz de tratamiento de fallos de operaciones admitidas durante
+<code>BUSY</code> — BE06-DEC-010</h3>
+<p>La matriz distingue el resultado de una operación individual de la
+condición funcional del agente. El fallo de una operación no se
+convierte automáticamente en un fallo del agente.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Situación</th>
+<th>Criterio aprobado</th>
+<th>Consecuencia conceptual</th>
+<th>Límite / dependencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BUSY-FAIL-01</td>
+<td>Falla una operación aislada.</td>
+<td>El resultado fallido se registra asociado a esa operación.</td>
+<td>No cambia automáticamente el estado operativo del agente.</td>
+<td>No se prescribe código ni esquema diagnóstico.</td>
+</tr>
+<tr class="even">
+<td>BUSY-FAIL-02</td>
+<td>Falla una operación, pero el agente conserva sus capacidades
+esperadas.</td>
+<td>Se evalúa el fallo como limitado a la operación cuando no hay
+evidencia de afectación funcional del agente.</td>
+<td>El agente continúa en <code>BUSY</code> si mantiene otras
+operaciones admitidas pendientes; el fallo queda como diagnóstico de la
+operación.</td>
+<td>No se define aquí la clasificación técnica de excepciones.</td>
+</tr>
+<tr class="odd">
+<td>BUSY-FAIL-03</td>
+<td>El fallo evidencia afectación de una capacidad esperada, pero el
+agente conserva capacidad para atender solicitudes ordinarias.</td>
+<td>Se evalúa el impacto sobre las capacidades funcionales esperadas
+para la configuración.</td>
+<td>Corresponde evaluar <code>DEGRADED</code> conforme a
+BE06-DEC-007.</td>
+<td>La identificación de capacidades esperadas se rige por
+BE06-DEC-009.</td>
+</tr>
+<tr class="even">
+<td>BUSY-FAIL-04</td>
+<td>El fallo evidencia que el agente no puede atender solicitudes
+ordinarias y requiere tratamiento o diagnóstico.</td>
+<td>Se aplica el criterio funcional aprobado para
+<code>ERROR</code>.</td>
+<td>Corresponde evaluar <code>ERROR</code> conforme a BE06-DEC-007.</td>
+<td>No se define aquí la acción correctiva ni la autoridad para
+ejecutarla.</td>
+</tr>
+<tr class="odd">
+<td>BUSY-FAIL-05</td>
+<td>Falla una operación mientras existen otras operaciones admitidas
+pendientes.</td>
+<td>Cada operación conserva su seguimiento individual; el fallo de una
+no finaliza automáticamente las demás.</td>
+<td>El agente permanece en <code>BUSY</code> mientras existan
+operaciones admitidas pendientes, salvo que la evaluación funcional
+determine una condición operativa distinta.</td>
+<td>Cancelación, rollback, reintentos y recuperación de efectos
+parciales quedan fuera de alcance.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reglas de interpretación aprobadas:</strong></p>
+<ol type="1">
+<li>El fallo de una operación admitida no determina por sí mismo un
+cambio del estado operativo del agente.</li>
+<li>El Backend debe evaluar si el fallo está limitado a esa operación o
+si evidencia una afectación de las capacidades funcionales del
+agente.</li>
+<li>La evaluación debe considerar las capacidades funcionales esperadas
+para la configuración del agente, conforme a BE06-DEC-009.</li>
+<li>La clasificación del impacto debe respetar BE06-DEC-007:
+<code>DEGRADED</code> cuando conserva capacidad para atender solicitudes
+ordinarias; <code>ERROR</code> cuando no puede atenderlas y requiere
+tratamiento o diagnóstico.</li>
+<li>El fallo de una operación no elimina ni finaliza automáticamente las
+demás operaciones admitidas.</li>
+<li>Los errores y diagnósticos permanecen como información
+complementaria y no crean un segundo estado operativo, conforme a
+BE06-DEC-006.</li>
+</ol>
+<p><strong>Límites preservados:</strong> no se aprueban políticas de
+reintento, reasignación, cancelación automática de operaciones
+relacionadas, rollback, recuperación de efectos parciales, clasificación
+técnica de excepciones ni códigos de error. Estos aspectos deben
+resolverse en sus documentos responsables, incluyendo BE05-PEND-010 y
+BE05-PEND-015 cuando corresponda.</p>
+<h3 id="matriz-integral-de-transiciones-operativas-be06-dec-011">21.7
+Matriz integral de transiciones operativas — BE06-DEC-011</h3>
+<p>Esta matriz consolida las transiciones operativas del catálogo
+vigente de seis estados. Su aprobación corresponde al nivel de diseño
+documental y se limita a los criterios funcionales, las condiciones
+conceptuales y las reglas de clasificación expresamente aprobadas. No
+selecciona protocolos, señales, payloads, temporizadores, umbrales,
+reintentos, códigos técnicos ni mecanismos de ejecución.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Estado de origen</th>
+<th>Evento o condición acreditada</th>
+<th>Estado resultante</th>
+<th>Guarda y criterio de clasificación</th>
+<th>Estado documental / límite</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>INT-E01</td>
+<td><code>INITIALIZING</code></td>
+<td>Revalidación funcional satisfactoria de todas las capacidades
+esperadas para la configuración; no quedan operaciones admitidas
+pendientes.</td>
+<td><code>READY</code></td>
+<td>Aplican BE06-DEC-006, BE06-DEC-007 y BE06-DEC-009.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. La evidencia y los chequeos técnicos
+pertenecen a sus contratos responsables.</td>
+</tr>
+<tr class="even">
+<td>INT-E02</td>
+<td><code>INITIALIZING</code></td>
+<td>Revalidación funcional satisfactoria de todas las capacidades
+esperadas, con operaciones admitidas aún pendientes de
+finalización.</td>
+<td><code>BUSY</code></td>
+<td>La capacidad funcional está completa y el conjunto de operaciones
+admitidas pendientes no está vacío.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. No define cómo se preservan
+técnicamente las operaciones durante la revalidación.</td>
+</tr>
+<tr class="odd">
+<td>INT-E03</td>
+<td><code>INITIALIZING</code></td>
+<td>La revalidación acredita capacidad parcial y una o más capacidades
+esperadas continúan limitadas, pero el agente conserva capacidad para
+atender solicitudes ordinarias.</td>
+<td><code>DEGRADED</code></td>
+<td>Aplican BE06-DEC-007 y BE06-DEC-009.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. No fija el procedimiento técnico de
+comprobación.</td>
+</tr>
+<tr class="even">
+<td>INT-E04</td>
+<td><code>INITIALIZING</code></td>
+<td>Se acredita pérdida total de comunicación o falta de disponibilidad
+de comunicación, sin error identificado que requiera
+tratamiento/diagnóstico.</td>
+<td><code>UNAVAILABLE</code></td>
+<td>La clasificación se basa en evidencia de comunicación y no en una
+mera comprobación NO_CONCLUYENTE.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. Señales y umbrales dependen de
+BE05-PEND-004/005/006.</td>
+</tr>
+<tr class="odd">
+<td>INT-E05</td>
+<td><code>INITIALIZING</code></td>
+<td>Se identifica un error que impide atender solicitudes ordinarias y
+requiere tratamiento o diagnóstico.</td>
+<td><code>ERROR</code></td>
+<td>Aplican BE06-DEC-006 y BE06-DEC-007.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. No autoriza acciones
+correctivas.</td>
+</tr>
+<tr class="even">
+<td>INT-E06</td>
+<td><code>INITIALIZING</code></td>
+<td>La comprobación devuelve <code>NO_CONCLUYENTE</code> o no aporta
+evidencia suficiente para clasificar recuperación o pérdida
+funcional.</td>
+<td><code>INITIALIZING</code></td>
+<td>La ausencia de evidencia concluyente no demuestra recuperación ni
+pérdida de capacidad.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. El tratamiento diagnóstico se rige
+por BE-PEND-005; no se crea un estado adicional.</td>
+</tr>
+<tr class="odd">
+<td>INT-E07</td>
+<td><code>READY</code></td>
+<td>Se admite efectivamente la primera operación.</td>
+<td><code>BUSY</code></td>
+<td>La admisión debe cumplir BE06-DEC-010 y el contrato aplicable.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. La admisión técnica y la concurrencia
+pertenecen a BE05-PEND-010.</td>
+</tr>
+<tr class="even">
+<td>INT-E08</td>
+<td><code>READY</code></td>
+<td>Se acredita pérdida parcial de una o más capacidades esperadas,
+conservándose capacidad para atender solicitudes ordinarias.</td>
+<td><code>DEGRADED</code></td>
+<td>Aplican BE06-DEC-007 y BE06-DEC-009.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL.</td>
+</tr>
+<tr class="odd">
+<td>INT-E09</td>
+<td><code>READY</code></td>
+<td>Se acredita pérdida total de comunicación, sin error identificado
+que requiera tratamiento/diagnóstico.</td>
+<td><code>UNAVAILABLE</code></td>
+<td>Debe existir evidencia suficiente para clasificar la
+indisponibilidad de comunicación.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. Parámetros y señales permanecen
+pendientes.</td>
+</tr>
+<tr class="even">
+<td>INT-E10</td>
+<td><code>READY</code></td>
+<td>Se identifica un error que impide atender solicitudes ordinarias y
+requiere tratamiento o diagnóstico.</td>
+<td><code>ERROR</code></td>
+<td>Aplican BE06-DEC-006 y BE06-DEC-007.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. No concede autoridad correctiva.</td>
+</tr>
+<tr class="odd">
+<td>INT-E11</td>
+<td><code>BUSY</code></td>
+<td>Finaliza una operación admitida, quedan otras operaciones admitidas
+pendientes y la capacidad funcional esperada permanece completa.</td>
+<td><code>BUSY</code></td>
+<td>El conjunto de operaciones pendientes no está vacío y no se acredita
+degradación funcional.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. Cada operación conserva identidad y
+seguimiento.</td>
+</tr>
+<tr class="even">
+<td>INT-E12</td>
+<td><code>BUSY</code></td>
+<td>Finaliza la última operación admitida pendiente y la capacidad
+funcional esperada permanece completa.</td>
+<td><code>READY</code></td>
+<td>No quedan operaciones admitidas pendientes y se cumplen las
+condiciones funcionales de BE06-DEC-009.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL.</td>
+</tr>
+<tr class="odd">
+<td>INT-E13</td>
+<td><code>BUSY</code></td>
+<td>Finaliza la última operación admitida pendiente, pero persiste una
+limitación acreditada de capacidad esperada y el agente conserva
+capacidad para atender solicitudes ordinarias.</td>
+<td><code>DEGRADED</code></td>
+<td>La condición funcional degradada prevalece sobre la mera ausencia de
+operaciones pendientes.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL.</td>
+</tr>
+<tr class="even">
+<td>INT-E14</td>
+<td><code>BUSY</code></td>
+<td>Se acredita pérdida parcial de capacidad funcional esperada, o una
+recuperación parcial que deja capacidades esperadas aún limitadas,
+mientras existen operaciones admitidas pendientes o en curso.</td>
+<td><code>DEGRADED</code></td>
+<td>La clasificación responde a la capacidad funcional vigente, no a la
+mera actividad pendiente; la recuperación parcial no restablece la
+capacidad completa.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. Las operaciones admitidas conservan
+seguimiento; no se cancelan automáticamente.</td>
+</tr>
+<tr class="odd">
+<td>INT-E15</td>
+<td><code>BUSY</code></td>
+<td>Se acredita pérdida total de comunicación, sin error identificado
+que requiera tratamiento/diagnóstico.</td>
+<td><code>UNAVAILABLE</code></td>
+<td>La pérdida total debe estar acreditada; no se infiere de una
+solicitud rechazada ni de falta de capacidad de admisión.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL.</td>
+</tr>
+<tr class="even">
+<td>INT-E16</td>
+<td><code>BUSY</code></td>
+<td>Se identifica un error que impide atender solicitudes ordinarias y
+requiere tratamiento o diagnóstico.</td>
+<td><code>ERROR</code></td>
+<td>Aplican BE06-DEC-006 y BE06-DEC-007.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. No finaliza ni cancela
+automáticamente operaciones pendientes.</td>
+</tr>
+<tr class="odd">
+<td>INT-E17</td>
+<td><code>BUSY</code></td>
+<td>Llega una nueva solicitud, pero aún no se ha confirmado su admisión
+efectiva.</td>
+<td><code>BUSY</code></td>
+<td>La recepción no es admisión. Una solicitud rechazada o encolada no
+se incorpora al conjunto de operaciones admitidas.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL conforme a BE06-DEC-010.</td>
+</tr>
+<tr class="even">
+<td>INT-E18</td>
+<td><code>BUSY</code></td>
+<td>Se recupera la capacidad funcional completa y siguen existiendo
+operaciones admitidas pendientes.</td>
+<td><code>BUSY</code></td>
+<td>Capacidad completa más conjunto de operaciones admitidas pendientes
+no vacío.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL.</td>
+</tr>
+<tr class="odd">
+<td>INT-E19</td>
+<td><code>BUSY</code></td>
+<td>Se recupera la capacidad funcional completa y no quedan operaciones
+admitidas pendientes.</td>
+<td><code>READY</code></td>
+<td>Se cumplen todas las capacidades esperadas para la configuración y
+no hay operaciones admitidas pendientes.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL.</td>
+</tr>
+<tr class="even">
+<td>INT-E20</td>
+<td><code>DEGRADED</code></td>
+<td>Persiste una o más limitaciones de capacidades esperadas, o se
+recupera una capacidad individual mientras otras limitaciones continúan;
+el agente conserva capacidad para atender solicitudes ordinarias.</td>
+<td><code>DEGRADED</code></td>
+<td>La recuperación parcial no equivale a recuperación funcional
+completa. La condición degradada se mantiene mientras no se acredite
+recuperación completa ni pérdida total.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL.</td>
+</tr>
+<tr class="odd">
+<td>INT-E21</td>
+<td><code>DEGRADED</code></td>
+<td>Se acredita recuperación funcional completa y no quedan operaciones
+admitidas pendientes.</td>
+<td><code>READY</code></td>
+<td>Todas las capacidades esperadas para la configuración cuentan con
+evidencia funcional satisfactoria.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL conforme a BE06-DEC-009.</td>
+</tr>
+<tr class="even">
+<td>INT-E22</td>
+<td><code>DEGRADED</code></td>
+<td>Se acredita recuperación funcional completa, pero quedan operaciones
+admitidas pendientes.</td>
+<td><code>BUSY</code></td>
+<td>Capacidad funcional completa y conjunto de operaciones admitidas
+pendientes no vacío.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL.</td>
+</tr>
+<tr class="odd">
+<td>INT-E23</td>
+<td><code>DEGRADED</code></td>
+<td>Se acredita pérdida total de comunicación, sin error identificado
+que requiera tratamiento/diagnóstico.</td>
+<td><code>UNAVAILABLE</code></td>
+<td>La pérdida total debe estar respaldada por evidencia
+suficiente.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL.</td>
+</tr>
+<tr class="even">
+<td>INT-E24</td>
+<td><code>DEGRADED</code></td>
+<td>Se identifica un error que impide atender solicitudes ordinarias y
+requiere tratamiento o diagnóstico.</td>
+<td><code>ERROR</code></td>
+<td>Aplican BE06-DEC-006 y BE06-DEC-007; no se establece precedencia
+universal frente a otros estados.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL. No autoriza acciones
+correctivas.</td>
+</tr>
+<tr class="odd">
+<td>INT-E25</td>
+<td><code>UNAVAILABLE</code></td>
+<td>Se reúne la evidencia positiva, actual, verificable y atribuible
+exigida por BE06-DEC-008.</td>
+<td><code>INITIALIZING</code></td>
+<td>La evidencia confirma recuperación de comunicación y habilita
+revalidación, pero no demuestra disponibilidad funcional ni autoriza
+<code>READY</code>.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL conforme a BE06-DEC-008.</td>
+</tr>
+<tr class="even">
+<td>INT-E26</td>
+<td><code>ERROR</code></td>
+<td>Existe autorización para iniciar la recuperación del agente.</td>
+<td><code>INITIALIZING</code></td>
+<td>La recuperación desde <code>ERROR</code> requiere autorización y
+pasa obligatoriamente por <code>INITIALIZING</code>; no existe
+transición directa <code>ERROR → READY</code>,
+<code>ERROR → DEGRADED</code> ni <code>ERROR → BUSY</code>.</td>
+<td>APROBADA EN DISEÑO DOCUMENTAL conforme a BE06-DEC-011. La
+autorización y las acciones correctivas se rigen por sus documentos
+responsables.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reglas-transversales-de-la-matriz-integral">21.8 Reglas
+transversales de la matriz integral</h3>
+<p>Las reglas 1 a 16 forman parte de la consolidación aprobada de
+BE06-DEC-011 y se leen junto con las decisiones relacionadas. Las reglas
+17 a 20 incorporan las precisiones posteriores aprobadas en BE06-DEC-015
+a BE06-DEC-018; no alteran el contenido ni los 26 registros INT-E01 a
+INT-E26 de la matriz.</p>
+<ol type="1">
+<li><strong>Un único estado principal:</strong> el agente mantiene un
+solo estado operativo principal. Los errores, resultados de
+comprobación, anomalías y diagnósticos son información complementaria;
+no crean un segundo estado.</li>
+<li><strong>Clasificación por capacidad funcional:</strong> la
+clasificación se determina por la capacidad funcional vigente respecto
+de las capacidades esperadas para la configuración concreta del agente,
+no únicamente por la existencia de operaciones pendientes.</li>
+<li><strong><code>DEGRADED</code> frente a <code>BUSY</code>:</strong>
+cuando existe degradación funcional acreditada y el agente conserva
+capacidad para atender solicitudes ordinarias, el estado principal es
+<code>DEGRADED</code>, aunque existan operaciones admitidas pendientes.
+<code>BUSY</code> corresponde cuando la capacidad funcional esperada
+está completa y hay al menos una operación admitida pendiente.</li>
+<li><strong><code>READY</code>:</strong> requiere evidencia funcional
+satisfactoria para todas las capacidades esperadas de la configuración y
+ausencia de operaciones admitidas pendientes. No exige capacidades que
+no forman parte de esa configuración.</li>
+<li><strong>Seguimiento de operaciones admitidas:</strong> las
+operaciones admitidas conservan identidad y seguimiento hasta su
+finalización. Un cambio de estado no las cancela, finaliza, reasigna ni
+revierte automáticamente.</li>
+<li><strong>Solicitud recibida, encolada y operación admitida:</strong>
+son situaciones distintas. La recepción no cambia por sí sola el estado;
+una solicitud encolada no se considera admitida; solo la admisión
+efectiva incorpora la operación al conjunto pendiente.</li>
+<li><strong>Solicitudes no admitidas:</strong> no se incorporan al
+conjunto de operaciones admitidas ni provocan por sí mismas una
+transición. La falta de capacidad para admitir una solicitud no equivale
+a pérdida de capacidad funcional del agente.</li>
+<li><strong>Pérdida total:</strong> si el agente no puede atender
+solicitudes ordinarias, se clasifica como <code>UNAVAILABLE</code>
+cuando la condición acreditada es pérdida de comunicación sin error
+identificado que requiera tratamiento; se clasifica como
+<code>ERROR</code> cuando existe un error identificado que requiere
+tratamiento o diagnóstico. La clasificación sigue BE06-DEC-007.</li>
+<li><strong>Sin precedencia universal
+<code>DEGRADED</code>/<code>ERROR</code>:</strong> BE06-DEC-011 no
+establece una jerarquía universal entre ambos estados. Se aplica la
+distinción funcional aprobada en BE06-DEC-007 según la condición
+acreditada; no se infiere exclusividad ni precedencia general.</li>
+<li><strong>Recuperación desde <code>UNAVAILABLE</code>:</strong>
+requiere la evidencia positiva, actual, verificable y atribuible
+prevista en BE06-DEC-008 y conduce a <code>INITIALIZING</code>, no
+directamente a <code>READY</code>.</li>
+<li><strong>Recuperación desde <code>ERROR</code>:</strong> requiere
+autorización y conduce a <code>INITIALIZING</code>. La transición de
+estado no concede por sí misma autoridad para reiniciar, detener,
+recuperar procesos ni ejecutar acciones correctivas.</li>
+<li><strong><code>INITIALIZING</code> como etapa de
+revalidación:</strong> indica que se están realizando comprobaciones
+funcionales. No representa por sí mismo una acción correctiva ni
+acredita que la revalidación haya concluido satisfactoriamente.</li>
+<li><strong>Recuperación completa:</strong> cuando se acredita capacidad
+funcional completa, el resultado es <code>BUSY</code> si quedan
+operaciones admitidas pendientes y <code>READY</code> si no quedan.</li>
+<li><strong>Recuperación parcial:</strong> mientras persista una
+limitación de capacidades esperadas, se mantiene <code>DEGRADED</code>;
+recuperar una capacidad individual no basta para alcanzar
+<code>READY</code>.</li>
+<li><strong>Falta de evidencia / <code>NO_CONCLUYENTE</code>:</strong>
+la ausencia de evidencia suficiente o un resultado
+<code>NO_CONCLUYENTE</code> no demuestra por sí solo recuperación,
+pérdida de capacidad, indisponibilidad ni error; no habilita una
+transición automática. Se conserva el estado conforme a la condición
+funcional acreditada y se aplica la interfaz diagnóstica de
+BE-PEND-005.</li>
+<li><strong>Sin acciones correctivas implícitas:</strong> ninguna
+transición de esta matriz autoriza por sí sola reinicialización técnica,
+reinicio, detención, recuperación de procesos, cancelación de
+operaciones, rollback ni reintentos.</li>
+<li><strong>Delimitación de <code>UNAVAILABLE</code> —
+BE06-DEC-015:</strong> solo se declara cuando existe evidencia
+suficiente para clasificar una indisponibilidad de comunicación con el
+agente esperado. La ausencia de determinación, la falta temporal de
+información o una comprobación no concluyente no bastan por sí solas.
+<code>UNKNOWN</code> no se incorpora al catálogo operativo ni se
+autoriza su publicación al Frontend.</li>
+<li><strong>Habilitación explícita — BE06-DEC-016:</strong> las
+transiciones operativas no enumeradas en §21.7 no están habilitadas para
+su ejecución por el diseño documental. Su ausencia no equivale a una
+prohibición definitiva; cualquier incorporación requiere análisis,
+justificación y aprobación formal.</li>
+<li><strong>Asignación de <code>INITIALIZING</code> —
+BE06-DEC-017:</strong> <code>INITIALIZING</code> se asigna cuando el
+Backend inicia formalmente el proceso de comprobación funcional de una
+instancia de agente. El alta administrativa y la mera habilitación no
+producen por sí solas esa asignación.</li>
+<li><strong>Transiciones efectivas y permanencias —
+BE06-DEC-018:</strong> los registros cuyo estado de origen coincide con
+el estado resultante representan condiciones de permanencia o
+continuidad, no transiciones efectivas entre estados diferentes. La
+ausencia de una condición de permanencia enumerada no autoriza un cambio
+automático de estado.</li>
+</ol>
+<p><strong>Límites técnicos y dependencias:</strong> esta matriz no
+define contratos de health check, protocolos, payloads, señales,
+cantidad o frecuencia de observaciones, temporizadores, timeouts,
+umbrales, reintentos, códigos técnicos, mecanismos de persistencia,
+concurrencia, reservas de capacidad, atomicidad, colas, backpressure,
+autorización técnica ni pruebas. Se mantienen en los documentos
+responsables, entre ellos BE05-PEND-004, BE05-PEND-005, BE05-PEND-006,
+BE05-PEND-010, BE05-PEND-012, BE05-PEND-013, BE05-PEND-014.d, DT-BE-06 y
+DT-BE-07.</p>
+<h2 id="cuestiones-transversales-y-dependencias">22. Cuestiones
+transversales y dependencias</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cuestión</th>
+<th>Estado</th>
+<th>Responsable/referencia</th>
+<th>Tratamiento en BE-PEND-006</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>UNKNOWN</code> vs <code>UNAVAILABLE</code></td>
+<td>RESUELTO CONCEPTUALMENTE — BE06-DEC-015; exposición técnica de
+UNKNOWN pendiente.</td>
+<td>BE05-PEND-003/004.</td>
+<td><code>UNAVAILABLE</code> requiere indisponibilidad de comunicación
+acreditada; UNKNOWN no se incorpora al catálogo ni se publica al
+Frontend.</td>
+</tr>
+<tr class="even">
+<td><code>DEGRADED</code> vs <code>ERROR</code></td>
+<td>Criterio funcional general aprobado; no existe precedencia universal
+aprobada.</td>
+<td>BE06-DEC-007 y BE06-DEC-011; BE05-PEND-002/012.</td>
+<td>Aplicar el criterio aprobado de capacidad para atender solicitudes
+ordinarias; no inferir exclusividad ni precedencia universal.</td>
+</tr>
+<tr class="odd">
+<td>Transiciones no enumeradas</td>
+<td>RESUELTO CONCEPTUALMENTE — BE06-DEC-016.</td>
+<td>BE06-DEC-016.</td>
+<td>No están habilitadas; ausencia no equivale a prohibición
+definitiva.</td>
+</tr>
+<tr class="even">
+<td>Asignación de <code>INITIALIZING</code></td>
+<td>RESUELTO CONCEPTUALMENTE — BE06-DEC-017.</td>
+<td>BE06-DEC-017; BE05-PEND-004/005/006.</td>
+<td>Se asigna al inicio formal de la comprobación funcional; no por alta
+o habilitación administrativa.</td>
+</tr>
+<tr class="odd">
+<td>Condiciones de permanencia</td>
+<td>RESUELTO CONCEPTUALMENTE — BE06-DEC-018.</td>
+<td>BE06-DEC-018; §21.7.</td>
+<td>Se distinguen de transiciones efectivas; se conservan los 26
+registros.</td>
+</tr>
+<tr class="even">
+<td>Runtime por modalidad</td>
+<td>Pendiente.</td>
+<td>BE05-PEND-006.</td>
+<td>No inferir estado operativo por proceso/puerto o modalidad
+declarada.</td>
+</tr>
+<tr class="odd">
+<td>Health check</td>
+<td>Pendiente.</td>
+<td>BE05-PEND-004.</td>
+<td>Las guardas operativas dependerán del contrato y payload
+aprobados.</td>
+</tr>
+<tr class="even">
+<td>Intervalos y umbrales</td>
+<td>Pendiente.</td>
+<td>BE05-PEND-005.</td>
+<td>No asignar valores.</td>
+</tr>
+<tr class="odd">
+<td>Reason codes y API</td>
+<td>Parcial/pendiente.</td>
+<td>BE05-PEND-012; DT-BE-03/06.</td>
+<td>Referenciar catálogo responsable, sin crear códigos paralelos.</td>
+</tr>
+<tr class="even">
+<td>Persistencia e historial</td>
+<td>Pendiente.</td>
+<td>BE05-PEND-013.</td>
+<td>Fuera de alcance de esta matriz.</td>
+</tr>
+<tr class="odd">
+<td>Autorización/auditoría</td>
+<td>Pendiente.</td>
+<td>BE05-PEND-014.d; DT-BE-06.</td>
+<td>Definir interfaz y transferir mecanismos.</td>
+</tr>
+<tr class="even">
+<td>Pruebas</td>
+<td>Planificadas/pendientes según DT-BE-07.</td>
+<td>BE07-PEND-004; DT-BE-07.</td>
+<td>No declarar PASS sin evidencia.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="registro-de-decisiones-y-estado-de-aprobación">23. Registro de
+decisiones y estado de aprobación</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Tema</th>
+<th>Estado de aprobación</th>
+<th>Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE06-DEC-001</td>
+<td>Método incremental, acumulativo y auditoría previa.</td>
+<td>PROPUESTA DE v0.1; no consta aprobación expresa en el corpus
+cotejado.</td>
+<td>Se conserva como regla de trabajo propuesta.</td>
+</tr>
+<tr class="even">
+<td>BE06-DEC-002</td>
+<td>Separación de dimensiones.</td>
+<td>RESPALDADA POR FUENTE.</td>
+<td>DT-BE v2.8 §11.34 establece dimensiones paralelas; no se crea una
+decisión nueva sobre el contenido de origen.</td>
+</tr>
+<tr class="odd">
+<td>BE06-DEC-003</td>
+<td>No inventar transiciones ni parámetros temporales.</td>
+<td>PROPUESTA DE CONTROL.</td>
+<td>Deriva de la autoridad documental; no se presume aprobación formal
+independiente.</td>
+</tr>
+<tr class="even">
+<td>BE06-DEC-004</td>
+<td>Criterio de análisis paralelo de líneas A/B.</td>
+<td>PROPUESTA DE MÉTODO.</td>
+<td>No altera el orden de aprobación: cada línea mantiene sus
+dependencias y debe integrarse mediante auditoría.</td>
+</tr>
+<tr class="odd">
+<td><strong>BE06-DEC-005</strong></td>
+<td><strong><code>RETIRED</code> como estado administrativo
+terminal.</strong></td>
+<td><strong>APROBADA EXPRESAMENTE POR EL USUARIO —
+23/11/2026.</strong></td>
+<td><strong><code>RETIRED</code> no admite transiciones administrativas
+salientes ordinarias. Los cuatro pares salientes se clasifican como
+prohibidos en el régimen ordinario. No se define ni presume un
+procedimiento extraordinario de recuperación; tampoco se aprueban
+transiciones de entrada a <code>RETIRED</code>.</strong></td>
+</tr>
+<tr class="even">
+<td><strong>BE06-DEC-006</strong></td>
+<td><strong>Separación entre estado operativo principal e información
+diagnóstica.</strong></td>
+<td><strong>APROBADA — 23/11/2026.</strong></td>
+<td><strong>Se mantiene un único estado operativo principal; los errores
+y diagnósticos se representan como información complementaria, sin crear
+un segundo estado ni ampliar el catálogo.</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>BE06-DEC-007</strong></td>
+<td><strong>Criterio general de distinción entre <code>DEGRADED</code> y
+<code>ERROR</code>.</strong></td>
+<td><strong>APROBADA — 23/11/2026.</strong></td>
+<td><strong><code>DEGRADED</code> cuando el agente conserva capacidades
+para atender solicitudes ordinarias; <code>ERROR</code> cuando no puede
+atenderlas y requiere tratamiento o diagnóstico.</strong></td>
+</tr>
+<tr class="even">
+<td><strong>BE06-DEC-008</strong></td>
+<td><strong>Criterio conceptual de evidencia suficiente para iniciar la
+revalidación.</strong></td>
+<td><strong>APROBADA EXPRESAMENTE POR EL USUARIO —
+23/11/2026.</strong></td>
+<td><strong>La evidencia debe ser positiva, actual, verificable y
+atribuible al agente y a su instancia esperada, obtenida mediante el
+adaptador correspondiente; confirma recuperación de comunicación y
+habilita iniciar comprobaciones funcionales, pero no demuestra
+disponibilidad funcional ni autoriza <code>READY</code>. Se aprueban
+cuatro principios: identidad, actualidad/verificabilidad,
+correspondencia con runtime y habilitación de
+revalidación.</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>BE06-DEC-009</strong></td>
+<td><strong>Criterio funcional de <code>READY</code> según capacidades
+esperadas para la configuración del agente.</strong></td>
+<td><strong>APROBADA EXPRESAMENTE POR EL USUARIO —
+23/11/2026.</strong></td>
+<td><strong><code>READY</code> no exige todas las capacidades posibles
+del contrato común, sino las declaradas y esperadas para la
+configuración. Todas las capacidades funcionales esperadas para esa
+configuración deben contar con evidencia funcional satisfactoria para
+alcanzar <code>READY</code>. La ausencia de una capacidad no esperada no
+constituye por sí sola degradación. La pérdida de una capacidad esperada
+se evalúa según su impacto funcional y BE06-DEC-007. Las comprobaciones
+técnicas concretas permanecen en los documentos
+responsables.</strong></td>
+</tr>
+<tr class="even">
+<td><strong>BE06-DEC-010</strong></td>
+<td><strong>Criterios conceptuales de admisión y tratamiento de fallos
+de operaciones durante <code>BUSY</code>.</strong></td>
+<td><strong>APROBADA EXPRESAMENTE POR EL USUARIO —
+23/11/2026.</strong></td>
+<td><strong>La admisión depende de capacidad disponible, condiciones de
+admisión y contrato aplicable. Si no hay capacidad o esta es
+desconocida, la solicitud queda NO ADMITIDA EN ESE MOMENTO; la política
+operativa decide rechazo o encolado. La solicitud no admitida no se
+incorpora al conjunto de operaciones admitidas ni cambia por sí misma el
+estado. Una operación admitida que falla no determina por sí sola un
+cambio de estado: se evalúa si el fallo es individual o afecta
+capacidades esperadas, aplicando BE06-DEC-006, BE06-DEC-007 y
+BE06-DEC-009. No se definen mecanismos de concurrencia, atomicidad,
+colas, backpressure, reintentos, rollback ni recuperación
+técnica.</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>BE06-DEC-011</strong></td>
+<td><strong>Matriz integral de transiciones operativas y reglas
+transversales.</strong></td>
+<td><strong>APROBADA EXPRESAMENTE POR EL USUARIO —
+23/11/2026.</strong></td>
+<td><strong>Se aprueba en diseño documental la matriz integral de §21.7
+y las reglas transversales de §21.8 para los seis estados operativos. La
+clasificación prioriza la condición funcional acreditada:
+<code>DEGRADED</code> prevalece sobre <code>BUSY</code> cuando existe
+degradación funcional; <code>BUSY</code> requiere capacidad funcional
+completa y operaciones admitidas pendientes. Se mantiene la distinción
+funcional entre <code>UNAVAILABLE</code> y <code>ERROR</code> de
+BE06-DEC-007, sin establecer precedencia universal entre
+<code>DEGRADED</code> y <code>ERROR</code>. La recuperación desde
+<code>ERROR</code> requiere autorización y pasa por
+<code>INITIALIZING</code>; la recuperación desde
+<code>UNAVAILABLE</code> requiere BE06-DEC-008 y también pasa por
+<code>INITIALIZING</code>. No se aprueban mecanismos técnicos,
+parámetros, acciones correctivas ni pruebas.</strong></td>
+</tr>
+<tr class="even">
+<td><strong>BE06-DEC-012</strong></td>
+<td><strong>Criterios de habilitación y deshabilitación
+administrativa.</strong></td>
+<td><strong>APROBADA EXPRESAMENTE POR EL USUARIO —
+23/11/2026.</strong></td>
+<td><strong><code>REGISTERED → ACTIVE</code> y
+<code>DISABLED → ACTIVE</code> requieren validaciones estructurales,
+semánticas, físicas y de dependencias aplicables a la configuración; las
+validaciones se ejecutan también al rehabilitar. Superarlas permite
+habilitación administrativa, pero no acredita disponibilidad operativa
+ni <code>READY</code>. <code>ACTIVE → DISABLED</code> es independiente
+del estado operativo, no detiene forzosamente el proceso ni cancela
+automáticamente operaciones admitidas. Tras confirmar la deshabilitación
+no se admiten nuevas operaciones ordinarias; las ya admitidas pueden
+finalizar conforme a sus contratos. Se conserva la protección especial
+de ORION. Roles, permisos, atomicidad, persistencia y auditoría técnica
+permanecen pendientes.</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>BE06-DEC-013</strong></td>
+<td><strong>Criterios de obsolescencia, reactivación y retirada
+administrativa.</strong></td>
+<td><strong>APROBADA EXPRESAMENTE POR EL USUARIO —
+23/11/2026.</strong></td>
+<td><strong>Se permiten entradas a <code>DEPRECATED</code> desde
+<code>REGISTERED</code>, <code>ACTIVE</code> y <code>DISABLED</code>;
+toda entrada establece <code>enabled:false</code> y bloquea nuevas
+operaciones ordinarias. Las operaciones previamente admitidas pueden
+finalizar conforme a sus contratos. <code>DEPRECATED → ACTIVE</code>
+solo mediante reactivación excepcional con revisión expresa,
+justificación, autorización específica y validaciones satisfactorias.
+<code>DEPRECATED → RETIRED</code> finaliza administrativamente la
+retirada. <code>DEPRECATED → REGISTERED</code> y
+<code>DEPRECATED → DISABLED</code> no se permiten en régimen ordinario.
+<code>RETIRED</code> no implica eliminación física. ORION queda
+protegido frente a la retirada ordinaria.</strong></td>
+</tr>
+<tr class="even">
+<td><strong>BE06-DEC-014</strong></td>
+<td><strong>Condiciones de entrada y finalización del estado
+administrativo <code>RETIRED</code>.</strong></td>
+<td><strong>APROBADA EXPRESAMENTE POR EL USUARIO —
+23/11/2026.</strong></td>
+<td><strong><code>RETIRED</code> solo se alcanza ordinariamente desde
+<code>DEPRECATED</code>, con <code>enabled:false</code>, sin operaciones
+admitidas pendientes, confirmación administrativa de finalización,
+autorización y registro auditable. Debe evaluarse el impacto sobre
+dependencias, sin imponer universalmente la ausencia de agentes
+dependientes. No implica detener procesos ni eliminar recursos físicos.
+ORION queda excluido del procedimiento ordinario. Se mantiene la
+terminalidad de BE06-DEC-005.</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>BE06-DEC-015</strong></td>
+<td><strong>Delimitación semántica de <code>UNAVAILABLE</code> frente a
+<code>UNKNOWN</code>.</strong></td>
+<td><strong>APROBADA EXPRESAMENTE POR EL USUARIO —
+23/11/2026.</strong></td>
+<td><strong><code>UNAVAILABLE</code> representa una condición acreditada
+de indisponibilidad de comunicación con el agente esperado, que impide
+al Backend confirmar que pueda recibir y atender solicitudes ordinarias.
+Requiere evidencia suficiente para clasificar esa indisponibilidad y
+distinguirla de ausencia de determinación, comprobación no concluyente o
+falta temporal de información. <code>UNKNOWN</code> permanece como
+observación interna propuesta; no se incorpora al catálogo operativo ni
+se autoriza su publicación al Frontend.</strong></td>
+</tr>
+<tr class="even">
+<td><strong>BE06-DEC-016</strong></td>
+<td><strong>Habilitación explícita de transiciones
+operativas.</strong></td>
+<td><strong>APROBADA EXPRESAMENTE POR EL USUARIO —
+23/11/2026.</strong></td>
+<td><strong>Únicamente las transiciones expresamente contempladas en la
+matriz integral se consideran habilitadas por el diseño documental. Las
+no enumeradas no están autorizadas para su ejecución ni pueden inferirse
+por analogía, evento o condición técnica. Su ausencia no equivale a
+prohibición definitiva. Los eventos no contemplados no autorizan por sí
+mismos un cambio del estado operativo principal.</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>BE06-DEC-017</strong></td>
+<td><strong>Asignación del estado operativo
+<code>INITIALIZING</code>.</strong></td>
+<td><strong>APROBADA EXPRESAMENTE POR EL USUARIO —
+23/11/2026.</strong></td>
+<td><strong><code>INITIALIZING</code> se asigna cuando el Backend inicia
+formalmente el proceso de comprobación funcional de una instancia de
+agente. El alta administrativa y la mera habilitación no implican por sí
+solas esa asignación. No se definen el solicitante, mecanismo técnico,
+concurrencia, persistencia ni eventos de inicio.</strong></td>
+</tr>
+<tr class="even">
+<td><strong>BE06-DEC-018</strong></td>
+<td><strong>Diferenciación entre transiciones efectivas y condiciones de
+permanencia del estado operativo.</strong></td>
+<td><strong>APROBADA EXPRESAMENTE POR EL USUARIO —
+23/11/2026.</strong></td>
+<td><strong>Los registros cuyo estado de origen coincide con el estado
+resultante describen condiciones de permanencia o continuidad, no
+transiciones efectivas entre estados diferentes. Se conservan los 26
+registros INT-E01 a INT-E26 y se identifican INT-E06, INT-E11, INT-E17,
+INT-E18 e INT-E20 como condiciones de permanencia/continuidad. No se
+crean estados, transiciones, guardas, temporizadores ni mecanismos
+técnicos.</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="límites-de-la-matriz-operativa-1">21.3 Límites de la matriz
+operativa</h3>
+<ol type="1">
+<li>La matriz de §21.7 constituye la matriz integral aprobada en diseño
+documental por BE06-DEC-011; su aprobación no acredita implementación,
+integración ni pruebas.</li>
+<li>El catálogo operativo conserva exactamente seis estados:
+<code>INITIALIZING</code>, <code>READY</code>, <code>BUSY</code>,
+<code>DEGRADED</code>, <code>UNAVAILABLE</code> y <code>ERROR</code>.
+<code>UNKNOWN</code> no se incorpora al catálogo.</li>
+<li>Conforme a BE06-DEC-015, <code>UNAVAILABLE</code> representa una
+condición acreditada de indisponibilidad de comunicación con el agente
+esperado, por la cual el Backend no puede confirmar que pueda recibir y
+atender solicitudes ordinarias. Su declaración requiere evidencia
+suficiente para clasificar esa indisponibilidad y distinguirla de
+ausencia de determinación, comprobación no concluyente o falta temporal
+de información.</li>
+<li>La falta de respuesta, la falta de información o una comprobación no
+concluyente no permiten declarar <code>UNAVAILABLE</code> por sí solas.
+<code>UNKNOWN</code> se conserva únicamente como observación interna
+propuesta para expresar que el estado todavía no se ha determinado; su
+incorporación al catálogo y su publicación al Frontend no están
+aprobadas.</li>
+<li>Si se identifica un error que impide atender solicitudes ordinarias
+y requiere tratamiento o diagnóstico, se aplica el criterio de
+<code>ERROR</code> de BE06-DEC-007. No se establece una precedencia
+universal entre <code>DEGRADED</code> y <code>ERROR</code>.</li>
+<li>La recuperación desde <code>UNAVAILABLE</code> requiere la evidencia
+aprobada en BE06-DEC-008 y conduce a <code>INITIALIZING</code>; no
+directamente a <code>READY</code>.</li>
+<li>La recuperación desde <code>ERROR</code> requiere autorización y
+conduce a <code>INITIALIZING</code>, conforme a BE06-DEC-011. La
+transición no concede por sí misma autoridad para ejecutar acciones
+correctivas.</li>
+<li>Conforme a BE06-DEC-016, únicamente las transiciones expresamente
+enumeradas en la matriz integral se consideran habilitadas por el diseño
+documental. La ausencia de una transición en la matriz no la convierte
+automáticamente en prohibida, pero tampoco autoriza su ejecución.</li>
+<li>La recepción de un evento o la detección de una condición no
+contemplada no autoriza por sí misma un cambio del estado operativo
+principal. La situación se conserva como información de observación o
+diagnóstico y se remite al mecanismo responsable de su clasificación,
+sin inventar una transición ni una acción correctiva.</li>
+<li>Los timeouts, intervalos, reintentos, umbrales, señales, protocolos
+y payloads siguen siendo responsabilidad de BE05-PEND-004/005/006 y de
+los contratos técnicos aplicables.</li>
+</ol>
+<hr />
+<p><strong>Estado final de la versión 0.7:</strong> BE-PEND-006 continúa
+<strong>PARCIALMENTE RESUELTO</strong>. La v0.7 registra las decisiones
+aprobadas BE06-DEC-005 a BE06-DEC-010. La Línea A conserva pendientes
+sobre transiciones de entrada a <code>RETIRED</code> y los restantes
+pares administrativos. La Línea B incorpora criterios aprobados para
+<code>READY</code>, admisión durante <code>BUSY</code> y tratamiento de
+fallos de operaciones, pero mantiene pendiente la matriz integral de
+transiciones, guardas, eventos y dependencias técnicas. No se acredita
+implementación, integración ni pruebas.</p>
+<h2 id="actualización-de-control-documental-v0.3">24. Actualización de
+control documental — v0.3</h2>
+<p>La versión 0.3 incorpora exclusivamente una regla de continuidad
+visual al prompt rector (§2.1, regla 8). En las futuras modificaciones
+de DT-BE, el HTML deberá conservar el diseño y la hoja de estilos del
+HTML inmediatamente anterior, sin recurrir al estilo predeterminado de
+la herramienta de conversión. La regla exige verificar CSS, título
+visible, índice, tablas y correspondencia con Markdown. No modifica el
+contenido técnico de las líneas A y B ni el estado de aprobación de
+ninguna transición.</p>
+<h2 id="decisión-aprobada-terminalidad-administrativa-de-retired">25.
+Decisión aprobada — terminalidad administrativa de RETIRED</h2>
+<h3 id="registro-formal">25.1 Registro formal</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Identificador</strong></td>
+<td>BE06-DEC-005</td>
+</tr>
+<tr class="even">
+<td><strong>Tema</strong></td>
+<td>Terminalidad del estado administrativo <code>RETIRED</code>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Decisión</strong></td>
+<td><code>RETIRED</code> es un estado terminal y no admite transiciones
+administrativas salientes ordinarias.</td>
+</tr>
+<tr class="even">
+<td><strong>Aprobación</strong></td>
+<td>Aprobada expresamente por el usuario en la conversación del
+23/11/2026.</td>
+</tr>
+<tr class="odd">
+<td><strong>Alcance</strong></td>
+<td>Matriz administrativa de la Línea A de BE-PEND-006.</td>
+</tr>
+<tr class="even">
+<td><strong>Estado</strong></td>
+<td>APROBADA.</td>
+</tr>
+<tr class="odd">
+<td><strong>Impacto</strong></td>
+<td>Los pares <code>RETIRED → REGISTERED</code>,
+<code>RETIRED → ACTIVE</code>, <code>RETIRED → DISABLED</code> y
+<code>RETIRED → DEPRECATED</code> se clasifican como PROHIBIDOS EN
+RÉGIMEN ORDINARIO.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interpretación-normativa-acotada">25.2 Interpretación normativa
+acotada</h3>
+<ol type="1">
+<li>Una vez que un agente se encuentra en <code>RETIRED</code>, no puede
+salir de ese estado mediante una transición administrativa
+ordinaria.</li>
+<li>La decisión no define si existe una vía extraordinaria de
+recuperación. No se presume su existencia, autoridad, procedimiento,
+autorización, controles ni auditoría.</li>
+<li>La decisión no aprueba ninguna transición de entrada a
+<code>RETIRED</code>; las condiciones para alcanzar ese estado continúan
+pendientes.</li>
+<li>La terminalidad no altera la correspondencia
+<code>RETIRED → enabled:false</code>.</li>
+<li>La decisión no modifica los estados operativos ni impide que se
+documenten observaciones técnicas de runtime o disponibilidad de forma
+independiente.</li>
+<li>La protección especial de ORION permanece vigente. Esta decisión no
+habilita su retiro ni modifica las restricciones ya aprobadas sobre su
+condición de punto de entrada.</li>
+</ol>
+<h3 id="efecto-sobre-la-matriz-a">25.3 Efecto sobre la matriz A</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Origen</th>
+<th>Destino</th>
+<th>Clasificación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>RETIRED</code></td>
+<td><code>REGISTERED</code></td>
+<td>PROHIBIDA EN RÉGIMEN ORDINARIO</td>
+</tr>
+<tr class="even">
+<td><code>RETIRED</code></td>
+<td><code>ACTIVE</code></td>
+<td>PROHIBIDA EN RÉGIMEN ORDINARIO</td>
+</tr>
+<tr class="odd">
+<td><code>RETIRED</code></td>
+<td><code>DISABLED</code></td>
+<td>PROHIBIDA EN RÉGIMEN ORDINARIO</td>
+</tr>
+<tr class="even">
+<td><code>RETIRED</code></td>
+<td><code>DEPRECATED</code></td>
+<td>PROHIBIDA EN RÉGIMEN ORDINARIO</td>
+</tr>
+</tbody>
+</table>
+<p>Los restantes pares de la matriz A conservan su clasificación previa,
+salvo que exista otra decisión expresa o evidencia documental que
+permita modificarlos.</p>
+<h3 id="cuestiones-que-permanecen-abiertas">25.4 Cuestiones que
+permanecen abiertas</h3>
+<ul>
+<li>Condiciones y autoridad para efectuar una transición hacia
+<code>RETIRED</code>.</li>
+<li>Eventual existencia y alcance de un procedimiento extraordinario de
+recuperación.</li>
+<li>Requisitos de autorización, auditoría y evidencia para operaciones
+administrativas, conforme a DT-BE-06.</li>
+<li>Pruebas y validación de las reglas, conforme a DT-BE-07.</li>
+</ul>
+<p>La decisión BE06-DEC-005 no cierra por sí sola la Línea A ni
+BE-PEND-006.</p>
+<h2
+id="decisión-aprobada-evidencia-suficiente-para-iniciar-la-revalidación">26.
+Decisión aprobada — evidencia suficiente para iniciar la
+revalidación</h2>
+<h3 id="registro-formal-1">26.1 Registro formal</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Identificador</strong></td>
+<td>BE06-DEC-008</td>
+</tr>
+<tr class="even">
+<td><strong>Tema</strong></td>
+<td>Significado de «evidencia suficiente» para iniciar la revalidación
+tras la recuperación de comunicación.</td>
+</tr>
+<tr class="odd">
+<td><strong>Decisión</strong></td>
+<td>Se aprueba la definición conceptual y sus cuatro principios:
+identidad, actualidad/verificabilidad, correspondencia con runtime y
+habilitación de la revalidación.</td>
+</tr>
+<tr class="even">
+<td><strong>Aprobación</strong></td>
+<td>Aprobada expresamente por el usuario en la conversación del
+23/11/2026.</td>
+</tr>
+<tr class="odd">
+<td><strong>Alcance</strong></td>
+<td>Línea B — recuperación operativa; criterio conceptual para habilitar
+<code>UNAVAILABLE → INITIALIZING</code>.</td>
+</tr>
+<tr class="even">
+<td><strong>Estado</strong></td>
+<td>APROBADA.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="definición-aprobada">26.2 Definición aprobada</h3>
+<blockquote>
+<p><strong>Evidencia suficiente para iniciar la revalidación:</strong>
+conjunto de observaciones positivas, actuales, verificables y
+atribuibles al agente y a su instancia de ejecución esperada, obtenidas
+mediante el adaptador correspondiente, que permiten confirmar la
+recuperación de la comunicación y habilitan el inicio de las
+comprobaciones funcionales. Esta evidencia no demuestra por sí misma que
+el agente esté funcionalmente disponible ni autoriza su transición a
+<code>READY</code>.</p>
+</blockquote>
+<h3 id="principios-aprobados">26.3 Principios aprobados</h3>
+<ol type="1">
+<li>La evidencia debe identificar al agente y corresponder a su
+instancia de ejecución esperada.</li>
+<li>Debe ser actual y verificable.</li>
+<li>Debe obtenerse mediante el mecanismo de integración correspondiente
+a su modalidad runtime.</li>
+<li>Debe permitir iniciar la revalidación funcional sin presumir que
+esta ya fue superada.</li>
+</ol>
+<h3 id="exclusiones-y-límites">26.4 Exclusiones y límites</h3>
+<p>No son suficientes por sí solos el estado administrativo
+<code>ACTIVE</code>, la existencia del punto de entrada, la creación o
+presencia de un proceso, la apertura de un puerto, una comprobación
+superficial del proceso ni una respuesta antigua. La recuperación de
+comunicación, sin identidad/instancia verificadas y sin posibilidad de
+iniciar la revalidación funcional, tampoco satisface el criterio.</p>
+<p>La aprobación no selecciona protocolos, señales, payloads, cantidad
+de observaciones, frecuencia, duración, timeouts, reintentos, umbrales
+ni tecnologías. Estos detalles permanecen en BE05-PEND-004,
+BE05-PEND-005 y BE05-PEND-006. Tampoco acredita implementación,
+integración ni pruebas.</p>
+<h3 id="efecto-sobre-la-secuencia-operativa">26.5 Efecto sobre la
+secuencia operativa</h3>
+<p>La decisión precisa el criterio conceptual que debe cumplirse antes
+de iniciar <code>UNAVAILABLE → INITIALIZING</code>. La transición
+<code>INITIALIZING → READY</code> continúa condicionada a la superación
+satisfactoria de las comprobaciones funcionales y a la especificación
+del contrato correspondiente. No se aprueba la matriz operativa completa
+ni se reabre la semántica de <code>DEGRADED</code> y <code>ERROR</code>,
+ya tratada por BE06-DEC-007.</p>
+<h2
+id="interfaz-documental-con-be-pend-005-resultados-no_concluyente">27.
+Interfaz documental con BE-PEND-005 — resultados NO_CONCLUYENTE</h2>
+<h3 id="fuente-y-alcance-de-la-interfaz">27.1 Fuente y alcance de la
+interfaz</h3>
+<p>BE-PEND-005 v2.7 incorpora BE05-DEC-030, aprobada el 23/11/2026,
+sobre el tratamiento de resultados <code>NO_CONCLUYENTE</code> obtenidos
+durante <code>RUNNING</code>. La regla pertenece al ámbito de
+supervisión funcional de disponibilidad y se desarrolla en BE-PEND-005.
+BE-PEND-006 la referencia únicamente para preservar la coherencia del
+modelo de estados.</p>
+<h3 id="correspondencia-con-be06-dec-006">27.2 Correspondencia con
+BE06-DEC-006</h3>
+<p>La interfaz es coherente con BE06-DEC-006: se mantiene un único
+estado operativo principal y los errores, observaciones y diagnósticos
+se representan como información complementaria.</p>
+<p>En consecuencia:</p>
+<ol type="1">
+<li><code>NO_CONCLUYENTE</code> no se incorpora al catálogo de estados
+operativos.</li>
+<li>Un resultado <code>NO_CONCLUYENTE</code> aislado durante
+<code>RUNNING</code> no constituye una transición ni modifica por sí
+solo el estado operativo principal.</li>
+<li>La acumulación diagnóstica definida en BE05-DEC-030 no crea un
+segundo estado operativo ni una transición automática.</li>
+<li>El registro y la interpretación de esos resultados se rigen por
+BE-PEND-005 v2.7; BE-PEND-006 no duplica ni amplía esa política.</li>
+</ol>
+<h3 id="límites-preservados">27.3 Límites preservados</h3>
+<p>Esta referencia cruzada no aprueba ni modifica transiciones de la
+Línea A o la Línea B, guardas, eventos, umbrales, ventanas temporales,
+temporizadores, reintentos, protocolos, acciones de supervisión ni
+procedimientos de recuperación.</p>
+<p>La interrupción de una secuencia de resultados no concluyentes por un
+resultado satisfactorio para la misma capacidad es una regla de
+trazabilidad diagnóstica de BE05-DEC-030; no equivale, por sí sola, a
+autorizar <code>READY</code> ni a declarar superadas las comprobaciones
+funcionales.</p>
+<h3 id="estado-de-be-pend-006">27.4 Estado de BE-PEND-006</h3>
+<p>BE-PEND-006 continúa <strong>PARCIALMENTE RESUELTO</strong>. La v0.6
+incorporó una interfaz de coherencia con BE-PEND-005 v2.7. Esta
+afirmación describe el estado histórico de v0.6 y no el estado
+consolidado de v0.9. No se acredita implementación, integración ni
+pruebas.</p>
+<h2
+id="criterios-aprobados-para-busy-admisión-y-fallos-de-operaciones">28.
+Criterios aprobados para BUSY — admisión y fallos de operaciones</h2>
+<h3 id="registro-formal-de-be06-dec-009">28.1 Registro formal de
+BE06-DEC-009</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Identificador</strong></td>
+<td>BE06-DEC-009</td>
+</tr>
+<tr class="even">
+<td><strong>Tema</strong></td>
+<td>Criterio funcional de <code>READY</code> según capacidades esperadas
+para la configuración del agente.</td>
+</tr>
+<tr class="odd">
+<td><strong>Aprobación</strong></td>
+<td>Aprobada expresamente por el usuario el 23/11/2026.</td>
+</tr>
+<tr class="even">
+<td><strong>Alcance</strong></td>
+<td>Línea B — criterio funcional de disponibilidad.</td>
+</tr>
+<tr class="odd">
+<td><strong>Estado</strong></td>
+<td>APROBADA.</td>
+</tr>
+</tbody>
+</table>
+<p><code>READY</code> se evalúa respecto de las capacidades declaradas y
+esperadas para la configuración concreta del agente; no exige todas las
+capacidades posibles del contrato común. La ausencia de una capacidad
+que no corresponde a la configuración no constituye por sí sola
+degradación. La pérdida de una capacidad esperada se evalúa según su
+impacto funcional y BE06-DEC-007. Las comprobaciones técnicas concretas
+quedan en los documentos responsables. La aprobación no completa la
+matriz general ni autoriza <code>READY</code> sin evidencia funcional
+satisfactoria de todas las capacidades esperadas.</p>
+<h3 id="registro-formal-de-be06-dec-010">28.2 Registro formal de
+BE06-DEC-010</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Identificador</strong></td>
+<td>BE06-DEC-010</td>
+</tr>
+<tr class="even">
+<td><strong>Tema</strong></td>
+<td>Condiciones conceptuales de admisión y tratamiento de fallos de
+operaciones durante <code>BUSY</code>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Aprobación</strong></td>
+<td>Aprobada expresamente por el usuario el 23/11/2026.</td>
+</tr>
+<tr class="even">
+<td><strong>Alcance</strong></td>
+<td>Línea B — admisión de operaciones y evaluación del impacto de fallos
+sobre el estado funcional del agente.</td>
+</tr>
+<tr class="odd">
+<td><strong>Estado</strong></td>
+<td>APROBADA.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decisión aprobada:</strong></p>
+<blockquote>
+<p>Cuando el agente se encuentra en <code>BUSY</code>, una nueva
+operación solo puede admitirse si existe capacidad disponible, se
+cumplen las condiciones de admisión y el contrato aplicable permite esa
+operación. Si no existe capacidad, los recursos son insuficientes, la
+capacidad requerida es incompatible o no hay información suficiente para
+determinar la capacidad disponible, la solicitud queda <strong>NO
+ADMITIDA EN ESE MOMENTO</strong>. La política operativa correspondiente
+determinará si se rechaza o se encola. La solicitud no admitida no se
+incorpora al conjunto de operaciones admitidas y no modifica por sí
+misma el estado operativo.</p>
+<p>El fallo de una operación admitida no determina por sí mismo un
+cambio del estado operativo del agente. El Backend debe evaluar si el
+fallo está limitado a esa operación o si evidencia una afectación de las
+capacidades funcionales esperadas para la configuración. La
+clasificación debe respetar BE06-DEC-007: <code>DEGRADED</code> cuando
+el agente conserva capacidad para atender solicitudes ordinarias;
+<code>ERROR</code> cuando no puede atenderlas y requiere tratamiento o
+diagnóstico. Los errores y diagnósticos permanecen como información
+complementaria, conforme a BE06-DEC-006.</p>
+</blockquote>
+<h3 id="efectos-y-límites-aprobados">28.3 Efectos y límites
+aprobados</h3>
+<ol type="1">
+<li>La admisión efectiva de operaciones concurrentes mantiene al agente
+en <code>BUSY</code>; no se crea una transición adicional por cada
+operación.</li>
+<li>Una solicitud no admitida no se cuenta como operación admitida. Una
+solicitud encolada tampoco se considera admitida hasta que se confirme
+su admisión efectiva.</li>
+<li>La falta de capacidad no constituye por sí sola un fallo funcional
+ni determina <code>DEGRADED</code> o <code>ERROR</code>.</li>
+<li>El fallo de una operación no finaliza automáticamente otras
+operaciones admitidas pendientes.</li>
+<li>El retorno a <code>READY</code> requiere que no queden operaciones
+admitidas pendientes y que se satisfagan las condiciones funcionales
+aplicables; la transición general <code>BUSY → READY</code> no queda
+completamente especificada por esta decisión.</li>
+<li>Los mecanismos de reserva, atomicidad, concurrencia simultánea,
+backpressure, colas y rechazo técnico permanecen en BE05-PEND-010.</li>
+<li>Las políticas de reintento, reasignación, cancelación, rollback y
+recuperación de efectos parciales no quedan aprobadas por
+BE06-DEC-010.</li>
+</ol>
+<h3 id="estado-documental-resultante">28.4 Estado documental
+resultante</h3>
+<p>La v0.7 incorporó criterios aprobados para el estado
+<code>BUSY</code>. Esta descripción corresponde al estado histórico de
+v0.7; la matriz integral se aprobó posteriormente mediante BE06-DEC-011
+en v0.8. No se acredita implementación, integración ni pruebas.</p>
+<h2 id="actualización-de-control-documental-v0.8">29. Actualización de
+control documental — v0.8</h2>
+<p>La versión 0.8 incorpora la aprobación expresa de
+<strong>BE06-DEC-011</strong> y consolida la matriz integral de
+transiciones operativas en §21.7, junto con sus reglas transversales en
+§21.8. La incorporación se realiza dentro de la Línea B y antes de §22
+para conservar la estructura temática y las secciones históricas
+posteriores.</p>
+<h3 id="alcance-incorporado">29.1 Alcance incorporado</h3>
+<ol type="1">
+<li>Se documentan las transiciones operativas conceptuales de
+<code>INITIALIZING</code>, <code>READY</code>, <code>BUSY</code>,
+<code>DEGRADED</code>, <code>UNAVAILABLE</code> y
+<code>ERROR</code>.</li>
+<li>Se integran las decisiones aprobadas BE06-DEC-006 a BE06-DEC-010
+relativas al estado principal, distinción
+<code>DEGRADED</code>/<code>ERROR</code>, revalidación, capacidades
+esperadas, admisión y fallos de operaciones.</li>
+<li>Se establece que la degradación funcional acreditada conduce a
+<code>DEGRADED</code> aunque existan operaciones admitidas pendientes;
+<code>BUSY</code> queda asociado a capacidad funcional completa y
+operaciones admitidas pendientes.</li>
+<li>Se establece que la recuperación desde <code>ERROR</code> requiere
+autorización y transita por <code>INITIALIZING</code>; no se autoriza un
+salto directo a <code>READY</code>, <code>DEGRADED</code> o
+<code>BUSY</code>.</li>
+<li>Se conserva la regla BE06-DEC-008 para la recuperación desde
+<code>UNAVAILABLE</code>, también a través de
+<code>INITIALIZING</code>.</li>
+</ol>
+<h3 id="estado-documental-resultante-1">29.2 Estado documental
+resultante</h3>
+<p>La <strong>matriz integral de transiciones operativas de la Línea B
+queda RESUELTA EN DISEÑO DOCUMENTAL</strong> en el alcance de
+BE06-DEC-011. Esto no equivale al cierre global de BE-PEND-006: la Línea
+A conserva pendientes relativos a las transiciones administrativas
+distintas de la terminalidad de <code>RETIRED</code>, y permanecen
+abiertas las dependencias técnicas, de autorización, auditoría,
+contratos, persistencia y pruebas identificadas en §22. Por ello, el
+estado global de BE-PEND-006 continúa <strong>PARCIALMENTE
+RESUELTO</strong>.</p>
+<p>La versión 0.8 no modifica DT-BE v2.8 ni los documentos
+especializados responsables; no acredita implementación, integración,
+despliegue ni pruebas PASS.</p>
+<h2
+id="decisión-aprobada-habilitación-y-deshabilitación-administrativa">30.
+Decisión aprobada — habilitación y deshabilitación administrativa</h2>
+<h3 id="registro-formal-2">30.1 Registro formal</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE06-DEC-012</td>
+</tr>
+<tr class="even">
+<td>Tema</td>
+<td>Criterios de habilitación y deshabilitación administrativa.</td>
+</tr>
+<tr class="odd">
+<td>Aprobación</td>
+<td>Aprobada expresamente por el usuario el 23/11/2026.</td>
+</tr>
+<tr class="even">
+<td>Estado</td>
+<td>APROBADA.</td>
+</tr>
+<tr class="odd">
+<td>Alcance</td>
+<td>Línea A — transiciones <code>REGISTERED → ACTIVE</code>,
+<code>DISABLED → ACTIVE</code> y <code>ACTIVE → DISABLED</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="habilitación">30.2 Habilitación</h3>
+<ol type="1">
+<li><code>REGISTERED → ACTIVE</code> y <code>DISABLED → ACTIVE</code>
+requieren superar satisfactoriamente las validaciones estructurales,
+semánticas, físicas y de dependencias que correspondan a la
+configuración.</li>
+<li>Las validaciones deben ejecutarse también al rehabilitar; no se
+presume la vigencia de validaciones anteriores.</li>
+<li>Superar las validaciones permite la habilitación administrativa,
+pero no acredita disponibilidad operativa ni autoriza por sí mismo
+<code>READY</code>.</li>
+</ol>
+<h3 id="deshabilitación">30.3 Deshabilitación</h3>
+<ol type="1">
+<li><code>ACTIVE → DISABLED</code> es independiente del estado
+operativo.</li>
+<li>La deshabilitación no implica detener forzosamente el proceso ni
+cancelar automáticamente operaciones admitidas.</li>
+<li>Las operaciones admitidas pueden finalizar conforme a sus
+contratos.</li>
+<li>Una vez confirmada la deshabilitación, no se admiten nuevas
+operaciones ordinarias. Las solicitudes todavía no admitidas no se
+consideran operaciones en curso.</li>
+</ol>
+<h3 id="protección-de-orion-y-límites">30.4 Protección de ORION y
+límites</h3>
+<p>Las operaciones ordinarias de habilitación/deshabilitación de agentes
+especializados no se aplican a ORION como a un especializado más. Se
+mantienen su condición de punto de entrada permanente y sus protecciones
+estructurales. Esta decisión no prohíbe todas las modificaciones
+administrativas de ORION.</p>
+<p>No se definen roles/permisos, autorización reforzada,
+atomicidad/concurrencia, coordinación técnica de admisión,
+persistencia/auditoría ni recuperación de fallos parciales. Estos
+aspectos permanecen en los documentos responsables.</p>
+<h2 id="decisión-aprobada-obsolescencia-reactivación-y-retirada">31.
+Decisión aprobada — obsolescencia, reactivación y retirada</h2>
+<h3 id="registro-formal-3">31.1 Registro formal</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE06-DEC-013</td>
+</tr>
+<tr class="even">
+<td>Tema</td>
+<td>Criterios de obsolescencia, reactivación y retirada
+administrativa.</td>
+</tr>
+<tr class="odd">
+<td>Aprobación</td>
+<td>Aprobada expresamente por el usuario el 23/11/2026.</td>
+</tr>
+<tr class="even">
+<td>Estado</td>
+<td>APROBADA.</td>
+</tr>
+<tr class="odd">
+<td>Alcance</td>
+<td>Línea A — transiciones desde y hacia <code>DEPRECATED</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="entrada-en-deprecated">31.2 Entrada en
+<code>DEPRECATED</code></h3>
+<p>Se admiten las transiciones ordinarias:</p>
+<ul>
+<li><code>REGISTERED → DEPRECATED</code>.</li>
+<li><code>ACTIVE → DEPRECATED</code>.</li>
+<li><code>DISABLED → DEPRECATED</code>.</li>
+</ul>
+<p>Toda entrada en <code>DEPRECATED</code> establece
+<code>enabled:false</code> y no admite nuevas operaciones
+ordinarias.</p>
+<h3 id="operaciones-previamente-admitidas">31.3 Operaciones previamente
+admitidas</h3>
+<p>Las operaciones admitidas antes de la declaración de obsolescencia
+pueden finalizar conforme a sus contratos. La obsolescencia no las
+cancela automáticamente ni implica detener forzosamente el proceso.</p>
+<h3 id="reactivación-y-transiciones-no-permitidas">31.4 Reactivación y
+transiciones no permitidas</h3>
+<p><code>DEPRECATED → ACTIVE</code> solo se admite mediante reactivación
+excepcional con revisión expresa, justificación, autorización específica
+y validaciones estructurales, semánticas, físicas y de dependencias
+satisfactorias.</p>
+<p><code>DEPRECATED → RETIRED</code> finaliza administrativamente la
+retirada, bajo las condiciones adicionales de BE06-DEC-014.</p>
+<p>No se permiten como transiciones ordinarias
+<code>DEPRECATED → DISABLED</code> ni
+<code>DEPRECATED → REGISTERED</code>.</p>
+<h3 id="retirada-y-orion">31.5 Retirada y ORION</h3>
+<p><code>RETIRED</code> no implica eliminación física de código,
+archivos, configuración ni datos. No se aplica a ORION la retirada
+ordinaria de agentes especializados que deshabilite su función
+permanente ni se le retira mediante operaciones administrativas
+ordinarias. No se define una vía extraordinaria de retirada o
+recuperación de ORION.</p>
+<p>La decisión no define autorizaciones concretas, auditoría técnica,
+gestión técnica de operaciones pendientes, dependencias, persistencia ni
+pruebas.</p>
+<h2
+id="decisión-aprobada-condiciones-de-entrada-y-finalización-de-retired">32.
+Decisión aprobada — condiciones de entrada y finalización de
+<code>RETIRED</code></h2>
+<h3 id="registro-formal-4">32.1 Registro formal</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE06-DEC-014</td>
+</tr>
+<tr class="even">
+<td>Tema</td>
+<td>Condiciones de entrada y finalización del estado administrativo
+<code>RETIRED</code>.</td>
+</tr>
+<tr class="odd">
+<td>Aprobación</td>
+<td>Aprobada expresamente por el usuario el 23/11/2026.</td>
+</tr>
+<tr class="even">
+<td>Estado</td>
+<td>APROBADA.</td>
+</tr>
+<tr class="odd">
+<td>Alcance</td>
+<td>Línea A — transición ordinaria
+<code>DEPRECATED → RETIRED</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="condiciones-aprobadas">32.2 Condiciones aprobadas</h3>
+<ol type="1">
+<li><code>RETIRED</code> solo se alcanza desde <code>DEPRECATED</code>
+en régimen ordinario.</li>
+<li>Son transiciones directas ordinarias prohibidas
+<code>REGISTERED → RETIRED</code>, <code>ACTIVE → RETIRED</code> y
+<code>DISABLED → RETIRED</code>.</li>
+<li>El agente debe encontrarse en <code>DEPRECATED</code> y
+<code>enabled:false</code>.</li>
+<li>No deben existir operaciones admitidas pendientes.</li>
+<li>Debe confirmarse administrativamente la finalización del proceso de
+retirada.</li>
+<li>La operación requiere autorización y registro auditable.</li>
+<li>Debe evaluarse el impacto sobre dependencias, sin imponer
+universalmente la ausencia de agentes dependientes.</li>
+<li>La retirada administrativa no implica detener procesos ni eliminar
+recursos físicos.</li>
+<li>ORION queda excluido del procedimiento ordinario.</li>
+<li>Se mantiene la terminalidad de <code>RETIRED</code> establecida por
+BE06-DEC-005.</li>
+</ol>
+<h3 id="límites-técnicos">32.3 Límites técnicos</h3>
+<p>No se definen roles concretos, mecanismo de autorización, formato de
+auditoría, atomicidad, persistencia, coordinación con runtime ni
+pruebas. La obligación conceptual de autorización y registro auditable
+está aprobada; su materialización técnica permanece en DT-BE-06 y los
+pendientes responsables.</p>
+<h2
+id="decisión-aprobada-delimitación-de-unavailable-frente-a-unknown">33.
+Decisión aprobada — delimitación de <code>UNAVAILABLE</code> frente a
+<code>UNKNOWN</code></h2>
+<h3 id="registro-formal-5">33.1 Registro formal</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE06-DEC-015</td>
+</tr>
+<tr class="even">
+<td>Tema</td>
+<td>Delimitación semántica de <code>UNAVAILABLE</code> frente a
+<code>UNKNOWN</code>.</td>
+</tr>
+<tr class="odd">
+<td>Aprobación</td>
+<td>Aprobada expresamente por el usuario el 23/11/2026.</td>
+</tr>
+<tr class="even">
+<td>Estado</td>
+<td>APROBADA.</td>
+</tr>
+<tr class="odd">
+<td>Alcance</td>
+<td>Línea B — semántica del estado operativo y tratamiento de ausencia
+de determinación.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="definición-aprobada-1">33.2 Definición aprobada</h3>
+<blockquote>
+<p><strong><code>UNAVAILABLE</code>:</strong> estado operativo que
+representa una condición acreditada de indisponibilidad de comunicación
+con el agente esperado, por la cual el Backend no puede confirmar que el
+agente pueda recibir y atender solicitudes ordinarias. Su declaración
+requiere evidencia suficiente para clasificar dicha indisponibilidad y
+distinguirla de una ausencia de determinación, de una comprobación no
+concluyente o de una falta temporal de información.</p>
+</blockquote>
+<h3 id="criterios-de-clasificación">33.3 Criterios de clasificación</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situación</th>
+<th>Tratamiento aprobado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Todavía no se ha determinado el estado.</td>
+<td><code>UNKNOWN</code> como observación interna propuesta; no se
+incorpora al catálogo operativo.</td>
+</tr>
+<tr class="even">
+<td>Comprobación no concluyente.</td>
+<td>No genera transición automática.</td>
+</tr>
+<tr class="odd">
+<td>Falta de información o evidencia insuficiente para clasificar
+pérdida de comunicación.</td>
+<td>No permite declarar <code>UNAVAILABLE</code> por sí sola.</td>
+</tr>
+<tr class="even">
+<td>Pérdida total de comunicación acreditada.</td>
+<td>Puede producir <code>UNAVAILABLE</code>, conforme a la matriz
+integral y sus criterios.</td>
+</tr>
+<tr class="odd">
+<td>Error identificado que impide atender solicitudes ordinarias y
+requiere diagnóstico.</td>
+<td><code>ERROR</code>, conforme a BE06-DEC-007.</td>
+</tr>
+<tr class="even">
+<td>Recuperación de comunicación con evidencia suficiente
+BE06-DEC-008.</td>
+<td><code>UNAVAILABLE → INITIALIZING</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exclusiones">33.4 Exclusiones</h3>
+<p>No se incorpora <code>UNKNOWN</code> al catálogo operativo ni se
+autoriza su publicación al Frontend. Esta decisión no selecciona
+protocolos, señales, payloads, cantidad de observaciones, frecuencia,
+duración, timeouts, reintentos, umbrales ni tecnologías. No acredita
+implementación ni pruebas.</p>
+<h2 id="decisión-aprobada-habilitación-explícita-de-transiciones">34.
+Decisión aprobada — habilitación explícita de transiciones</h2>
+<h3 id="registro-formal-6">34.1 Registro formal</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE06-DEC-016</td>
+</tr>
+<tr class="even">
+<td>Tema</td>
+<td>Habilitación explícita de transiciones operativas.</td>
+</tr>
+<tr class="odd">
+<td>Aprobación</td>
+<td>Aprobada expresamente por el usuario el 23/11/2026.</td>
+</tr>
+<tr class="even">
+<td>Estado</td>
+<td>APROBADA.</td>
+</tr>
+<tr class="odd">
+<td>Alcance</td>
+<td>Línea B — matriz integral de transiciones operativas.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="regla-aprobada">34.2 Regla aprobada</h3>
+<blockquote>
+<p>Únicamente las transiciones operativas expresamente contempladas en
+la matriz integral de BE-PEND-006 se consideran habilitadas por el
+diseño documental. Una transición no enumerada no está autorizada para
+su ejecución y no puede inferirse a partir de la existencia de los
+estados de origen y destino, de un evento, de una condición técnica o de
+una analogía con otra transición.</p>
+</blockquote>
+<h3 id="distinción-entre-ausencia-de-habilitación-y-prohibición">34.3
+Distinción entre ausencia de habilitación y prohibición</h3>
+<ul>
+<li><strong>NO HABILITADA — NO CONTEMPLADA:</strong> la transición no
+está autorizada para su ejecución por el diseño documental vigente.</li>
+<li><strong>PROHIBIDA:</strong> existe una decisión expresa que impide
+la transición en el régimen correspondiente.</li>
+<li>La ausencia de una transición en la matriz no implica prohibición
+definitiva.</li>
+<li>Su incorporación futura exige análisis, justificación, guardas,
+dependencias y aprobación.</li>
+</ul>
+<p>La recepción de un evento o detección de una condición no contemplada
+no autoriza por sí misma un cambio del estado operativo principal. La
+situación se conserva como información de observación o diagnóstico y se
+remite al mecanismo responsable de su clasificación, sin inventar una
+transición ni una acción correctiva.</p>
+<p>No se determina cómo se almacena esa observación, cómo se comunica ni
+cuánto se conserva.</p>
+<h2 id="decisión-aprobada-asignación-de-initializing">35. Decisión
+aprobada — asignación de <code>INITIALIZING</code></h2>
+<h3 id="registro-formal-7">35.1 Registro formal</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE06-DEC-017</td>
+</tr>
+<tr class="even">
+<td>Tema</td>
+<td>Asignación del estado operativo <code>INITIALIZING</code>.</td>
+</tr>
+<tr class="odd">
+<td>Aprobación</td>
+<td>Aprobada expresamente por el usuario el 23/11/2026.</td>
+</tr>
+<tr class="even">
+<td>Estado</td>
+<td>APROBADA.</td>
+</tr>
+<tr class="odd">
+<td>Alcance</td>
+<td>Línea B — relación entre inicio de comprobación funcional y
+asignación del estado operativo.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="criterio-aprobado">35.2 Criterio aprobado</h3>
+<blockquote>
+<p><code>INITIALIZING</code> es el estado operativo que se asigna cuando
+el Backend inicia formalmente el proceso de comprobación funcional de
+una instancia de agente.</p>
+<p>El alta administrativa y la mera habilitación de un agente no
+implican por sí solas la asignación de <code>INITIALIZING</code>.</p>
+</blockquote>
+<h3 id="alcance-y-límites">35.3 Alcance y límites</h3>
+<ol type="1">
+<li>El estado administrativo y el estado operativo permanecen
+independientes.</li>
+<li>El alta en <code>REGISTERED</code> no provoca automáticamente una
+transición operativa.</li>
+<li>La transición administrativa a <code>ACTIVE</code> tampoco acredita
+el inicio de la comprobación funcional.</li>
+<li>La asignación de <code>INITIALIZING</code> queda vinculada al inicio
+formal del proceso de comprobación funcional de la instancia.</li>
+<li>Desde <code>INITIALIZING</code> se aplican las condiciones de
+revalidación y las transiciones contempladas en la matriz aprobada por
+BE06-DEC-011.</li>
+</ol>
+<p>No se determina quién o qué componente solicita el inicio, el
+mecanismo técnico, la gestión de instancias simultáneas, la
+persistencia, los eventos, los temporizadores ni el tratamiento de
+fallos durante el inicio del proceso. No se infiere una transición desde
+un estado inicial inexistente en el catálogo.</p>
+<h2
+id="decisión-aprobada-transiciones-efectivas-y-condiciones-de-permanencia">36.
+Decisión aprobada — transiciones efectivas y condiciones de
+permanencia</h2>
+<h3 id="registro-formal-8">36.1 Registro formal</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE06-DEC-018</td>
+</tr>
+<tr class="even">
+<td>Tema</td>
+<td>Diferenciación entre transiciones efectivas y condiciones de
+permanencia del estado operativo.</td>
+</tr>
+<tr class="odd">
+<td>Aprobación</td>
+<td>Aprobada expresamente por el usuario el 23/11/2026.</td>
+</tr>
+<tr class="even">
+<td>Estado</td>
+<td>APROBADA.</td>
+</tr>
+<tr class="odd">
+<td>Alcance</td>
+<td>Línea B — interpretación y clasificación documental de la matriz
+integral.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="regla-aprobada-1">36.2 Regla aprobada</h3>
+<blockquote>
+<p>La matriz integral de estados operativos distingue entre transiciones
+efectivas, en las que cambia el estado operativo principal, y
+condiciones de permanencia, en las que un evento, resultado de
+comprobación o condición funcional no produce un cambio del estado
+principal.</p>
+<p>Los registros cuyo estado de origen coincide con el estado resultante
+describen condiciones de permanencia o continuidad y no constituyen
+transiciones efectivas entre estados diferentes.</p>
+<p>Esta clasificación no modifica las condiciones funcionales aprobadas
+en BE06-DEC-011 ni habilita transiciones adicionales.</p>
+<p>La ausencia de una condición de permanencia explícitamente enumerada
+para un estado no implica que deba producirse un cambio automático de
+estado ante cualquier evento o condición no contemplada.</p>
+<p>Los eventos no contemplados continúan sujetos a BE06-DEC-016.</p>
+</blockquote>
+<h3 id="registros-de-permanencia-o-continuidad-identificados">36.3
+Registros de permanencia o continuidad identificados</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Estado de origen y resultante</th>
+<th>Interpretación documental</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>INT-E06</td>
+<td><code>INITIALIZING</code> → <code>INITIALIZING</code></td>
+<td>Permanencia ante comprobación no concluyente o falta de evidencia
+suficiente para clasificar.</td>
+</tr>
+<tr class="even">
+<td>INT-E11</td>
+<td><code>BUSY</code> → <code>BUSY</code></td>
+<td>Continuidad mientras quedan otras operaciones admitidas pendientes y
+la capacidad funcional completa se conserva.</td>
+</tr>
+<tr class="odd">
+<td>INT-E17</td>
+<td><code>BUSY</code> → <code>BUSY</code></td>
+<td>Evento sin cambio de estado: la solicitud aún no está admitida;
+recepción no equivale a admisión.</td>
+</tr>
+<tr class="even">
+<td>INT-E18</td>
+<td><code>BUSY</code> → <code>BUSY</code></td>
+<td>Permanencia mientras se recupera capacidad funcional completa y
+continúan operaciones admitidas pendientes.</td>
+</tr>
+<tr class="odd">
+<td>INT-E20</td>
+<td><code>DEGRADED</code> → <code>DEGRADED</code></td>
+<td>Permanencia mientras persisten limitaciones funcionales o la
+recuperación es parcial.</td>
+</tr>
+</tbody>
+</table>
+<p>Se conservan íntegramente los 26 registros INT-E01 a INT-E26. Esta
+clasificación no cambia destinos, guardas ni condiciones aprobadas; no
+crea estados, transiciones, temporizadores ni mecanismos técnicos. La
+ausencia de filas de permanencia para otros estados no autoriza una
+transición automática.</p>
+<h2 id="actualización-de-control-documental-v0.9">37. Actualización de
+control documental — v0.9</h2>
+<p>La versión 0.9 actualiza acumulativamente BE-PEND-006 v0.8 y registra
+las decisiones aprobadas BE06-DEC-012 a BE06-DEC-018. No sustituye las
+secciones históricas ni modifica la matriz operativa aprobada por
+BE06-DEC-011.</p>
+<h3 id="alcance-incorporado-1">37.1 Alcance incorporado</h3>
+<ol type="1">
+<li>Se consolida la matriz administrativa de §20.2 con BE06-DEC-012,
+BE06-DEC-013 y BE06-DEC-014.</li>
+<li>Se mantienen expresamente A-10, A-11 y A-12 como SIN DEFINIR — NO
+HABILITADAS; no se convierten en prohibiciones.</li>
+<li>Se actualiza la semántica de <code>UNAVAILABLE</code> y su
+distinción frente a <code>UNKNOWN</code> conforme a BE06-DEC-015.</li>
+<li>Se incorpora la regla de habilitación explícita de transiciones no
+enumeradas conforme a BE06-DEC-016.</li>
+<li>Se documenta la asignación de <code>INITIALIZING</code> al inicio
+formal de la comprobación funcional conforme a BE06-DEC-017.</li>
+<li>Se clasifican INT-E06, INT-E11, INT-E17, INT-E18 e INT-E20 como
+condiciones de permanencia o continuidad conforme a BE06-DEC-018,
+conservando los 26 registros de la matriz integral.</li>
+<li>Se actualizan el registro de decisiones, las cuestiones
+transversales, el historial, la bitácora y las referencias al documento
+maestro.</li>
+</ol>
+<h3 id="estado-documental-resultante-2">37.2 Estado documental
+resultante</h3>
+<p><strong>Línea B:</strong> RESUELTA EN DISEÑO DOCUMENTAL en el alcance
+de BE06-DEC-011 y sus precisiones BE06-DEC-015 a BE06-DEC-018. La matriz
+de 26 registros se conserva sin modificación; se aclaran sus reglas de
+lectura y clasificación.</p>
+<p><strong>Línea A:</strong> matriz administrativa consolidada para las
+transiciones con decisión aprobada. Permanecen A-10
+(<code>REGISTERED → DISABLED</code>), A-11
+(<code>ACTIVE → REGISTERED</code>) y A-12
+(<code>DISABLED → REGISTERED</code>) como SIN DEFINIR — NO HABILITADAS.
+No se declara cerrada íntegramente la Línea A.</p>
+<p><strong>Dependencias técnicas:</strong> continúan pendientes en sus
+documentos responsables: health check, supervisión temporal, runtime,
+concurrencia/capacidad, reason codes/API, persistencia,
+autorización/auditoría y pruebas.</p>
+<p><strong>Estado global de BE-PEND-006: PARCIALMENTE RESUELTO.</strong>
+Esta versión no modifica DT-BE v2.9 ni sus anexos históricos. DT-BE v2.9
+mantiene en su Anexo N la reproducción íntegra de BE-PEND-006 v0.6; la
+sincronización del documento maestro con esta v0.9 deberá realizarse
+mediante una actualización acumulativa independiente. No se acredita
+implementación, integración, despliegue ni pruebas PASS.</p>
+</body>
+</html>

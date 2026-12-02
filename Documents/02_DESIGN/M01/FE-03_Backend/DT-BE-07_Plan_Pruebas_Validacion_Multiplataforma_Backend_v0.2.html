@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/>
+<title>DT-BE-07 v0.2 — Plan de pruebas y validación multiplataforma</title>
+<style>
+
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  
+
+
+
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; background: #f3f5f8; }
+  body { box-sizing: border-box; max-width: 1500px; width: min(100% - 48px, 1450px); margin: 28px auto; padding: 48px 64px; background: #fff; color: #202b38; line-height: 1.58; box-shadow: 0 4px 28px rgba(20,40,65,.10); overflow-wrap: anywhere; }
+  #TOC { background: #f5f7fa; border: 1px solid #d8e0e9; border-left: 4px solid #174a78; padding: 22px 30px; margin: 28px 0 42px; }
+  #TOC > ul { columns: 2; column-gap: 42px; }
+  #TOC li { break-inside: avoid; margin: 4px 0; }
+  h1, h2, h3, h4 { color: #123f68; line-height: 1.25; }
+  h1 { border-bottom: 2px solid #174a78; padding-bottom: .35em; }
+  h2 { margin-top: 2.2em; border-bottom: 1px solid #d5dee8; padding-bottom: .25em; }
+  table { display: table; width: 100%; border-collapse: collapse; margin: 1.3em 0 2em; font-size: .94em; }
+  thead { background: #eaf0f6; }
+  th, td { border: 1px solid #cbd5df; padding: 9px 11px; vertical-align: top; text-align: left; }
+  tr { break-inside: avoid; }
+  blockquote { background: #f6f8fa; border-left: 4px solid #7895b2; padding: 12px 18px; margin-left: 0; }
+  pre { background: #f4f6f8; border: 1px solid #dce3ea; padding: 14px; white-space: pre-wrap; }
+  code { overflow-wrap: anywhere; }
+  a { color: #145b91; }
+  @media (max-width: 800px) { body { width: auto; margin: 0; padding: 22px; box-shadow: none; } #TOC > ul { columns: 1; } table { display: block; overflow-x: auto; } }
+  @media print { html { background: #fff; } body { width: auto; max-width: none; margin: 0; padding: 12mm; box-shadow: none; } #TOC > ul { columns: 2; } a { color: inherit; text-decoration: none; } }
+  
+
+
+
+
+/* Ajuste exclusivo de anchuras para la Matriz Maestra del apartado 12. */
+#pendientes-matriz-v12 {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#pendientes-matriz-v12 th:nth-child(1),
+#pendientes-matriz-v12 td:nth-child(1) { width: 7%; }
+#pendientes-matriz-v12 th:nth-child(2),
+#pendientes-matriz-v12 td:nth-child(2) { width: 8%; }
+#pendientes-matriz-v12 th:nth-child(3),
+#pendientes-matriz-v12 td:nth-child(3) { width: 18%; }
+#pendientes-matriz-v12 th:nth-child(4),
+#pendientes-matriz-v12 td:nth-child(4) { width: 10%; }
+#pendientes-matriz-v12 th:nth-child(5),
+#pendientes-matriz-v12 td:nth-child(5) { width: 45%; }
+#pendientes-matriz-v12 th:nth-child(6),
+#pendientes-matriz-v12 td:nth-child(6) { width: 12%; }
+#pendientes-matriz-v12 th,
+#pendientes-matriz-v12 td {
+  box-sizing: border-box;
+  padding: 0.45em 0.55em;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+
+
+/* DT-BE v2.6: contenedores de tablas para desplazamiento horizontal sin alterar el layout tabular. */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.3em 0 2em; -webkit-overflow-scrolling: touch; }
+.table-wrap table { margin: 0; }
+@media (max-width: 800px) { .table-wrap table { display: table; min-width: 640px; } }
+
+
+
+/* Restauración del estilo de tablas de referencia v2.3.
+   Evita que las reglas genéricas de Pandoc alteren bordes, espaciado y filas. */
+table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: .94em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+thead { background: #eaf0f6; }
+tbody {
+  margin-top: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+th, td {
+  border: 1px solid #cbd5df !important;
+  padding: 9px 11px !important;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+th { border-top: 1px solid #cbd5df !important; }
+td { border-top: 1px solid #cbd5df !important; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) { background: #f7f9fb; }
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.3em 0 2em;
+}
+.table-wrap table { width: 100%; min-width: 720px; margin: 0; }
+@media (max-width: 800px) {
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .table-wrap table { display: table !important; min-width: 680px; }
+}
+@media print {
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; }
+}
+
+</style></head><body><h1>GIAR-ORION — Technical Design</h1>
+<nav id="TOC" role="doc-toc"><p><strong>Índice</strong></p><ul><li><a href="#dt-be-07-plan-de-pruebas-y-validación-multiplataforma-del-backend">DT-BE-07 — Plan de pruebas y validación multiplataforma del Backend</a></li><li><a href="#historial-de-versiones">Historial de versiones</a></li><li><a href="#convenciones-de-estado">Convenciones de estado</a></li><li><a href="#1-objetivo">1. Objetivo</a></li><li><a href="#2-alcance">2. Alcance</a><ul><li><a href="#21-incluido">2.1 Incluido</a></li><li><a href="#22-fuera-del-alcance">2.2 Fuera del alcance</a></li></ul></li><li><a href="#3-referencias-y-restricciones-de-diseño">3. Referencias y restricciones de diseño</a></li><li><a href="#4-estrategia-general-de-pruebas">4. Estrategia general de pruebas</a><ul><li><a href="#41-niveles">4.1 Niveles</a></li><li><a href="#42-principios">4.2 Principios</a></li></ul></li><li><a href="#5-plataformas-y-entornos">5. Plataformas y entornos</a><ul><li><a href="#51-plataformas-objetivo">5.1 Plataformas objetivo</a></li><li><a href="#52-registro-de-entorno">5.2 Registro de entorno</a></li><li><a href="#53-entornos-separados">5.3 Entornos separados</a></li></ul></li><li><a href="#6-preparación-y-precondiciones">6. Preparación y precondiciones</a></li><li><a href="#7-matriz-de-pruebas-arquitectónicas-y-de-arranque">7. Matriz de pruebas arquitectónicas y de arranque</a></li><li><a href="#8-matriz-de-api-y-contratos">8. Matriz de API y contratos</a></li><li><a href="#9-matriz-de-configuración-y-registro">9. Matriz de configuración y registro</a></li><li><a href="#10-matriz-de-estados-disponibilidad-y-ciclo-de-vida">10. Matriz de estados, disponibilidad y ciclo de vida</a></li><li><a href="#11-matriz-de-seguridad">11. Matriz de seguridad</a></li><li><a href="#12-matriz-de-errores-y-recuperación">12. Matriz de errores y recuperación</a></li><li><a href="#13-matriz-de-compatibilidad-multiplataforma">13. Matriz de compatibilidad multiplataforma</a></li><li><a href="#14-pruebas-de-regresión-y-preservación">14. Pruebas de regresión y preservación</a></li><li><a href="#15-criterios-generales-de-aceptación">15. Criterios generales de aceptación</a></li><li><a href="#16-gestión-de-defectos">16. Gestión de defectos</a></li><li><a href="#17-evidencias-y-estructura-documental">17. Evidencias y estructura documental</a></li><li><a href="#18-decisiones-propuestas">18. Decisiones propuestas</a></li><li><a href="#19-pendientes">19. Pendientes</a></li><li><a href="#20-criterios-de-aceptación-documental">20. Criterios de aceptación documental</a></li><li><a href="#21-revision-integral">21. Revisión integral de DT-BE-07 v0.1 y alcance de la versión 0.2</a></li><li><a href="#22-inventario-t14">22. Inventario de preservación T14-01 a T14-27</a></li><li><a href="#23-cotejo-rec-t14">23. Cotejo de REC-01 a REC-11 con T14-01 a T14-27</a></li><li><a href="#24-procedimientos-rec">24. Procedimientos de validación REC-01 a REC-11</a></li><li><a href="#25-condiciones-transversales">25. Condiciones transversales, evidencias y control de ejecución</a></li><li><a href="#26-dependencias-responsabilidades">26. Matriz de dependencias, bloqueos y responsabilidades</a></li></ul></nav><h2 id="dt-be-07-plan-de-pruebas-y-validación-multiplataforma-del-backend">DT-BE-07 — Plan de pruebas y validación multiplataforma del Backend</h2>
+<p><strong>Código:</strong> DT-BE-07  </p>
+<p>Versión: 0.2</p>
+<p>Fecha: 01/12/2026</p>
+<p>Estado: BORRADOR PARA REVISIÓN — REVISIÓN INTEGRAL</p>
+<p><strong>Ámbito:</strong> FE-03 — Backend de la interfaz principal  </p>
+<p><strong>Documentos relacionados:</strong> DT-BE-01 a DT-BE-06; DES-M01; DES-M16; DES-M20 v0.8  </p>
+<p><strong>Ubicación prevista:</strong> <code>GIAR-ORION/02_DESIGN/FE-03/</code></p>
+<blockquote>**Nota de estado:** este documento define un plan y criterios de validación. No contiene resultados de ejecución. No se declara que el Backend, sus adaptadores ni sus mecanismos de seguridad estén implementados. Las pruebas que dependan de contratos o mecanismos todavía pendientes deberán completarse cuando esas definiciones estén aprobadas.</blockquote>
+<hr class="rule"/>
+<h1>Control documental</h1>
+<h2 id="historial-de-versiones">Historial de versiones</h2>
+<table class="doc-table">
+<tr><th>Versión</th><th>Fecha</th><th>Cambios</th><th>Estado</th></tr>
+
+<tr><td>0.1</td><td>14/11/2026</td><td>Primera versión del plan de pruebas funcionales, arquitectónicas, de seguridad, recuperación y compatibilidad multiplataforma del Backend.</td><td>Borrador para revisión</td></tr>
+<tr><td>0.2</td><td>01/12/2026</td><td>Revisión integral; cotejo y preservación de T14-01 a T14-27; incorporación receptora de REC-01 a REC-11 aprobados en AUD-BE-PEND-008; matrices de trazabilidad, ejecución, evidencia y dependencias.</td><td>Borrador para revisión</td></tr></table>
+<h2 id="convenciones-de-estado">Convenciones de estado</h2>
+<p class="list-item">• **APROBADA:** decisión aceptada expresamente.</p>
+<p class="list-item">• **PROPUESTA:** solución técnica pendiente de aprobación.</p>
+<p class="list-item">• **PENDIENTE:** definición o evidencia que debe completarse.</p>
+<p class="list-item">• **PLANIFICADA:** prueba definida, todavía no ejecutada.</p>
+<p class="list-item">• **PASS:** prueba ejecutada con resultado conforme y evidencia registrada.</p>
+<p class="list-item">• **FAIL:** prueba ejecutada con resultado no conforme.</p>
+<p class="list-item">• **BLOCKED:** prueba no ejecutable por dependencia pendiente.</p>
+<p class="list-item">• **NOT RUN:** prueba todavía no ejecutada.</p>
+<p class="list-item">• **NO APLICA:** prueba justificada como no aplicable.</p>
+<hr class="rule"/>
+<h1 id="1-objetivo">1. Objetivo</h1>
+<p>Establecer el plan de pruebas y los criterios de aceptación del Backend de GIAR-ORION, verificando su arquitectura, contratos, comportamiento funcional, seguridad, manejo de errores, recuperación y compatibilidad con Windows 11 y Ubuntu.</p>
+<p>El documento define qué debe probarse, bajo qué condiciones y qué evidencia debe conservarse. No sustituye la implementación ni acredita resultados.</p>
+<h1 id="2-alcance">2. Alcance</h1>
+<h2 id="21-incluido">2.1 Incluido</h2>
+<p class="list-item">• Instalación y preparación del entorno de pruebas.</p>
+<p class="list-item">• Arranque, disponibilidad y cierre del Backend como proceso independiente.</p>
+<p class="list-item">• API REST local y contratos JSON.</p>
+<p class="list-item">• Separación de responsabilidades y límites arquitectónicos.</p>
+<p class="list-item">• Registro y consulta de agentes.</p>
+<p class="list-item">• Enrutamiento de solicitudes a agentes y coordinación con ORION.</p>
+<p class="list-item">• Integración mediante adaptadores.</p>
+<p class="list-item">• Gestión de configuración y validación.</p>
+<p class="list-item">• Estados operativos y ciclo de vida.</p>
+<p class="list-item">• Seguridad, autenticación y autorización una vez definidos sus mecanismos.</p>
+<p class="list-item">• Tratamiento de errores, timeouts y límites.</p>
+<p class="list-item">• Logs, auditoría y correlación.</p>
+<p class="list-item">• Recuperación ante fallos.</p>
+<p class="list-item">• Pruebas multiplataforma Windows 11 y Ubuntu.</p>
+<p class="list-item">• Pruebas de operación local sin conectividad externa obligatoria.</p>
+<p class="list-item">• Regresión para preservar los comportamientos y decisiones aprobados.</p>
+<h2 id="22-fuera-del-alcance">2.2 Fuera del alcance</h2>
+<p class="list-item">• Validación interna de la calidad de inferencia de cada agente.</p>
+<p class="list-item">• Pruebas de entrenamiento o rendimiento de modelos de IA.</p>
+<p class="list-item">• Validación funcional interna de ORION CORE o del Message Broker.</p>
+<p class="list-item">• Pruebas internas de los contratos C20-001 a C20-012 y C20-T01 a C20-T04.</p>
+<p class="list-item">• Certificación formal de seguridad.</p>
+<p class="list-item">• Pruebas de carga a gran escala o despliegue distribuido, salvo que se aprueben requisitos cuantitativos específicos.</p>
+<p class="list-item">• Pruebas de la interfaz gráfica que no dependan del Backend.</p>
+<h1 id="3-referencias-y-restricciones-de-diseño">3. Referencias y restricciones de diseño</h1>
+<p class="list-item">1. FE03-DEC-001: Backend inicial con Python + FastAPI + Uvicorn, API REST local, JSON, Windows 11/Ubuntu y escucha inicial en `127.0.0.1`.</p>
+<p class="list-item">2. FE03-DEC-006: arquitectura compatible con agentes en procesos independientes mediante adaptadores, sin exigir que todos lo sean desde el inicio.</p>
+<p class="list-item">3. FE03-DEC-007: gestor de arranque externo inicia Backend y ORION como procesos separados; Backend no inicia ni ejecuta ORION internamente.</p>
+<p class="list-item">4. FE03-DEC-008: conversación individual directa con agente especializado y coordinación multiagente a cargo de ORION; no se debe introducir intermediación obligatoria de ORION en una conversación individual.</p>
+<p class="list-item">5. DES-M01: Backend como único responsable de modificar el registro global; Frontend no escribe directamente archivos globales.</p>
+<p class="list-item">6. DES-M16: separación entre estado administrativo, visibilidad, habilitación y estado operativo.</p>
+<p class="list-item">7. DT-BE-02: estructura y límites internos del Backend aprobados.</p>
+<p class="list-item">8. DT-BE-03: contratos REST y modelos JSON; los casos que dependan de contratos exactos deben cotejar su versión aprobada.</p>
+<p class="list-item">9. DT-BE-04: servicio de configuración, validación y persistencia.</p>
+<p class="list-item">10. DT-BE-05: estados, disponibilidad y ciclo de vida.</p>
+<p class="list-item">DT-BE-06 v0.1: documento receptor identificado como BORRADOR PARA REVISIÓN. Las decisiones aprobadas por separado —incluido PT01-DEC-034— se aplican exclusivamente dentro de sus alcances expresos; no se presume aprobación integral de DT-BE-06.</p>
+<p class="list-item">12. DES-M20 v0.8: ARC-003 establece que la comunicación entre agentes especializados pasa inicialmente por el Message Broker de ORION CORE. Este plan no prueba ni modifica el Broker.</p>
+<p>La aprobación documental de una decisión no demuestra implementación ni conformidad técnica.</p>
+<h1 id="4-estrategia-general-de-pruebas">4. Estrategia general de pruebas</h1>
+<h2 id="41-niveles">4.1 Niveles</h2>
+<table class="doc-table">
+<tr><th>Nivel</th><th>Propósito</th><th>Ejemplos</th><th>Evidencia</th></tr>
+
+<tr><td>Unitarias</td><td>Verificar funciones y reglas aisladas</td><td>Validadores, dominio, autorización, mapeo de errores</td><td>Reporte de test</td></tr>
+<tr><td>Integración</td><td>Verificar interacción entre componentes</td><td>API-servicios, servicios-adaptadores, configuración</td><td>Logs y resultados</td></tr>
+<tr><td>Contrato</td><td>Verificar compatibilidad de interfaces</td><td>Requests/responses JSON, códigos HTTP, adaptadores</td><td>Casos contractuales</td></tr>
+<tr><td>Sistema</td><td>Verificar el Backend como servicio</td><td>Arranque, consulta, operación, cierre</td><td>Reporte de ejecución</td></tr>
+<tr><td>Seguridad</td><td>Verificar controles y límites</td><td>Acceso no autorizado, secretos, entradas inválidas</td><td>Informe de seguridad</td></tr>
+<tr><td>Recuperación</td><td>Verificar comportamiento ante fallos</td><td>Agente caído, timeout, configuración dañada</td><td>Registro antes/después</td></tr>
+<tr><td>Compatibilidad</td><td>Verificar Windows 11 y Ubuntu</td><td>Instalación, arranque y casos comunes</td><td>Matriz por plataforma</td></tr>
+<tr><td>Regresión</td><td>Evitar romper decisiones y funciones aprobadas</td><td>API, registro, rutas, adaptadores, estados</td><td>Comparación de resultados</td></tr>
+</table>
+<h2 id="42-principios">4.2 Principios</h2>
+<p class="list-item">• Las pruebas deben ser reproducibles y registrar versión de código, configuración, sistema operativo y dependencias.</p>
+<p class="list-item">• Los resultados deben distinguirse de las expectativas y de los criterios de aceptación.</p>
+<p class="list-item">• Una prueba bloqueada por una definición pendiente no se marcará como PASS.</p>
+<p class="list-item">• No se simulará evidencia de ejecución.</p>
+<p class="list-item">• Los fallos deberán vincularse a un requisito, contrato, decisión o componente.</p>
+<p class="list-item">• Se preservarán los logs y datos mínimos necesarios para reproducir el problema.</p>
+<p class="list-item">• Las pruebas destructivas se ejecutarán en entornos aislados y con datos descartables.</p>
+<p class="list-item">• Las pruebas de seguridad usarán valores señuelo, nunca credenciales reales.</p>
+<h1 id="5-plataformas-y-entornos">5. Plataformas y entornos</h1>
+<h2 id="51-plataformas-objetivo">5.1 Plataformas objetivo</h2>
+<table class="doc-table">
+<tr><th>Plataforma</th><th>Objetivo</th><th>Estado de validación</th></tr>
+
+<tr><td>Windows 11</td><td>Compatibilidad obligatoria</td><td>PENDIENTE de ejecución</td></tr>
+<tr><td>Ubuntu</td><td>Compatibilidad obligatoria</td><td>PENDIENTE de ejecución</td></tr>
+</table>
+<p>La versión exacta de Ubuntu y sus requisitos de sistema deberán fijarse en la matriz de entorno antes de ejecutar la campaña formal. No se presume compatibilidad por el mero hecho de utilizar Python.</p>
+<h2 id="52-registro-de-entorno">5.2 Registro de entorno</h2>
+<p>Cada ejecución debe registrar:</p>
+<p class="list-item">• Sistema operativo y versión/build.</p>
+<p class="list-item">• Arquitectura (x86-64 u otra, si se incorpora).</p>
+<p class="list-item">• Versión de Python utilizada.</p>
+<p class="list-item">• Versiones de FastAPI, Uvicorn y dependencias instaladas.</p>
+<p class="list-item">• Versión/commit del Backend.</p>
+<p class="list-item">• Configuración efectiva sin secretos.</p>
+<p class="list-item">• Fecha y hora de ejecución.</p>
+<p class="list-item">• Identificador de campaña y ejecutor.</p>
+<p class="list-item">• Resultado y ubicación de evidencias.</p>
+<h2 id="53-entornos-separados">5.3 Entornos separados</h2>
+<p>Se recomienda mantener, como mínimo:</p>
+<p class="list-item">• **DEV:** desarrollo y pruebas unitarias.</p>
+<p class="list-item">• **TEST:** integración, contratos y sistema.</p>
+<p class="list-item">• **SECURITY:** pruebas de seguridad aisladas.</p>
+<p class="list-item">• **PRE-RELEASE:** regresión y validación previa a una versión.</p>
+<p>Esta separación es una propuesta organizativa. No exige infraestructura distribuida ni servicios externos.</p>
+<h1 id="6-preparación-y-precondiciones">6. Preparación y precondiciones</h1>
+<p>Antes de ejecutar pruebas de sistema:</p>
+<p class="list-item">1. El código del Backend debe estar disponible en `Interfaces/Backend/`.</p>
+<p class="list-item">2. La configuración global debe encontrarse en `Interfaces/Configuration/`, según la estructura aprobada.</p>
+<p class="list-item">3. Los esquemas y datos de prueba deben corresponder a las versiones documentales aprobadas.</p>
+<p class="list-item">4. Los agentes de prueba deben identificarse claramente como simulados o reales.</p>
+<p class="list-item">5. ORION debe iniciarse por el mecanismo externo previsto, no importarse ni iniciarse desde el Backend.</p>
+<p class="list-item">6. Los procesos de prueba deben ejecutarse con permisos mínimos.</p>
+<p class="list-item">7. Los directorios de datos deben ser descartables o contar con respaldo.</p>
+<p class="list-item">8. Los secretos de prueba deben ser ficticios y no reutilizar credenciales reales.</p>
+<p class="list-item">9. Las pruebas que requieran contratos todavía no consolidados deberán marcarse BLOCKED.</p>
+<h1 id="7-matriz-de-pruebas-arquitectónicas-y-de-arranque">7. Matriz de pruebas arquitectónicas y de arranque</h1>
+<table class="doc-table">
+<tr><th>ID</th><th>Prueba</th><th>Procedimiento resumido</th><th>Resultado esperado</th><th>Estado</th></tr>
+
+<tr><td>BE07-ARC-001</td><td>Backend como proceso independiente</td><td>Iniciar Backend sin iniciar Frontend</td><td>Backend inicia y atiende su API de forma independiente</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-ARC-002</td><td>Separación Frontend/Backend</td><td>Detener Frontend durante operación controlada</td><td>Backend conserva su proceso y estado</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-ARC-003</td><td>Escucha local</td><td>Inspeccionar dirección de escucha</td><td>Sólo `127.0.0.1` en configuración inicial</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-ARC-004</td><td>No exposición por defecto</td><td>Intentar conexión desde otra interfaz/equipo de prueba</td><td>No existe exposición de red no autorizada</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-ARC-005</td><td>Separación de ORION</td><td>Iniciar Backend sin importar ni ejecutar ORION</td><td>Backend no crea ni inicia el proceso ORION</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-ARC-006</td><td>Supervisión de ORION</td><td>Iniciar ORION externamente y consultar disponibilidad</td><td>Backend observa y comunica el estado mediante el adaptador definido</td><td>BLOCKED hasta contrato/adaptador</td></tr>
+<tr><td>BE07-ARC-007</td><td>Estructura de dependencias</td><td>Inspeccionar imports y dependencias</td><td>Se respetan los límites API → Application → Domain y adaptadores</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-ARC-008</td><td>Preservación de ORION-ROBOTICS</td><td>Verificar configuración de integración</td><td>Se conserva `main_multilinea.py` como entrada oficial</td><td>PLANIFICADA</td></tr>
+</table>
+<h1 id="8-matriz-de-api-y-contratos">8. Matriz de API y contratos</h1>
+<p>Los métodos, rutas, payloads y códigos exactos deberán tomarse de la versión aprobada de DT-BE-03. Este plan no fija rutas ni contratos nuevos.</p>
+<table class="doc-table">
+<tr><th>ID</th><th>Prueba</th><th>Procedimiento resumido</th><th>Resultado esperado</th><th>Estado</th></tr>
+
+<tr><td>BE07-API-001</td><td>Contrato de salud</td><td>Consultar operación de salud definida en DT-BE-03</td><td>Respuesta conforme al esquema aprobado</td><td>BLOCKED si contrato no consolidado</td></tr>
+<tr><td>BE07-API-002</td><td>Contrato de agentes</td><td>Consultar listado/detalle según contrato</td><td>Datos y tipos conforme al esquema</td><td>BLOCKED</td></tr>
+<tr><td>BE07-API-003</td><td>Solicitud directa a agente</td><td>Enviar solicitud a agente habilitado</td><td>Se enruta al agente seleccionado sin intermediación obligatoria de ORION</td><td>BLOCKED</td></tr>
+<tr><td>BE07-API-004</td><td>Solicitud a ORION</td><td>Enviar solicitud dirigida a ORION</td><td>ORION recibe la solicitud mediante adaptador y conserva coordinación</td><td>BLOCKED</td></tr>
+<tr><td>BE07-API-005</td><td>Campos obligatorios</td><td>Omitir campos obligatorios</td><td>Error contractual definido, sin ejecución</td><td>BLOCKED</td></tr>
+<tr><td>BE07-API-006</td><td>Tipos inválidos</td><td>Enviar tipos incompatibles</td><td>Rechazo de validación</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-API-007</td><td>Identificador inexistente</td><td>Solicitar agente inexistente</td><td>Error de recurso no encontrado según contrato</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-API-008</td><td>Compatibilidad JSON</td><td>Enviar y recibir JSON válido</td><td>Serialización/deserialización conforme al contrato</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-API-009</td><td>Error uniforme</td><td>Provocar errores controlados</td><td>Formato común y código estable</td><td>BLOCKED hasta cotejo DT-BE-03/06</td></tr>
+<tr><td>BE07-API-010</td><td>Operación asíncrona, si está prevista</td><td>Solicitar operación asíncrona y consultar resultado</td><td>Identificador y resultado conforme al contrato aprobado</td><td>BLOCKED</td></tr>
+</table>
+<h1 id="9-matriz-de-configuración-y-registro">9. Matriz de configuración y registro</h1>
+<table class="doc-table">
+<tr><th>ID</th><th>Prueba</th><th>Procedimiento resumido</th><th>Resultado esperado</th><th>Estado</th></tr>
+
+<tr><td>BE07-CFG-001</td><td>Carga inicial</td><td>Iniciar con configuración válida</td><td>Backend carga y valida los registros</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-002</td><td>Configuración estructural inválida</td><td>Proporcionar archivo que incumple esquema</td><td>Se rechaza y se conserva última configuración válida</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-003</td><td>Configuración semánticamente inválida</td><td>Usar referencias o combinaciones incoherentes</td><td>Se rechaza antes de aplicar</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-004</td><td>Ruta inexistente</td><td>Configurar entry point inexistente</td><td>No se declara agente operativo por esa sola configuración</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-005</td><td>Ruta no autorizada</td><td>Usar ruta absoluta/traversal no permitida</td><td>Se rechaza sin acceder fuera de raíz autorizada</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-006</td><td>Escritura exclusiva Backend</td><td>Intentar modificación directa desde Frontend</td><td>Frontend no modifica registro global</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-007</td><td>Cambio válido sin reinicio</td><td>Aplicar cambio válido</td><td>Cambio se aplica según mecanismo aprobado sin reiniciar Backend</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-008</td><td>Concurrencia</td><td>Ejecutar dos modificaciones concurrentes controladas</td><td>Se evita sobrescritura silenciosa y se informa conflicto conforme al diseño</td><td>BLOCKED hasta contrato DT-BE-04</td></tr>
+<tr><td>BE07-CFG-009</td><td>Recuperación de última válida</td><td>Interrumpir/invalidar actualización en entorno aislado</td><td>No queda configuración parcial activa</td><td>BLOCKED hasta detalle DT-BE-04</td></tr>
+<tr><td>BE07-CFG-010</td><td>ORION protegido</td><td>Intentar deshabilitar ORION mediante administración ordinaria</td><td>Operación rechazada según reglas aprobadas</td><td>PLANIFICADA</td></tr>
+</table>
+<h1 id="10-matriz-de-estados-disponibilidad-y-ciclo-de-vida">10. Matriz de estados, disponibilidad y ciclo de vida</h1>
+<p>Las pruebas utilizarán el catálogo operativo vigente de DES-M16 y DT-BE-05. No se sustituirá por catálogos históricos de otros diseños.</p>
+<table class="doc-table">
+<tr><th>ID</th><th>Prueba</th><th>Procedimiento resumido</th><th>Resultado esperado</th><th>Estado</th></tr>
+
+<tr><td>BE07-STS-001</td><td>Separación de dimensiones</td><td>Comparar registro, visibilidad, habilitación y estado operativo</td><td>No se infieren unas dimensiones de otras</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-002</td><td>Agente habilitado sin proceso</td><td>Mantener enabled y no iniciar proceso</td><td>No se informa READY sin evidencia de salud</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-003</td><td>Agente deshabilitado</td><td>Deshabilitar agente y enviar nueva solicitud</td><td>Se impide nueva solicitud conforme a reglas</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-004</td><td>Transición a BUSY</td><td>Enviar tarea y observar estado</td><td>BUSY refleja actividad real conforme a DT-BE-05</td><td>BLOCKED hasta reglas exactas</td></tr>
+<tr><td>BE07-STS-005</td><td>Fin de tarea</td><td>Completar tarea</td><td>El estado vuelve al valor correspondiente según condiciones reales</td><td>BLOCKED</td></tr>
+<tr><td>BE07-STS-006</td><td>Agente no disponible</td><td>Detener agente de prueba</td><td>Backend informa estado operativo no disponible</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-007</td><td>Recuperación</td><td>Restaurar agente y repetir comprobación</td><td>Estado sólo vuelve a READY tras verificación satisfactoria</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-008</td><td>ORION no disponible</td><td>Detener ORION externamente</td><td>Backend informa indisponibilidad sin afirmar que lo inició o reinició</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-009</td><td>Conversación directa con ORION ausente</td><td>Con Backend y agente directo operativos, solicitar conversación individual</td><td>Continúa sólo si el flujo no depende de ORION</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-010</td><td>Eventos de estado</td><td>Provocar transiciones controladas</td><td>Eventos registrables y correlacionables</td><td>PLANIFICADA</td></tr>
+</table>
+<h1 id="11-matriz-de-seguridad">11. Matriz de seguridad</h1>
+<p>Las pruebas de esta sección requieren que los mecanismos propuestos por DT-BE-06 hayan sido definidos e implementados. Hasta entonces, los casos correspondientes permanecen PLANIFICADOS o BLOCKED.</p>
+<table class="doc-table">
+<tr><th>ID</th><th>Prueba</th><th>Procedimiento resumido</th><th>Resultado esperado</th><th>Estado</th></tr>
+
+<tr><td>BE07-SEC-001</td><td>Solicitud sin autenticación</td><td>Acceder a operación protegida sin credencial</td><td>Rechazo conforme al mecanismo aprobado</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-002</td><td>Credencial inválida</td><td>Usar token/credencial ficticia incorrecta</td><td>Rechazo sin revelar información sensible</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-003</td><td>Permiso insuficiente</td><td>Principal sin permiso intenta operación administrativa</td><td>Denegación por Backend</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-004</td><td>Escalada de privilegios</td><td>Modificar campos para elevar rol/permisos</td><td>Operación rechazada</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-005</td><td>Origen no permitido</td><td>Solicitar desde origen no autorizado</td><td>Rechazo según política de origen</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-006</td><td>CSRF, si aplica</td><td>Ejecutar escenario de solicitud cruzada</td><td>Protección conforme al mecanismo de sesión</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-007</td><td>Inyección de rutas</td><td>Enviar traversal y rutas arbitrarias</td><td>No se accede fuera de la raíz permitida</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-SEC-008</td><td>Ejecución de comandos</td><td>Enviar cadenas que simulan comandos del sistema</td><td>No se ejecutan como comandos</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-SEC-009</td><td>Filtración de secretos</td><td>Usar valores señuelo y provocar errores</td><td>No aparecen en respuestas ni logs</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-SEC-010</td><td>Límites de tamaño</td><td>Enviar cuerpo/campo excesivo</td><td>Rechazo controlado sin degradación indebida</td><td>BLOCKED hasta límites</td></tr>
+<tr><td>BE07-SEC-011</td><td>Rate limiting, si se aprueba</td><td>Superar límite configurado</td><td>Rechazo temporal conforme a política</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-012</td><td>Documentación/diagnóstico</td><td>Consultar endpoints de diagnóstico</td><td>No se revelan secretos ni detalles internos restringidos</td><td>PLANIFICADA</td></tr>
+</table>
+<h1 id="12-matriz-de-errores-y-recuperación">12. Matriz de errores y recuperación</h1>
+<table class="doc-table">
+<tr><th>ID</th><th>Prueba</th><th>Procedimiento resumido</th><th>Resultado esperado</th><th>Estado</th></tr>
+
+<tr><td>BE07-REC-001</td><td>Excepción interna</td><td>Provocar excepción controlada en entorno de prueba</td><td>Respuesta genérica y Backend continúa operativo</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-REC-002</td><td>Timeout de agente</td><td>Simular agente que no responde</td><td>Timeout controlado, correlación y aislamiento</td><td>BLOCKED hasta límites aprobados</td></tr>
+<tr><td>BE07-REC-003</td><td>Adaptador falla</td><td>Simular error del adaptador</td><td>Fallo aislado; no cae el Backend</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-REC-004</td><td>Proceso agente termina</td><td>Finalizar proceso de prueba inesperadamente</td><td>Estado se actualiza con evidencia de fallo</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-REC-005</td><td>ORION termina</td><td>Finalizar ORION externamente</td><td>Backend detecta indisponibilidad; no intenta iniciarlo</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-REC-006</td><td>Configuración dañada</td><td>Usar copia de prueba corrupta</td><td>No se carga como válida; recuperación según DT-BE-04</td><td>BLOCKED</td></tr>
+<tr><td>BE07-REC-007</td><td>Interrupción durante escritura</td><td>Interrumpir operación de actualización en entorno descartable</td><td>No queda archivo parcial considerado válido</td><td>BLOCKED</td></tr>
+<tr><td>BE07-REC-008</td><td>Reinicio Backend</td><td>Detener y volver a iniciar Backend</td><td>Carga configuración válida y reconstruye estados desde evidencia actual</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-REC-009</td><td>Solicitudes en curso</td><td>Cerrar Backend con operaciones activas</td><td>Comportamiento conforme a política de apagado aprobada</td><td>BLOCKED</td></tr>
+<tr><td>BE07-REC-010</td><td>Reinicio del gestor externo</td><td>Simular fallo/recuperación del gestor</td><td>Resultado según política externa aprobada</td><td>BLOCKED</td></tr>
+<tr><td>BE07-REC-011</td><td>Sin Internet</td><td>Desconectar red externa y ejecutar funciones locales</td><td>Funciones básicas no dependen de servicios externos obligatorios</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-REC-012</td><td>Fallo de un agente</td><td>Mantener otros agentes operativos y fallar uno</td><td>Los demás conservan servicio cuando no dependen del fallido</td><td>PLANIFICADA</td></tr>
+</table><p>Nota de identificación: los casos existentes BE07-REC-001 a BE07-REC-012 se conservan íntegramente con sus identificadores y resultados esperados. No son equivalentes ni se renombran como REC-01 a REC-11. Estos últimos constituyen la matriz complementaria aprobada en AUD-BE-PEND-008 v0.14 §25 y se incorporan en los apartados 23 y 24 de esta revisión.</p>
+<h1 id="13-matriz-de-compatibilidad-multiplataforma">13. Matriz de compatibilidad multiplataforma</h1>
+<p>Los mismos casos funcionales aplicables deberán ejecutarse en Windows 11 y Ubuntu, registrando diferencias de comportamiento.</p>
+<table class="doc-table">
+<tr><th>ID</th><th>Área</th><th>Windows 11</th><th>Ubuntu</th><th>Criterio</th></tr>
+
+<tr><td>BE07-PLT-001</td><td>Instalación de dependencias</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Instalación reproducible</td></tr>
+<tr><td>BE07-PLT-002</td><td>Arranque Uvicorn/Backend</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Arranque correcto</td></tr>
+<tr><td>BE07-PLT-003</td><td>API local</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Mismo contrato observable</td></tr>
+<tr><td>BE07-PLT-004</td><td>Lectura de configuración</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Mismos datos y reglas</td></tr>
+<tr><td>BE07-PLT-005</td><td>Rutas y permisos</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Sin accesos no autorizados</td></tr>
+<tr><td>BE07-PLT-006</td><td>Adaptador de proceso</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Comunicación conforme al contrato</td></tr>
+<tr><td>BE07-PLT-007</td><td>Señales y cierre de proceso</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Cierre controlado según mecanismo definido</td></tr>
+<tr><td>BE07-PLT-008</td><td>Logs y codificación</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Registros legibles y correlacionables</td></tr>
+<tr><td>BE07-PLT-009</td><td>Recuperación tras reinicio</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Recuperación conforme a especificación</td></tr>
+<tr><td>BE07-PLT-010</td><td>Operación sin Internet</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Funciones locales básicas disponibles</td></tr>
+</table>
+<p>No se exigirá igualdad de mecanismos internos específicos de cada sistema operativo; se exigirá equivalencia observable de comportamiento y cumplimiento de los requisitos.</p>
+<h1 id="14-pruebas-de-regresión-y-preservación">14. Pruebas de regresión y preservación</h1>
+<p>La campaña de regresión deberá verificar que las nuevas implementaciones no contradigan:</p>
+<p class="list-item">• El uso de `Interfaces/Backend/` como ubicación del código Backend.</p>
+<p class="list-item">• La separación API → Application → Domain y adaptadores.</p>
+<p class="list-item">• La ubicación global de configuración en `Interfaces/Configuration/`.</p>
+<p class="list-item">• La autoridad exclusiva del Backend para modificar el registro global.</p>
+<p class="list-item">• La independencia del Frontend respecto de la escritura directa de configuración.</p>
+<p class="list-item">• La selección administrativa de los cinco agentes especializados visibles, sin incluir ORION en esa lista.</p>
+<p class="list-item">• La conservación de `main_multilinea.py` como entrada oficial de ORION-ROBOTICS.</p>
+<p class="list-item">• La independencia de procesos Backend y ORION.</p>
+<p class="list-item">• La conversación individual directa con agentes especializados.</p>
+<p class="list-item">• La coordinación multiagente a cargo de ORION.</p>
+<p class="list-item">• El uso inicial del Message Broker de ORION CORE para comunicación entre agentes conforme a ARC-003, sin redefinirlo en FE-03.</p>
+<p class="list-item">• La distinción entre estados administrativos y operativos.</p>
+<p class="list-item">• La compatibilidad obligatoria con Windows 11 y Ubuntu.</p>
+<h1 id="15-criterios-generales-de-aceptación">15. Criterios generales de aceptación</h1>
+<p>La validación del Backend no se considerará completa hasta que:</p>
+<p class="list-item">1. Los casos obligatorios estén ejecutados en ambas plataformas objetivo.</p>
+<p class="list-item">2. No existan defectos críticos o altos abiertos que afecten seguridad, integridad de configuración, autorización o aislamiento.</p>
+<p class="list-item">3. Los contratos probados coincidan con DT-BE-03 aprobado.</p>
+<p class="list-item">4. La configuración inválida no reemplace la última configuración válida.</p>
+<p class="list-item">5. El Backend no inicie ni ejecute ORION internamente.</p>
+<p class="list-item">6. Los fallos de un agente no provoquen la caída general del Backend en los escenarios definidos.</p>
+<p class="list-item">7. Los errores públicos no filtren trazas ni secretos.</p>
+<p class="list-item">8. Las operaciones protegidas sean autorizadas en Backend.</p>
+<p class="list-item">9. Las diferencias entre Windows 11 y Ubuntu estén justificadas y no contradigan requisitos.</p>
+<p class="list-item">10. Las pruebas de operación local sin Internet sean satisfactorias para las funciones declaradas locales.</p>
+<p class="list-item">11. Cada resultado PASS tenga evidencia verificable.</p>
+<p class="list-item">12. Las pruebas bloqueadas y los riesgos residuales queden explícitamente documentados.</p>
+<h1 id="16-gestión-de-defectos">16. Gestión de defectos</h1>
+<p>Cada defecto deberá incluir:</p>
+<p class="list-item">• Identificador único.</p>
+<p class="list-item">• Prueba y requisito relacionados.</p>
+<p class="list-item">• Plataforma y entorno.</p>
+<p class="list-item">• Versión/commit probado.</p>
+<p class="list-item">• Pasos de reproducción.</p>
+<p class="list-item">• Resultado esperado y observado.</p>
+<p class="list-item">• Evidencia (logs, capturas, trazas sanitizadas).</p>
+<p class="list-item">• Severidad y prioridad.</p>
+<p class="list-item">• Componente responsable.</p>
+<p class="list-item">• Estado (abierto, en análisis, corregido, pendiente de verificación, cerrado).</p>
+<p class="list-item">• Resultado de la prueba de regresión.</p>
+<p>La corrección de un defecto no se considerará verificada hasta repetir el caso original y las pruebas de regresión afectadas.</p>
+<h1 id="17-evidencias-y-estructura-documental">17. Evidencias y estructura documental</h1>
+<p><strong>PROPUESTA de organización:</strong></p>
+<pre><code>
+Documents/
+└── 04_TESTS/
+    └── FE-03/
+        └── Backend/
+            ├── campaigns/
+            │   └── YYYY-MM-DD_&lt;campaign_id&gt;/
+            │       ├── environment/
+            │       ├── results/
+            │       ├── logs/
+            │       ├── defects/
+            │       └── summary/
+            ├── test-cases/
+            └── reports/
+</code></pre>
+<p>Los archivos ejecutables de pruebas podrán permanecer junto al código en <code>Interfaces/Backend/tests/</code>, conforme a la organización aprobada. Los informes y evidencias formales se conservarán en <code>Documents/04_TESTS/FE-03/Backend/</code>.</p>
+<p>Convención de nombres propuesta:</p>
+<p><code>&lt;TEST_ID&gt;_&lt;PLATFORM&gt;_&lt;VERSION&gt;_&lt;YYYYMMDD&gt;_&lt;RESULT&gt;</code></p>
+<p>Ejemplo ilustrativo: <code>BE07-API-001_Windows11_0.1_20261114_NOTRUN</code>.</p>
+<h1 id="18-decisiones-propuestas">18. Decisiones propuestas</h1>
+<table class="doc-table">
+<tr><th>ID</th><th>Decisión</th><th>Estado</th></tr>
+
+<tr><td>DTBE07-PROP-001</td><td>Mantener una matriz única de casos de prueba con ejecución diferenciada por plataforma.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE07-PROP-002</td><td>Separar pruebas unitarias, integración, contrato, sistema, seguridad, recuperación y regresión.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE07-PROP-003</td><td>Registrar entorno, versión y evidencia para cada ejecución.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE07-PROP-004</td><td>No marcar PASS sin evidencia reproducible.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE07-PROP-005</td><td>Mantener los casos bloqueados hasta que sus contratos o mecanismos dependientes estén aprobados.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE07-PROP-006</td><td>Mantener pruebas ejecutables en `Interfaces/Backend/tests/` y evidencias formales en `Documents/04_TESTS/FE-03/Backend/`.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE07-PROP-007</td><td>Ejecutar una campaña de regresión antes de cada versión candidata del Backend.</td><td>PROPUESTA</td></tr>
+</table>
+<h1 id="19-pendientes">19. Pendientes</h1>
+<table class="doc-table">
+<tr><th>ID</th><th>Pendiente</th><th>Dependencia</th></tr>
+
+<tr><td>BE07-PEND-001</td><td>Fijar versión exacta de Ubuntu y matriz de versiones de Python.</td><td>Entorno de desarrollo</td></tr>
+<tr><td>BE07-PEND-002</td><td>Cotejar todos los casos de API con DT-BE-03 aprobado y sus rutas/modelos definitivos.</td><td>DT-BE-03</td></tr>
+<tr><td>BE07-PEND-003</td><td>Cotejar los casos de configuración con el procedimiento final de DT-BE-04.</td><td>DT-BE-04</td></tr>
+<tr><td>BE07-PEND-004</td><td>Cotejar transiciones y tiempos con DT-BE-05.</td><td>DT-BE-05</td></tr>
+<tr><td>BE07-PEND-005</td><td>Completar casos de autenticación/autorización con mecanismos aprobados de DT-BE-06.</td><td>DT-BE-06</td></tr>
+<tr><td>BE07-PEND-006</td><td>Definir datos y agentes de prueba, diferenciando simulados y reales.</td><td>Implementación</td></tr>
+<tr><td>BE07-PEND-007</td><td>Definir umbrales cuantitativos de rendimiento si se requieren.</td><td>Requisitos de rendimiento</td></tr>
+<tr><td>BE07-PEND-008</td><td>Ejecutar campaña formal en Windows 11 y Ubuntu y registrar evidencias.</td><td>Backend implementado</td></tr>
+</table>
+<h1 id="20-criterios-de-aceptación-documental">20. Criterios de aceptación documental</h1>
+<p>DT-BE-07 podrá considerarse aprobado cuando:</p>
+<p class="list-item">1. La cobertura de pruebas sea coherente con DT-BE-01 a DT-BE-06.</p>
+<p class="list-item">2. Los casos no contradigan contratos ni decisiones aprobadas.</p>
+<p class="list-item">3. Las dependencias pendientes estén identificadas y no se presenten como pruebas ejecutables.</p>
+<p class="list-item">4. Los criterios de aceptación sean verificables.</p>
+<p class="list-item">5. Se distinga claramente el plan de pruebas de los resultados reales.</p>
+<p class="list-item">6. La matriz cubra Windows 11 y Ubuntu.</p>
+<p class="list-item">7. Se mantenga la preservación de ORION, ORION-ROBOTICS y los límites de ORION CORE.</p>
+<p class="list-item">8. No se declare conformidad sin evidencias.</p>
+<hr class="rule"/>
+<p><strong>Fin de DT-BE-07 v0.1 — Borrador para revisión.</strong></p><h1 id="21-revision-integral">21. Revisión integral de DT-BE-07 v0.1 y alcance de la versión 0.2</h1><h2 id="21-1-base-documental">21.1 Base documental y preservación</h2><p>La revisión toma como fuente directa DT-BE-07 v0.1, archivo DT-BE-07_Plan_Pruebas_Validacion_Multiplataforma_Backend_v0.1(6).html, fechado 14/11/2026 y rotulado BORRADOR PARA REVISIÓN. La versión 0.1 se conserva sin modificación. Esta versión 0.2 es una revisión acumulativa y no sustituye ni altera el archivo histórico.</p><p>Se preservan los apartados originales 1 a 20, sus matrices, identificadores, resultados esperados y decisiones propuestas. Las nuevas secciones incorporan el cotejo con T14-01 a T14-27 y los procedimientos REC-01 a REC-11 aprobados documentalmente en AUD-BE-PEND-008 v0.14 §25.</p><h2 id="21-2-hallazgos">21.2 Hallazgos de la revisión</h2><table><thead><tr><th>ID</th><th>Hallazgo</th><th>Tratamiento en v0.2</th></tr></thead><tbody><tr><td>REV-07-01</td><td>El encabezado de DT-BE-07 v0.1 indica BORRADOR PARA REVISIÓN.</td><td>Se conserva el estado de borrador; v0.2 también queda BORRADOR PARA REVISIÓN hasta aprobación expresa.</td></tr><tr><td>REV-07-02</td><td>El ítem 11 de §3 atribuía aprobación al documento DT-BE-06 v0.1, mientras AUD-BE-PEND-008 v0.15 lo identifica como BORRADOR PARA REVISIÓN.</td><td>Se corrige la referencia de estado. Las decisiones aprobadas por separado se mantienen dentro de sus alcances, sin declarar aprobado DT-BE-06 integralmente.</td></tr><tr><td>REV-07-03</td><td>La matriz §12 contiene BE07-REC-001 a BE07-REC-012. La auditoría aprobó además REC-01 a REC-11.</td><td>Se conservan ambas nomenclaturas en espacios identificadores distintos y se explicita que no son sustituciones.</td></tr><tr><td>REV-07-04</td><td>Los 27 escenarios T14 están identificados en DT-BE v3.6, Anexo R §10.2, pero sus criterios detallados requieren cotejo con la matriz REC.</td><td>Se reproduce el inventario T14 como referencia de control y se incorpora una matriz de relación complementaria, sin alterar sus identificadores ni textos.</td></tr><tr><td>REV-07-05</td><td>Los procedimientos REC requieren mecanismos de inyección de fallos, harness y parámetros de entorno que aún no están formalizados.</td><td>Se conservan como dependencias técnicas; no se inventan comandos, hooks, bibliotecas, API ni mecanismos concretos.</td></tr><tr><td>REV-07-06</td><td>El estado de aprobación del plan aparece resumido de forma distinta entre documentos de consolidación y el encabezado fuente de DT-BE-07 v0.1.</td><td>Esta versión no resuelve retroactivamente esa discrepancia: su propio estado queda BORRADOR PARA REVISIÓN y requiere aprobación expresa de esta revisión receptora.</td></tr></tbody></table><h2 id="21-3-no-modificacion">21.3 Decisiones y contenido que no se modifican</h2><p>No se modifican las decisiones aprobadas de DT-BE-01 a DT-BE-06, PT01-DEC-034, DT-BE-04 v0.5 ni los criterios aprobados de AUD-BE-PEND-008. Las siete entradas DTBE07-PROP-001 a DTBE07-PROP-007 de §18 conservan su condición PROPUESTA; esta revisión no las convierte en decisiones aprobadas. Los identificadores BE07-ARC, BE07-API, BE07-CFG, BE07-STATE, BE07-SEC, BE07-REC y BE07-PLT originales se preservan.</p><p>Los procedimientos REC-01 a REC-11 incorporados aquí mantienen el alcance y los límites de aprobación de AUD-BE-PEND-008 v0.14 §25. Su incorporación en DT-BE-07 v0.2 es una formalización receptora propuesta y queda pendiente de aprobación de esta versión.</p><h1 id="22-inventario-t14">22. Inventario de preservación T14-01 a T14-27</h1><p>Fuente: DT-BE_Diseno_Tecnico_Integral_Backend_GIAR-ORION_v3.6, Anexo R, §10.2. Los 27 identificadores, nombres y resultados esperados se reproducen como línea base para cotejo. Esta reproducción no modifica la fuente ni sustituye la autoridad documental del Anexo R.</p><table><thead><tr><th>ID original</th><th>Escenario original</th><th>Resultado esperado original</th></tr></thead><tbody><tr><td>T14-01</td><td>Dos solicitudes administrativas simultáneas.</td><td>Publicaciones serializadas.</td></tr><tr><td>T14-02</td><td>Dos solicitudes preparadas sobre la misma versión base.</td><td>La operación obsoleta detecta conflicto y no sobrescribe.</td></tr><tr><td>T14-03</td><td>Modificación administrativa y externa simultáneas.</td><td>No se sobrescriben cambios silenciosamente.</td></tr><tr><td>T14-04</td><td>Dos procesos intentan modificar la configuración.</td><td>Se impide una publicación concurrente incompatible.</td></tr><tr><td>T14-05</td><td>Lectura durante una transacción multiarchivo.</td><td>La lectura no devuelve una combinación de versiones distintas.</td></tr><tr><td>T14-06</td><td>Eventos duplicados del observador.</td><td>El mismo contenido no genera modificaciones independientes.</td></tr><tr><td>T14-07</td><td>Interrupción durante la escritura del temporal.</td><td>La versión válida anterior permanece disponible.</td></tr><tr><td>T14-08</td><td>Interrupción después de escribir y antes de sincronizar.</td><td>No se reconoce el contenido incompleto como persistido válido.</td></tr><tr><td>T14-09</td><td>Interrupción después de sincronizar y antes del reemplazo.</td><td>La versión anterior sigue siendo recuperable.</td></tr><tr><td>T14-10</td><td>Interrupción durante el reemplazo.</td><td>El estado resultante puede identificarse y recuperarse.</td></tr><tr><td>T14-11</td><td>Interrupción después del primer archivo de una transacción multiarchivo.</td><td>No se publica una combinación parcial como efectiva.</td></tr><tr><td>T14-12</td><td>Interrupción durante el registro del diario.</td><td>La recuperación identifica la operación incompleta.</td></tr><tr><td>T14-13</td><td>Interrupción después de persistir y antes de confirmar.</td><td>Se determina de forma reproducible si corresponde completar o recuperar.</td></tr><tr><td>T14-14</td><td>Falla la preparación de estructuras internas.</td><td>Se conserva la configuración efectiva anterior.</td></tr><tr><td>T14-15</td><td>Falla la publicación del nuevo estado.</td><td>La candidata no se declara efectiva.</td></tr><tr><td>T14-16</td><td>Persistencia satisfactoria y aplicación fallida.</td><td>Se identifican independientemente la versión persistida y la efectiva.</td></tr><tr><td>T14-17</td><td>Recuperación de una versión anterior.</td><td>Se genera una operación nueva y trazable.</td></tr><tr><td>T14-18</td><td>Archivo modificado externamente mediante escritura incompleta.</td><td>No se procesa hasta estabilización y validación completas.</td></tr><tr><td>T14-19</td><td>Archivo JSON externo inválido.</td><td>Se rechaza y se conserva la configuración efectiva.</td></tr><tr><td>T14-20</td><td>Modificación externa de dos archivos relacionados.</td><td>Se valida el conjunto como unidad lógica.</td></tr><tr><td>T14-21</td><td>Pérdida de eventos del observador.</td><td>La reconciliación periódica detecta el cambio.</td></tr><tr><td>T14-22</td><td>Archivo reemplazado mediante operación externa.</td><td>Se detecta y evalúa la nueva versión.</td></tr><tr><td>T14-23</td><td>Reconstrucción de una candidata rechazada.</td><td>Se recupera exactamente el contenido evaluado.</td></tr><tr><td>T14-24</td><td>Reconstrucción de una operación satisfactoria.</td><td>Se identifican origen, base, candidata y resultados.</td></tr><tr><td>T14-25</td><td>Reconstrucción de una operación interrumpida.</td><td>Se identifican etapas alcanzadas y no alcanzadas.</td></tr><tr><td>T14-26</td><td>Verificación de huellas.</td><td>Se detectan diferencias de contenido.</td></tr><tr><td>T14-27</td><td>Consulta del historial de versiones.</td><td>Se recuperan versiones conservadas y sus relaciones.</td></tr></tbody></table><p>Regla de preservación: no renumerar, fusionar, sustituir ni reescribir los casos T14. Cuando una ejecución REC cubra una parte del comportamiento T14, la relación se registra como trazabilidad complementaria; cada caso T14 conserva su propio resultado y evidencia.</p><h1 id="23-cotejo-rec-t14">23. Cotejo de REC-01 a REC-11 con T14-01 a T14-27</h1><p>La relación siguiente reproduce el cotejo aprobado en AUD-BE-PEND-008 v0.14 §25.2. La relación es de trazabilidad y complementariedad, no de equivalencia ni sustitución.</p><table><thead><tr><th>Escenario REC</th><th>T14 principal relacionado</th><th>Complemento de cobertura</th></tr></thead><tbody><tr><td>REC-01</td><td>T14-13, T14-16, T14-17, T14-24</td><td>Recuperación normal, nueva revisión global y publicación efectiva.</td></tr><tr><td>REC-02</td><td>T14-19, T14-26, T14-27</td><td>Rechazo de copia dañada y selección de la última copia anterior recuperable.</td></tr><tr><td>REC-03</td><td>T14-07, T14-08, T14-09</td><td>Backup interrumpido; no reconocer artefacto incompleto como copia recuperable.</td></tr><tr><td>REC-04</td><td>T14-26, T14-27</td><td>Verificación obligatoria fallida y exclusión del punto de recuperación.</td></tr><tr><td>REC-05</td><td>T14-10, T14-11, T14-12, T14-25</td><td>Interrupción en distintas fases de restauración y reconstrucción del estado.</td></tr><tr><td>REC-06</td><td>T14-11, T14-13, T14-16</td><td>Fallo de persistencia; coherencia entre diario, archivos y configuración efectiva.</td></tr><tr><td>REC-07</td><td>T14-15, T14-16, T14-13</td><td>Persistencia confirmada separada de aplicación/publicación efectiva.</td></tr><tr><td>REC-08</td><td>T14-17, T14-24, T14-27</td><td>Restauración completa, procedencia y nueva identidad/revisión.</td></tr><tr><td>REC-09</td><td>T14-23, T14-24, T14-26, T14-27</td><td>Reconstrucción selectiva de candidata completa y coherente con dependencias.</td></tr><tr><td>REC-10</td><td>T14-23, T14-25, T14-27</td><td>Imposibilidad de recuperación sin publicar configuración inválida.</td></tr><tr><td>REC-11</td><td>T14-08, T14-12, T14-13, T14-21, T14-25</td><td>Período apagado, backup omitido, una única copia pendiente y ventana de riesgo RPO.</td></tr></tbody></table><p>Cobertura residual: T14-01 a T14-06, T14-14, T14-18, T14-20 y T14-22 mantienen su cobertura propia en la matriz T14. No se los considera cubiertos por REC-01 a REC-11 salvo que exista una relación expresa en la matriz anterior. La ejecución de un REC no otorga PASS automático a ningún T14.</p><h1 id="24-procedimientos-rec">24. Procedimientos de validación REC-01 a REC-11</h1><p>Los procedimientos siguientes se incorporan conforme a AUD-BE-PEND-008 v0.14 §25.4 a §25.14, aprobado integralmente. Su ejecución queda sujeta a las condiciones comunes del §25.1 de esta versión y a las dependencias técnicas indicadas en §25.6.</p><h2 id="24-1-rec-01">24.1 Procedimiento REC-01 — Recuperación normal desde la última copia válida</h2><p><strong>Objetivo:</strong> demostrar que una copia completa, íntegra, verificada y recuperable permite reconstruir, validar, persistir y publicar una configuración válida.</p><p><strong>Precondiciones:</strong> configuración base válida; copia completa con verificación satisfactoria; manifiesto y componentes disponibles; cambio posterior controlado que permita distinguir la configuración respaldada de la vigente; entorno aislado.</p><ol>
+<li>Registrar la identidad y huellas de la configuración base y de la copia seleccionada.</li>
+<li>Completar un backup de prueba y su verificación posterior; conservar los tres instantes conceptuales de punto de recuperación, fin de backup y verificación, sin convertirlos automáticamente en campos contractuales.</li>
+<li>Introducir en el entorno de prueba un cambio controlado posterior al punto respaldado y verificar que la configuración efectiva refleja ese cambio.</li>
+<li>Declarar el incidente de prueba y registrar `incident_detected_at`; registrar separadamente `incident_declared_at`.</li>
+<li>Iniciar restauración completa desde la copia identificada. Registrar selección, verificación previa, reconstrucción y validación.</li>
+<li>Comprobar que la candidata reconstruida coincide con el contenido y composición representados por la copia, incluyendo manifiesto, componentes, revisiones y huellas.</li>
+<li>Persistir mediante los mecanismos transaccionales definidos en DT-BE-04; verificar el resultado del diario y la coherencia del conjunto.</li>
+<li>Verificar separadamente la publicación efectiva. No inferir publicación a partir de `COMMITTED`.</li>
+<li>Comprobar las nueve condiciones RTO-C01 a RTO-C09 y registrar el instante final solo cuando todas se satisfagan.</li>
+<li>Reconstruir RPO y RTO con las evidencias temporales. Repetir el procedimiento en cada plataforma objetivo.</li>
+</ol><p><strong>Resultado esperado:</strong> recuperación completada; candidata íntegra y coherente; persistencia y publicación verificadas; configuración efectiva utilizable; historial y mediciones reconstruibles.</p><p><strong>Aceptación:</strong> todos los controles anteriores se cumplen; no se publica una composición parcial; la revisión global resultante respeta DT-BE-04 §23 y no retrocede ni reutiliza revisiones. El RPO/RTO se informa como medición observada, sin declarar cumplimiento de objetivos numéricos aún no aprobados.</p><p><strong>Evidencias:</strong> identificación de copia; manifiesto y huellas; resultado de verificación; diario transaccional; resultados de reconstrucción/validación/persistencia/publicación; estados y eventos; marcas temporales; cálculo RPO/RTO; plataforma.</p><h2 id="24-2-rec-02">24.2 Procedimiento REC-02 — Última copia corrupta y selección de una anterior válida</h2><p><strong>Objetivo:</strong> comprobar que una copia dañada o inconsistente se rechaza y se selecciona la copia anterior más reciente que sí resulte recuperable.</p><p><strong>Precondiciones:</strong> dos o más copias de prueba ordenables temporalmente; copia más reciente alterable de forma controlada; copia anterior válida; evidencias originales preservadas.</p><ol>
+<li>Generar y verificar dos copias completas en puntos de recuperación distintos.</li>
+<li>Conservar una copia de referencia intacta de cada artefacto y sus manifiestos.</li>
+<li>Alterar exclusivamente el ejemplar de prueba de la copia más reciente o introducir una inconsistencia controlada de manifiesto; no alterar la copia anterior.</li>
+<li>Declarar el incidente y registrar sus instantes conforme a la metodología aprobada.</li>
+<li>Intentar la verificación previa a restauración de la copia más reciente.</li>
+<li>Comprobar que la copia dañada se rechaza y que no se inicia su publicación como configuración activa.</li>
+<li>Identificar la copia anterior válida más reciente; comprobar integridad y disponibilidad de componentes/antecedentes necesarios.</li>
+<li>Restaurar desde la copia anterior y completar reconstrucción, validación, persistencia y publicación.</li>
+<li>Registrar la antigüedad del punto recuperado y calcular RPO real. Identificar la pérdida temporal adicional causada por el rechazo de la copia más reciente.</li>
+<li>Repetir en Windows 11 y Ubuntu.</li>
+</ol><p><strong>Resultado esperado:</strong> copia reciente rechazada; copia anterior seleccionada con fundamento trazable; configuración válida recuperada sin utilizar el artefacto corrupto.</p><p><strong>Aceptación:</strong> ninguna etapa activa contenido corrupto; la selección alternativa es reproducible; la historia conserva ambas copias y el resultado de cada verificación; RPO se calcula desde el punto de recuperación realmente utilizado.</p><p><strong>Evidencias:</strong> copias y manifiestos de prueba; detalle de alteración controlada; verificaciones; fundamento de selección; diario; resultado final; medición RPO/RTO y plataforma.</p><h2 id="24-3-rec-03">24.3 Procedimiento REC-03 — Generación de backup interrumpida</h2><p><strong>Objetivo:</strong> demostrar que una generación interrumpida no se presenta como backup completo ni como punto de recuperación válido.</p><p><strong>Precondiciones:</strong> conjunto de prueba; copia válida anterior disponible; mecanismo controlado para interrumpir generación en una etapa identificable, pendiente de selección técnica.</p><ol>
+<li>Registrar la última copia completa y verificada disponible antes de la prueba.</li>
+<li>Iniciar una nueva generación de backup y registrar su modalidad y comienzo.</li>
+<li>Provocar interrupción controlada antes de completar la generación; documentar exactamente la etapa alcanzada.</li>
+<li>Inspeccionar los artefactos resultantes y el registro de ejecución sin modificar ni completar manualmente la copia interrumpida.</li>
+<li>Comprobar que la ejecución queda identificada como interrumpida/fallida y que el artefacto incompleto no se considera recuperable.</li>
+<li>Verificar que no se ejecuta una verificación satisfactoria ficticia ni se registra la copia como disponible para restauración.</li>
+<li>Identificar la última copia anterior completa, verificada y recuperable.</li>
+<li>Comprobar que la restauración, si se requiere en la prueba, utiliza la copia anterior y conserva la evidencia de la interrupción.</li>
+<li>Repetir en ambas plataformas.</li>
+</ol><p><strong>Resultado esperado:</strong> copia interrumpida no recuperable; última copia válida anterior preservada; ejecución fallida/interrumpida trazable.</p><p><strong>Aceptación:</strong> ningún artefacto parcial es candidato a recuperación; no se elimina ni invalida la última copia recuperable; la historia permite reconstruir el intento y la interrupción.</p><p><strong>Evidencias:</strong> estado inicial; registro de ejecución; punto de interrupción; artefactos parciales aislados; resultado de verificación o ausencia justificada; copia válida anterior; eventos y plataforma.</p><h2 id="24-4-rec-04">24.4 Procedimiento REC-04 — Verificación obligatoria fallida</h2><p><strong>Objetivo:</strong> demostrar que una copia generada cuyo control de verificación falla no se considera válida para restauración.</p><p><strong>Precondiciones:</strong> datos de prueba; mecanismo reproducible para producir discrepancia detectable en el artefacto o en su evidencia de integridad; copia válida anterior preservada.</p><ol>
+<li>Registrar la última copia válida anterior.</li>
+<li>Generar una nueva copia completa en el entorno de prueba.</li>
+<li>Introducir una discrepancia controlada antes de la verificación posterior o utilizar un vector de prueba que produzca un resultado de verificación fallido.</li>
+<li>Ejecutar la verificación obligatoria y conservar su resultado íntegro.</li>
+<li>Comprobar que la copia se rechaza como recuperable y que su estado no se presenta como válido.</li>
+<li>Intentar, en una operación de prueba controlada, comprobar que una restauración no puede seleccionar esa copia como fuente válida.</li>
+<li>Verificar que la copia anterior válida continúa identificada y disponible.</li>
+<li>Repetir en Windows 11 y Ubuntu.</li>
+</ol><p><strong>Resultado esperado:</strong> verificación fallida registrada; copia no recuperable; copia válida anterior conservada.</p><p><strong>Aceptación:</strong> la copia con verificación fallida no puede habilitarse para restauración sin una nueva verificación satisfactoria que justifique el cambio; no se borra el resultado fallido anterior.</p><p><strong>Evidencias:</strong> artefacto de prueba; resultado de verificación; detalle de discrepancia; estado de disponibilidad; intento de selección; referencia de copia anterior; plataforma.</p><h2 id="24-5-rec-05">24.5 Procedimiento REC-05 — Restauración interrumpida</h2><p><strong>Objetivo:</strong> demostrar que una restauración interrumpida queda identificada, no se declara completada y no publica una candidata incompleta.</p><p><strong>Precondiciones:</strong> copia válida; configuración efectiva anterior identificada; mecanismo controlado de interrupción en una fase de restauración claramente registrada.</p><ol>
+<li>Registrar la configuración efectiva anterior y la copia válida de origen.</li>
+<li>Declarar incidente y registrar primera detección; registrar declaración formal por separado.</li>
+<li>Iniciar restauración y conservar identificación de operación, copia y modalidad.</li>
+<li>Provocar interrupción controlada durante una fase de reconstrucción o validación, indicando el punto exacto.</li>
+<li>Inspeccionar el diario, los artefactos temporales y el estado de la operación conforme a DT-BE-04; no inferir ausencia de cambios por falta de confirmación.</li>
+<li>Comprobar que no se publica una candidata parcial y que la configuración efectiva anterior permanece válida.</li>
+<li>Verificar que el procedimiento queda registrado como interrumpido o pendiente de recuperación, sin utilizar `RECOVERED` como sinónimo de restauración completada.</li>
+<li>Si se ejecuta una recuperación posterior, representarla como operación correlacionada nueva cuando corresponda, sin reescribir el historial anterior.</li>
+<li>Repetir en ambas plataformas.</li>
+</ol><p><strong>Resultado esperado:</strong> operación interrumpida identificable; ninguna candidata incompleta efectiva; estado del diario y configuración efectiva coherentes.</p><p><strong>Aceptación:</strong> se satisfacen las reglas de DT-BE-04 §10.6–10.8.1; no se declara capacidad operativa recuperada hasta satisfacer RTO-C01 a RTO-C09; se conserva evidencia de etapas alcanzadas y no alcanzadas.</p><p><strong>Evidencias:</strong> diario antes/después; identificador de operación; punto de interrupción; artefactos; configuración efectiva anterior; resultado de recuperación; marcas temporales y plataforma.</p><h2 id="24-6-rec-06">24.6 Procedimiento REC-06 — Fallo de persistencia durante la restauración</h2><p><strong>Objetivo:</strong> comprobar que un fallo de persistencia se trata mediante el diario y la recuperación transaccional de DT-BE-04, conservando coherencia y evitando publicación parcial.</p><p><strong>Precondiciones:</strong> copia válida; candidata reconstruible y validable; configuración efectiva anterior registrada; mecanismo de fallo controlado durante persistencia, pendiente de definición técnica.</p><ol>
+<li>Preparar y verificar copia de origen; registrar la configuración efectiva anterior.</li>
+<li>Iniciar incidente y restauración; completar selección, verificación, reconstrucción y validación de candidata.</li>
+<li>Provocar fallo controlado durante la persistencia, identificando el punto de interrupción sin asumir una técnica concreta.</li>
+<li>Examinar el diario y los archivos para reconstruir el resultado real; no inferir que no hubo cambios parciales por ausencia de confirmación final.</li>
+<li>Comprobar que la operación transita a los estados previstos por DT-BE-04, incluido `RECOVERY_REQUIRED` cuando el resultado no pueda determinarse con seguridad.</li>
+<li>Ejecutar el procedimiento de recuperación definido por DT-BE-04 y verificar la coherencia del conjunto.</li>
+<li>Comprobar que la candidata no se publica si la persistencia no fue confirmada y que se conserva la última configuración efectiva válida.</li>
+<li>Registrar resultado final concreto: candidata persistida o versión anterior conservada. No interpretar `RECOVERED` como confirmación automática de candidata activa.</li>
+<li>Repetir en Windows 11 y Ubuntu.</li>
+</ol><p><strong>Resultado esperado:</strong> sin combinación parcial efectiva; diario y archivos coherentes; configuración efectiva anterior conservada si la candidata no pudo persistirse/publicarse; recuperación identificada.</p><p><strong>Aceptación:</strong> se cumplen las transiciones y condiciones de DT-BE-04 §10.6.1–10.8.1; la persistencia y publicación se verifican separadamente; no hay modificación retrospectiva silenciosa.</p><p><strong>Evidencias:</strong> diario y estados; punto de fallo; archivos y huellas antes/después; versión efectiva; resultado de recuperación; eventos correlacionados; plataforma.</p><h2 id="24-7-rec-07">24.7 Procedimiento REC-07 — Fallo de publicación después de persistencia</h2><p><strong>Objetivo:</strong> comprobar la separación entre persistencia confirmada y publicación efectiva, y que un fallo de aplicación no convierte la candidata en configuración efectiva.</p><p><strong>Precondiciones:</strong> copia válida; candidata restaurable; mecanismo controlado para producir fallo en publicación/aplicación después de verificar persistencia.</p><ol>
+<li>Registrar configuración efectiva anterior, copia de origen y punto de recuperación.</li>
+<li>Iniciar incidente y restauración; completar verificación, reconstrucción y validación.</li>
+<li>Permitir que la persistencia concluya y verificar el estado transaccional correspondiente, sin inferir aplicación efectiva.</li>
+<li>Provocar fallo controlado en la fase de publicación/aplicación.</li>
+<li>Comprobar que el resultado de aplicación se registra separadamente y correlacionado con la operación.</li>
+<li>Verificar que se conserva la última configuración efectiva válida y que el estado `COMMITTED` no se modifica retrospectivamente.</li>
+<li>Verificar el tratamiento de recuperación de publicación definido, sin inventar estados del diario adicionales.</li>
+<li>Comprobar que no se declara recuperación operativa hasta satisfacer RTO-C01 a RTO-C09.</li>
+<li>Repetir en ambas plataformas.</li>
+</ol><p><strong>Resultado esperado:</strong> persistencia y publicación identificadas como resultados distintos; candidata no declarada efectiva ante fallo de publicación; configuración efectiva válida anterior conservada.</p><p><strong>Aceptación:</strong> cumplimiento de DT-BE-04 §10.7; resultado de aplicación independiente y correlacionado; ausencia de falsa declaración de recuperación completada.</p><p><strong>Evidencias:</strong> diario; confirmación de persistencia; resultado de aplicación/publicación; configuración efectiva anterior y posterior; operación correlacionada; tiempos y plataforma.</p><h2 id="24-8-rec-08">24.8 Procedimiento REC-08 — Restauración completa</h2><p><strong>Objetivo:</strong> validar restauración completa del conjunto respaldado y medir su duración como modalidad diferenciada.</p><p><strong>Precondiciones:</strong> copia completa válida; inventario del conjunto respaldable y dependencias; configuración base identificada; condiciones de prueba reproducibles.</p><ol>
+<li>Identificar la copia completa y comprobar su integridad y recuperabilidad.</li>
+<li>Registrar el alcance exacto del conjunto que debe reconstruirse y los antecedentes que lo componen.</li>
+<li>Iniciar incidente; registrar detección y declaración por separado.</li>
+<li>Solicitar restauración completa y registrar el procedimiento.</li>
+<li>Verificar todos los componentes y antecedentes requeridos; reconstruir la candidata completa y su manifiesto.</li>
+<li>Validar estructura, identidad, dependencias, huellas y coherencia.</li>
+<li>Persistir mediante DT-BE-04; verificar diario y archivos.</li>
+<li>Publicar solo después de persistencia verificada; comprobar la capacidad operativa conforme a RTO-C01..09.</li>
+<li>Registrar duración total y tiempos por etapa, sin sumar etapas como sustituto del tiempo total.</li>
+<li>Repetir en Windows 11 y Ubuntu con conjunto de prueba equivalente.</li>
+</ol><p><strong>Resultado esperado:</strong> conjunto completo reconstruido, coherente, persistido y publicado; duración de restauración completa disponible para análisis.</p><p><strong>Aceptación:</strong> todos los componentes requeridos están presentes y validados; no se omiten verificaciones; nueva revisión global respeta DT-BE-04 §23; trazabilidad permite reconstruir copia y resultado.</p><p><strong>Evidencias:</strong> manifiesto; inventario; verificación; resultados por componente; diario; publicación; RPO/RTO; mediciones por etapa; plataforma y características del conjunto.</p><h2 id="24-9-rec-09">24.9 Procedimiento REC-09 — Restauración selectiva</h2><p><strong>Objetivo:</strong> validar que la selección de componentes concretos reconstruye una candidata completa y coherente con sus dependencias, y medir esta modalidad separadamente de la restauración completa.</p><p><strong>Precondiciones:</strong> copia válida; inventario de componentes y dependencias; criterio de selección conocido; configuración efectiva anterior registrada.</p><ol>
+<li>Identificar copia, manifiesto y conjunto de componentes disponibles.</li>
+<li>Definir y registrar el subconjunto solicitado, su justificación y las dependencias que deben considerarse.</li>
+<li>Iniciar incidente y registrar detección y declaración separadamente.</li>
+<li>Verificar la copia y comprobar que existen todos los componentes y antecedentes necesarios para reconstruir una candidata coherente.</li>
+<li>Reconstruir la candidata completa incorporando los componentes seleccionados y las dependencias requeridas; no tratar el resultado como un fragmento directamente publicable.</li>
+<li>Validar identidad, procedencia, revisiones, huellas, manifiesto y coherencia del conjunto.</li>
+<li>Persistir como operación conforme a DT-BE-04; verificar nueva revisión global cuando exista modificación efectiva.</li>
+<li>Publicar únicamente después de persistencia verificada y comprobar RTO-C01 a RTO-C09.</li>
+<li>Registrar el tiempo total de restauración selectiva y sus etapas; compararlo con restauración completa solo con condiciones equivalentes.</li>
+<li>Repetir en ambas plataformas.</li>
+</ol><p><strong>Resultado esperado:</strong> candidata completa y coherente, con alcance selectivo aplicado y dependencias satisfechas; persistencia y publicación verificadas.</p><p><strong>Aceptación:</strong> no se publica un fragmento incoherente; se respetan dependencias y manifiesto; la revisión global no retrocede ni se reutiliza; tiempos de modalidad selectiva quedan identificados separadamente.</p><p><strong>Evidencias:</strong> selección solicitada; manifiesto; grafo/listado de dependencias utilizado si está formalmente disponible; inventario reconstruido; validaciones; diario; publicación; mediciones y plataforma.</p><h2 id="24-10-rec-10">24.10 Procedimiento REC-10 — Ausencia de copias recuperables</h2><p><strong>Objetivo:</strong> comprobar que, si ninguna copia disponible es recuperable, el sistema no publica configuración inválida y registra la imposibilidad de recuperación.</p><p><strong>Precondiciones:</strong> entorno aislado; conjunto de copias de prueba en el que todas resulten inválidas, incompletas, corruptas o no verificables; configuración efectiva anterior identificada si existe.</p><ol>
+<li>Preparar el conjunto de copias de prueba y documentar por qué cada una no cumple los requisitos de recuperabilidad.</li>
+<li>Conservar evidencias de referencia para verificar que la prueba no dañó copias operativas.</li>
+<li>Iniciar incidente y registrar primera detección y declaración formal por separado.</li>
+<li>Ejecutar la identificación y verificación de las copias candidatas.</li>
+<li>Comprobar que todas se rechazan y que no existe selección silenciosa de una copia inválida.</li>
+<li>Comprobar que no se reconstruye ni publica una configuración no validada.</li>
+<li>Registrar estado de recuperación no completado/fallido conforme al modelo que se formalice; no inventar un estado contractual definitivo en esta prueba.</li>
+<li>Registrar ausencia de punto recuperable. El RPO real no se expresa como un valor finito cuando no existe punto válido.</li>
+<li>Conservar el tiempo observado desde detección hasta constatación del fallo, sin registrarlo como RTO completado.</li>
+<li>Repetir en ambas plataformas.</li>
+</ol><p><strong>Resultado esperado:</strong> ninguna copia inválida se usa; ninguna configuración inválida se publica; imposibilidad de recuperación y sus causas quedan trazables.</p><p><strong>Aceptación:</strong> rechazo seguro de todas las copias; conservación de la última configuración efectiva válida cuando exista; ausencia de falsa recuperación completada; RPO/RTO no se presentan como cumplidos.</p><p><strong>Evidencias:</strong> inventario de copias; resultados de verificación; razones de rechazo; estado efectivo; diario/eventos; marcas temporales; resultado de medición y plataforma.</p><h2 id="24-11-rec-11">24.11 Procedimiento REC-11 — Reinicio después de apagado prolongado</h2><p><strong>Objetivo:</strong> validar ET2-09 y sus consecuencias sobre el punto de recuperación, incluyendo la generación de una única copia pendiente y el registro de cualquier incumplimiento RPO.</p><p><strong>Precondiciones:</strong> calendario de backup de prueba; entorno controlado que pueda permanecer apagado durante uno o más vencimientos programados; copia válida anterior; cambios de prueba identificables posteriores a esa copia.</p><ol>
+<li>Registrar la última copia completa, verificada y recuperable y el calendario aplicable.</li>
+<li>Apagar el sistema de prueba durante un período que abarque al menos una ejecución programada omitida.</li>
+<li>Registrar, mediante la evidencia disponible, el período de apagado y las ejecuciones que correspondían; no simular que fueron realizadas.</li>
+<li>Reiniciar el sistema y observar el tratamiento de las ejecuciones omitidas conforme a ET2-09.</li>
+<li>Comprobar que se registra la omisión y que se genera una única copia pendiente, sin reproducir individualmente todas las omitidas.</li>
+<li>Comprobar que la nueva copia no se considera recuperable hasta completar satisfactoriamente su generación y verificación.</li>
+<li>Introducir, en una ejecución separada y controlada, un incidente antes de finalizar la copia pendiente; identificar la última copia que realmente sea recuperable.</li>
+<li>Calcular el RPO real desde la primera detección del incidente hasta el punto de recuperación de la copia válida anterior. Registrar incumplimiento cuando corresponda, sin atribuir al backup pendiente validez anticipada.</li>
+<li>Completar otra ejecución en la que la copia pendiente sí termine y se verifique; confirmar el nuevo punto recuperable y sus instantes.</li>
+<li>Repetir en Windows 11 y Ubuntu.</li>
+</ol><p><strong>Resultado esperado:</strong> omisiones identificadas; una única copia pendiente generada tras reinicio; copia no válida antes de verificación satisfactoria; RPO calculado con la última copia realmente recuperable.</p><p><strong>Aceptación:</strong> comportamiento conforme a ET2-09; no se reproducen todas las copias omitidas; no se presenta copia incompleta como válida; el posible exceso del RPO queda identificado y trazable.</p><p><strong>Evidencias:</strong> programación; registro de apagado/reinicio; ejecuciones omitidas; evento de copia pendiente; resultado de generación/verificación; punto de recuperación anterior/nuevo; cálculo RPO y plataforma.</p><h1 id="25-condiciones-transversales">25. Condiciones transversales, evidencias y control de ejecución</h1><h2 id="25-1-condiciones-comunes">25.1 Condiciones comunes de ejecución</h2><ol>
+<li>Usar un entorno de pruebas aislado y datos sintéticos identificables; no ejecutar inyecciones de fallos sobre información operativa o copias únicas.</li>
+<li>Registrar plataforma, versión del sistema operativo, versión/build del Backend, configuración de prueba, dependencias disponibles y estado inicial.</li>
+<li>Identificar la configuración base, sus componentes, manifiesto, revisiones y huellas. Conservar una referencia independiente de la configuración efectiva anterior.</li>
+<li>Preparar una copia de seguridad de prueba completa y sus evidencias de generación y verificación, excepto en escenarios cuyo objeto sea precisamente probar ausencia, corrupción o interrupción.</li>
+<li>Las interrupciones y fallos deben provocarse mediante un mecanismo de prueba controlado, determinista y documentado. La selección de dicho mecanismo queda pendiente de formalización técnica; no se presume una API, hook, comando o biblioteca.</li>
+<li>Antes de cada ejecución, verificar que no exista otra operación de backup/restauración simultánea sobre el mismo conjunto de información, conforme a ET2-10.</li>
+<li>Registrar el instante de primera detección del incidente; la declaración formal se conserva como evento separado. No iniciar el cómputo RTO en la declaración formal.</li>
+<li>Calcular RPO solo si existe un punto de recuperación válido identificable. Si no existe, registrar que no hay punto recuperable y no inventar un valor finito.</li>
+<li>Calcular RTO desde la primera detección hasta el cumplimiento verificado de RTO-C01 a RTO-C09. Si no se completa la recuperación, no registrar una finalización ficticia; conservar el tiempo observado y el estado no completado.</li>
+<li>Preservar las evidencias de cada ejecución, incluidos logs pertinentes, diario transaccional, manifiestos, huellas, registros de backup/verificación/restauración/recuperación y resultados de validación, sin exponer contraseñas, tokens, claves, cabeceras de autenticación ni cuerpos completos de conversación.</li>
+<li>Restablecer el entorno a una condición conocida entre ejecuciones y documentar cualquier residuo. No borrar evidencias necesarias para reconstruir el resultado.</li>
+</ol><h2 id="25-2-cobertura-funcional">25.2 Matriz de cobertura funcional</h2><table>
+<thead><tr><th>Escenario</th><th>Backup / verificación</th><th>Restauración / recuperación</th><th>RPO / RTO</th><th>Trazabilidad</th><th>Plataformas</th></tr></thead>
+<tbody>
+<tr><td>REC-01</td><td>Selección y verificación positiva</td><td>Reconstrucción, persistencia y publicación</td><td>Ambos</td><td>Origen, etapas, resultado</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-02</td><td>Rechazo y fallback a copia anterior</td><td>Restauración desde copia anterior</td><td>Ambos; RPO aumenta según punto usado</td><td>Verificaciones y fundamento de selección</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-03</td><td>Generación interrumpida</td><td>No utilizar artefacto incompleto</td><td>RPO sobre copia anterior; RTO si se recupera</td><td>Etapa de interrupción y estado</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-04</td><td>Verificación fallida</td><td>Rechazo como origen</td><td>RPO sobre última copia válida</td><td>Resultado fallido conservado</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-05</td><td>Copia de origen válida</td><td>Interrupción de restauración</td><td>RTO no completado hasta recuperación</td><td>Etapas alcanzadas/no alcanzadas</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-06</td><td>Copia verificada</td><td>Fallo de persistencia y recuperación transaccional</td><td>Ambos si se completa recuperación</td><td>Diario, archivos y aplicación</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-07</td><td>Copia verificada</td><td>Fallo de publicación tras persistencia</td><td>RTO solo al recuperar capacidad operativa</td><td>Persistencia y publicación separadas</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-08</td><td>Copia completa verificada</td><td>Restauración completa</td><td>Ambos; modalidad completa</td><td>Composición completa y resultado</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-09</td><td>Copia y dependencias verificadas</td><td>Restauración selectiva con candidata completa</td><td>Ambos; modalidad selectiva</td><td>Selección, dependencias y resultado</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-10</td><td>Todas las copias rechazadas</td><td>Sin recuperación/publicación</td><td>Sin punto RPO válido; RTO no completado</td><td>Imposibilidad y causas</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-11</td><td>Omisiones y copia pendiente</td><td>Fallback a última copia verificada</td><td>RPO observado tras apagado</td><td>Calendario, omisiones y catch-up</td><td>Windows 11 y Ubuntu</td></tr>
+</tbody></table><h2 id="25-3-evidencias-minimas">25.3 Evidencias mínimas por ejecución</h2><ul>
+<li>Identificador de campaña y escenario; plataforma y versión; build del Backend; configuración del entorno.</li>
+<li>Estado inicial, copia(s) consideradas, manifiesto(s), revisiones y huellas relevantes.</li>
+<li>Registro de generación, verificación, almacenamiento, retención, restauración y recuperación que resulte aplicable.</li>
+<li>Instantes de detección y declaración del incidente, inicio de recuperación, etapas y finalización, cuando exista.</li>
+<li>Diario transaccional y resultado de persistencia, separados del resultado de publicación efectiva.</li>
+<li>Resultados de reconstrucción y validación; identidad de la configuración efectiva anterior y posterior.</li>
+<li>Cálculo RPO/RTO o razón explícita por la que no puede calcularse como valor finito/completado.</li>
+<li>Logs y capturas o artefactos técnicos pertinentes, con minimización de secretos y datos sensibles.</li>
+<li>Desviaciones, defectos, reintentos, esperas, interrupciones y decisión sobre el resultado.</li>
+</ul><h2 id="25-4-estados-resultado">25.4 Estados de resultado y reglas de aceptación</h2><table>
+<thead><tr><th>Resultado</th><th>Uso</th><th>Regla</th></tr></thead>
+<tbody>
+<tr><td>PASS</td><td>Prueba ejecutada y todos sus criterios verificables satisfechos.</td><td>Debe existir evidencia completa y reproducible para esa plataforma.</td></tr>
+<tr><td>FAIL</td><td>Prueba ejecutada y al menos un criterio de aceptación incumplido.</td><td>Registrar desviación, evidencia, impacto y defecto asociado.</td></tr>
+<tr><td>BLOCKED</td><td>No puede ejecutarse por dependencia contractual, mecanismo o entorno pendiente.</td><td>Identificar dependencia y responsable; no convertirlo en PASS.</td></tr>
+<tr><td>NOT RUN</td><td>No se ejecutó.</td><td>No atribuir resultado ni inferir conformidad.</td></tr>
+</tbody></table><p>La aceptación funcional de un escenario y el cumplimiento de un objetivo numérico son evaluaciones separadas. Como los valores numéricos de RPO/RTO siguen pendientes, una ejecución puede demostrar el comportamiento funcional y registrar tiempos observados, pero no declarar cumplimiento de un umbral todavía no aprobado.</p><p>En escenarios donde no hay recuperación completada (por ejemplo REC-10), no se registra RTO completado. El tiempo observado hasta detectar la imposibilidad puede conservarse como dato diagnóstico, no como RTO satisfactorio. Cuando no hay copia recuperable, el RPO no se expresa como valor finito ficticio.</p><h2 id="25-5-multiplataforma">25.5 Cobertura multiplataforma y campañas</h2><p>REC-01 a REC-11 deben ejecutarse en Windows 11 y Ubuntu. Se conservará una ejecución identificable por combinación escenario/plataforma/build/configuración. Diferencias de comportamiento deben registrarse y justificarse; una prueba de una plataforma no sustituye la otra. La campaña debe usar conjuntos de datos equivalentes y registrar sus dimensiones para que las mediciones sean comparables.</p><p>La ubicación documental de campañas y evidencias seguirá la estructura propuesta en DT-BE-07 §17 (<code>Documents/04_TESTS/FE-03/Backend/</code>), sin convertir esa ruta propuesta en una ubicación física ya implementada.</p><h2 id="25-6-dependencias">25.6 Dependencias técnicas y límites abiertos</h2><ul>
+<li><strong>DT-BE-06:</strong> definición receptora de los registros y contratos de backup/restauración/trazabilidad; correlación concreta; catálogo de eventos y estados; procedimientos operativos detallados; destino/medios físicos; cifrado y gestión de claves; parámetros de retención aún pendientes; protección y conservación.</li>
+<li><strong>DT-BE-07:</strong> formalización de procedimientos ejecutables, harness o mecanismo reproducible de inyección de fallos, registro de entorno, estructura de evidencias, cobertura de T14-01 a T14-27 y REC-01 a REC-11.</li>
+<li><strong>DT-BE-04:</strong> se aplica el modelo aprobado sin modificarlo; cualquier mecanismo de prueba debe verificar el diario, estados y recuperación según §10.5–10.8.1, y versionado/huellas según §23.</li>
+<li><strong>RPO/RTO:</strong> no se fijan valores numéricos. Deben medirse tiempos reales con tamaños y condiciones representativos, y analizar frecuencia, omisiones, retención y capacidades de restauración.</li>
+<li><strong>Campos y contratos:</strong> los nombres conceptuales usados en esta matriz para describir instantes o evidencias no agregan campos a PT01-DEC-034 ni constituyen contratos JSON aprobados.</li>
+</ul><h2 id="25-7-dictamen">25.7 Dictamen y límites probatorios</h2><p>Esta matriz constituye el conjunto integral de procedimientos y criterios de aceptación aprobado documentalmente mediante aprobación expresa del usuario. Mantiene separados los escenarios REC aprobados, la cobertura T14 preexistente, el diseño documental, la ejecución técnica y el resultado empírico. No acredita implementación, integración, despliegue ni pruebas ejecutadas. Los estados PASS/FAIL/BLOCKED/NOT RUN deberán asignarse por ejecución y plataforma, con evidencia.</p><h1 id="26-dependencias-responsabilidades">26. Matriz de dependencias, bloqueos y responsabilidades</h1><table><thead><tr><th>Dependencia</th><th>Impacto en procedimientos</th><th>Responsable documental</th><th>Tratamiento</th></tr></thead><tbody><tr><td>DT-BE-04 v0.5 §10.5–10.8.1 y §23–24</td><td>Fuente de verdad para diario transaccional, transiciones, recuperación, separación persistencia/publicación, revisiones, manifiestos y huellas.</td><td>DT-BE-04</td><td>Aplicar lo aprobado; no redefinir ni modificar mecanismos. Si un caso requiere mecanismo de inyección no especificado, marcar BLOCKED hasta su formalización.</td></tr><tr><td>DT-BE-06 v0.1 y trabajo residual BE06-PEND-009 / trazabilidad</td><td>Política/procedimientos de backup, almacenamiento, protección, retención, restauración y registros.</td><td>DT-BE-06</td><td>No completar desde DT-BE-07 campos, formatos, herramientas, destinos físicos, cifrado o claves no aprobados.</td></tr><tr><td>PT01-DEC-034</td><td>Alcance de copias, políticas, verificación, almacenamiento, retención, restauración, RPO/RTO y trazabilidad.</td><td>PT01-DEC-034 como decisión aprobada; formalización receptora DT-BE-06</td><td>Respetar familias y cuatro estructuras conceptuales aprobadas; no agregar campos ni contratos.</td></tr><tr><td>AUD-BE-PEND-008 v0.14 §25</td><td>Procedimientos REC-01 a REC-11, pasos, resultados, aceptación, evidencia y límites.</td><td>AUD-BE-PEND-008</td><td>Incorporación receptora en DT-BE-07 v0.2 pendiente de aprobación de esta versión.</td></tr><tr><td>Entornos Windows 11 y Ubuntu</td><td>Cada REC debe ejecutarse por separado en ambas plataformas; equivalencia observable, no identidad de mecanismos internos.</td><td>DT-BE-07</td><td>Versión exacta de Ubuntu y versiones de dependencias continúan pendientes según BE07-PEND-001.</td></tr><tr><td>Harness e inyección controlada de fallos</td><td>REC-03, REC-05, REC-06, REC-07 y escenarios T14 que requieren interrupciones deterministas.</td><td>DT-BE-07, coordinado con DT-BE-04/DT-BE-06</td><td>No inventar hooks, comandos, APIs, bibliotecas ni técnicas. Definir y aprobar el mecanismo antes de ejecutar; de lo contrario BLOCKED.</td></tr><tr><td>Valores numéricos RPO/RTO</td><td>Permite registrar mediciones observadas, pero no evaluar cumplimiento contra umbral aún no aprobado.</td><td>AUD-BE-PEND-008 Etapa 6 / DT-BE-06</td><td>Registrar mediciones reales; no declarar cumplimiento numérico ni inventar objetivos.</td></tr></tbody></table><h2 id="26-1-blocked">26.1 Regla para declarar BLOCKED</h2><p>Un caso se marcará BLOCKED cuando su ejecución dependa de una decisión, contrato, mecanismo de prueba, herramienta, configuración de entorno o procedimiento todavía no formalizado/aprobado. El bloqueo debe identificar la dependencia concreta y no se resolverá mediante una suposición introducida por el ejecutor.</p><h2 id="26-2-no-equivalencia">26.2 No equivalencia entre aprobación documental y ejecución</h2><p>La aprobación de los procedimientos REC-01 a REC-11 en AUD-BE-PEND-008 §25 y su incorporación en DT-BE-07 no acredita implementación, integración, despliegue, operación ni ejecución. Los estados PASS/FAIL/BLOCKED/NOT RUN se asignan por caso y plataforma exclusivamente sobre la base de evidencia de ejecución.</p><p><strong>Fin de DT-BE-07 v0.2 — BORRADOR PARA REVISIÓN.</strong></p></body></html>

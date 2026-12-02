@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Rutas relativas a la carpeta Frontend. Para incorporar una foto, copiarla a assets/avatars/ y completar image.",
+  "agents": {
+    "ORION": {
+      "image": null,
+      "alt": "Avatar de ORION",
+      "object_position": "50% 35%",
+      "fallback": "OR"
+    },
+    "ORION-ROBOTICS": {
+      "image": null,
+      "alt": "Avatar de ORION-ROBOTICS",
+      "object_position": "50% 35%",
+      "fallback": "RB"
+    },
+    "ORION-SOFTWARE": {
+      "image": null,
+      "alt": "Avatar de ORION-SOFTWARE",
+      "object_position": "50% 35%",
+      "fallback": "SW"
+    },
+    "ORION-SECURITY": {
+      "image": null,
+      "alt": "Avatar de ORION-SECURITY",
+      "object_position": "50% 35%",
+      "fallback": "SE"
+    },
+    "ORION-LANGUAGES": {
+      "image": null,
+      "alt": "Avatar de ORION-LANGUAGES",
+      "object_position": "50% 35%",
+      "fallback": "LA"
+    },
+    "ORION-MARKETING": {
+      "image": null,
+      "alt": "Avatar de ORION-MARKETING",
+      "object_position": "50% 35%",
+      "fallback": "MK"
+    }
+  }
+}

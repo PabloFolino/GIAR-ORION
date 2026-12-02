@@ -1,0 +1,32 @@
+AUDITORÍA DOCUMENTAL — REG-001 v1.1
+Estado: GENERADA; pendiente de revisión/aprobación del usuario.
+Base documental: REG-001 v1.0 consolidada (Markdown 108005 bytes y HTML 3040694 bytes).
+Documento M16 fuente: DES-M16_Agent_Register_Configuration_Management_v0.4, aprobado por el usuario.
+
+METODOLOGÍA DE PRESERVACIÓN
+- Se tomó como base la versión v1.0 consolidada más reciente disponible, no una versión anterior abreviada.
+- Se conservó íntegramente el cuerpo de los módulos 1–15 y 17–24.
+- Se conservó el texto histórico literal del alcance general de M16 de la línea base v0.8.
+- Se conservó el historial de versiones 0.1–1.0 y se añadió la entrada 1.1.
+- La ampliación M16 se insertó de forma acumulativa antes del Módulo 17.
+- No se sustituyeron los contenidos anteriores por resúmenes.
+
+CAMBIOS M16
+- Se añadió la fila M16 0.4 a la tabla de versiones del módulo.
+- Se actualizaron las referencias vigentes a DES-M16 v0.4 aprobado.
+- Se integraron las decisiones M16-DEC-001 a M16-DEC-047, señalando 037 como RECHAZADA.
+- Se incorporaron las decisiones sobre Administration Center, Dashboard, agentes, alta, ficha, acciones, supervisión, alertas, recuperación, comunicación multiagente, exportación/importación, plantillas, permisos, roles, auditoría, copias, restauración y planificador.
+- Se preservó el texto histórico que menciona permisos temporales, añadiendo una aclaración expresa de que M16-DEC-037 RECHAZADA prevalece y elimina esa modalidad del diseño vigente.
+- Se conservó el criterio de autonomía C: ajustes rutinarios/optimizaciones autorizadas autónomas; cambios importantes con aprobación; cambios críticos, permisos y operaciones destructivas con autorización reforzada.
+- Se mantienen como pendientes los contratos API, diseño técnico, pruebas, y especificaciones de modelos, recursos/integraciones y configuración/autonomía global.
+
+COMPROBACIONES ESTRUCTURALES
+- Se conserva la secuencia de los 24 módulos.
+- Se añade una sola sección de ampliación M16 antes del Módulo 17.
+- Se actualizan versión global y control de cambios a 1.1.
+- Se genera HTML autónomo con índice de navegación y CSS responsive.
+
+LÍMITES
+- La revisión es documental; no certifica implementación ni ejecución.
+- El HTML se ha regenerado desde Markdown para garantizar coherencia de contenido. Las imágenes embebidas de la versión previa se preservan cuando fue posible extraerlas; las referencias no extraídas quedan como rutas relativas del Markdown y deben distribuirse con sus PNG.
+- No se modificaron módulos ajenos a M16, salvo metadatos globales/control de versiones y referencias de trazabilidad necesarias.

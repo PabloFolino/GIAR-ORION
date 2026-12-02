@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BE07-DT-021_Tratamiento_Errores_Excepciones_Resultados</title>
+  <style>
+
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  
+</style>
+</head>
+<body>
+<h1
+id="be07-dt-021-tratamiento-de-errores-excepciones-y-resultados-no-concluyentes">BE07-DT-021
+— Tratamiento de errores, excepciones y resultados no concluyentes</h1>
+<p><strong>Proyecto:</strong> GIAR-ORION<br />
+<strong>Documento de origen:</strong> BE-PEND-007 — Supervisión Runtime
+y Contrato de Salud Funcional de ORION CORE y Message Broker<br />
+<strong>Versión:</strong> 0.1<br />
+<strong>Estado:</strong> APROBADO — DISEÑO TÉCNICO CONCEPTUAL<br />
+<strong>Fecha de aprobación:</strong> 29/11/2026</p>
+<h2 id="control-documental">Control documental</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE07-DT-021</td>
+</tr>
+<tr class="even">
+<td>Título</td>
+<td>Tratamiento de errores, excepciones y resultados no
+concluyentes</td>
+</tr>
+<tr class="odd">
+<td>Versión</td>
+<td>0.1</td>
+</tr>
+<tr class="even">
+<td>Documento rector</td>
+<td>BE-PEND-007</td>
+</tr>
+<tr class="odd">
+<td>Ámbito</td>
+<td>BP7-P-006 — errores, excepciones y resultados no concluyentes</td>
+</tr>
+<tr class="even">
+<td>Naturaleza</td>
+<td>Diseño técnico conceptual complementario</td>
+</tr>
+<tr class="odd">
+<td>Estado</td>
+<td>Aprobado por decisión del usuario; pendiente de incorporación
+acumulativa al documento rector</td>
+</tr>
+<tr class="even">
+<td>Referencias principales</td>
+<td>BE07-DT-016; CT02-P06; CT02-P15; BE07-DT-010/012/014/015;
+DT-BE-03/06/07</td>
+</tr>
+</tbody>
+</table>
+<h2 id="historial-de-versiones">Historial de versiones</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Versión</th>
+<th>Descripción</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>Formaliza las diez reglas conceptuales aprobadas para BP7-P-006 y
+sus límites y transferencias técnicas.</td>
+<td>APROBADO</td>
+</tr>
+</tbody>
+</table>
+<h2 id="propósito">1. Propósito</h2>
+<p>Formalizar el tratamiento conceptual de errores, excepciones y
+resultados no concluyentes dentro de las responsabilidades de Backend,
+adaptador, ORION CORE y Message Broker. El documento complementa, sin
+sustituir ni duplicar, BE07-DT-016 y CT02-P06.</p>
+<h2 id="alcance">2. Alcance</h2>
+<p>Este documento establece reglas conceptuales para:</p>
+<ul>
+<li>identificar el componente productor y conservar la autoridad sobre
+los errores y excepciones que detecta;</li>
+<li>mantener separados error, excepción, resultado de operación, motivo
+y evaluación funcional;</li>
+<li>distinguir fallos técnicos, rechazos fundamentados e
+incertidumbre;</li>
+<li>preservar la trazabilidad y evitar efectos duplicados;</li>
+<li>delimitar qué definiciones quedan a cargo de las especificaciones
+técnicas.</li>
+</ul>
+<p>No define códigos técnicos definitivos, estructuras JSON, endpoints,
+protocolos, severidades normativas, timeouts cuantitativos, políticas
+ejecutables de reintento ni mecanismos de recuperación.</p>
+<h2 id="referencias-y-autoridad-documental">3. Referencias y autoridad
+documental</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Referencia</th>
+<th>Alcance utilizado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE07-DT-016</td>
+<td>Modelo conceptual aprobado que diferencia errores, excepciones,
+resultados y evaluaciones; autoridad por componente; categorías
+funcionales.</td>
+</tr>
+<tr class="even">
+<td>CT02-P06</td>
+<td>Semántica contractual de <code>result</code>, <code>error</code>,
+<code>reason</code> y <code>evidence</code>; resultados
+<code>ACCEPTED</code>, <code>ESTABLISHED</code>, <code>REJECTED</code> e
+<code>INDETERMINATE</code>; emisión confiable de CT-02 y tratamiento de
+duplicados/recuperación.</td>
+</tr>
+<tr class="odd">
+<td>CT02-P15</td>
+<td>Tratamiento de pérdida, corrupción e inconsistencia de registros y
+evidencias.</td>
+</tr>
+<tr class="even">
+<td>BE07-DT-010/012/014/015</td>
+<td>Reconciliación, persistencia, identidad/correlación, eventos,
+evidencias y evaluaciones históricas.</td>
+</tr>
+<tr class="odd">
+<td>DT-BE-03</td>
+<td>Destino de la especificación técnica de contratos, errores, códigos
+y estructuras de respuesta del Backend.</td>
+</tr>
+<tr class="even">
+<td>DT-BE-06</td>
+<td>Destino de persistencia, integridad, seguridad y recuperación
+técnica.</td>
+</tr>
+<tr class="odd">
+<td>DT-BE-07</td>
+<td>Destino de pruebas contractuales, técnicas y de integración.</td>
+</tr>
+</tbody>
+</table>
+<p>En caso de discrepancia, prevalecen los contratos y decisiones
+aprobados en su ámbito. Este documento no modifica CT-02 ni
+BE07-DT-016.</p>
+<h2 id="separación-conceptual-obligatoria">4. Separación conceptual
+obligatoria</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Significado</th>
+<th>Autoridad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Error</td>
+<td>Fallo técnico o contractual que afecta una operación o
+intercambio.</td>
+<td>Lo detecta y registra el componente responsable.</td>
+</tr>
+<tr class="even">
+<td>Excepción</td>
+<td>Situación anómala que requiere tratamiento, sin determinar
+automáticamente un resultado funcional.</td>
+<td>El componente que la detecta.</td>
+</tr>
+<tr class="odd">
+<td><code>result</code></td>
+<td>Resultado contractual de la operación CT-01 comunicado mediante
+CT-02.</td>
+<td>Message Broker informa el resultado de su operación.</td>
+</tr>
+<tr class="even">
+<td><code>reason</code></td>
+<td>Motivo que fundamenta un rechazo o la imposibilidad de determinar un
+resultado.</td>
+<td>Broker informa el motivo de su resultado.</td>
+</tr>
+<tr class="odd">
+<td><code>evidence</code></td>
+<td>Evidencia que respalda el resultado, error o motivo comunicado.</td>
+<td>Cada componente produce y conserva evidencia de su actuación.</td>
+</tr>
+<tr class="even">
+<td>Evaluación funcional</td>
+<td>Clasificación que corresponde a Backend según criterios y evidencia
+disponibles.</td>
+<td>Backend.</td>
+</tr>
+</tbody>
+</table>
+<p>Las categorías funcionales permanecen limitadas a
+<code>SATISFACTORIO</code>, <code>NO SATISFACTORIO</code> y
+<code>NO CONCLUYENTE</code>. No se crean categorías globales
+adicionales.</p>
+<h2 id="reglas-aprobadas-de-bp7-p-006">5. Reglas aprobadas de
+BP7-P-006</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Regla aprobada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P006-R01</td>
+<td>Todo error o excepción conservará la identidad del componente que lo
+detecta y produce.</td>
+</tr>
+<tr class="even">
+<td>P006-R02</td>
+<td>Los errores deberán diferenciarse por su naturaleza: contrato,
+identidad, autenticación, autorización, integridad, comunicación,
+persistencia, procesamiento interno y recuperación.</td>
+</tr>
+<tr class="odd">
+<td>P006-R03</td>
+<td>La clasificación de errores técnicos permanecerá separada de los
+resultados contractuales de las operaciones.</td>
+</tr>
+<tr class="even">
+<td>P006-R04</td>
+<td>Los motivos de rechazo y de resultado no determinable deberán
+distinguirse de los errores técnicos que eventualmente los
+originan.</td>
+</tr>
+<tr class="odd">
+<td>P006-R05</td>
+<td>La imposibilidad de emitir una respuesta contractual confiable
+deberá diferenciarse de una respuesta válida cuyo resultado sea
+<code>INDETERMINATE</code>.</td>
+</tr>
+<tr class="even">
+<td>P006-R06</td>
+<td>Los errores que afecten a la integridad, identidad o autorización
+impedirán utilizar como confiable la información que dependa de la
+verificación fallida.</td>
+</tr>
+<tr class="odd">
+<td>P006-R07</td>
+<td>Los errores de persistencia o recuperación deberán conservar la
+incertidumbre sobre los acontecimientos que no puedan verificarse.</td>
+</tr>
+<tr class="even">
+<td>P006-R08</td>
+<td>Los errores y excepciones deberán relacionarse con solicitudes,
+operaciones, contextos, eventos y evidencias cuando exista una relación
+verificable.</td>
+</tr>
+<tr class="odd">
+<td>P006-R09</td>
+<td>La recuperación, rectificación o llegada de nuevas evidencias podrá
+originar una nueva evaluación, sin sobrescribir los resultados
+históricos.</td>
+</tr>
+<tr class="even">
+<td>P006-R10</td>
+<td>Los códigos definitivos, estructuras de respuesta, clasificación de
+severidad, políticas de reintento y mecanismos de recuperación se
+definirán en las especificaciones técnicas responsables.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="aplicación-de-las-reglas-a-ct-02">6. Aplicación de las reglas a
+CT-02</h2>
+<p>CT02-P06 permanece como autoridad contractual para la comunicación
+del resultado de CT-01. Se preservan las siguientes reglas:</p>
+<ol type="1">
+<li><code>ACCEPTED</code> requiere evidencia de aceptación y registro
+efectivo.</li>
+<li><code>ESTABLISHED</code> requiere evidencia suficiente del registro
+y del aislamiento confirmado; no puede informarse si el aislamiento no
+es verificable.</li>
+<li><code>REJECTED</code> requiere una condición comprobada que impida
+el establecimiento y evidencia identificable que la respalde.</li>
+<li><code>INDETERMINATE</code> se utiliza cuando no existe evidencia
+suficiente para determinar el resultado, siempre que Broker pueda emitir
+una respuesta contractual confiable.</li>
+<li>Un error técnico no se convierte automáticamente en
+<code>REJECTED</code> ni en <code>NO SATISFACTORIO</code>.</li>
+<li>Si Broker no puede autenticar al emisor, verificar la integridad del
+intercambio o establecer una correlación confiable, no emitirá una
+respuesta contractual que aparente validez.</li>
+<li>La falta de respuesta o de evidencia suficiente no demuestra por sí
+misma incumplimiento funcional.</li>
+</ol>
+<p>Las categorías conceptuales ilustrativas recogidas en CT02-P06
+—contrato, identidad, autenticación, autorización, integridad,
+persistencia, comunicación, error interno y recuperación— no se
+convierten mediante este documento en códigos normativos.</p>
+<h2
+id="tratamiento-de-errores-de-persistencia-recuperación-y-evidencia">7.
+Tratamiento de errores de persistencia, recuperación y evidencia</h2>
+<p>Cuando un error afecte registros o evidencias:</p>
+<ul>
+<li>se conservarán las referencias y los registros disponibles;</li>
+<li>se distinguirá información ausente, incompleta, dañada,
+contradictoria o no verificable;</li>
+<li>no se inferirá que una operación no ocurrió por la sola ausencia de
+un registro;</li>
+<li>tampoco se reconocerá como satisfactoria una operación cuya
+evidencia necesaria no pueda verificarse;</li>
+<li>la recuperación de información podrá habilitar una nueva evaluación,
+sin borrar ni sustituir evaluaciones históricas;</li>
+<li>la recuperación documental no restablecerá autorizaciones,
+aislamiento ni condiciones operativas anteriores.</li>
+</ul>
+<p>Estas reglas se aplican en coordinación con CT02-P15 y
+BE07-DT-012/015. El diseño físico de almacenamiento y recuperación
+corresponde a P007 y a DT-BE-06/arquitectura ORION.</p>
+<h2 id="responsabilidades">8. Responsabilidades</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Componente</th>
+<th>Responsabilidad conceptual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Message Broker</td>
+<td>Detecta y registra errores/excepciones de su ámbito; informa el
+resultado CT-01 que pueda sostener con evidencia confiable; conserva el
+último estado interno verificable.</td>
+</tr>
+<tr class="even">
+<td>ORION CORE</td>
+<td>Detecta y registra errores/excepciones de coordinación y evaluación;
+no reinterpreta ni sustituye la evidencia original de Broker.</td>
+</tr>
+<tr class="odd">
+<td>Adaptador Backend–ORION</td>
+<td>Preserva respuestas, errores, motivos, evidencias e identidades; no
+altera su significado ni genera evidencia sustitutiva.</td>
+</tr>
+<tr class="even">
+<td>Backend</td>
+<td>Evalúa funcionalmente la evidencia recibida y clasifica el resultado
+en las tres categorías aprobadas; no convierte automáticamente errores
+técnicos en incumplimientos.</td>
+</tr>
+<tr class="odd">
+<td>Especificaciones técnicas</td>
+<td>Definen códigos, estructuras, severidades, protocolos, reintentos y
+mecanismos ejecutables dentro de su ámbito.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="límites-y-transferencias-técnicas">9. Límites y transferencias
+técnicas</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema pendiente de especificación concreta</th>
+<th>Documento responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Catálogo definitivo, <code>reason_codes</code>, estructuras de
+respuesta, contratos, endpoints y protocolos del Backend</td>
+<td>DT-BE-03</td>
+</tr>
+<tr class="even">
+<td>Clasificación técnica de severidad, timeouts cuantitativos, política
+de reintentos y mecanismos de recuperación</td>
+<td>DT-BE-03 / DT-BE-06, según responsabilidad</td>
+</tr>
+<tr class="odd">
+<td>Persistencia, integridad, auditoría y recuperación de
+errores/evidencias</td>
+<td>DT-BE-06 y arquitectura técnica ORION</td>
+</tr>
+<tr class="even">
+<td>Casos reproducibles, pruebas de contrato, fallos, duplicados,
+tardíos y recuperación</td>
+<td>DT-BE-07 y planes de prueba ORION</td>
+</tr>
+</tbody>
+</table>
+<p>Este documento no absorbe P007 ni P009. Tampoco redefine transiciones
+operativas globales de DT-BE-05 o BE-PEND-006.</p>
+<h2 id="criterios-de-aceptación-documental">10. Criterios de aceptación
+documental</h2>
+<p>Se considera satisfecho el alcance documental de P006 cuando:</p>
+<ol type="1">
+<li>error, excepción, resultado, motivo, evidencia y evaluación
+permanecen diferenciados;</li>
+<li>cada componente conserva autoridad sobre los errores que
+detecta;</li>
+<li>las categorías conceptuales de error se mantienen separadas de
+códigos técnicos;</li>
+<li><code>INDETERMINATE</code> y la imposibilidad de emitir una
+respuesta confiable no se confunden;</li>
+<li>el error técnico no se transforma automáticamente en rechazo o
+incumplimiento funcional;</li>
+<li>se preservan las reglas de CT02-P06 y CT02-P15;</li>
+<li>se definen las transferencias a DT-BE-03, DT-BE-06 y DT-BE-07 sin
+invadir P007 ni P009.</li>
+</ol>
+<p>La aprobación documental no acredita implementación, integración ni
+ejecución satisfactoria de pruebas.</p>
+<h2 id="estado">11. Estado</h2>
+<p><strong>BP7-P-006: RESUELTO EN DISEÑO DOCUMENTAL.</strong></p>
+<p>El alcance conceptual de errores, excepciones y resultados no
+concluyentes queda formalizado mediante las diez reglas P006-R01 a
+P006-R10, en compatibilidad con BE07-DT-016 y CT02-P06. Permanecen
+pendientes las definiciones técnicas ejecutables y las pruebas,
+transferidas a los documentos responsables.</p>
+<p>La resolución no aprueba un catálogo técnico definitivo, códigos
+<code>reason_codes</code>, estructuras JSON, severidades, endpoints,
+protocolos, timeouts cuantitativos ni políticas técnicas de reintento o
+recuperación.</p>
+</body>
+</html>

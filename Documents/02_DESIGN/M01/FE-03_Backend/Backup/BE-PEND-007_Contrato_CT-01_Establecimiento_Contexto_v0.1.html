@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BE-PEND-007 — Especificación del contrato CT-01 v0.1</title>
+<style>
+:root { color-scheme: light; }
+body { font-family: Arial, Helvetica, sans-serif; line-height: 1.55; color: #202936; max-width: 1120px; margin: 36px auto; padding: 0 28px; background: #f5f7fa; }
+main { background: #fff; padding: 42px 52px; border: 1px solid #d9e0e8; }
+h1 { color: #17365d; font-size: 28px; margin-bottom: 8px; }
+h2 { color: #1f4e79; border-bottom: 2px solid #d7e3f0; padding-bottom: 7px; margin-top: 34px; }
+h3 { color: #365f91; margin-top: 24px; }
+p { margin: 9px 0; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0 22px; font-size: 14px; }
+th, td { border: 1px solid #cbd5e1; padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #eaf0f7; color: #17365d; }
+tr:nth-child(even) td { background: #fafbfd; }
+pre { background: #f1f4f8; border: 1px solid #d6dee8; padding: 16px; overflow-x: auto; border-radius: 4px; }
+code { font-family: Consolas, "Courier New", monospace; font-size: .92em; }
+pre code { font-size: 13px; }
+hr { border: 0; border-top: 1px solid #cbd5e1; margin: 24px 0; }
+ul, ol { padding-left: 26px; }
+li { margin: 4px 0; }
+@media print { body { background: white; margin: 0; padding: 0; } main { border: 0; padding: 18mm; } }
+</style>
+</head>
+<body><main>
+<h1>BE-PEND-007 — Especificación del contrato CT-01</h1>
+<h2>Solicitud de establecimiento de contexto controlado</h2>
+<p><strong>Identificador documental:</strong> BE-PEND-007-CT01  </p>
+<p><strong>Versión:</strong> 0.1  </p>
+<p><strong>Estado:</strong> BORRADOR DE ESPECIFICACIÓN CONTRACTUAL — CRITERIOS CT01-P01 A CT01-P04 APROBADOS  </p>
+<p><strong>Fecha:</strong> 26/11/2026  </p>
+<p><strong>Documento de referencia:</strong> BE-PEND-007 v1.5  </p>
+<p><strong>Documento relacionado:</strong> BE-PEND-007_Registro_MCI-005_a_MCI-008_Estructura_JSON_Comun_v0.1.md</p>
+<hr>
+<h2>1. Propósito</h2>
+<p>Este documento registra y organiza el trabajo realizado sobre el contrato <strong>CT-01 — Solicitud de establecimiento de contexto</strong>, perteneciente a BE-PEND-007.</p>
+<p>Incluye los criterios aprobados CT01-P01 a CT01-P04, las tablas de responsabilidades, los ejemplos JSON conceptuales y los aspectos que todavía requieren definición técnica.</p>
+<p>Su finalidad es preservar la trazabilidad de las decisiones y servir como base para la posterior especificación técnica del contrato.</p>
+<h2>2. Alcance y límites</h2>
+<p>CT-01 representa una solicitud de <strong>ORION CORE hacia Message Broker</strong> para establecer un contexto controlado.</p>
+<p>Este documento:</p>
+<ul>
+<li>registra criterios conceptuales y funcionales aprobados para CT-01;</li>
+<ul>
+<li>presenta ejemplos JSON ilustrativos compatibles con los criterios MCI-005 a MCI-008;</li>
+<ul>
+<li>diferencia las responsabilidades de CORE y Broker;</li>
+<ul>
+<li>identifica aspectos técnicos todavía pendientes.</li>
+</ul>
+<p>Este documento <strong>no</strong>:</p>
+<ul>
+<li>reemplaza ni modifica BE-PEND-007 v1.5;</li>
+<ul>
+<li>modifica DES-M20 ni el DT-BE maestro;</li>
+<ul>
+<li>constituye un esquema JSON normativo;</li>
+<ul>
+<li>define endpoints, protocolo, transporte, colas o mecanismo interno de comunicación;</li>
+<ul>
+<li>selecciona un algoritmo o formato definitivo para <code>context_id</code>;</li>
+<ul>
+<li>define la implementación física de persistencia, concurrencia o idempotencia;</li>
+<ul>
+<li>declara CT-01 implementado, integrado o probado.</li>
+</ul>
+<h2>3. Ubicación de CT-01 en el modelo de supervisión</h2>
+<p>CT-01 es la primera operación del modelo contractual conceptual CORE–Broker definido en BE07-DT-009.</p>
+<table>
+<tr><th>Código</th><th>Operación conceptual</th><th>Dirección</th></tr>
+<tr><td>CT-01</td><td>Solicitud de establecimiento de contexto</td><td>ORION CORE → Message Broker</td></tr>
+<tr><td>CT-02</td><td>Resultado del establecimiento</td><td>Message Broker → ORION CORE</td></tr>
+<tr><td>CT-03</td><td>Autorización de comienzo</td><td>ORION CORE → Message Broker</td></tr>
+<tr><td>CT-04</td><td>Confirmación de inicio efectivo</td><td>Message Broker → ORION CORE</td></tr>
+<tr><td>CT-05</td><td>Renovación de autorización</td><td>ORION CORE → Message Broker</td></tr>
+<tr><td>CT-06</td><td>Eventos y transiciones</td><td>Message Broker → ORION CORE</td></tr>
+<tr><td>CT-07</td><td>Notificación de interrupción</td><td>Message Broker → ORION CORE</td></tr>
+<tr><td>CT-08</td><td>Notificación de finalización</td><td>Message Broker → ORION CORE</td></tr>
+<tr><td>CT-09</td><td>Solicitud de cierre</td><td>ORION CORE → Message Broker</td></tr>
+<tr><td>CT-10</td><td>Confirmación de cierre</td><td>Message Broker → ORION CORE</td></tr>
+</table>
+<p>CT-01 solicita establecer el contexto. <strong>No autoriza el comienzo de la comprobación ni equivale a la confirmación de aislamiento</strong>. Esas etapas permanecen diferenciadas conforme a BE07-DT-003 y BE07-DT-004 y deberán reflejarse en CT-02 y CT-03.</p>
+<h2>4. Base documental y decisiones relacionadas</h2>
+<p>El diseño de CT-01 debe mantenerse compatible con:</p>
+<ul>
+<li><strong>BE07-DT-002:</strong> CORE genera la identidad del contexto; Broker verifica legitimidad, registra el contexto y aplica las restricciones.</li>
+<ul>
+<li><strong>BE07-DT-003:</strong> define los estados internos del contexto, que no deben confundirse con estados globales.</li>
+<ul>
+<li><strong>BE07-DT-004:</strong> define las transiciones y autoridades del ciclo de vida.</li>
+<ul>
+<li><strong>BE07-DT-009:</strong> define las diez operaciones contractuales conceptuales CORE–Broker.</li>
+<ul>
+<li><strong>BE07-DT-010:</strong> contempla recuperación, reconciliación y tratamiento de duplicados/fuera de orden.</li>
+<ul>
+<li><strong>BE07-DT-011:</strong> establece principios de seguridad contractual, sin seleccionar mecanismos técnicos concretos.</li>
+<ul>
+<li><strong>BE07-DT-012:</strong> establece criterios de persistencia y conservación.</li>
+<ul>
+<li><strong>BE07-DT-014:</strong> diferencia identidades, correlación, secuenciación y marcas temporales.</li>
+<ul>
+<li><strong>MCI-005:</strong> <code>message_id</code> identifica cada mensaje individual.</li>
+<ul>
+<li><strong>MCI-006:</strong> <code>sender</code> y <code>recipient</code> contienen <code>component_id</code> e <code>instance_id</code>.</li>
+<ul>
+<li><strong>MCI-007:</strong> diferencia <code>timestamp</code>, <code>emitted_at</code> y <code>received_at</code>.</li>
+<ul>
+<li><strong>MCI-008:</strong> contempla <code>sequence</code> cuando el intercambio requiera reconstrucción de orden lógico.</li>
+</ul>
+<p>Las referencias anteriores no amplían por sí solas el alcance aprobado de CT-01. Los detalles de implementación que no estén expresamente aprobados permanecen pendientes.</p>
+<h2>5. Modelo conceptual del mensaje CT-01</h2>
+<h3>5.1. Sobre del mensaje</h3>
+<p>La propuesta de sobre utiliza la estructura común trabajada para los intercambios:</p>
+<table>
+<tr><th>Campo</th><th>Función conceptual</th><th>Criterio</th></tr>
+<tr><td><code>message_id</code></td><td>Identifica una transmisión individual.</td><td>Cada transmisión tiene identidad propia.</td></tr>
+<tr><td><code>message_type</code></td><td>Clasifica el mensaje.</td><td><code>REQUEST</code> para CT-01.</td></tr>
+<tr><td><code>sender</code></td><td>Identifica al emisor.</td><td>Incluye <code>component_id</code> e <code>instance_id</code>.</td></tr>
+<tr><td><code>recipient</code></td><td>Identifica al destinatario.</td><td>Incluye <code>component_id</code> e <code>instance_id</code>.</td></tr>
+<tr><td><code>request_id</code></td><td>Identifica la solicitud.</td><td>Se conserva en los reenvíos de la misma solicitud.</td></tr>
+<tr><td><code>operation_id</code></td><td>Identifica la operación solicitada.</td><td>Se conserva en los reenvíos de la misma solicitud.</td></tr>
+<tr><td><code>correlation_id</code></td><td>Permite correlacionar el intercambio.</td><td>Se conserva en los reenvíos de la misma solicitud.</td></tr>
+<tr><td><code>timestamp</code></td><td>Marca temporal del mensaje según el modelo MCI.</td><td>No se confunde con recepción.</td></tr>
+<tr><td><code>emitted_at</code></td><td>Momento de emisión.</td><td>Se registra conforme al modelo temporal aprobado.</td></tr>
+<tr><td><code>received_at</code></td><td>Momento de recepción.</td><td>Lo registra el receptor; no modifica la marca temporal original.</td></tr>
+<tr><td><code>sequence</code></td><td>Secuencia lógica local, cuando corresponda.</td><td>No se establece como campo universal obligatorio.</td></tr>
+<tr><td><code>payload</code></td><td>Contenido propio de la operación.</td><td>Para CT-01 contiene inicialmente <code>operation</code> y <code>context_id</code>.</td></tr>
+</table>
+<p>La tabla documenta el modelo conceptual. No constituye todavía una definición normativa de obligatoriedad, tipos, formatos o validaciones de esquema para todos los campos.</p>
+<h3>5.2. Payload aprobado para CT-01</h3>
+<table>
+<tr><th>Campo</th><th>Función</th><th>Criterio aprobado</th></tr>
+<tr><td><code>operation</code></td><td>Identifica la operación solicitada.</td><td>Valor <code>ESTABLISH_CONTEXT</code>.</td></tr>
+<tr><td><code>context_id</code></td><td>Identifica el contexto cuyo establecimiento se solicita.</td><td>Lo genera ORION CORE.</td></tr>
+</table>
+<p>No se incorporan inicialmente al <code>payload</code> de CT-01 parámetros de aislamiento, permisos, vigencia temporal, agentes ni casos de prueba.</p>
+<p>La aplicación de las restricciones de aislamiento corresponde a Broker según el diseño aprobado. La autorización y su vigencia se tratan en las operaciones y decisiones correspondientes, no como parámetros que CORE impone en CT-01.</p>
+<h2>6. CT01-P01 — Identificación de la instancia Broker destinataria</h2>
+<p><strong>Estado: APROBADO</strong></p>
+<p>Criterios aprobados:</p>
+<ol>
+<li>CORE debe conocer la identidad de la instancia concreta de Broker destinataria antes de emitir CT-01.</li>
+<ol>
+<li><code>recipient.component_id</code> identifica a <code>MESSAGE_BROKER</code>.</li>
+<ol>
+<li><code>recipient.instance_id</code> identifica la instancia concreta destinataria.</li>
+<ol>
+<li>CORE no emite CT-01 con una identidad de instancia desconocida o indeterminada.</li>
+<ol>
+<li>Si CORE no puede verificar la identidad de la instancia, no emite CT-01.</li>
+<ol>
+<li>El mecanismo para obtener y verificar esa identidad queda pendiente de especificación y debe respetar BE07-DT-011.</li>
+</ol>
+<p>Ejemplo conceptual:</p>
+<pre><code class="json">{
+  &quot;recipient&quot;: {
+    &quot;component_id&quot;: &quot;MESSAGE_BROKER&quot;,
+    &quot;instance_id&quot;: &quot;broker-instance-001&quot;
+  }
+}</code></pre>
+<p>No se selecciona todavía un mecanismo de descubrimiento, registro de instancias, selección entre varias instancias ni resolución de destino.</p>
+<h2>7. CT01-P02 — Información de la solicitud</h2>
+<p><strong>Estado: APROBADO</strong></p>
+<p>Criterios aprobados:</p>
+<ol>
+<li>El <code>payload</code> de CT-01 contendrá inicialmente <code>operation</code> y <code>context_id</code>.</li>
+<ol>
+<li><code>operation</code> tendrá el valor <code>ESTABLISH_CONTEXT</code>.</li>
+<ol>
+<li><code>context_id</code> será generado por ORION CORE.</li>
+<ol>
+<li>CT-01 no incluirá parámetros de aislamiento, permisos ni vigencia temporal.</li>
+<ol>
+<li>Broker aplicará las políticas de aislamiento definidas en el diseño, sin depender de parámetros enviados por CORE.</li>
+<ol>
+<li>Cualquier ampliación del contenido deberá justificarse y mantener compatibilidad con las decisiones MCI y BE07-DT aprobadas.</li>
+</ol>
+<h2>8. CT01-P03 — Unicidad, generación y no reutilización de context_id</h2>
+<p><strong>Estado: APROBADO</strong></p>
+<p>Criterios aprobados:</p>
+<ol>
+<li>ORION CORE genera <code>context_id</code> antes de emitir CT-01.</li>
+<ol>
+<li>La identidad debe ser única en toda la instalación de GIAR-ORION, independientemente de la instancia CORE que la genere.</li>
+<ol>
+<li>Message Broker verifica que el identificador no haya sido utilizado anteriormente.</li>
+<ol>
+<li>Broker debe impedir registros duplicados, incluso ante solicitudes concurrentes.</li>
+<ol>
+<li>Los identificadores utilizados deben conservarse históricamente, incluidos los contextos <code>CERRADO</code> y <code>RECHAZADO</code>.</li>
+<ol>
+<li>Una identidad previamente registrada no puede utilizarse para crear un contexto nuevo.</li>
+<ol>
+<li>Los reenvíos de solicitudes anteriores se diferenciarán de las nuevas solicitudes mediante las reglas de idempotencia de CT01-P04.</li>
+</ol>
+<h3>8.1. Límites de la decisión</h3>
+<p>No se selecciona todavía:</p>
+<ul>
+<li>UUID u otro formato;</li>
+<ul>
+<li>algoritmo de generación;</li>
+<ul>
+<li>longitud o representación;</li>
+<ul>
+<li>tecnología o estructura física de persistencia;</li>
+<ul>
+<li>mecanismo técnico de coordinación entre instancias;</li>
+<ul>
+<li>implementación de la operación atómica de registro.</li>
+</ul>
+<h2>9. CT01-P04 — Idempotencia y tratamiento de solicitudes duplicadas</h2>
+<p><strong>Estado: APROBADO</strong></p>
+<p>Criterios aprobados:</p>
+<ol>
+<li>Cada transmisión de CT-01 tendrá un <code>message_id</code> propio.</li>
+<ol>
+<li>Los reenvíos de una misma solicitud conservarán <code>request_id</code>, <code>operation_id</code>, <code>correlation_id</code> y <code>context_id</code>.</li>
+<ol>
+<li>Broker deberá reconocer las solicitudes previamente recibidas mediante su identidad de solicitud.</li>
+<ol>
+<li>Un reenvío no podrá provocar la repetición de los efectos de establecimiento.</li>
+<ol>
+<li>Si la solicitud original está en procesamiento, Broker no iniciará otra operación de establecimiento.</li>
+<ol>
+<li>Si la solicitud ya fue procesada, Broker recuperará y comunicará el resultado anterior.</li>
+<ol>
+<li>La reutilización de un <code>request_id</code> con contenido diferente será considerada una inconsistencia contractual.</li>
+<ol>
+<li>La detección de duplicados deberá funcionar ante concurrencia y reinicios.</li>
+<ol>
+<li>La idempotencia no permitirá reutilizar un <code>context_id</code> para crear un contexto nuevo.</li>
+<ol>
+<li>Los registros necesarios para garantizar la idempotencia deberán conservarse de acuerdo con las reglas de persistencia de BE07-DT-012.</li>
+</ol>
+<h3>9.1. Aclaración sobre resultados no recuperables</h3>
+<p>La idempotencia evita repetir una operación; no autoriza a Broker a inventar una respuesta si perdió la evidencia o no puede reconstruir el resultado.</p>
+<p>En ese caso, debe conservar la incertidumbre y comunicar una situación no concluyente, sin crear otro contexto.</p>
+<h2>10. Ejemplo JSON conceptual de CT-01</h2>
+<p>El siguiente ejemplo reúne la estructura conceptual trabajada y el <code>payload</code> aprobado. Es ilustrativo: <strong>no es un esquema JSON normativo ni una especificación completa de validación</strong>.</p>
+<pre><code class="json">{
+  &quot;message_id&quot;: &quot;msg-000001&quot;,
+  &quot;message_type&quot;: &quot;REQUEST&quot;,
+  &quot;sender&quot;: {
+    &quot;component_id&quot;: &quot;ORION_CORE&quot;,
+    &quot;instance_id&quot;: &quot;core-instance-001&quot;
+  },
+  &quot;recipient&quot;: {
+    &quot;component_id&quot;: &quot;MESSAGE_BROKER&quot;,
+    &quot;instance_id&quot;: &quot;broker-instance-001&quot;
+  },
+  &quot;request_id&quot;: &quot;req-000001&quot;,
+  &quot;operation_id&quot;: &quot;op-000001&quot;,
+  &quot;correlation_id&quot;: &quot;corr-000001&quot;,
+  &quot;timestamp&quot;: &quot;2026-11-26T15:30:00Z&quot;,
+  &quot;emitted_at&quot;: &quot;2026-11-26T15:30:00Z&quot;,
+  &quot;payload&quot;: {
+    &quot;operation&quot;: &quot;ESTABLISH_CONTEXT&quot;,
+    &quot;context_id&quot;: &quot;ctx-000001&quot;
+  }
+}</code></pre>
+<p><code>received_at</code> no aparece en el mensaje emitido en este ejemplo porque corresponde al registro efectuado por el receptor. Su representación concreta dentro de los registros o mensajes posteriores queda sujeta a la especificación del intercambio.</p>
+<h2>11. Ejemplo conceptual de reenvío</h2>
+<p>Si CORE reenvía la misma solicitud por no haber recibido la respuesta, la propuesta aprobada establece:</p>
+<ul>
+<li>un nuevo <code>message_id</code> para la nueva transmisión;</li>
+<ul>
+<li>conservación de <code>request_id</code>;</li>
+<ul>
+<li>conservación de <code>operation_id</code>;</li>
+<ul>
+<li>conservación de <code>correlation_id</code>;</li>
+<ul>
+<li>conservación de <code>context_id</code>;</li>
+<ul>
+<li>nuevas marcas temporales correspondientes a la nueva transmisión.</li>
+</ul>
+<p>Ejemplo ilustrativo:</p>
+<pre><code class="json">{
+  &quot;message_id&quot;: &quot;msg-000002&quot;,
+  &quot;message_type&quot;: &quot;REQUEST&quot;,
+  &quot;sender&quot;: {
+    &quot;component_id&quot;: &quot;ORION_CORE&quot;,
+    &quot;instance_id&quot;: &quot;core-instance-001&quot;
+  },
+  &quot;recipient&quot;: {
+    &quot;component_id&quot;: &quot;MESSAGE_BROKER&quot;,
+    &quot;instance_id&quot;: &quot;broker-instance-001&quot;
+  },
+  &quot;request_id&quot;: &quot;req-000001&quot;,
+  &quot;operation_id&quot;: &quot;op-000001&quot;,
+  &quot;correlation_id&quot;: &quot;corr-000001&quot;,
+  &quot;timestamp&quot;: &quot;2026-11-26T15:30:10Z&quot;,
+  &quot;emitted_at&quot;: &quot;2026-11-26T15:30:10Z&quot;,
+  &quot;payload&quot;: {
+    &quot;operation&quot;: &quot;ESTABLISH_CONTEXT&quot;,
+    &quot;context_id&quot;: &quot;ctx-000001&quot;
+  }
+}</code></pre>
+<p>El ejemplo no define por sí solo el algoritmo de comparación del contenido ni una huella digital de la solicitud. Esos detalles permanecen pendientes.</p>
+<h2>12. Matriz resumida de responsabilidades</h2>
+<table>
+<tr><th>Aspecto</th><th>ORION CORE</th><th>Message Broker</th></tr>
+<tr><td>Generar <code>context_id</code></td><td>Responsable</td><td>No lo genera</td></tr>
+<tr><td>Identificar instancia destinataria</td><td>Debe conocerla y verificarla antes de emitir CT-01</td><td>Expone/participa según mecanismo futuro, aún no definido</td></tr>
+<tr><td>Emitir CT-01</td><td>Responsable</td><td>Receptor</td></tr>
+<tr><td>Verificar legitimidad de la solicitud</td><td>Emisor aporta identidad y solicitud</td><td>Responsable según BE07-DT-002 y DT-011</td></tr>
+<tr><td>Verificar uso previo de <code>context_id</code></td><td>Debe generar identidad única</td><td>Responsable de verificar y evitar reutilización</td></tr>
+<tr><td>Registrar contexto</td><td>Solicita establecimiento</td><td>Responsable</td></tr>
+<tr><td>Aplicar aislamiento</td><td>No impone parámetros en CT-01</td><td>Responsable</td></tr>
+<tr><td>Reconocer reenvíos</td><td>Conserva identidad de solicitud</td><td>Detecta duplicados y evita repetir efectos</td></tr>
+<tr><td>Conservar registros de idempotencia</td><td>Según responsabilidades propias de CORE</td><td>Responsable de los registros operativos del Broker</td></tr>
+</table>
+<p>La forma concreta de intercambio, autenticación, descubrimiento y persistencia no queda definida por esta matriz.</p>
+<h2>13. Aspectos pendientes de especificación técnica</h2>
+<p>Los criterios funcionales de CT-01 están aprobados, pero restan decisiones técnicas antes de contar con un contrato implementable.</p>
+<table>
+<tr><th>ID</th><th>Aspecto pendiente</th><th>Observación</th></tr>
+<tr><td>CT01-T01</td><td>Esquema JSON normativo</td><td>Definir estructura, tipos, obligatoriedad, restricciones y versionado.</td></tr>
+<tr><td>CT01-T02</td><td>Formato y generación de <code>context_id</code></td><td>Seleccionar algoritmo, representación y garantías técnicas de unicidad.</td></tr>
+<tr><td>CT01-T03</td><td>Descubrimiento/verificación de instancia Broker</td><td>Definir cómo CORE obtiene y verifica <code>recipient.instance_id</code>.</td></tr>
+<tr><td>CT01-T04</td><td>Clave y comparación de idempotencia</td><td>Precisar cómo se reconoce una solicitud repetida y cómo se determina que el contenido es diferente.</td></tr>
+<tr><td>CT01-T05</td><td>Concurrencia y atomicidad</td><td>Definir el mecanismo técnico que impide registros simultáneos duplicados.</td></tr>
+<tr><td>CT01-T06</td><td>Persistencia e historial</td><td>Definir almacenamiento, integridad, recuperación y conservación de registros.</td></tr>
+<tr><td>CT01-T07</td><td>Respuesta a reenvíos</td><td>Precisar cómo se recupera y comunica el resultado anterior, incluido el caso no concluyente.</td></tr>
+<tr><td>CT01-T08</td><td>Errores y resultados</td><td>Definir catálogo, códigos, estructura y relación con CT-02, respetando BE07-DT-016.</td></tr>
+<tr><td>CT01-T09</td><td>Seguridad</td><td>Especificar autenticación, autorización e integridad conforme a BE07-DT-011, sin anticipar tecnologías.</td></tr>
+<tr><td>CT01-T10</td><td>Secuencia y temporalidad</td><td>Definir uso técnico de <code>sequence</code> y representación temporal, respetando MCI-007/MCI-008.</td></tr>
+</table>
+<h2>14. Estado de CT-01</h2>
+<table>
+<tr><th>Nivel</th><th>Estado</th></tr>
+<tr><td>Definición conceptual de CT-01</td><td>CERRADA</td></tr>
+<tr><td>Criterios CT01-P01</td><td>APROBADOS</td></tr>
+<tr><td>Criterios CT01-P02</td><td>APROBADOS</td></tr>
+<tr><td>Criterios CT01-P03</td><td>APROBADOS</td></tr>
+<tr><td>Criterios CT01-P04</td><td>APROBADOS</td></tr>
+<tr><td>Modelo JSON conceptual</td><td>DOCUMENTADO; NO NORMATIVO</td></tr>
+<tr><td>Esquema JSON normativo</td><td>PENDIENTE</td></tr>
+<tr><td>Especificación técnica implementable</td><td>PENDIENTE</td></tr>
+<tr><td>Implementación</td><td>NO EVALUADA</td></tr>
+<tr><td>Integración</td><td>NO EVALUADA</td></tr>
+<tr><td>Pruebas funcionales</td><td>NO REALIZADAS / NO EVALUADAS</td></tr>
+</table>
+<p>El cierre de los criterios P01–P04 no implica que CT-01 esté implementado, integrado o probado.</p>
+<h2>15. Control de cambios</h2>
+<table>
+<tr><th>Versión</th><th>Fecha</th><th>Descripción</th></tr>
+<tr><td>0.1</td><td>26/11/2026</td><td>Primera consolidación documental de CT-01: criterios P01–P04 aprobados, ejemplos JSON conceptuales, responsabilidades y pendientes técnicos.</td></tr>
+</table>
+<hr>
+<p><strong>Fin del documento.</strong></p>
+</main></body></html>

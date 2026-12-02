@@ -1,0 +1,3 @@
+synchronous,journal_mode,processes,writes_per_process,expected_rows,persisted_rows,errors,elapsed_seconds,throughput_events_per_second,latency_mean_ms,latency_median_ms,latency_p95_ms,latency_p99_ms,integrity_check
+FULL,WAL,4,300,1200,1200,0,0.4275,2806.91,0.841,0.2314,0.4914,0.7037,ok
+NORMAL,WAL,4,300,1200,1200,0,0.0773,15518.09,0.0817,0.0158,0.0419,0.2679,ok

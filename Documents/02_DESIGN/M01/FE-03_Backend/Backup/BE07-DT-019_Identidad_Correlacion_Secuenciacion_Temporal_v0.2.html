@@ -1,0 +1,621 @@
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head><meta charset="utf-8"/><meta name="generator" content="pandoc"/><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/><title>BE07-DT-019 — actualización 0.2</title><style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style></head><body><h1 id="be07-dt-019-identidad-correlación-secuenciación-y-temporalidad">BE07-DT-019
+— Identidad, correlación, secuenciación y temporalidad</h1>
+<p><strong>Proyecto:</strong> GIAR-ORION<br/>
+<strong>Documento de origen:</strong> BE-PEND-007 — Supervisión Runtime
+y Contrato de Salud Funcional de ORION CORE y Message Broker<br/>
+<strong>Versión:</strong> 0.2<br/>
+<strong>Estado:</strong> APROBADO — DISEÑO TÉCNICO CONCEPTUAL<br/>
+<strong>Fecha de elaboración:</strong> 29/11/2026</p>
+<h2 id="control-documental">Control documental</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE07-DT-019</td>
+</tr>
+<tr class="even">
+<td>Título</td>
+<td>Identidad, correlación, secuenciación y temporalidad</td>
+</tr>
+<tr class="odd">
+<td>Versión</td>
+<td>0.2</td>
+</tr>
+<tr class="even">
+<td>Documento rector</td>
+<td>BE-PEND-007</td>
+</tr>
+<tr class="odd">
+<td>Ámbito</td>
+<td>BP7-P-004 — identidad, correlación, secuenciación y marcas
+temporales</td>
+</tr>
+<tr class="even">
+<td>Naturaleza</td>
+<td>Diseño técnico conceptual</td>
+</tr>
+<tr class="odd">
+<td>Estado</td>
+<td>APROBADO — DISEÑO TÉCNICO CONCEPTUAL</td>
+</tr>
+<tr class="even">
+<td>Dependencias principales</td>
+<td>BE07-DT-014/015; CT-01; CT-02; BE07-DT-012</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="historial-de-versiones">Historial de versiones</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Versión</th>
+<th>Descripción</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.2</td>
+<td>La versión 0.2 registra la aprobación expresa de BP7-P-004 y precisa
+que el alcance de este documento es exclusivamente P004; los parámetros
+temporales y timeouts de P005 se formalizan en BE07-DT-020. No incorpora
+formatos ni mecanismos ejecutables.</td>
+<td>APROBADO — DISEÑO TÉCNICO CONCEPTUAL</td>
+</tr>
+<tr class="even">
+<td>0.1</td>
+<td>Primera consolidación de las reglas aprobadas para el bloque
+BP7-P-004.</td>
+<td>Para validación documental</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="propósito">1. Propósito</h2>
+<p>Formalizar las reglas conceptuales de identidad, correlación,
+secuenciación y temporalidad necesarias para reconstruir los
+intercambios entre Backend, adaptador, ORION CORE y Message Broker,
+respetando las decisiones ya aprobadas en BE07-DT-014 y los contratos
+CT-01 y CT-02.</p>
+<h2 id="alcance">2. Alcance</h2>
+<p>Incluye la diferenciación de objetos identificables, las relaciones
+de correlación, la autoridad de cada productor sobre sus registros, la
+secuenciación local, la semántica de las referencias temporales y el
+tratamiento conceptual de duplicados, retransmisiones, mensajes tardíos
+e instancias reiniciadas.</p>
+<p>No define formatos, algoritmos, esquemas ejecutables, mecanismos de
+almacenamiento, sincronización de relojes ni protocolos.</p>
+<h2 id="referencias-de-base">3. Referencias de base</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Referencia</th>
+<th>Aplicación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE07-DT-014</td>
+<td>Modelo conceptual aprobado de identidades, correlación,
+secuenciación y temporalidad.</td>
+</tr>
+<tr class="even">
+<td>BE07-DT-015</td>
+<td>Diferenciación y relaciones entre eventos, evidencias y
+evaluaciones.</td>
+</tr>
+<tr class="odd">
+<td>CT-01, MCI-005 a MCI-008 y CT01-P03/P04</td>
+<td>Identidad de mensajes y solicitudes, generación/no reutilización de
+contexto e idempotencia.</td>
+</tr>
+<tr class="even">
+<td>CT-02, CT02-P11 y CT02-P16</td>
+<td>Identidad, retransmisión, respuestas progresivas e
+indisponibilidad.</td>
+</tr>
+<tr class="odd">
+<td>BE07-DT-012</td>
+<td>Responsabilidades conceptuales de persistencia y conservación.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="modelo-de-identidades">4. Modelo de identidades</h2>
+<p>Las identidades siguientes corresponden a objetos diferentes y no son
+intercambiables:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objeto</th>
+<th>Función de identidad</th>
+<th>Regla conceptual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Componente</td>
+<td>Distinguir Backend, adaptador, CORE y Broker.</td>
+<td>Identidad técnica diferenciada.</td>
+</tr>
+<tr class="even">
+<td>Instancia de ejecución</td>
+<td>Distinguir ejecuciones sucesivas de un componente.</td>
+<td>Un reinicio no debe confundirse con continuidad de la misma
+instancia.</td>
+</tr>
+<tr class="odd">
+<td>Solicitud</td>
+<td>Identificar la solicitud funcional originada por Backend.</td>
+<td>Se conserva a través de las etapas relacionadas.</td>
+</tr>
+<tr class="even">
+<td>Operación contractual</td>
+<td>Identificar la operación solicitada.</td>
+<td>No se sustituye por la identidad del mensaje.</td>
+</tr>
+<tr class="odd">
+<td>Contexto</td>
+<td>Identificar el contexto controlado.</td>
+<td>Mantiene identidad propia y no reutilizable.</td>
+</tr>
+<tr class="even">
+<td>Mensaje</td>
+<td>Identificar la unidad de comunicación según el contrato
+aplicable.</td>
+<td>Su semántica depende de si se trata de una transmisión CT-01 o de
+una respuesta CT-02.</td>
+</tr>
+<tr class="odd">
+<td>Evento</td>
+<td>Identificar un acontecimiento registrado por su productor.</td>
+<td>Identidad propia y no reutilizada.</td>
+</tr>
+<tr class="even">
+<td>Evidencia</td>
+<td>Identificar un registro probatorio.</td>
+<td>Identidad propia, relacionada con eventos y criterios cuando
+corresponda.</td>
+</tr>
+<tr class="odd">
+<td>Evaluación</td>
+<td>Identificar una evaluación realizada por Backend.</td>
+<td>No modifica eventos ni evidencias originales.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reglas-de-identidad-y-correlación">5. Reglas de identidad y
+correlación</h2>
+<ol type="1">
+<li><strong>P004-R01.</strong> Mantener identidades independientes para
+componente, instancia, solicitud, operación, contexto, mensaje, evento y
+evidencia.</li>
+<li><strong>P004-R02.</strong> No utilizar un identificador como
+sustituto de otro, aunque ambos pertenezcan al mismo intercambio.</li>
+<li><strong>P004-R03.</strong> Cada transmisión tendrá su identidad de
+mensaje; las retransmisiones de una misma solicitud conservarán las
+identidades contractuales originales, respetando las reglas particulares
+de CT-01 y CT-02.</li>
+<li><strong>P004-R04.</strong> La correlación permitirá reconstruir las
+relaciones entre solicitudes, operaciones, contextos, mensajes, eventos
+y evidencias.</li>
+<li><strong>P004-R05.</strong> Cada productor conservará la identidad
+original de los eventos y evidencias que produce.</li>
+<li><strong>P004-R06.</strong> La secuenciación permitirá reconstruir el
+orden local de acontecimientos de cada componente o instancia.</li>
+<li><strong>P004-R07.</strong> No se presumirá un orden global perfecto
+entre CORE y Broker por la mera comparación de marcas temporales.</li>
+<li><strong>P004-R08.</strong> Se diferenciarán temporalmente el
+acontecimiento, la producción de evidencia, la transmisión o recepción y
+la evaluación, cuando correspondan.</li>
+<li><strong>P004-R09.</strong> Los mensajes duplicados, tardíos o fuera
+de secuencia conservarán su identidad y trazabilidad originales.</li>
+<li><strong>P004-R10.</strong> La reconstrucción histórica distinguirá
+hechos registrados, relaciones verificadas e inferencias no
+demostrables.</li>
+</ol>
+<h2 id="reglas-contractuales-de-mensaje">6. Reglas contractuales de
+mensaje</h2>
+<p>La identidad del mensaje debe respetar el contrato que la origina. No
+se generaliza una única política de retransmisión para CT-01 y
+CT-02.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situación</th>
+<th>Identidad de mensaje</th>
+<th>Identidades relacionadas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nueva transmisión CT-01</td>
+<td>Cada transmisión tiene su propio <code>message_id</code>.</td>
+<td>El reenvío de la misma solicitud conserva <code>request_id</code>,
+<code>operation_id</code>, <code>correlation_id</code> y
+<code>context_id</code>, según CT01-P04.</td>
+</tr>
+<tr class="even">
+<td>Retransmisión de una respuesta CT-02</td>
+<td>Se conserva el mismo <code>message_id</code> y el mismo contenido
+contractual.</td>
+<td>Se preservan la identidad y correlación originales, según CT02-P16 y
+CT02-P11.</td>
+</tr>
+<tr class="odd">
+<td>Nueva respuesta progresiva CT-02</td>
+<td>Se utiliza un nuevo <code>message_id</code>.</td>
+<td>Se mantiene la relación con la operación/contexto correspondiente y
+se identifica la evolución real que motiva la respuesta.</td>
+</tr>
+<tr class="even">
+<td>Nueva solicitud funcional</td>
+<td>Recibe las identidades que correspondan a una solicitud nueva.</td>
+<td>No puede reutilizar un <code>context_id</code> para crear un
+contexto nuevo.</td>
+</tr>
+</tbody>
+</table></div>
+<p>La retransmisión de un mensaje y el reenvío de una solicitud no son
+conceptos equivalentes. La regla concreta aplicable se determina por
+CT-01 o CT-02; no se permite que una especificación genérica contradiga
+esos contratos.</p>
+<h2 id="secuenciación">7. Secuenciación</h2>
+<ol type="1">
+<li>Cada componente debe permitir reconstruir el orden local de los
+acontecimientos que registra.</li>
+<li>La secuencia local no establece por sí sola un orden global perfecto
+entre CORE y Broker.</li>
+<li>Las marcas temporales no demuestran por sí solas causalidad ni
+precedencia distribuida definitiva.</li>
+<li>Los elementos duplicados, tardíos o fuera de orden se conservan e
+identifican sin generar transiciones incorrectas ni repetir
+efectos.</li>
+<li>La reconstrucción debe distinguir el orden registrado, las
+relaciones causales demostrables y las inferencias que no puedan
+verificarse.</li>
+<li>Las reglas de secuenciación no autorizan a descartar un evento
+únicamente por haber llegado después de otro.</li>
+</ol>
+<h2 id="referencias-temporales-diferenciadas">8. Referencias temporales
+diferenciadas</h2>
+<p>Se distinguirán, cuando resulten aplicables:</p>
+<ul>
+<li>momento del acontecimiento o actuación;</li>
+<li>momento de producción/registro de la evidencia o evento;</li>
+<li>momento de transmisión;</li>
+<li>momento de recepción u observación por otro componente;</li>
+<li>momento de evaluación por Backend.</li>
+</ul>
+<p>La información temporal de un hecho no se confundirá con la fecha de
+producción o recepción de su evidencia. La recepción tardía tampoco
+altera retroactivamente el momento del acontecimiento.</p>
+<p>Las referencias temporales deberán permitir acreditar por separado
+acontecimientos relevantes como recepción y procesamiento por Broker. No
+se impone que todas estas referencias estén incorporadas en el mensaje
+lógico de prueba definido por BE07-DT-018.</p>
+<h2 id="reinicios-duplicados-y-reconstrucción">9. Reinicios, duplicados
+y reconstrucción</h2>
+<ol type="1">
+<li>Los reinicios deben permitir distinguir instancias de ejecución
+diferentes.</li>
+<li>Los mensajes duplicados, tardíos o fuera de secuencia conservan su
+identidad y procedencia originales.</li>
+<li>La recuperación de comunicación no permite inferir que una operación
+no ocurrió ni repetir sus efectos.</li>
+<li>La reconstrucción histórica diferencia hechos registrados,
+relaciones verificadas e inferencias no demostrables.</li>
+<li>La vista correlacionada de Backend no reemplaza los registros de
+origen.</li>
+<li>La conservación física y la recuperación de estos datos se
+especifican en BP7-P-007; este documento define únicamente las
+relaciones conceptuales requeridas.</li>
+</ol>
+<h2 id="responsabilidades">10. Responsabilidades</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Componente</th>
+<th>Responsabilidad conceptual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Backend</td>
+<td>Origina solicitudes, correlaciona información recibida y produce
+evaluaciones propias.</td>
+</tr>
+<tr class="even">
+<td>Adaptador</td>
+<td>Intermedia el intercambio y preserva identidad, correlación y
+significado contractual.</td>
+</tr>
+<tr class="odd">
+<td>ORION CORE</td>
+<td>Conserva la identidad y procedencia de sus solicitudes, eventos y
+respuestas.</td>
+</tr>
+<tr class="even">
+<td>Message Broker</td>
+<td>Conserva la identidad y procedencia de los eventos y evidencias que
+produce, incluidos los registros de recepción/procesamiento que
+correspondan.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ningún intermediario puede atribuirse la producción de evidencia
+originada por otro componente ni sustituir su fuente.</p>
+<h2 id="criterios-de-aceptación-documental">11. Criterios de aceptación
+documental</h2>
+<ul>
+<li>Las identidades de objetos distintos están diferenciadas.</li>
+<li>Las relaciones de correlación permiten reconstruir el recorrido
+contractual.</li>
+<li>Las reglas de retransmisión respetan las diferencias entre CT-01 y
+CT-02.</li>
+<li>La secuenciación local no se presenta como orden global
+perfecto.</li>
+<li>Los momentos de acontecimiento, producción, transmisión, recepción y
+evaluación no se confunden.</li>
+<li>Reinicios, duplicados y mensajes tardíos no destruyen la
+trazabilidad ni repiten efectos.</li>
+<li>La reconstrucción separa hechos, relaciones verificadas e
+inferencias.</li>
+</ul>
+<h2 id="transferencias-y-límites">12. Transferencias y límites</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pendiente/documento</th>
+<th>Transferencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BP7-P-005</td>
+<td>Reglas temporales de autorización, renovación, vencimiento, timeouts
+y supervisión.</td>
+</tr>
+<tr class="even">
+<td>BP7-P-007 / DT-BE-06</td>
+<td>Persistencia física, conservación, integridad, retención y
+reconstrucción desde registros conservados.</td>
+</tr>
+<tr class="odd">
+<td>BP7-P-009 / DT-BE-07</td>
+<td>Casos de prueba reproducibles y verificación de correlación,
+secuenciación y tratamiento de duplicados/tardíos.</td>
+</tr>
+<tr class="even">
+<td>DT-BE-03</td>
+<td>Contratos ejecutables, nombres/tipos/formatos de identificadores,
+esquemas y mecanismos de correlación.</td>
+</tr>
+<tr class="odd">
+<td>CT01-T02/T04 y tareas técnicas CT-02 relacionadas</td>
+<td>Algoritmos de generación, representación e idempotencia conforme a
+los contratos.</td>
+</tr>
+</tbody>
+</table></div>
+<p>No se fijan aquí UUID, formatos de timestamps, algoritmos,
+transporte, protocolo, sincronización de relojes ni almacenamiento.</p>
+<h2 id="fuera-de-alcance">13. Fuera de alcance</h2>
+<p>Este documento no selecciona tecnologías, formatos, algoritmos de
+generación, protocolos, endpoints, mecanismos de persistencia ni
+parámetros cuantitativos. Tampoco acredita implementación, integración
+ni pruebas ejecutadas.</p>
+<h2 id="estado">14. Estado</h2>
+<p><strong>BE07-DT-019 v0.1: APROBADO — DISEÑO TÉCNICO
+CONCEPTUAL.</strong> Formaliza las reglas aprobadas para BP7-P-004. La
+aprobación del contenido de las reglas no sustituye la validación de
+consistencia del artefacto. La definición técnica ejecutable y la
+implementación permanecen transferidas a los documentos
+responsables.</p>
+<h2 id="actualización-de-control-documental-v0.2">Actualización de
+control documental — v0.2</h2>
+<p>Esta actualización registra la aprobación expresa del contenido
+sustantivo de la versión 0.1, sin alterar sus reglas, criterios,
+matrices ni límites técnicos. La versión 0.2 reemplaza a la anterior
+como versión vigente del artefacto; la versión previa se conserva como
+antecedente histórico. La aprobación es documental y no acredita
+implementación, integración ni ejecución de pruebas.</p>
+<p><strong>Estado vigente:</strong> APROBADO — DISEÑO TÉCNICO
+CONCEPTUAL.</p>
+</body></html>

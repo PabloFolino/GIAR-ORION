@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="es" xml:lang="es" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>GIAR-ORION — AUD-BE-PEND-008 — Auditoría y cierre documental</title>
+<style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  
+
+
+
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; background: #f3f5f8; }
+  body { box-sizing: border-box; max-width: 1500px; width: min(100% - 48px, 1450px); margin: 28px auto; padding: 48px 64px; background: #fff; color: #202b38; line-height: 1.58; box-shadow: 0 4px 28px rgba(20,40,65,.10); overflow-wrap: anywhere; }
+  #TOC { background: #f5f7fa; border: 1px solid #d8e0e9; border-left: 4px solid #174a78; padding: 22px 30px; margin: 28px 0 42px; }
+  #TOC > ul { columns: 2; column-gap: 42px; }
+  #TOC li { break-inside: avoid; margin: 4px 0; }
+  h1, h2, h3, h4 { color: #123f68; line-height: 1.25; }
+  h1 { border-bottom: 2px solid #174a78; padding-bottom: .35em; }
+  h2 { margin-top: 2.2em; border-bottom: 1px solid #d5dee8; padding-bottom: .25em; }
+  table { display: table; width: 100%; border-collapse: collapse; margin: 1.3em 0 2em; font-size: .94em; }
+  thead { background: #eaf0f6; }
+  th, td { border: 1px solid #cbd5df; padding: 9px 11px; vertical-align: top; text-align: left; }
+  tr { break-inside: avoid; }
+  blockquote { background: #f6f8fa; border-left: 4px solid #7895b2; padding: 12px 18px; margin-left: 0; }
+  pre { background: #f4f6f8; border: 1px solid #dce3ea; padding: 14px; white-space: pre-wrap; }
+  code { overflow-wrap: anywhere; }
+  a { color: #145b91; }
+  @media (max-width: 800px) { body { width: auto; margin: 0; padding: 22px; box-shadow: none; } #TOC > ul { columns: 1; } table { display: block; overflow-x: auto; } }
+  @media print { html { background: #fff; } body { width: auto; max-width: none; margin: 0; padding: 12mm; box-shadow: none; } #TOC > ul { columns: 2; } a { color: inherit; text-decoration: none; } }
+  
+
+
+
+
+/* Ajuste exclusivo de anchuras para la Matriz Maestra del apartado 12. */
+#pendientes-matriz-v12 {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#pendientes-matriz-v12 th:nth-child(1),
+#pendientes-matriz-v12 td:nth-child(1) { width: 7%; }
+#pendientes-matriz-v12 th:nth-child(2),
+#pendientes-matriz-v12 td:nth-child(2) { width: 8%; }
+#pendientes-matriz-v12 th:nth-child(3),
+#pendientes-matriz-v12 td:nth-child(3) { width: 18%; }
+#pendientes-matriz-v12 th:nth-child(4),
+#pendientes-matriz-v12 td:nth-child(4) { width: 10%; }
+#pendientes-matriz-v12 th:nth-child(5),
+#pendientes-matriz-v12 td:nth-child(5) { width: 45%; }
+#pendientes-matriz-v12 th:nth-child(6),
+#pendientes-matriz-v12 td:nth-child(6) { width: 12%; }
+#pendientes-matriz-v12 th,
+#pendientes-matriz-v12 td {
+  box-sizing: border-box;
+  padding: 0.45em 0.55em;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+
+
+/* DT-BE v2.6: contenedores de tablas para desplazamiento horizontal sin alterar el layout tabular. */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.3em 0 2em; -webkit-overflow-scrolling: touch; }
+.table-wrap table { margin: 0; }
+@media (max-width: 800px) { .table-wrap table { display: table; min-width: 640px; } }
+
+
+
+/* Restauración del estilo de tablas de referencia v2.3.
+   Evita que las reglas genéricas de Pandoc alteren bordes, espaciado y filas. */
+table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: .94em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+thead { background: #eaf0f6; }
+tbody {
+  margin-top: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+th, td {
+  border: 1px solid #cbd5df !important;
+  padding: 9px 11px !important;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+th { border-top: 1px solid #cbd5df !important; }
+td { border-top: 1px solid #cbd5df !important; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) { background: #f7f9fb; }
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.3em 0 2em;
+}
+.table-wrap table { width: 100%; min-width: 720px; margin: 0; }
+@media (max-width: 800px) {
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .table-wrap table { display: table !important; min-width: 680px; }
+}
+@media print {
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; }
+}
+</style>
+</head>
+<body>
+<h1>GIAR-ORION — AUD-BE-PEND-008</h1>
+<h2>Auditoría integral y seguimiento para el cierre de diseño documental</h2>
+<table>
+<thead><tr><th>Campo</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><td><strong>Código</strong></td><td>AUD-BE-PEND-008</td></tr>
+<tr><td><strong>Iniciativa</strong></td><td>GIAR-ORION — Backend</td></tr>
+<tr><td><strong>Documento auditado</strong></td><td>BE-PEND-008 v0.2</td></tr>
+<tr><td><strong>Documento maestro de referencia</strong></td><td>DT-BE_Diseno_Tecnico_Integral_Backend_GIAR-ORION_v3.6</td></tr>
+<tr><td><strong>Fecha de apertura</strong></td><td>01/12/2026</td></tr>
+<tr><td><strong>Estado</strong></td><td><strong>EN SEGUIMIENTO — CIERRE DOCUMENTAL PARCIAL</strong></td></tr>
+<tr><td><strong>Propósito</strong></td><td>Conservar la auditoría, la matriz de hallazgos, las decisiones de cierre y las evidencias documentales a medida que se resuelvan las formalizaciones receptoras.</td></tr>
+</tbody>
+</table>
+<hr/>
+<h2>1. Objeto y alcance de la auditoría</h2>
+<p>Este documento registra la auditoría integral de BE-PEND-008 v0.2 y su articulación con DT-BE v3.6 y los documentos receptores DT-BE-03, DT-BE-04, DT-BE-06 y DT-BE-07.</p>
+<p>El objetivo es determinar qué aspectos de BE-PEND-008 se encuentran resueltos en el plano del diseño documental, cuáles fueron formalizados en documentos receptores y cuáles requieren todavía una definición documental. Este registro será actualizado de manera acumulativa, conservando el historial de estados, evidencias y decisiones.</p>
+<p>La auditoría no acredita implementación, integración ejecutable, despliegue, validación técnica ni ejecución satisfactoria de pruebas.</p>
+<h2>2. Dictamen ejecutivo</h2>
+<p><strong>BE-PEND-008 v0.2 se considera resuelto en su núcleo de diseño documental.</strong> Sus criterios funcionales y decisiones técnicas aprobadas están consolidados. La formalización de configuración, exclusión interproceso, identidad, versionado e instantáneas avanzó sustancialmente en DT-BE-04 v0.5.</p>
+<p><strong>AUD-008-002 — RESUELTO EN DISEÑO DOCUMENTAL.</strong> DT-BE-04 v0.5, aprobado integralmente el 30/11/2026, satisface el alcance del hallazgo mediante la formalización del diario de transacciones multiarchivo y su recuperación transaccional. El trabajo residual de DT-BE-06 sobre recuperación general, backup, retención y restauración histórica permanece separado y no impide este cierre.</p>
+<p>Sin embargo, todavía no corresponde declarar cerradas todas las formalizaciones receptoras asociadas a los ocho hallazgos de auditoría. DT-BE-03 v0.3 fue aprobado expresamente el 01/12/2026 y resuelve AUD-008-004 en diseño documental. Los trabajos residuales asignados a DT-BE-06 y DT-BE-07 permanecen abiertos en los alcances de AUD-008-005 a AUD-008-008; su estado debe evaluarse por separado.</p>
+<p>El cierre de BE-PEND-008 no implica el cierre de DT-BE-03, DT-BE-06 ni DT-BE-07, ni modifica el estado de implementación o pruebas.</p>
+<h2>3. Criterios y decisiones que permanecen consolidados</h2>
+<ul>
+<li>Se mantienen los 30 criterios funcionales A-01 a E-05 aprobados en BE-PEND-008 v0.2.</li>
+<li>Se mantienen las 14 decisiones T-01 a T-14 aprobadas.</li>
+<li>Se conservan los ocho hallazgos AUD-008-001 a AUD-008-008 y su trazabilidad.</li>
+<li>Se conservan los 27 escenarios T14-01 a T14-27 como escenarios planificados, no ejecutados.</li>
+<li>No se reabren criterios ni decisiones aprobadas salvo que aparezca evidencia concreta de contradicción, incompatibilidad o imposibilidad técnica.</li>
+</ul>
+<p>La resolución documental de BE-PEND-008 no define por sí misma contratos REST/HTTP, autenticación y autorización, gestión de secretos, retención general, backups, recuperación general, ciclo de vida de agentes ni permisos efectivos de avatar/voz. Esos aspectos permanecen en los documentos responsables.</p>
+<h2>4. Matriz de auditoría de los ocho hallazgos</h2>
+<table>
+<thead><tr><th>ID</th><th>Hallazgo</th><th>Resultado del cotejo documental</th><th>Estado propuesto</th></tr></thead>
+<tbody>
+<tr><td>AUD-008-001</td><td>Identificación de pendientes de distinto nivel</td><td>Aclarado en BE-PEND-008 v0.2. Debe distinguirse el pendiente general de identificadores subordinados de otros documentos.</td><td><strong>RESUELTO</strong></td></tr>
+<tr><td>AUD-008-002</td><td>Diario de transacciones multiarchivo</td><td>DT-BE-04 v0.5 formaliza el ciclo de vida del diario, el catálogo de estados y sus transiciones, los puntos de interrupción, la matriz de recuperación y las condiciones de coherencia entre diario, archivos persistidos y configuración efectiva. El trabajo residual de DT-BE-06 sobre recuperación general, backup, retención y restauración histórica mantiene su alcance propio y no bloquea el cierre de este hallazgo.</td><td><strong>RESUELTO EN DISEÑO DOCUMENTAL</strong></td></tr>
+<tr><td>AUD-008-003</td><td>Exclusión de escrituras entre procesos</td><td>DT-BE-04 v0.5 incorpora la formalización de exclusión interproceso y el tratamiento de FT-03 v1.0.</td><td><strong>RESUELTO</strong></td></tr>
+<tr><td>AUD-008-004</td><td>Semántica de revisiones y huellas</td><td>DT-BE-04 v0.5 §23 formaliza identidad, versionado y huellas. DT-BE-03 v0.3, aprobada expresamente el 01/12/2026, formaliza su exposición contractual, el control optimista mediante expected_global_revision y expected_manifest_hash, y la representación de las huellas SHA-256 mediante exactamente 64 caracteres hexadecimales en minúscula. El contrato se mantiene coordinado con DT-BE-04 y no introduce ETag, If-Match ni endpoints nuevos.</td><td><strong>RESUELTO EN DISEÑO DOCUMENTAL</strong></td></tr>
+<tr><td>AUD-008-005</td><td>Ciclo de vida de instantáneas inmutables</td><td>DT-BE-04 v0.5 formaliza los Bloques A/B. Retención, backup, protección y recuperación histórica general corresponden a DT-BE-06.</td><td><strong>RESUELTO EN DT-BE-04 / PARCIAL EN DT-BE-06</strong></td></tr>
+<tr><td>AUD-008-006</td><td>Estabilización y observación multiplataforma</td><td>DT-BE-04 formaliza aspectos de cambios externos y sincronización. DT-BE-07 todavía debe especificar procedimientos de validación por plataforma.</td><td><strong>PARCIALMENTE RESUELTO</strong></td></tr>
+<tr><td>AUD-008-007</td><td>Protección de trazabilidad</td><td>DT-BE-06 v0.1 deja pendientes ubicación, rotación, retención y controles de acceso de registros.</td><td><strong>PENDIENTE</strong></td></tr>
+<tr><td>AUD-008-008</td><td>Procedimientos y criterios de aceptación T14</td><td>DT-BE-07 v0.1 contiene un plan general, pero falta convertir los 27 escenarios T14 en procedimientos reproducibles con evidencias y criterios específicos.</td><td><strong>PENDIENTE</strong></td></tr>
+</tbody>
+</table>
+<h2>5. Observaciones adicionales de auditoría</h2>
+<table>
+<thead><tr><th>ID</th><th>Observación</th><th>Severidad</th><th>Tratamiento</th></tr></thead>
+<tbody>
+<tr><td>AUD-PEND008-009</td><td>DT-BE v3.6 conserva estados de hallazgos que no reflejan completamente las formalizaciones posteriores incorporadas en DT-BE-04 v0.5.</td><td>ALTA</td><td>Actualizar la trazabilidad y la matriz del documento maestro en una revisión controlada, sin alterar el Anexo R histórico.</td></tr>
+<tr><td>AUD-PEND008-010</td><td>PA-RES-001 y PA-RES-002 deben permanecer identificadas como reservas técnicas, sin transformarse en decisiones arquitectónicas pendientes de BE-PEND-008.</td><td>MEDIA</td><td>Conservar su identificación y alcance; no darlas por resueltas ni reabrir el núcleo de BE-PEND-008 por su sola existencia.</td></tr>
+<tr><td>AUD-PEND008-011</td><td>Debe explicitarse que el cierre de BE-PEND-008 no implica el cierre de DT-BE-03, DT-BE-06 ni DT-BE-07.</td><td>MEDIA</td><td>Incorporar una aclaración expresa en la actualización del documento maestro y mantener estados independientes para los documentos receptores.</td></tr>
+</tbody>
+</table>
+<h2>6. Evidencia documental por documento receptor</h2>
+<h3>6.1 DT-BE-03 — Contratos REST y modelos JSON v0.3</h3>
+<ul>
+<li>El documento se identifica como <strong>BORRADOR PARA REVISIÓN</strong>.</li>
+<li>Su alcance contempla contratos REST, endpoints, payloads, códigos de error y detalles de transporte; las propuestas no deben tratarse como aprobadas salvo indicación expresa.</li>
+<li>Excluye la configuración global (DT-BE-04), seguridad y autorización, recuperación/operación (DT-BE-06) y pruebas (DT-BE-07).</li>
+<li>Asigna a DT-BE-04 la configuración; a DT-BE-06 seguridad/recuperación; y a DT-BE-07 pruebas.</li>
+<li>La formalización aprobada expone expected_global_revision y expected_manifest_hash en el cuerpo JSON, con distinción entre INVALID_REQUEST/400 y REQUEST_CONFLICT/409. No incorpora ETag ni If-Match y no crea endpoints, métodos ni operaciones nuevos. Las restantes propuestas y pendientes del documento conservan su estado propio.</li>
+</ul>
+<p>AUD-008-004: CERRADO EN DISEÑO DOCUMENTAL mediante DT-BE-03 v0.3, aprobado expresamente el 01/12/2026. No se requiere trabajo adicional para este hallazgo dentro del alcance auditado.</p>
+<h3>6.2 DT-BE-04 — Servicio de Gestión de Configuración v0.5</h3>
+<ul>
+<li>DT-BE-04 v0.5 fue aprobado integralmente en el plano documental el 30/11/2026.</li>
+<li>Formaliza los Bloques A/B, identidad, versionado, huellas, instantáneas inmutables y exclusión interproceso en el alcance aprobado.</li>
+<li>En §10.5–10.6.1 establece la identificación de operaciones, el registro y catálogo de estados del diario, las transiciones permitidas y sus condiciones.</li>
+<li>En §10.7 separa la persistencia de la publicación efectiva y exige registrar ambos resultados de forma correlacionada.</li>
+<li>En §10.8 y §10.8.1 incorpora siete puntos de recuperación y reglas obligatorias para verificar la coherencia entre diario, archivos persistidos y configuración efectiva.</li>
+<li>Integra FT-03 v1.0 como Anexo A.</li>
+<li>Conserva las reservas PA-RES-001 y PA-RES-002.</li>
+<li>No sustituye las responsabilidades de DT-BE-03, DT-BE-06 ni DT-BE-07.</li>
+</ul>
+<p><strong>Tratamiento:</strong> utilizar DT-BE-04 v0.5 como referencia aprobada para actualizar la trazabilidad de los hallazgos, sin modificar su contenido aprobado. La formalización de §10.5–10.8.1 resuelve AUD-008-002 en el plano del diseño documental.</p>
+<h3>6.3 DT-BE-06 — Seguridad, errores y recuperación de operación v0.1</h3>
+<ul>
+<li>El documento se identifica como <strong>BORRADOR PARA REVISIÓN</strong>.</li>
+<li>Registra eventos y campos mínimos de logs, pero declara pendientes formato, rotación, retención, ubicación, control de acceso y política de eliminación.</li>
+<li>Coordina con DT-BE-04: Backend como único escritor autorizado; cambios validados antes de aplicarse; configuración inválida no reemplaza la última válida; escrituras que evitan estados parcialmente escritos; y recuperación que no convierte estados temporales/incompletos en activos.</li>
+<li>Incluye pendientes relacionados con logs, backup/restauración, aislamiento de procesos/permisos efectivos en Windows y Ubuntu, y pruebas de seguridad/fallos/recuperación/compatibilidad.</li>
+</ul>
+<p><strong>Trabajo requerido:</strong> formalizar, en coordinación con DT-BE-04, los aspectos residuales de recuperación general, backup/restauración, retención y protección de trazabilidad. Este trabajo permanece dentro de la responsabilidad de DT-BE-06 y no constituye una condición pendiente para AUD-008-002, cuyo alcance transaccional quedó resuelto en DT-BE-04 v0.5. Debe distinguirse la inmutabilidad lógica de los registros de la protección frente a actores con privilegios superiores.</p>
+<p>Como criterio de protección, no registrar por defecto contraseñas, tokens, claves, cabeceras de autenticación ni cuerpos completos de conversación.</p>
+<h3>6.4 DT-BE-07 — Plan de Pruebas y Validación Multiplataforma v0.1</h3>
+<ul>
+<li>El documento se identifica como <strong>BORRADOR PARA REVISIÓN</strong>.</li>
+<li>Declara que no contiene resultados de ejecución y que las pruebas dependientes de contratos o mecanismos pendientes deberán completarse cuando estos estén definidos.</li>
+<li>Contempla niveles de pruebas unitarias, integración, contrato, sistema y seguridad.</li>
+<li>La responsabilidad sobre cobertura, ejecución, resultados y evidencias permanece en DT-BE-07.</li>
+</ul>
+<p><strong>Trabajo requerido:</strong> resolver AUD-008-006 y AUD-008-008. Convertir T14-01 a T14-27 en procedimientos reproducibles que indiquen condiciones iniciales, configuración, plataforma, punto de inyección del fallo, pasos, resultado esperado, evidencias y criterio de aceptación. Prestar atención particular a T14-10, T14-12, T14-13 y T14-25.</p>
+<p>Debe revisarse además cualquier afirmación de aprobación documental contenida en el borrador de DT-BE-07 que no esté respaldada por una aprobación expresa y verificable del documento al que se refiere. La portada y el estado formal del documento deben ser coherentes.</p>
+<h2>7. Distinciones que deben preservarse</h2>
+<ul>
+<li>La observación de cambios externos y la sincronización entre procesos Backend mediante consulta periódica de identidad global SQLite son mecanismos relacionados, pero no equivalentes.</li>
+<li>La formalización documental de una recuperación no demuestra que el mecanismo esté implementado o validado.</li>
+<li>La aprobación de un plan de pruebas no equivale a pruebas ejecutadas ni a resultados PASS.</li>
+<li>La inmutabilidad lógica de una evidencia no equivale automáticamente a protección frente a un actor con privilegios superiores.</li>
+<li>El cierre del pendiente general BE-PEND-008 no cierra automáticamente pendientes subordinados ni documentos receptores.</li>
+</ul>
+<h2>8. Plan de resolución documental</h2>
+<ol>
+<li><strong>Actualizar trazabilidad de DT-BE-04 v0.5:</strong> utilizarlo como referencia de los hallazgos ya formalizados, sin modificar su contenido aprobado.</li>
+<li>AUD-008-004 queda cerrado en diseño documental mediante DT-BE-03 v0.3. Los demás hallazgos permanecen sujetos a sus respectivos documentos responsables y evidencias.</li>
+<li><strong>Completar las formalizaciones residuales en DT-BE-06:</strong> abordar recuperación general, backup/restauración, retención y protección de trazabilidad dentro de su responsabilidad. AUD-008-002 queda excluido de este trabajo residual porque su alcance transaccional fue resuelto documentalmente en DT-BE-04 v0.5; permanecen AUD-008-005 y AUD-008-007 como hallazgos asociados a DT-BE-06.</li>
+<li><strong>Resolver AUD-008-006 y AUD-008-008 en DT-BE-07:</strong> completar procedimientos multiplataforma y la matriz reproducible de los 27 escenarios T14.</li>
+<li><strong>Actualizar DT-BE v3.6:</strong> corregir la matriz de hallazgos y el estado de §11.39, conservar íntegro el Anexo R y registrar con precisión qué formalizaciones se resolvieron en documentos receptores.</li>
+<li><strong>Auditar consistencia final:</strong> comprobar referencias cruzadas, versiones, estados, anexos y hashes antes de emitir una nueva versión acumulativa del documento maestro.</li>
+</ol>
+<p><strong>Control de secuencia:</strong> no generar DT-BE v3.7 hasta completar las formalizaciones receptoras, verificar su consistencia y contar con las aprobaciones documentales correspondientes.</p>
+<h2>9. Estado de cierre propuesto</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Estado</th><th>Observación</th></tr></thead>
+<tbody>
+<tr><td>Núcleo de BE-PEND-008 v0.2</td><td><strong>RESUELTO EN DISEÑO DOCUMENTAL</strong></td><td>Criterios y decisiones aprobados y consolidados.</td></tr>
+<tr><td>Formalizaciones en DT-BE-04 v0.5</td><td><strong>RESUELTAS EN EL ALCANCE APROBADO</strong></td><td>Documento receptor aprobado integralmente el 30/11/2026.</td></tr>
+<tr><td>Formalizaciones en DT-BE-03 v0.3</td><td><strong>APROBADAS CON PENDIENTES</strong></td><td>AUD-008-004 queda resuelto en diseño documental mediante DT-BE-03 v0.3; permanecen sus dependencias de alcance ya identificadas, sin extender la aprobación a endpoints u operaciones no definidos.</td></tr>
+<tr><td>Formalizaciones residuales en DT-BE-06 v0.1</td><td><strong>PENDIENTES DE REVISIÓN Y APROBACIÓN</strong></td><td>AUD-008-005 y AUD-008-007; además, recuperación general, backup/restauración y retención. El trabajo residual de DT-BE-06 no mantiene abierto AUD-008-002.</td></tr>
+<tr><td>Formalizaciones en DT-BE-07 v0.1</td><td><strong>PENDIENTES DE REVISIÓN Y APROBACIÓN</strong></td><td>AUD-008-006 y AUD-008-008.</td></tr>
+<tr><td>Actualización de DT-BE v3.6</td><td><strong>PENDIENTE</strong></td><td>Se realizará después de resolver y verificar los documentos receptores.</td></tr>
+<tr><td>Implementación, integración, despliegue y pruebas</td><td><strong>NO ACREDITADOS POR ESTA AUDITORÍA</strong></td><td>Requieren evidencias técnicas específicas.</td></tr>
+</tbody>
+</table>
+<h2>10. Registro de actualizaciones</h2>
+<table>
+<thead><tr><th>Fecha</th><th>Versión del registro</th><th>Actualización</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>01/12/2026</td><td>0.1</td><td>Creación del registro AUD-BE-PEND-008. Incorporación del dictamen ejecutivo, matriz de ocho hallazgos, observaciones adicionales y plan de resolución documental, a partir de la auditoría de BE-PEND-008 v0.2, DT-BE v3.6 y los documentos receptores disponibles.</td><td>EN SEGUIMIENTO</td></tr>
+<tr><td>01/12/2026</td><td>0.2</td><td>Actualización acumulativa del estado y la evidencia de AUD-008-002. Se registra su resolución en diseño documental mediante DT-BE-04 v0.5 (§10.5–10.8.1), aprobado integralmente el 30/11/2026. Se ajustan la matriz, la evidencia por documento receptor, el alcance residual de DT-BE-06, el plan de seguimiento y el estado de cierre. No se modifican T-02 ni las decisiones aprobadas; no se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — CIERRE DOCUMENTAL PARCIAL</td></tr>
+<tr><td>01/12/2026</td><td>0.3</td><td>Actualización acumulativa tras la aprobación expresa de DT-BE-03 v0.3. Se registra el cierre documental de AUD-008-004, se actualizan su evidencia, matriz y plan de seguimiento, y se conserva abierto el resto de los hallazgos según sus responsables. No se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — CIERRE DOCUMENTAL PARCIAL</td></tr>
+<tr><td>01/12/2026</td><td>0.4</td><td>Actualización acumulativa: se incorporan las aprobaciones expresas de la distribución de responsabilidades entre DT-BE-04, DT-BE-06 y DT-BE-07, de PROP-005-01 a PROP-005-12 y de AUD-005-01 a AUD-005-12. Se registra la resolución de la contradicción entre DT-BE-06 v0.1 §13 y DT-BE-04 v0.5 §27.3.4. Se explicitan los parámetros técnicos que continúan pendientes antes de redactar DT-BE-06 v0.2. No se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — CRITERIOS APROBADOS; FORMALIZACIÓN RECEPTORA PENDIENTE</td></tr><tr><td>01/12/2026</td><td>0.5</td><td>Actualización acumulativa: se corrige la ubicación del marcador de fin del registro y se incorpora el §13, con el plan de trabajo por etapas para resolver los aspectos pendientes de backup y restauración. Se establecen estados de seguimiento y reglas para registrar análisis, alternativas, decisiones, aprobaciones, documentos receptores y evidencias. No se fijan parámetros técnicos aún pendientes ni se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — PLAN DE TRABAJO INCORPORADO</td></tr><tr><td>01/12/2026</td><td>0.6</td><td>Actualización acumulativa: se registra la aprobación expresa de los diez criterios ET1-01 a ET1-10 de la Etapa 1 — Política de backup; se actualiza su estado en el plan de trabajo y se incorpora el §14 con el alcance aprobado y sus límites expresos. La Etapa 1 queda resuelta en criterios de diseño documental. No se fijan parámetros reservados para etapas posteriores, no se acredita implementación ni pruebas y no se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — ETAPA 1 RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL</td></tr><tr><td>01/12/2026</td><td>0.7</td><td>Actualización acumulativa: se registra la aprobación expresa de los once criterios ET2-01 a ET2-11 de la Etapa 2 — Frecuencia y programación; se actualiza el estado de la etapa en §13 y se incorpora el §15 con frecuencias, disparadores, verificaciones, recuperación de ejecuciones omitidas, exclusión de concurrencia y registro de ejecuciones, respetando los límites expresos. La Etapa 2 queda resuelta en criterios de diseño documental. Los valores RPO/RTO, herramientas y mecanismos de programación no quedan definidos; no se acredita implementación ni pruebas y no se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — ETAPAS 1 Y 2 RESUELTAS EN CRITERIOS DE DISEÑO DOCUMENTAL</td></tr><tr><td>01/12/2026</td><td>0.8</td><td>Actualización acumulativa: se registra la aprobación expresa de los nueve criterios ET3-01 a ET3-09 de la Etapa 3 — Almacenamiento y protección; se actualiza su estado en §13, se ajusta la secuencia inmediata y se incorpora el §16 con el alcance aprobado y sus límites expresos. No se seleccionan dispositivos, ubicaciones físicas, medios, proveedores ni mecanismos concretos; no se acredita implementación ni pruebas y no se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — ETAPAS 1, 2 Y 3 RESUELTAS EN CRITERIOS DE DISEÑO DOCUMENTAL</td></tr>
+</tbody>
+</table>
+<h2>11. Criterio para futuras actualizaciones</h2>
+<p>Este documento se mantendrá como registro acumulativo. Cada actualización deberá indicar fecha, versión del registro, documento receptor afectado, hallazgo relacionado, evidencia examinada, cambio realizado, aprobación recibida y estado resultante. Los estados anteriores se conservarán en el historial; no se reemplazarán silenciosamente.</p>
+<p>No se marcará un hallazgo como RESUELTO únicamente porque exista un documento receptor: deberá comprobarse que la formalización está incluida en una versión identificada y aprobada, que cubre el alcance del hallazgo y que no invade responsabilidades de otros documentos.</p>
+<hr/>
+
+<h2>12. Actualización v0.4 — aprobaciones y resolución de responsabilidades del 01/12/2026</h2>
+<p><strong>Registro de aprobación expresa.</strong> Se incorporan a este registro las siguientes aprobaciones comunicadas para BE-PEND-008:</p>
+<h3>12.1 Distribución de responsabilidades aprobada</h3>
+<table>
+<thead><tr><th>Documento</th><th>Responsabilidad aprobada</th><th>Límite de coordinación</th></tr></thead>
+<tbody>
+<tr><td>DT-BE-04</td><td>Persistencia, transacciones, versionado, coherencia y publicación de configuraciones.</td><td>Proporciona los mecanismos técnicos de persistencia y publicación utilizados por los procedimientos de backup y restauración; no asume la política general de backup ni la retención de copias.</td></tr>
+<tr><td>DT-BE-06</td><td>Políticas y procedimientos de backup, restauración, protección, retención y recuperación histórica.</td><td>Define la estrategia y los procedimientos de respaldo y recuperación utilizando los mecanismos de DT-BE-04, sin redefinirlos.</td></tr>
+<tr><td>DT-BE-07</td><td>Pruebas, criterios de aceptación y evidencias.</td><td>Define la cobertura y los procedimientos de prueba, así como la ejecución, resultados y evidencias. La aprobación documental de criterios o procedimientos no acredita pruebas ejecutadas ni resultados PASS.</td></tr>
+</tbody>
+</table>
+<h3>12.2 Propuestas PROP-005-01 a PROP-005-12</h3>
+<p>Se registran como <strong>APROBADAS</strong> las doce propuestas PROP-005-01 a PROP-005-12. Su aprobación establece criterios de diseño documental para el tratamiento de información respaldable, modalidades y verificaciones, captura coherente, destino, retención y rotación, protección, restauración, tratamiento de fallos, RPO/RTO, trazabilidad, coordinación con la liberación de instantáneas y cobertura de pruebas.</p>
+<p>La aprobación no fija por sí sola valores numéricos ni selecciona herramientas, bibliotecas, proveedores, rutas físicas o mecanismos criptográficos concretos que no hayan sido expresamente decididos. Se mantienen los límites y alcances aprobados de cada propuesta; no se incorporan campos adicionales a las estructuras conceptuales de PT01-DEC-034.</p>
+<h3>12.3 Observaciones AUD-005-01 a AUD-005-12</h3>
+<p>Se incorporan las doce observaciones definitivas AUD-005-01 a AUD-005-12 con su tratamiento y estado. Quedan resueltas en cuanto a los criterios de diseño y la asignación de responsabilidades aprobados. Esta calificación no significa que todos los parámetros técnicos estén definidos ni que las formalizaciones receptoras hayan sido redactadas, aprobadas o implementadas.</p>
+<table>
+<thead><tr><th>Observación</th><th>Tratamiento registrado</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>AUD-005-01</td><td>Eliminar la ambigüedad de responsabilidades mediante la distribución aprobada y la corrección de DT-BE-06 §13.</td><td>RESUELTA EN CRITERIO; corrección receptora pendiente.</td></tr>
+<tr><td>AUD-005-02</td><td>Definir el inventario de información respaldable, distinguiendo artefactos, manifiestos, revisiones, huellas y metadatos; excluir instantáneas locales en memoria como persistencia histórica y tratar secretos específicamente.</td><td>RESUELTA EN CRITERIO; formalización en DT-BE-06 pendiente.</td></tr>
+<tr><td>AUD-005-03</td><td>Establecer modalidades de backup completo, previo a cambios relevantes, verificación posterior a cada generación y verificación periódica, sin fijar frecuencias numéricas.</td><td>RESUELTA EN CRITERIO; calendario y frecuencias pendientes.</td></tr>
+<tr><td>AUD-005-04</td><td>Establecer destino configurable y separado de la configuración operativa, con organización lógica diferenciada, sin imponer ruta física ni proveedor cloud.</td><td>RESUELTA EN CRITERIO; destino físico/medio pendiente.</td></tr>
+<tr><td>AUD-005-05</td><td>Distinguir historial de configuración, backups operativos y copias protegidas; evitar eliminar la única copia recuperable, una copia en restauración o una copia sujeta a conservación; registrar eliminaciones.</td><td>RESUELTA EN CRITERIO; plazos y cantidades de retención pendientes.</td></tr>
+<tr><td>AUD-005-06</td><td>Establecer SHA-256 para integridad, controles de acceso, tratamiento de corrupción y definición de cifrado y protección de claves cuando corresponda.</td><td>RESUELTA EN CRITERIO; mecanismos concretos de protección/cifrado pendientes.</td></tr>
+<tr><td>AUD-005-07</td><td>Definir restauración completa y selectiva con identificación, verificación, reconstrucción de candidata, validación, persistencia, nueva revisión global, publicación y registro.</td><td>RESUELTA EN CRITERIO; procedimiento detallado de restauración selectiva pendiente.</td></tr>
+<tr><td>AUD-005-08</td><td>Rechazar copias corruptas, manifiestos inconsistentes, componentes faltantes o candidatas inválidas; ante fallo de persistencia/publicación conservar la configuración e instantánea efectiva válida anterior.</td><td>RESUELTA EN CRITERIO; formalización receptora pendiente.</td></tr>
+<tr><td>AUD-005-09</td><td>Definir RPO y RTO explícitos y relacionarlos con frecuencia, retención, almacenamiento y pruebas.</td><td>RESUELTA EN CRITERIO; valores numéricos pendientes.</td></tr>
+<tr><td>AUD-005-10</td><td>Definir trazabilidad coordinada con PT01-DEC-034 y AUD-008-007, sin agregar campos no aprobados.</td><td>RESUELTA EN CRITERIO; esquema detallado pendiente de cotejo y formalización.</td></tr>
+<tr><td>AUD-005-11</td><td>Distinguir liberación de instantáneas en memoria, eliminación de versiones persistidas y eliminación de backups, aplicando AB-DEC-015 donde corresponda.</td><td>RESUELTA EN CRITERIO; formalización receptora pendiente.</td></tr>
+<tr><td>AUD-005-12</td><td>Asignar a DT-BE-07 la cobertura de pruebas de generación/verificación, corrupción, restauración completa/selectiva/histórica, fallos, conservación de configuración válida, interrupciones y compatibilidad Windows 11/Ubuntu.</td><td>RESUELTA EN CRITERIO; procedimientos y evidencias en DT-BE-07 pendientes.</td></tr>
+</tbody>
+</table>
+<h3>12.4 Resolución de la contradicción documental</h3>
+<p>Se registra como <strong>RESUELTA EN EL PLANO DE RESPONSABILIDADES Y CRITERIOS</strong> la contradicción entre DT-BE-06 v0.1 §13, que contenía una asignación genérica de aspectos de backup a DT-BE-04, y DT-BE-04 v0.5 §27.3.4, que asigna a DT-BE-06 backup, retención, protección, restauración y recuperación histórica.</p>
+<p>Prevalece la distribución de responsabilidades aprobada y consignada en §12.1 de esta actualización: DT-BE-04 conserva persistencia, transacciones, identidad/versionado, coherencia y publicación; DT-BE-06 asume política y procedimientos de backup, almacenamiento, retención, protección, restauración y recuperación histórica; DT-BE-07 asume pruebas, criterios de aceptación y evidencias. DT-BE-06 utilizará los mecanismos de DT-BE-04 sin redefinirlos.</p>
+<p>La resolución no modifica retroactivamente DT-BE-06 v0.1 ni DT-BE-04 v0.5. La corrección textual correspondiente deberá incorporarse en una nueva versión de DT-BE-06, una vez resueltos los parámetros técnicos pendientes.</p>
+<h3>12.5 Parámetros técnicos pendientes antes de redactar DT-BE-06 v0.2</h3>
+<p>Aunque las observaciones quedaron resueltas en cuanto a criterios y responsabilidades, antes de redactar DT-BE-06 v0.2 deben definirse y aprobarse, según corresponda, los siguientes parámetros:</p>
+<ul>
+<li>Valores de RPO y RTO.</li>
+<li>Frecuencias y calendario de generación y verificación de copias.</li>
+<li>Plazos y cantidades de retención y reglas de rotación.</li>
+<li>Destino físico y medios de almacenamiento de las copias.</li>
+<li>Mecanismos concretos de protección, cifrado y protección/gestión de claves.</li>
+<li>Procedimiento detallado de restauración selectiva.</li>
+<li>Esquema de trazabilidad, cotejado con las familias de códigos y estructuras conceptuales aprobadas en PT01-DEC-034, sin agregar campos no aprobados.</li>
+</ul>
+<p>En consecuencia, <strong>no se declara redactada, aprobada ni cerrada DT-BE-06 v0.2</strong>. Tampoco se declara que las pruebas correspondientes hayan sido ejecutadas. Los hallazgos AUD-005-01 a AUD-005-12 quedan resueltos en criterio, pero su formalización receptora y los parámetros expresamente pendientes conservan el estado indicado en las tablas precedentes.</p>
+<p><strong>Control de secuencia:</strong> no actualizar DT-BE v3.6 ni generar una nueva versión del documento maestro por efecto de esta actualización. La consolidación en DT-BE v3.6 deberá realizarse después de completar, cotejar y aprobar las formalizaciones receptoras correspondientes.</p>
+<h2>13. Plan de trabajo para la resolución de los aspectos pendientes de backup y restauración</h2><p>Este apartado establece la secuencia de trabajo para completar los aspectos pendientes identificados en §12.5 y en las observaciones AUD-005-01 a AUD-005-12. Su finalidad es mantener en un único registro rector el alcance de cada etapa, las cuestiones que deben resolverse y el estado de su tratamiento.</p><p>La incorporación de este plan organiza el seguimiento documental; <strong>no constituye por sí misma una decisión técnica adicional, una aprobación de parámetros no definidos, una modificación de DT-BE-06 ni evidencia de implementación o ejecución de pruebas</strong>.</p><h3>13.1 Etapas de trabajo</h3><table>
+<thead><tr><th>Etapa</th><th>Tema</th><th>Alcance de trabajo</th><th>Estado inicial</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Política de backup</td><td>Definir qué información debe respaldarse; distinguir configuración, manifiestos, historial y copias protegidas; precisar las modalidades de respaldo comprendidas en los criterios aprobados y sus condiciones generales. Identificar los elementos que requieren tratamiento diferenciado, sin anticipar decisiones sobre secretos, cifrado o medios.</td><td><strong>RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL</strong></td></tr>
+<tr><td>2</td><td>Frecuencia y programación</td><td>Analizar frecuencias, calendario y eventos que disparan la generación y verificación de copias. Vincular las alternativas con las modalidades aprobadas y con los objetivos RPO/RTO, sin fijar valores antes de su análisis y aprobación.</td><td><strong>RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL</strong></td></tr>
+<tr><td>3</td><td>Almacenamiento y protección</td><td>Definir destino lógico y físico, medios, separación respecto de la configuración operativa, controles de acceso, integridad, cifrado y gestión de claves. Determinar los mecanismos concretos sin presumir proveedor, ruta, tecnología ni solución.</td><td><strong>RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL</strong></td></tr>
+<tr><td>4</td><td>Retención y rotación</td><td>Establecer plazos, cantidades y reglas de retención, rotación y eliminación; preservar la distinción entre historial de configuración, backups operativos y copias protegidas; evitar eliminar la única copia recuperable o una copia sujeta a conservación.</td><td><strong>PENDIENTE</strong></td></tr>
+<tr><td>5</td><td>Restauración y recuperación</td><td>Definir los procedimientos de restauración completa y selectiva, verificación de integridad, reconstrucción y validación de candidatas, persistencia, asignación de nueva revisión global, publicación efectiva, rollback y registro de resultados, coordinando con DT-BE-04.</td><td><strong>PENDIENTE</strong></td></tr>
+<tr><td>6</td><td>RPO y RTO</td><td>Definir y aprobar los objetivos de pérdida de datos y tiempos de recuperación, y verificar su coherencia con las frecuencias, retención, almacenamiento, procedimientos y pruebas.</td><td><strong>PENDIENTE</strong></td></tr>
+<tr><td>7</td><td>Trazabilidad</td><td>Formalizar la trazabilidad de generación, almacenamiento, verificación, retención, eliminación, restauración y recuperación, cotejándola con las familias de códigos y estructuras conceptuales aprobadas en PT01-DEC-034. No incorporar campos no aprobados.</td><td><strong>PENDIENTE</strong></td></tr>
+<tr><td>8</td><td>Validación y pruebas</td><td>Coordinar con DT-BE-07 los escenarios, condiciones iniciales, procedimientos reproducibles, resultados esperados, evidencias y criterios de aceptación para backup, verificación, corrupción, restauración, fallos e interrupciones, incluyendo las plataformas contempladas.</td><td><strong>PENDIENTE</strong></td></tr>
+</tbody>
+</table><h3>13.2 Registro de seguimiento de cada etapa</h3><p>Para cada etapa se documentarán, según corresponda:</p><ul>
+<li>Alcance y cuestiones concretas que deben resolverse.</li>
+<li>Antecedentes y documentos utilizados como evidencia.</li>
+<li>Alternativas técnicas analizadas, con ventajas, límites y consecuencias.</li>
+<li>Propuesta de decisión y sus fundamentos.</li>
+<li>Aprobación expresa recibida, identificando con precisión qué se aprobó y qué quedó excluido.</li>
+<li>Documento receptor y sección que deberá formalizar la decisión.</li>
+<li>Estado resultante, cuestiones pendientes y dependencias con otras etapas.</li>
+<li>Evidencias de validación o pruebas, cuando correspondan, sin confundir su planificación con su ejecución.</li>
+</ul><h3>13.3 Reglas de control del plan</h3><ul>
+<li>Las etapas podrán desarrollarse de manera coordinada cuando exista dependencia técnica, pero no se considerarán cerradas por el solo hecho de haber sido iniciadas o analizadas.</li>
+<li>Ninguna alternativa se considerará decisión aprobada hasta contar con aprobación expresa.</li>
+<li>Los valores de RPO/RTO, frecuencias, retención, cantidades, destinos físicos, medios, cifrado y gestión de claves permanecerán pendientes hasta su análisis y aprobación.</li>
+<li>Las decisiones deberán respetar la distribución de responsabilidades aprobada en §12.1: DT-BE-04 para mecanismos de persistencia, transacciones, versionado, coherencia y publicación; DT-BE-06 para política y procedimientos de backup/restauración/protección/retención/recuperación; DT-BE-07 para pruebas, criterios de aceptación y evidencias.</li>
+<li>La formalización en DT-BE-06 v0.2 se realizará una vez resueltos y cotejados los parámetros y procedimientos que correspondan. No se anticipa su redacción ni aprobación.</li>
+<li>La actualización de DT-BE v3.6 queda diferida hasta completar, cotejar y aprobar las formalizaciones receptoras correspondientes.</li>
+<li>La aprobación documental de una política o procedimiento no acredita implementación, integración, despliegue ni pruebas ejecutadas. Esos estados requerirán evidencias específicas.</li>
+</ul><h3>13.4 Secuencia inmediata</h3><p>Las Etapas 1, 2 y 3 — Política de backup, Frecuencia y programación, y Almacenamiento y protección — recibieron aprobación expresa de sus respectivos criterios el 01/12/2026. La siguiente etapa de trabajo será la Etapa 4 — Retención y rotación. Las frecuencias y reglas de programación aprobadas en §15 deberán cotejarse con los objetivos RPO/RTO de la Etapa 6; dicha dependencia no altera las aprobaciones recibidas ni implica que los valores de RPO/RTO estén definidos.</p>
+<h3>13.5 Resultado de la Etapa 1</h3><p><strong>Estado: RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL.</strong> La aprobación comprende exclusivamente los diez criterios ET1-01 a ET1-10 detallados en §14. No acredita implementación, integración, despliegue, ejecución de backups ni pruebas de restauración o verificación. La formalización receptora en DT-BE-06 queda pendiente de la resolución y el cotejo de los parámetros y procedimientos que correspondan.</p><h2>14. Aprobación de la Etapa 1 — Política de backup (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> El 01/12/2026 se aprobaron los diez criterios ET1-01 a ET1-10 en los términos presentados. La aprobación se limita al alcance indicado en cada criterio y no extiende decisiones a parámetros técnicos que fueron expresamente reservados para etapas posteriores.</p>
+<table>
+<thead><tr><th>ID</th><th>Criterio aprobado</th><th>Alcance aprobado</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>ET1-01</td><td>Respaldo de artefactos</td><td>Incluir los archivos persistidos necesarios para reconstruir las configuraciones.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-02</td><td>Respaldo de manifiestos</td><td>Conservar los manifiestos y su información de identidad y composición.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-03</td><td>Respaldo histórico</td><td>Conservar las revisiones históricas necesarias para la recuperación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-04</td><td>Integridad</td><td>Conservar los datos necesarios para verificar los artefactos mediante SHA-256.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-05</td><td>Instantáneas en memoria</td><td>Excluirlas como mecanismo de persistencia histórica.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-06</td><td>Separación de categorías</td><td>Diferenciar historial de configuración, backups operativos y copias protegidas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-07</td><td>Secretos</td><td>Identificarlos y establecer un tratamiento diferenciado, sin decidir todavía su mecanismo de protección.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-08</td><td>Modalidades</td><td>Contemplar backup completo y backup previo a cambios relevantes.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-09</td><td>Verificación</td><td>Verificar cada backup generado y realizar verificaciones periódicas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-10</td><td>Recuperabilidad</td><td>Asegurar que la información respaldada permita reconstruir una configuración válida.</td><td><strong>APROBADO</strong></td></tr>
+</tbody>
+</table>
+<h3>14.1 Límites expresos de la aprobación</h3>
+<p>La aprobación de ET1-01 a ET1-10 no define frecuencias ni calendarios; eventos concretos que disparan backups; cantidad de copias; plazos de retención o rotación; destino físico ni medios; cifrado ni gestión de claves; tratamiento operativo definitivo de secretos; procedimiento concreto de captura coherente de SQLite/WAL; procedimiento de restauración selectiva; valores de RPO/RTO; herramientas, bibliotecas, proveedores o rutas físicas. Estos aspectos permanecen sujetos a análisis y aprobación en las etapas correspondientes.</p>
+<p>La aprobación tampoco acredita implementación, integración, despliegue, generación efectiva de backups, verificación técnica ni ejecución de pruebas. La formalización de los criterios en DT-BE-06 deberá realizarse respetando la distribución de responsabilidades aprobada en §12.1 y sin redefinir los mecanismos asignados a DT-BE-04 ni las responsabilidades de prueba asignadas a DT-BE-07.</p>
+<h2>15. Aprobación de la Etapa 2 — Frecuencia y programación (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> El 01/12/2026 se aprobaron los once criterios ET2-01 a ET2-11 en los términos presentados. La aprobación comprende las frecuencias, los eventos disparadores, las verificaciones, el tratamiento de ejecuciones omitidas, la exclusión de concurrencia y el registro de ejecuciones descritos a continuación.</p>
+<table>
+<thead><tr><th>ID</th><th>Criterio aprobado</th><th>Alcance aprobado</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>ET2-01</td><td>Backup completo periódico</td><td>Generar un backup completo cada 24 horas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-02</td><td>Backup previo a cambios relevantes</td><td>Generar un backup obligatorio antes de aplicar un cambio relevante.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-03</td><td>Backup inicial</td><td>Generar un backup inicial obligatorio al establecer la primera configuración respaldable.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-04</td><td>Backup manual</td><td>Permitir generar un backup extraordinario mediante solicitud autorizada.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-05</td><td>Backup preventivo de mantenimiento</td><td>Generar un backup antes de operaciones de mantenimiento que puedan afectar información respaldable.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-06</td><td>Backup preventivo de restauración</td><td>Contemplar una copia preventiva antes de iniciar una restauración.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-07</td><td>Verificación posterior</td><td>Verificar obligatoriamente cada backup después de su generación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-08</td><td>Verificación periódica</td><td>Realizar una verificación periódica cada 7 días.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-09</td><td>Recuperación de calendario</td><td>Si el sistema estuvo apagado cuando correspondía una ejecución programada, registrar la ejecución no realizada y, al reiniciar, generar una única copia pendiente, sin reproducir individualmente todas las ejecuciones omitidas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-10</td><td>Exclusión de concurrencia</td><td>No permitir backups simultáneos sobre el mismo conjunto de información; mantener una única ejecución activa y evitar interferencias con una copia no finalizada.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-11</td><td>Registro de ejecuciones</td><td>Registrar las ejecuciones programadas, manuales, omitidas, demoradas y fallidas.</td><td><strong>APROBADO</strong></td></tr>
+</tbody>
+</table>
+<h3>15.1 Límites expresos de la aprobación</h3>
+<ul>
+<li>La frecuencia de backup completo cada 24 horas y la verificación periódica cada 7 días quedan aprobadas como criterios de programación.</li>
+<li>La aprobación de ET2-01 no constituye por sí sola la aprobación de un RPO de 24 horas. La compatibilidad de la programación con los objetivos RPO/RTO deberá cotejarse en la Etapa 6.</li>
+<li>La recuperación de calendario establece una única copia pendiente al reiniciar, sin reproducir todas las ejecuciones omitidas; no define todavía un mecanismo técnico de scheduler ni un servicio de supervisión.</li>
+<li>La exclusión de concurrencia se limita a impedir backups simultáneos sobre el mismo conjunto de información. No selecciona una biblioteca, mecanismo de bloqueo ni implementación concreta.</li>
+<li>No se seleccionan herramientas, bibliotecas, servicios del sistema operativo, mecanismos de programación, rutas, destinos físicos ni medios.</li>
+<li>No se definen cantidades ni plazos de retención, ni reglas de rotación; tampoco se resuelven cifrado, protección de claves, valores RPO/RTO o procedimientos de restauración.</li>
+<li>La aprobación no acredita implementación, integración, despliegue, generación efectiva de copias, verificaciones técnicas ni ejecución de pruebas. La formalización receptora corresponde a DT-BE-06 y las pruebas a DT-BE-07, respetando los mecanismos de DT-BE-04.</li>
+</ul>
+<p><strong>Estado de la Etapa 2: RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL.</strong> La formalización en DT-BE-06 y la validación mediante DT-BE-07 permanecen pendientes.</p>
+<h2>16. Aprobación de la Etapa 3 — Almacenamiento y protección (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> El 01/12/2026 se aprobaron los nueve criterios ET3-01 a ET3-09 en los términos presentados. La aprobación comprende los criterios funcionales de separación, configurabilidad, integridad, control de acceso, tratamiento diferenciado de información sensible, cifrado, gestión de claves y detección de corrupción. No selecciona dispositivos, ubicaciones físicas, medios, proveedores, bibliotecas ni mecanismos concretos.</p>
+<table>
+<thead><tr><th>ID</th><th>Criterio aprobado</th><th>Alcance aprobado</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>ET3-01</td><td>Separación lógica</td><td>El destino de backup será independiente de la ubicación de configuración operativa.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-02</td><td>Configurabilidad</td><td>La ubicación del destino podrá configurarse sin modificar los mecanismos funcionales de backup.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-03</td><td>Separación física</td><td>Se distinguirá entre separación lógica y separación en dispositivos físicos diferentes.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-04</td><td>Integridad</td><td>Se utilizará SHA-256 para verificar la integridad de las copias y sus artefactos respaldados.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-05</td><td>Control de acceso</td><td>El acceso a las copias estará restringido según permisos autorizados.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-06</td><td>Protección de información sensible</td><td>Los secretos y demás información sensible tendrán un tratamiento diferenciado.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-07</td><td>Cifrado</td><td>Se definirá un mecanismo de cifrado para proteger las copias almacenadas cuando corresponda.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-08</td><td>Gestión de claves</td><td>Se establecerán criterios para proteger, utilizar y recuperar las claves necesarias para acceder a las copias.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-09</td><td>Detección de corrupción</td><td>Una copia cuya integridad no pueda verificarse no podrá considerarse válida para restauración.</td><td><strong>APROBADO</strong></td></tr>
+</tbody>
+</table>
+<h3>16.1 Límites expresos de la aprobación</h3>
+<ul>
+<li>La aprobación establece la independencia lógica y la configurabilidad del destino de backup, y exige distinguir la separación lógica de la separación física. No selecciona un dispositivo ni obliga a una ubicación física concreta.</li>
+<li>Se mantiene la distinción entre las alternativas analizadas —otro directorio del mismo volumen, otro volumen o disco interno, unidad externa y almacenamiento de red—. La aprobación no selecciona ninguna de ellas como destino principal.</li>
+<li>SHA-256 queda aprobado como criterio de verificación de integridad. No se define aquí un formato concreto de manifiesto, registro ni estructura de almacenamiento adicional.</li>
+<li>Se aprueban los principios de control de acceso, tratamiento diferenciado de información sensible, cifrado cuando corresponda, gestión de claves y rechazo de copias cuya integridad no pueda verificarse. Los mecanismos concretos permanecen pendientes.</li>
+<li>No se seleccionan proveedores, servicios, bibliotecas, algoritmos de cifrado, gestores de claves, rutas físicas, dispositivos ni medios.</li>
+<li>La aprobación no define retención ni rotación, procedimientos de restauración, valores RPO/RTO ni trazabilidad detallada; esos asuntos corresponden a las etapas posteriores.</li>
+<li>La aprobación no acredita implementación, integración, despliegue, almacenamiento efectivo, cifrado operativo ni pruebas. La formalización receptora corresponde a DT-BE-06, respetando los mecanismos de DT-BE-04 y las responsabilidades de prueba de DT-BE-07.</li>
+</ul>
+<p><strong>Estado de la Etapa 3: RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL.</strong> La formalización en DT-BE-06 y la validación mediante DT-BE-07 permanecen pendientes.</p>
+<p><strong>Fin del registro AUD-BE-PEND-008 v0.8.</strong></p></body>
+</html>

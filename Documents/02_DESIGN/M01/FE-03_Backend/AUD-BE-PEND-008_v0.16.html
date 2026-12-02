@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+
+<html lang="es" xml:lang="es" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>AUD-BE-PEND-008 — Auditoría integral y seguimiento — v0.16</title>
+<style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  
+
+
+
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; background: #f3f5f8; }
+  body { box-sizing: border-box; max-width: 1500px; width: min(100% - 48px, 1450px); margin: 28px auto; padding: 48px 64px; background: #fff; color: #202b38; line-height: 1.58; box-shadow: 0 4px 28px rgba(20,40,65,.10); overflow-wrap: anywhere; }
+  #TOC { background: #f5f7fa; border: 1px solid #d8e0e9; border-left: 4px solid #174a78; padding: 22px 30px; margin: 28px 0 42px; }
+  #TOC > ul { columns: 2; column-gap: 42px; }
+  #TOC li { break-inside: avoid; margin: 4px 0; }
+  h1, h2, h3, h4 { color: #123f68; line-height: 1.25; }
+  h1 { border-bottom: 2px solid #174a78; padding-bottom: .35em; }
+  h2 { margin-top: 2.2em; border-bottom: 1px solid #d5dee8; padding-bottom: .25em; }
+  table { display: table; width: 100%; border-collapse: collapse; margin: 1.3em 0 2em; font-size: .94em; }
+  thead { background: #eaf0f6; }
+  th, td { border: 1px solid #cbd5df; padding: 9px 11px; vertical-align: top; text-align: left; }
+  tr { break-inside: avoid; }
+  blockquote { background: #f6f8fa; border-left: 4px solid #7895b2; padding: 12px 18px; margin-left: 0; }
+  pre { background: #f4f6f8; border: 1px solid #dce3ea; padding: 14px; white-space: pre-wrap; }
+  code { overflow-wrap: anywhere; }
+  a { color: #145b91; }
+  @media (max-width: 800px) { body { width: auto; margin: 0; padding: 22px; box-shadow: none; } #TOC > ul { columns: 1; } table { display: block; overflow-x: auto; } }
+  @media print { html { background: #fff; } body { width: auto; max-width: none; margin: 0; padding: 12mm; box-shadow: none; } #TOC > ul { columns: 2; } a { color: inherit; text-decoration: none; } }
+  
+
+
+
+
+/* Ajuste exclusivo de anchuras para la Matriz Maestra del apartado 12. */
+#pendientes-matriz-v12 {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#pendientes-matriz-v12 th:nth-child(1),
+#pendientes-matriz-v12 td:nth-child(1) { width: 7%; }
+#pendientes-matriz-v12 th:nth-child(2),
+#pendientes-matriz-v12 td:nth-child(2) { width: 8%; }
+#pendientes-matriz-v12 th:nth-child(3),
+#pendientes-matriz-v12 td:nth-child(3) { width: 18%; }
+#pendientes-matriz-v12 th:nth-child(4),
+#pendientes-matriz-v12 td:nth-child(4) { width: 10%; }
+#pendientes-matriz-v12 th:nth-child(5),
+#pendientes-matriz-v12 td:nth-child(5) { width: 45%; }
+#pendientes-matriz-v12 th:nth-child(6),
+#pendientes-matriz-v12 td:nth-child(6) { width: 12%; }
+#pendientes-matriz-v12 th,
+#pendientes-matriz-v12 td {
+  box-sizing: border-box;
+  padding: 0.45em 0.55em;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+
+
+/* DT-BE v2.6: contenedores de tablas para desplazamiento horizontal sin alterar el layout tabular. */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.3em 0 2em; -webkit-overflow-scrolling: touch; }
+.table-wrap table { margin: 0; }
+@media (max-width: 800px) { .table-wrap table { display: table; min-width: 640px; } }
+
+
+
+/* Restauración del estilo de tablas de referencia v2.3.
+   Evita que las reglas genéricas de Pandoc alteren bordes, espaciado y filas. */
+table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: .94em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+thead { background: #eaf0f6; }
+tbody {
+  margin-top: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+th, td {
+  border: 1px solid #cbd5df !important;
+  padding: 9px 11px !important;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+th { border-top: 1px solid #cbd5df !important; }
+td { border-top: 1px solid #cbd5df !important; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) { background: #f7f9fb; }
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.3em 0 2em;
+}
+.table-wrap table { width: 100%; min-width: 720px; margin: 0; }
+@media (max-width: 800px) {
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .table-wrap table { display: table !important; min-width: 680px; }
+}
+@media print {
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; }
+}
+</style>
+</head>
+<body>
+<h1>GIAR-ORION — AUD-BE-PEND-008</h1>
+<h2>Auditoría integral y seguimiento para el cierre de diseño documental</h2>
+<table>
+<thead><tr><th>Campo</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><td><strong>Código</strong></td><td>AUD-BE-PEND-008</td></tr>
+<tr><td><strong>Iniciativa</strong></td><td>GIAR-ORION — Backend</td></tr>
+<tr><td><strong>Documento auditado</strong></td><td>BE-PEND-008 v0.2</td></tr>
+<tr><td><strong>Documento maestro de referencia</strong></td><td>DT-BE_Diseno_Tecnico_Integral_Backend_GIAR-ORION_v3.6</td></tr>
+<tr><td><strong>Fecha de apertura</strong></td><td>01/12/2026</td></tr>
+<tr><td><strong>Estado</strong></td><td><strong>EN SEGUIMIENTO — CIERRE DOCUMENTAL PARCIAL</strong></td></tr>
+<tr><td><strong>Propósito</strong></td><td>Conservar la auditoría, la matriz de hallazgos, las decisiones de cierre y las evidencias documentales a medida que se resuelvan las formalizaciones receptoras.</td></tr>
+</tbody>
+</table>
+<hr/>
+<h2>1. Objeto y alcance de la auditoría</h2>
+<p>Este documento registra la auditoría integral de BE-PEND-008 v0.2 y su articulación con DT-BE v3.6 y los documentos receptores DT-BE-03, DT-BE-04, DT-BE-06 y DT-BE-07.</p>
+<p>El objetivo es determinar qué aspectos de BE-PEND-008 se encuentran resueltos en el plano del diseño documental, cuáles fueron formalizados en documentos receptores y cuáles requieren todavía una definición documental. Este registro será actualizado de manera acumulativa, conservando el historial de estados, evidencias y decisiones.</p>
+<p>La auditoría no acredita implementación, integración ejecutable, despliegue, validación técnica ni ejecución satisfactoria de pruebas.</p>
+<h2>2. Dictamen ejecutivo</h2>
+<p><strong>BE-PEND-008 v0.2 se considera resuelto en su núcleo de diseño documental.</strong> Sus criterios funcionales y decisiones técnicas aprobadas están consolidados. La formalización de configuración, exclusión interproceso, identidad, versionado e instantáneas avanzó sustancialmente en DT-BE-04 v0.5.</p>
+<p><strong>AUD-008-002 — RESUELTO EN DISEÑO DOCUMENTAL.</strong> DT-BE-04 v0.5, aprobado integralmente el 30/11/2026, satisface el alcance del hallazgo mediante la formalización del diario de transacciones multiarchivo y su recuperación transaccional. El trabajo residual de DT-BE-06 sobre recuperación general, backup, retención y restauración histórica permanece separado y no impide este cierre.</p>
+<p>Las formalizaciones receptoras de DT-BE-03, DT-BE-04 y DT-BE-07 cuentan con aprobaciones expresas dentro de sus respectivos alcances. DT-BE-07 v0.3 fue aprobado el 01/12/2026 y registra la aprobación de DT-BE-07 v0.2, que incorporó los procedimientos REC-01 a REC-11 y su cotejo complementario con T14-01 a T14-27. En consecuencia, AUD-008-006 y AUD-008-008 quedan cerrados en el plano de la formalización receptora y del diseño documental, con los límites y dependencias indicados en este registro. Los trabajos residuales de DT-BE-06 permanecen abiertos en AUD-008-005 y AUD-008-007.</p>
+<p>El cierre documental de estos hallazgos no acredita implementación, integración, despliegue, operación ni ejecución de pruebas. Permanecen pendientes la preparación técnica reproducible, el harness y los mecanismos de inyección de fallos, la definición de dependencias receptoras de DT-BE-06, los parámetros cuantitativos RPO/RTO y las campañas de ejecución en Windows 11 y Ubuntu. Tampoco implica el cierre integral de DT-BE-06 ni la actualización de DT-BE v3.6.</p>
+<h2>3. Criterios y decisiones que permanecen consolidados</h2>
+<ul>
+<li>Se mantienen los 30 criterios funcionales A-01 a E-05 aprobados en BE-PEND-008 v0.2.</li>
+<li>Se mantienen las 14 decisiones T-01 a T-14 aprobadas.</li>
+<li>Se conservan los ocho hallazgos AUD-008-001 a AUD-008-008 y su trazabilidad.</li>
+<li>Se conservan los 27 escenarios T14-01 a T14-27 como escenarios planificados, no ejecutados.</li>
+<li>No se reabren criterios ni decisiones aprobadas salvo que aparezca evidencia concreta de contradicción, incompatibilidad o imposibilidad técnica.</li>
+</ul>
+<p>La resolución documental de BE-PEND-008 no define por sí misma contratos REST/HTTP, autenticación y autorización, gestión de secretos, retención general, backups, recuperación general, ciclo de vida de agentes ni permisos efectivos de avatar/voz. Esos aspectos permanecen en los documentos responsables.</p>
+<h2>4. Matriz de auditoría de los ocho hallazgos</h2>
+<table>
+<thead><tr><th>ID</th><th>Hallazgo</th><th>Resultado del cotejo documental</th><th>Estado propuesto</th></tr></thead>
+<tbody>
+<tr><td>AUD-008-001</td><td>Identificación de pendientes de distinto nivel</td><td>Aclarado en BE-PEND-008 v0.2. Debe distinguirse el pendiente general de identificadores subordinados de otros documentos.</td><td><strong>RESUELTO</strong></td></tr>
+<tr><td>AUD-008-002</td><td>Diario de transacciones multiarchivo</td><td>DT-BE-04 v0.5 formaliza el ciclo de vida del diario, el catálogo de estados y sus transiciones, los puntos de interrupción, la matriz de recuperación y las condiciones de coherencia entre diario, archivos persistidos y configuración efectiva. El trabajo residual de DT-BE-06 sobre recuperación general, backup, retención y restauración histórica mantiene su alcance propio y no bloquea el cierre de este hallazgo.</td><td><strong>RESUELTO EN DISEÑO DOCUMENTAL</strong></td></tr>
+<tr><td>AUD-008-003</td><td>Exclusión de escrituras entre procesos</td><td>DT-BE-04 v0.5 incorpora la formalización de exclusión interproceso y el tratamiento de FT-03 v1.0.</td><td><strong>RESUELTO</strong></td></tr>
+<tr><td>AUD-008-004</td><td>Semántica de revisiones y huellas</td><td>DT-BE-04 v0.5 §23 formaliza identidad, versionado y huellas. DT-BE-03 v0.3, aprobada expresamente el 01/12/2026, formaliza su exposición contractual, el control optimista mediante expected_global_revision y expected_manifest_hash, y la representación de las huellas SHA-256 mediante exactamente 64 caracteres hexadecimales en minúscula. El contrato se mantiene coordinado con DT-BE-04 y no introduce ETag, If-Match ni endpoints nuevos.</td><td><strong>RESUELTO EN DISEÑO DOCUMENTAL</strong></td></tr>
+<tr><td>AUD-008-005</td><td>Ciclo de vida de instantáneas inmutables</td><td>DT-BE-04 v0.5 formaliza los Bloques A/B. Retención, backup, protección y recuperación histórica general corresponden a DT-BE-06.</td><td><strong>RESUELTO EN DT-BE-04 / PARCIAL EN DT-BE-06</strong></td></tr>
+<tr><td>AUD-008-006</td><td>Estabilización y observación multiplataforma</td><td>DT-BE-04 formaliza los aspectos de cambios externos y sincronización. DT-BE-07 v0.3, aprobado expresamente el 01/12/2026, formaliza el plan de validación multiplataforma y preserva la trazabilidad de los escenarios T14 relacionados con observación/estabilización, además de la cobertura complementaria REC. La formalización receptora queda aprobada; la ejecución y evidencia por plataforma siguen pendientes.</td><td>RESUELTO EN DISEÑO DOCUMENTAL; VALIDACIÓN TÉCNICA PENDIENTE</td></tr>
+<tr><td>AUD-008-007</td><td>Protección de trazabilidad</td><td>DT-BE-06 v0.1 deja pendientes ubicación, rotación, retención y controles de acceso de registros.</td><td><strong>PENDIENTE</strong></td></tr>
+<tr><td>AUD-008-008</td><td>Procedimientos y criterios de aceptación T14</td><td>DT-BE-07 v0.3, aprobado expresamente el 01/12/2026, registra la aprobación de la revisión v0.2, preserva los 27 identificadores T14 y sus resultados esperados, incorpora REC-01 a REC-11 y su matriz de cotejo complementario, y define condiciones, aceptación, evidencias y dependencias del plan. La formalización receptora queda aprobada en ese alcance. La ejecución de T14/REC y los mecanismos técnicos reproducibles permanecen pendientes.</td><td>RESUELTO EN DISEÑO DOCUMENTAL; EJECUCIÓN Y DEPENDENCIAS TÉCNICAS PENDIENTES</td></tr>
+</tbody>
+</table>
+<h2>5. Observaciones adicionales de auditoría</h2>
+<table>
+<thead><tr><th>ID</th><th>Observación</th><th>Severidad</th><th>Tratamiento</th></tr></thead>
+<tbody>
+<tr><td>AUD-PEND008-009</td><td>DT-BE v3.6 conserva estados de hallazgos que no reflejan completamente las formalizaciones posteriores incorporadas en DT-BE-04 v0.5.</td><td>ALTA</td><td>Actualizar la trazabilidad y la matriz del documento maestro en una revisión controlada, sin alterar el Anexo R histórico.</td></tr>
+<tr><td>AUD-PEND008-010</td><td>PA-RES-001 y PA-RES-002 deben permanecer identificadas como reservas técnicas, sin transformarse en decisiones arquitectónicas pendientes de BE-PEND-008.</td><td>MEDIA</td><td>Conservar su identificación y alcance; no darlas por resueltas ni reabrir el núcleo de BE-PEND-008 por su sola existencia.</td></tr>
+<tr><td>AUD-PEND008-011</td><td>Debe explicitarse que el cierre de BE-PEND-008 no implica el cierre de DT-BE-03, DT-BE-06 ni DT-BE-07.</td><td>MEDIA</td><td>Incorporar una aclaración expresa en la actualización del documento maestro y mantener estados independientes para los documentos receptores.</td></tr>
+</tbody>
+</table>
+<h2>6. Evidencia documental por documento receptor</h2>
+<h3>6.1 DT-BE-03 — Contratos REST y modelos JSON v0.3</h3>
+<ul>
+<li>El documento se identifica como <strong>BORRADOR PARA REVISIÓN</strong>.</li>
+<li>Su alcance contempla contratos REST, endpoints, payloads, códigos de error y detalles de transporte; las propuestas no deben tratarse como aprobadas salvo indicación expresa.</li>
+<li>Excluye la configuración global (DT-BE-04), seguridad y autorización, recuperación/operación (DT-BE-06) y pruebas (DT-BE-07).</li>
+<li>Asigna a DT-BE-04 la configuración; a DT-BE-06 seguridad/recuperación; y a DT-BE-07 pruebas.</li>
+<li>La formalización aprobada expone expected_global_revision y expected_manifest_hash en el cuerpo JSON, con distinción entre INVALID_REQUEST/400 y REQUEST_CONFLICT/409. No incorpora ETag ni If-Match y no crea endpoints, métodos ni operaciones nuevos. Las restantes propuestas y pendientes del documento conservan su estado propio.</li>
+</ul>
+<p>AUD-008-004: CERRADO EN DISEÑO DOCUMENTAL mediante DT-BE-03 v0.3, aprobado expresamente el 01/12/2026. No se requiere trabajo adicional para este hallazgo dentro del alcance auditado.</p>
+<h3>6.2 DT-BE-04 — Servicio de Gestión de Configuración v0.5</h3>
+<ul>
+<li>DT-BE-04 v0.5 fue aprobado integralmente en el plano documental el 30/11/2026.</li>
+<li>Formaliza los Bloques A/B, identidad, versionado, huellas, instantáneas inmutables y exclusión interproceso en el alcance aprobado.</li>
+<li>En §10.5–10.6.1 establece la identificación de operaciones, el registro y catálogo de estados del diario, las transiciones permitidas y sus condiciones.</li>
+<li>En §10.7 separa la persistencia de la publicación efectiva y exige registrar ambos resultados de forma correlacionada.</li>
+<li>En §10.8 y §10.8.1 incorpora siete puntos de recuperación y reglas obligatorias para verificar la coherencia entre diario, archivos persistidos y configuración efectiva.</li>
+<li>Integra FT-03 v1.0 como Anexo A.</li>
+<li>Conserva las reservas PA-RES-001 y PA-RES-002.</li>
+<li>No sustituye las responsabilidades de DT-BE-03, DT-BE-06 ni DT-BE-07.</li>
+</ul>
+<p><strong>Tratamiento:</strong> utilizar DT-BE-04 v0.5 como referencia aprobada para actualizar la trazabilidad de los hallazgos, sin modificar su contenido aprobado. La formalización de §10.5–10.8.1 resuelve AUD-008-002 en el plano del diseño documental.</p>
+<h3>6.3 DT-BE-06 — Seguridad, errores y recuperación de operación v0.1</h3>
+<ul>
+<li>El documento se identifica como <strong>BORRADOR PARA REVISIÓN</strong>.</li>
+<li>Registra eventos y campos mínimos de logs, pero declara pendientes formato, rotación, retención, ubicación, control de acceso y política de eliminación.</li>
+<li>Coordina con DT-BE-04: Backend como único escritor autorizado; cambios validados antes de aplicarse; configuración inválida no reemplaza la última válida; escrituras que evitan estados parcialmente escritos; y recuperación que no convierte estados temporales/incompletos en activos.</li>
+<li>Incluye pendientes relacionados con logs, backup/restauración, aislamiento de procesos/permisos efectivos en Windows y Ubuntu, y pruebas de seguridad/fallos/recuperación/compatibilidad.</li>
+</ul>
+<p><strong>Trabajo requerido:</strong> formalizar, en coordinación con DT-BE-04, los aspectos residuales de recuperación general, backup/restauración, retención y protección de trazabilidad. Este trabajo permanece dentro de la responsabilidad de DT-BE-06 y no constituye una condición pendiente para AUD-008-002, cuyo alcance transaccional quedó resuelto en DT-BE-04 v0.5. Debe distinguirse la inmutabilidad lógica de los registros de la protección frente a actores con privilegios superiores.</p>
+<p>Como criterio de protección, no registrar por defecto contraseñas, tokens, claves, cabeceras de autenticación ni cuerpos completos de conversación.</p>
+<h3>6.4 DT-BE-07 — Plan de Pruebas y Validación Multiplataforma v0.3</h3><p>DT-BE-07 v0.3 fue aprobado expresamente el 01/12/2026 como registro de aprobación de DT-BE-07 v0.2. La revisión v0.2 preserva los apartados originales 1 a 20 de v0.1, registra los hallazgos de revisión, conserva los identificadores y resultados esperados de T14-01 a T14-27, incorpora REC-01 a REC-11 y su matriz de relación complementaria con T14, y establece condiciones de ejecución, criterios de aceptación, evidencias, cobertura Windows 11/Ubuntu y dependencias. La v0.3 actualiza el estado documental y la trazabilidad de aprobación, sin modificar los criterios técnicos aprobados.</p><ul><li>AUD-008-006: RESUELTO EN DISEÑO DOCUMENTAL dentro del alcance de la formalización receptora de DT-BE-07. La ejecución multiplataforma y sus evidencias siguen pendientes.</li><li>AUD-008-008: RESUELTO EN DISEÑO DOCUMENTAL dentro del alcance aprobado: T14-01 a T14-27 quedan preservados y cotejados con REC-01 a REC-11; la incorporación de procedimientos REC está aprobada. Esto no significa que los casos hayan sido ejecutados ni que cada T14 tenga resultado PASS.</li><li>La aprobación de DT-BE-07 no completa por inferencia mecanismos de inyección de fallos, harness, versiones de entorno, herramientas, valores cuantitativos RPO/RTO ni definiciones de DT-BE-06. Esas dependencias conservan su estado pendiente.</li></ul>
+<h2>7. Distinciones que deben preservarse</h2>
+<ul>
+<li>La observación de cambios externos y la sincronización entre procesos Backend mediante consulta periódica de identidad global SQLite son mecanismos relacionados, pero no equivalentes.</li>
+<li>La formalización documental de una recuperación no demuestra que el mecanismo esté implementado o validado.</li>
+<li>La aprobación de un plan de pruebas no equivale a pruebas ejecutadas ni a resultados PASS.</li>
+<li>La inmutabilidad lógica de una evidencia no equivale automáticamente a protección frente a un actor con privilegios superiores.</li>
+<li>El cierre del pendiente general BE-PEND-008 no cierra automáticamente pendientes subordinados ni documentos receptores.</li>
+</ul>
+<h2>8. Plan de resolución documental</h2>
+<ol>
+<li><strong>Actualizar trazabilidad de DT-BE-04 v0.5:</strong> utilizarlo como referencia de los hallazgos ya formalizados, sin modificar su contenido aprobado.</li>
+<li>AUD-008-004 queda cerrado en diseño documental mediante DT-BE-03 v0.3. Los demás hallazgos permanecen sujetos a sus respectivos documentos responsables y evidencias.</li>
+<li><strong>Completar las formalizaciones residuales en DT-BE-06:</strong> abordar recuperación general, backup/restauración, retención y protección de trazabilidad dentro de su responsabilidad. AUD-008-002 queda excluido de este trabajo residual porque su alcance transaccional fue resuelto documentalmente en DT-BE-04 v0.5; permanecen AUD-008-005 y AUD-008-007 como hallazgos asociados a DT-BE-06.</li>
+<li>AUD-008-006 y AUD-008-008 quedan resueltos en diseño documental mediante DT-BE-07 v0.3, aprobado expresamente el 01/12/2026. La versión aprobada incorpora REC-01 a REC-11 y su cotejo con T14-01 a T14-27, preservando identificadores y resultados esperados. Permanecen pendientes la ejecución por plataforma, la generación de evidencias y las dependencias técnicas identificadas en DT-BE-07 y DT-BE-06.</li>
+<li><strong>Actualizar DT-BE v3.6:</strong> corregir la matriz de hallazgos y el estado de §11.39, conservar íntegro el Anexo R y registrar con precisión qué formalizaciones se resolvieron en documentos receptores.</li>
+<li><strong>Auditar consistencia final:</strong> comprobar referencias cruzadas, versiones, estados, anexos y hashes antes de emitir una nueva versión acumulativa del documento maestro.</li>
+</ol>
+<p><strong>Control de secuencia:</strong> no generar DT-BE v3.7 hasta completar las formalizaciones receptoras, verificar su consistencia y contar con las aprobaciones documentales correspondientes.</p>
+<h2>9. Estado de cierre propuesto</h2>
+<table>
+<thead><tr><th>Elemento</th><th>Estado</th><th>Observación</th></tr></thead>
+<tbody>
+<tr><td>Núcleo de BE-PEND-008 v0.2</td><td><strong>RESUELTO EN DISEÑO DOCUMENTAL</strong></td><td>Criterios y decisiones aprobados y consolidados.</td></tr>
+<tr><td>Formalizaciones en DT-BE-04 v0.5</td><td><strong>RESUELTAS EN EL ALCANCE APROBADO</strong></td><td>Documento receptor aprobado integralmente el 30/11/2026.</td></tr>
+<tr><td>Formalizaciones en DT-BE-03 v0.3</td><td><strong>APROBADAS CON PENDIENTES</strong></td><td>AUD-008-004 queda resuelto en diseño documental mediante DT-BE-03 v0.3; permanecen sus dependencias de alcance ya identificadas, sin extender la aprobación a endpoints u operaciones no definidos.</td></tr>
+<tr><td>Formalizaciones residuales en DT-BE-06 v0.1</td><td><strong>PENDIENTES DE REVISIÓN Y APROBACIÓN</strong></td><td>AUD-008-005 y AUD-008-007; además, recuperación general, backup/restauración y retención. El trabajo residual de DT-BE-06 no mantiene abierto AUD-008-002.</td></tr>
+<tr><td>Formalizaciones en DT-BE-07 v0.3</td><td>APROBADAS — CIERRE EN DISEÑO DOCUMENTAL</td><td>AUD-008-006 y AUD-008-008 quedan resueltos en el alcance de la formalización receptora. La ejecución T14/REC, evidencias Windows 11/Ubuntu, harness e inyección reproducible de fallos y demás dependencias técnicas siguen pendientes.</td></tr>
+<tr><td>Actualización de DT-BE v3.6</td><td><strong>PENDIENTE</strong></td><td>Se realizará después de resolver y verificar los documentos receptores.</td></tr>
+<tr><td>Implementación, integración, despliegue y pruebas</td><td><strong>NO ACREDITADOS POR ESTA AUDITORÍA</strong></td><td>No acreditados. La aprobación de DT-BE-07 v0.3 aprueba el plan documental, no la ejecución ni resultados PASS.</td></tr>
+</tbody>
+</table>
+<h2>10. Registro de actualizaciones</h2>
+<table>
+<thead><tr><th>Fecha</th><th>Versión del registro</th><th>Actualización</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>01/12/2026</td><td>0.1</td><td>Creación del registro AUD-BE-PEND-008. Incorporación del dictamen ejecutivo, matriz de ocho hallazgos, observaciones adicionales y plan de resolución documental, a partir de la auditoría de BE-PEND-008 v0.2, DT-BE v3.6 y los documentos receptores disponibles.</td><td>EN SEGUIMIENTO</td></tr>
+<tr><td>01/12/2026</td><td>0.2</td><td>Actualización acumulativa del estado y la evidencia de AUD-008-002. Se registra su resolución en diseño documental mediante DT-BE-04 v0.5 (§10.5–10.8.1), aprobado integralmente el 30/11/2026. Se ajustan la matriz, la evidencia por documento receptor, el alcance residual de DT-BE-06, el plan de seguimiento y el estado de cierre. No se modifican T-02 ni las decisiones aprobadas; no se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — CIERRE DOCUMENTAL PARCIAL</td></tr>
+<tr><td>01/12/2026</td><td>0.3</td><td>Actualización acumulativa tras la aprobación expresa de DT-BE-03 v0.3. Se registra el cierre documental de AUD-008-004, se actualizan su evidencia, matriz y plan de seguimiento, y se conserva abierto el resto de los hallazgos según sus responsables. No se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — CIERRE DOCUMENTAL PARCIAL</td></tr>
+<tr><td>01/12/2026</td><td>0.4</td><td>Actualización acumulativa: se incorporan las aprobaciones expresas de la distribución de responsabilidades entre DT-BE-04, DT-BE-06 y DT-BE-07, de PROP-005-01 a PROP-005-12 y de AUD-005-01 a AUD-005-12. Se registra la resolución de la contradicción entre DT-BE-06 v0.1 §13 y DT-BE-04 v0.5 §27.3.4. Se explicitan los parámetros técnicos que continúan pendientes antes de redactar DT-BE-06 v0.2. No se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — CRITERIOS APROBADOS; FORMALIZACIÓN RECEPTORA PENDIENTE</td></tr><tr><td>01/12/2026</td><td>0.5</td><td>Actualización acumulativa: se corrige la ubicación del marcador de fin del registro y se incorpora el §13, con el plan de trabajo por etapas para resolver los aspectos pendientes de backup y restauración. Se establecen estados de seguimiento y reglas para registrar análisis, alternativas, decisiones, aprobaciones, documentos receptores y evidencias. No se fijan parámetros técnicos aún pendientes ni se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — PLAN DE TRABAJO INCORPORADO</td></tr><tr><td>01/12/2026</td><td>0.6</td><td>Actualización acumulativa: se registra la aprobación expresa de los diez criterios ET1-01 a ET1-10 de la Etapa 1 — Política de backup; se actualiza su estado en el plan de trabajo y se incorpora el §14 con el alcance aprobado y sus límites expresos. La Etapa 1 queda resuelta en criterios de diseño documental. No se fijan parámetros reservados para etapas posteriores, no se acredita implementación ni pruebas y no se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — ETAPA 1 RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL</td></tr><tr><td>01/12/2026</td><td>0.7</td><td>Actualización acumulativa: se registra la aprobación expresa de los once criterios ET2-01 a ET2-11 de la Etapa 2 — Frecuencia y programación; se actualiza el estado de la etapa en §13 y se incorpora el §15 con frecuencias, disparadores, verificaciones, recuperación de ejecuciones omitidas, exclusión de concurrencia y registro de ejecuciones, respetando los límites expresos. La Etapa 2 queda resuelta en criterios de diseño documental. Los valores RPO/RTO, herramientas y mecanismos de programación no quedan definidos; no se acredita implementación ni pruebas y no se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — ETAPAS 1 Y 2 RESUELTAS EN CRITERIOS DE DISEÑO DOCUMENTAL</td></tr><tr><td>01/12/2026</td><td>0.8</td><td>Actualización acumulativa: se registra la aprobación expresa de los nueve criterios ET3-01 a ET3-09 de la Etapa 3 — Almacenamiento y protección; se actualiza su estado en §13, se ajusta la secuencia inmediata y se incorpora el §16 con el alcance aprobado y sus límites expresos. No se seleccionan dispositivos, ubicaciones físicas, medios, proveedores ni mecanismos concretos; no se acredita implementación ni pruebas y no se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — ETAPAS 1, 2 Y 3 RESUELTAS EN CRITERIOS DE DISEÑO DOCUMENTAL</td></tr><tr><td>01/12/2026</td><td>0.9</td><td>Actualización acumulativa: se registra la aprobación expresa de los trece criterios ET4-01 a ET4-13 de la Etapa 4 — Retención y rotación; se actualiza su estado en §13, se ajusta la secuencia inmediata y se incorpora el §17 con el alcance aprobado y sus límites expresos. Los plazos, cantidades y parámetros concretos permanecen pendientes; no se acredita implementación ni pruebas y no se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — ETAPAS 1, 2, 3 Y 4 RESUELTAS EN CRITERIOS DE DISEÑO DOCUMENTAL</td></tr>
+<tr><td>01/12/2026</td><td>0.10</td><td>Actualización acumulativa: se registra la aprobación expresa de los dieciocho criterios ET5-01 a ET5-18 de la Etapa 5 — Restauración y recuperación; se incorpora el §18 y se actualiza el estado de la etapa. Los procedimientos técnicos detallados, parámetros operativos, formalización receptora y pruebas permanecen pendientes. No se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — ETAPAS 1 A 5 RESUELTAS EN CRITERIOS DE DISEÑO DOCUMENTAL</td></tr>
+<tr><td>01/12/2026</td><td>0.11</td><td>Actualización acumulativa: se registra la aprobación expresa de los diecisiete criterios ET6-01 a ET6-17 de la Etapa 6 — RPO y RTO; se incorpora el §19 y se actualiza el estado de la etapa. Los valores cuantitativos de RPO/RTO, su cotejo integral, la trazabilidad, los procedimientos receptores y las pruebas permanecen pendientes. No se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — ETAPAS 1 A 6 RESUELTAS EN CRITERIOS DE DISEÑO DOCUMENTAL</td></tr>
+<tr><td>01/12/2026</td><td>0.12</td><td>Actualización acumulativa: se incorporan las aprobaciones expresas de RTO-C01 a RTO-C09, RPO-M01 a RPO-M12, RTO-M01 a RTO-M16 y la matriz REC-01 a REC-11 con sus criterios de validación. Se actualiza §13.4 y se agregan los §§20 a 23 para dejar constancia de la capacidad operativa recuperada, las metodologías de medición y los escenarios aprobados. No se seleccionan valores numéricos RPO/RTO ni se acredita ejecución de pruebas, implementación o actualización de DT-BE v3.6.</td><td>EN SEGUIMIENTO — ETAPA 6 RESUELTA EN CRITERIOS; VALORES Y PRUEBAS PENDIENTES</td></tr><tr><td>01/12/2026</td><td>0.13</td><td>Actualización acumulativa: se registra la aprobación expresa de los dieciséis criterios TRZ-01 a TRZ-16 de la Etapa 7 — Trazabilidad; se actualiza su estado en §13.1 y la secuencia inmediata en §13.4, y se incorpora el §24 con los requisitos funcionales aprobados, las reglas de consistencia y los límites de formalización. Se conservan sin ampliación las diez familias de codificación y las cuatro estructuras conceptuales de PT01-DEC-034. No se agregan campos ni contratos, no se seleccionan mecanismos técnicos y no se acredita implementación ni pruebas. No se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — ETAPAS 1 A 7 RESUELTAS EN CRITERIOS; FORMALIZACIÓN Y PRUEBAS PENDIENTES</td></tr>
+<tr><td>01/12/2026</td><td>0.14</td><td>Actualización acumulativa: se incorpora la propuesta integral de Etapa 8 con procedimientos REC-01 a REC-11, relación complementaria con T14-01 a T14-27, condiciones comunes, evidencias, criterios PASS/FAIL/BLOCKED/NOT RUN, mediciones RPO/RTO, cobertura Windows 11/Ubuntu y dependencias pendientes. No se declaran pruebas ejecutadas ni valores numéricos aprobados.</td><td>PROPUESTA PARA REVISIÓN Y APROBACIÓN</td></tr><tr><td>01/12/2026</td><td>0.15</td><td>Actualización acumulativa: se registra la aprobación expresa e integral del §25 de AUD-BE-PEND-008 v0.14, correspondiente a la matriz de validación y pruebas REC-01 a REC-11, su relación con T14-01 a T14-27, condiciones comunes, criterios de aceptación, evidencias, mediciones y cobertura multiplataforma. Se actualiza el estado de la Etapa 8 y la secuencia de trabajo. La aprobación es documental: no acredita ejecución, resultados PASS, implementación, integración ni despliegue; tampoco aprueba valores numéricos RPO/RTO ni resuelve dependencias técnicas pendientes.</td><td>ETAPA 8 — PROCEDIMIENTOS Y CRITERIOS APROBADOS EN DISEÑO DOCUMENTAL; FORMALIZACIÓN RECEPTORA Y EJECUCIÓN PENDIENTES</td></tr><tr><td>01/12/2026</td><td>0.16</td><td>Actualización acumulativa tras la aprobación expresa de DT-BE-07 v0.2, registrada en DT-BE-07 v0.3. Se actualizan el dictamen, la matriz AUD-008-001..008, la evidencia receptora, el plan de resolución y el estado de cierre. AUD-008-006 y AUD-008-008 quedan resueltos en diseño documental dentro del alcance aprobado. Se mantienen pendientes la ejecución de T14/REC, las evidencias por plataforma, el harness y la inyección reproducible de fallos, los parámetros RPO/RTO y las dependencias de DT-BE-06. No se actualiza DT-BE v3.6.</td><td>EN SEGUIMIENTO — FORMALIZACIÓN RECEPTORA DT-BE-07 APROBADA; EJECUCIÓN Y DEPENDENCIAS TÉCNICAS PENDIENTES</td></tr></tbody>
+</table>
+<h2>11. Criterio para futuras actualizaciones</h2>
+<p>Este documento se mantendrá como registro acumulativo. Cada actualización deberá indicar fecha, versión del registro, documento receptor afectado, hallazgo relacionado, evidencia examinada, cambio realizado, aprobación recibida y estado resultante. Los estados anteriores se conservarán en el historial; no se reemplazarán silenciosamente.</p>
+<p>No se marcará un hallazgo como RESUELTO únicamente porque exista un documento receptor: deberá comprobarse que la formalización está incluida en una versión identificada y aprobada, que cubre el alcance del hallazgo y que no invade responsabilidades de otros documentos.</p>
+<hr/>
+<h2>12. Actualización v0.4 — aprobaciones y resolución de responsabilidades del 01/12/2026</h2>
+<p><strong>Registro de aprobación expresa.</strong> Se incorporan a este registro las siguientes aprobaciones comunicadas para BE-PEND-008:</p>
+<h3>12.1 Distribución de responsabilidades aprobada</h3>
+<table>
+<thead><tr><th>Documento</th><th>Responsabilidad aprobada</th><th>Límite de coordinación</th></tr></thead>
+<tbody>
+<tr><td>DT-BE-04</td><td>Persistencia, transacciones, versionado, coherencia y publicación de configuraciones.</td><td>Proporciona los mecanismos técnicos de persistencia y publicación utilizados por los procedimientos de backup y restauración; no asume la política general de backup ni la retención de copias.</td></tr>
+<tr><td>DT-BE-06</td><td>Políticas y procedimientos de backup, restauración, protección, retención y recuperación histórica.</td><td>Define la estrategia y los procedimientos de respaldo y recuperación utilizando los mecanismos de DT-BE-04, sin redefinirlos.</td></tr>
+<tr><td>DT-BE-07</td><td>Pruebas, criterios de aceptación y evidencias.</td><td>Define la cobertura y los procedimientos de prueba, así como la ejecución, resultados y evidencias. La aprobación documental de criterios o procedimientos no acredita pruebas ejecutadas ni resultados PASS.</td></tr>
+</tbody>
+</table>
+<h3>12.2 Propuestas PROP-005-01 a PROP-005-12</h3>
+<p>Se registran como <strong>APROBADAS</strong> las doce propuestas PROP-005-01 a PROP-005-12. Su aprobación establece criterios de diseño documental para el tratamiento de información respaldable, modalidades y verificaciones, captura coherente, destino, retención y rotación, protección, restauración, tratamiento de fallos, RPO/RTO, trazabilidad, coordinación con la liberación de instantáneas y cobertura de pruebas.</p>
+<p>La aprobación no fija por sí sola valores numéricos ni selecciona herramientas, bibliotecas, proveedores, rutas físicas o mecanismos criptográficos concretos que no hayan sido expresamente decididos. Se mantienen los límites y alcances aprobados de cada propuesta; no se incorporan campos adicionales a las estructuras conceptuales de PT01-DEC-034.</p>
+<h3>12.3 Observaciones AUD-005-01 a AUD-005-12</h3>
+<p>Se incorporan las doce observaciones definitivas AUD-005-01 a AUD-005-12 con su tratamiento y estado. Quedan resueltas en cuanto a los criterios de diseño y la asignación de responsabilidades aprobados. Esta calificación no significa que todos los parámetros técnicos estén definidos ni que las formalizaciones receptoras hayan sido redactadas, aprobadas o implementadas.</p>
+<table>
+<thead><tr><th>Observación</th><th>Tratamiento registrado</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>AUD-005-01</td><td>Eliminar la ambigüedad de responsabilidades mediante la distribución aprobada y la corrección de DT-BE-06 §13.</td><td>RESUELTA EN CRITERIO; corrección receptora pendiente.</td></tr>
+<tr><td>AUD-005-02</td><td>Definir el inventario de información respaldable, distinguiendo artefactos, manifiestos, revisiones, huellas y metadatos; excluir instantáneas locales en memoria como persistencia histórica y tratar secretos específicamente.</td><td>RESUELTA EN CRITERIO; formalización en DT-BE-06 pendiente.</td></tr>
+<tr><td>AUD-005-03</td><td>Establecer modalidades de backup completo, previo a cambios relevantes, verificación posterior a cada generación y verificación periódica, sin fijar frecuencias numéricas.</td><td>RESUELTA EN CRITERIO; calendario y frecuencias pendientes.</td></tr>
+<tr><td>AUD-005-04</td><td>Establecer destino configurable y separado de la configuración operativa, con organización lógica diferenciada, sin imponer ruta física ni proveedor cloud.</td><td>RESUELTA EN CRITERIO; destino físico/medio pendiente.</td></tr>
+<tr><td>AUD-005-05</td><td>Distinguir historial de configuración, backups operativos y copias protegidas; evitar eliminar la única copia recuperable, una copia en restauración o una copia sujeta a conservación; registrar eliminaciones.</td><td>RESUELTA EN CRITERIO; plazos y cantidades de retención pendientes.</td></tr>
+<tr><td>AUD-005-06</td><td>Establecer SHA-256 para integridad, controles de acceso, tratamiento de corrupción y definición de cifrado y protección de claves cuando corresponda.</td><td>RESUELTA EN CRITERIO; mecanismos concretos de protección/cifrado pendientes.</td></tr>
+<tr><td>AUD-005-07</td><td>Definir restauración completa y selectiva con identificación, verificación, reconstrucción de candidata, validación, persistencia, nueva revisión global, publicación y registro.</td><td>RESUELTA EN CRITERIO; procedimiento detallado de restauración selectiva pendiente.</td></tr>
+<tr><td>AUD-005-08</td><td>Rechazar copias corruptas, manifiestos inconsistentes, componentes faltantes o candidatas inválidas; ante fallo de persistencia/publicación conservar la configuración e instantánea efectiva válida anterior.</td><td>RESUELTA EN CRITERIO; formalización receptora pendiente.</td></tr>
+<tr><td>AUD-005-09</td><td>Definir RPO y RTO explícitos y relacionarlos con frecuencia, retención, almacenamiento y pruebas.</td><td>RESUELTA EN CRITERIO; valores numéricos pendientes.</td></tr>
+<tr><td>AUD-005-10</td><td>Definir trazabilidad coordinada con PT01-DEC-034 y AUD-008-007, sin agregar campos no aprobados.</td><td>RESUELTA EN CRITERIO; esquema detallado pendiente de cotejo y formalización.</td></tr>
+<tr><td>AUD-005-11</td><td>Distinguir liberación de instantáneas en memoria, eliminación de versiones persistidas y eliminación de backups, aplicando AB-DEC-015 donde corresponda.</td><td>RESUELTA EN CRITERIO; formalización receptora pendiente.</td></tr>
+<tr><td>AUD-005-12</td><td>Asignar a DT-BE-07 la cobertura de pruebas de generación/verificación, corrupción, restauración completa/selectiva/histórica, fallos, conservación de configuración válida, interrupciones y compatibilidad Windows 11/Ubuntu.</td><td>RESUELTA EN CRITERIO; procedimientos y evidencias en DT-BE-07 pendientes.</td></tr>
+</tbody>
+</table>
+<h3>12.4 Resolución de la contradicción documental</h3>
+<p>Se registra como <strong>RESUELTA EN EL PLANO DE RESPONSABILIDADES Y CRITERIOS</strong> la contradicción entre DT-BE-06 v0.1 §13, que contenía una asignación genérica de aspectos de backup a DT-BE-04, y DT-BE-04 v0.5 §27.3.4, que asigna a DT-BE-06 backup, retención, protección, restauración y recuperación histórica.</p>
+<p>Prevalece la distribución de responsabilidades aprobada y consignada en §12.1 de esta actualización: DT-BE-04 conserva persistencia, transacciones, identidad/versionado, coherencia y publicación; DT-BE-06 asume política y procedimientos de backup, almacenamiento, retención, protección, restauración y recuperación histórica; DT-BE-07 asume pruebas, criterios de aceptación y evidencias. DT-BE-06 utilizará los mecanismos de DT-BE-04 sin redefinirlos.</p>
+<p>La resolución no modifica retroactivamente DT-BE-06 v0.1 ni DT-BE-04 v0.5. La corrección textual correspondiente deberá incorporarse en una nueva versión de DT-BE-06, una vez resueltos los parámetros técnicos pendientes.</p>
+<h3>12.5 Parámetros técnicos pendientes antes de redactar DT-BE-06 v0.2</h3>
+<p>Aunque las observaciones quedaron resueltas en cuanto a criterios y responsabilidades, antes de redactar DT-BE-06 v0.2 deben definirse y aprobarse, según corresponda, los siguientes parámetros:</p>
+<ul>
+<li>Valores de RPO y RTO.</li>
+<li>Frecuencias y calendario de generación y verificación de copias.</li>
+<li>Plazos y cantidades de retención y reglas de rotación.</li>
+<li>Destino físico y medios de almacenamiento de las copias.</li>
+<li>Mecanismos concretos de protección, cifrado y protección/gestión de claves.</li>
+<li>Procedimiento detallado de restauración selectiva.</li>
+<li>Esquema de trazabilidad, cotejado con las familias de códigos y estructuras conceptuales aprobadas en PT01-DEC-034, sin agregar campos no aprobados.</li>
+</ul>
+<p>En consecuencia, <strong>no se declara redactada, aprobada ni cerrada DT-BE-06 v0.2</strong>. Tampoco se declara que las pruebas correspondientes hayan sido ejecutadas. Los hallazgos AUD-005-01 a AUD-005-12 quedan resueltos en criterio, pero su formalización receptora y los parámetros expresamente pendientes conservan el estado indicado en las tablas precedentes.</p>
+<p><strong>Control de secuencia:</strong> no actualizar DT-BE v3.6 ni generar una nueva versión del documento maestro por efecto de esta actualización. La consolidación en DT-BE v3.6 deberá realizarse después de completar, cotejar y aprobar las formalizaciones receptoras correspondientes.</p>
+<h2>13. Plan de trabajo para la resolución de los aspectos pendientes de backup y restauración</h2><p>Este apartado establece la secuencia de trabajo para completar los aspectos pendientes identificados en §12.5 y en las observaciones AUD-005-01 a AUD-005-12. Su finalidad es mantener en un único registro rector el alcance de cada etapa, las cuestiones que deben resolverse y el estado de su tratamiento.</p><p>La incorporación de este plan organiza el seguimiento documental; <strong>no constituye por sí misma una decisión técnica adicional, una aprobación de parámetros no definidos, una modificación de DT-BE-06 ni evidencia de implementación o ejecución de pruebas</strong>.</p><h3>13.1 Etapas de trabajo</h3><table>
+<thead><tr><th>Etapa</th><th>Tema</th><th>Alcance de trabajo</th><th>Estado inicial</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Política de backup</td><td>Definir qué información debe respaldarse; distinguir configuración, manifiestos, historial y copias protegidas; precisar las modalidades de respaldo comprendidas en los criterios aprobados y sus condiciones generales. Identificar los elementos que requieren tratamiento diferenciado, sin anticipar decisiones sobre secretos, cifrado o medios.</td><td><strong>RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL</strong></td></tr>
+<tr><td>2</td><td>Frecuencia y programación</td><td>Analizar frecuencias, calendario y eventos que disparan la generación y verificación de copias. Vincular las alternativas con las modalidades aprobadas y con los objetivos RPO/RTO, sin fijar valores antes de su análisis y aprobación.</td><td><strong>RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL</strong></td></tr>
+<tr><td>3</td><td>Almacenamiento y protección</td><td>Definir destino lógico y físico, medios, separación respecto de la configuración operativa, controles de acceso, integridad, cifrado y gestión de claves. Determinar los mecanismos concretos sin presumir proveedor, ruta, tecnología ni solución.</td><td><strong>RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL</strong></td></tr>
+<tr><td>4</td><td>Retención y rotación</td><td>Establecer plazos, cantidades y reglas de retención, rotación y eliminación; preservar la distinción entre historial de configuración, backups operativos y copias protegidas; evitar eliminar la única copia recuperable o una copia sujeta a conservación.</td><td><strong>RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL</strong></td></tr>
+<tr><td>5</td><td>Restauración y recuperación</td><td>Definir los procedimientos de restauración completa y selectiva, verificación de integridad, reconstrucción y validación de candidatas, persistencia, asignación de nueva revisión global, publicación efectiva, rollback y registro de resultados, coordinando con DT-BE-04.</td><td><strong>RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL</strong></td></tr>
+<tr><td>6</td><td>RPO y RTO</td><td>Establecer los criterios de alcance, medición, verificabilidad y coherencia de los objetivos de pérdida de datos (RPO) y tiempo de recuperación (RTO); posteriormente seleccionar y aprobar sus valores cuantitativos y cotejarlos con frecuencias, retención, almacenamiento, procedimientos y pruebas.</td><td><strong>RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL; valores cuantitativos pendientes</strong></td></tr>
+<tr><td>7</td><td>Trazabilidad</td><td>Formalizar la trazabilidad de generación, almacenamiento, verificación, retención, eliminación, restauración y recuperación, cotejándola con las familias de códigos y estructuras conceptuales aprobadas en PT01-DEC-034. No incorporar campos no aprobados.</td><td><strong>RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL</strong>; definición de campos, contratos y mecanismos concretos pendiente en DT-BE-06; procedimientos y pruebas pendientes en DT-BE-07.</td></tr>
+<tr><td>8</td><td>Validación y pruebas</td><td>Coordinar con DT-BE-07 los escenarios, condiciones iniciales, procedimientos reproducibles, resultados esperados, evidencias y criterios de aceptación para backup, verificación, corrupción, restauración, fallos e interrupciones, incluyendo las plataformas contempladas.</td><td>RESUELTA EN CRITERIOS Y PROCEDIMIENTOS DE DISEÑO DOCUMENTAL; FORMALIZACIÓN RECEPTORA DT-BE-07 v0.3 APROBADA; EJECUCIÓN Y DEPENDENCIAS TÉCNICAS PENDIENTES</td></tr>
+</tbody>
+</table><h3>13.2 Registro de seguimiento de cada etapa</h3><p>Para cada etapa se documentarán, según corresponda:</p><ul>
+<li>Alcance y cuestiones concretas que deben resolverse.</li>
+<li>Antecedentes y documentos utilizados como evidencia.</li>
+<li>Alternativas técnicas analizadas, con ventajas, límites y consecuencias.</li>
+<li>Propuesta de decisión y sus fundamentos.</li>
+<li>Aprobación expresa recibida, identificando con precisión qué se aprobó y qué quedó excluido.</li>
+<li>Documento receptor y sección que deberá formalizar la decisión.</li>
+<li>Estado resultante, cuestiones pendientes y dependencias con otras etapas.</li>
+<li>Evidencias de validación o pruebas, cuando correspondan, sin confundir su planificación con su ejecución.</li>
+</ul><h3>13.3 Reglas de control del plan</h3><ul>
+<li>Las etapas podrán desarrollarse de manera coordinada cuando exista dependencia técnica, pero no se considerarán cerradas por el solo hecho de haber sido iniciadas o analizadas.</li>
+<li>Ninguna alternativa se considerará decisión aprobada hasta contar con aprobación expresa.</li>
+<li>Los criterios de retención y rotación de la Etapa 4 quedan aprobados; sus valores concretos de plazos, cantidades y parámetros operativos permanecen pendientes hasta su análisis y aprobación. Los criterios de la Etapa 6 quedan aprobados, pero los valores cuantitativos de RPO y RTO todavía requieren análisis y aprobación expresa. Los destinos físicos, medios, cifrado y gestión de claves también permanecen pendientes en sus respectivos alcances.</li>
+<li>Las decisiones deberán respetar la distribución de responsabilidades aprobada en §12.1: DT-BE-04 para mecanismos de persistencia, transacciones, versionado, coherencia y publicación; DT-BE-06 para política y procedimientos de backup/restauración/protección/retención/recuperación; DT-BE-07 para pruebas, criterios de aceptación y evidencias.</li>
+<li>La formalización en DT-BE-06 v0.2 se realizará una vez resueltos y cotejados los parámetros y procedimientos que correspondan. No se anticipa su redacción ni aprobación.</li>
+<li>La actualización de DT-BE v3.6 queda diferida hasta completar, cotejar y aprobar las formalizaciones receptoras correspondientes.</li>
+<li>La aprobación documental de una política o procedimiento no acredita implementación, integración, despliegue ni pruebas ejecutadas. Esos estados requerirán evidencias específicas.</li>
+</ul><h3>13.4 Secuencia inmediata</h3><p>Las Etapas 1 a 7 recibieron aprobación expresa de sus respectivos criterios de diseño documental. Para la Etapa 6 se aprobaron además la definición de capacidad operativa recuperada (RTO-C01 a RTO-C09), las metodologías de medición del RPO (RPO-M01 a RPO-M12) y del RTO (RTO-M01 a RTO-M16), y la matriz de escenarios REC-01 a REC-11. Para la Etapa 7 se aprobaron los criterios TRZ-01 a TRZ-16, registrados en §24. La Etapa 6 mantiene pendientes la selección y aprobación expresa de los valores cuantitativos de RPO y RTO, su cotejo con frecuencias, retención, almacenamiento y procedimientos, y la ejecución de pruebas. Para la Etapa 8, el §25 de esta auditoría fue aprobado integralmente y su formalización receptora quedó incorporada en DT-BE-07 v0.2, aprobado expresamente y registrado en DT-BE-07 v0.3. Quedan aprobados documentalmente REC-01 a REC-11 y su cotejo complementario con T14-01 a T14-27. Permanecen pendientes el harness y los mecanismos reproducibles de inyección de fallos, las dependencias receptoras de DT-BE-06, la preparación de campañas, la ejecución en Windows 11 y Ubuntu y la generación de evidencias. No se atribuyen resultados PASS ni se acredita implementación, integración o despliegue.</p>
+<h3>13.5 Resultado de la Etapa 1</h3><p><strong>Estado: RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL.</strong> La aprobación comprende exclusivamente los diez criterios ET1-01 a ET1-10 detallados en §14. No acredita implementación, integración, despliegue, ejecución de backups ni pruebas de restauración o verificación. La formalización receptora en DT-BE-06 queda pendiente de la resolución y el cotejo de los parámetros y procedimientos que correspondan.</p><h2>14. Aprobación de la Etapa 1 — Política de backup (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> El 01/12/2026 se aprobaron los diez criterios ET1-01 a ET1-10 en los términos presentados. La aprobación se limita al alcance indicado en cada criterio y no extiende decisiones a parámetros técnicos que fueron expresamente reservados para etapas posteriores.</p>
+<table>
+<thead><tr><th>ID</th><th>Criterio aprobado</th><th>Alcance aprobado</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>ET1-01</td><td>Respaldo de artefactos</td><td>Incluir los archivos persistidos necesarios para reconstruir las configuraciones.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-02</td><td>Respaldo de manifiestos</td><td>Conservar los manifiestos y su información de identidad y composición.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-03</td><td>Respaldo histórico</td><td>Conservar las revisiones históricas necesarias para la recuperación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-04</td><td>Integridad</td><td>Conservar los datos necesarios para verificar los artefactos mediante SHA-256.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-05</td><td>Instantáneas en memoria</td><td>Excluirlas como mecanismo de persistencia histórica.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-06</td><td>Separación de categorías</td><td>Diferenciar historial de configuración, backups operativos y copias protegidas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-07</td><td>Secretos</td><td>Identificarlos y establecer un tratamiento diferenciado, sin decidir todavía su mecanismo de protección.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-08</td><td>Modalidades</td><td>Contemplar backup completo y backup previo a cambios relevantes.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-09</td><td>Verificación</td><td>Verificar cada backup generado y realizar verificaciones periódicas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET1-10</td><td>Recuperabilidad</td><td>Asegurar que la información respaldada permita reconstruir una configuración válida.</td><td><strong>APROBADO</strong></td></tr>
+</tbody>
+</table>
+<h3>14.1 Límites expresos de la aprobación</h3>
+<p>La aprobación de ET1-01 a ET1-10 no define frecuencias ni calendarios; eventos concretos que disparan backups; cantidad de copias; plazos de retención o rotación; destino físico ni medios; cifrado ni gestión de claves; tratamiento operativo definitivo de secretos; procedimiento concreto de captura coherente de SQLite/WAL; procedimiento de restauración selectiva; valores de RPO/RTO; herramientas, bibliotecas, proveedores o rutas físicas. Estos aspectos permanecen sujetos a análisis y aprobación en las etapas correspondientes.</p>
+<p>La aprobación tampoco acredita implementación, integración, despliegue, generación efectiva de backups, verificación técnica ni ejecución de pruebas. La formalización de los criterios en DT-BE-06 deberá realizarse respetando la distribución de responsabilidades aprobada en §12.1 y sin redefinir los mecanismos asignados a DT-BE-04 ni las responsabilidades de prueba asignadas a DT-BE-07.</p>
+<h2>15. Aprobación de la Etapa 2 — Frecuencia y programación (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> El 01/12/2026 se aprobaron los once criterios ET2-01 a ET2-11 en los términos presentados. La aprobación comprende las frecuencias, los eventos disparadores, las verificaciones, el tratamiento de ejecuciones omitidas, la exclusión de concurrencia y el registro de ejecuciones descritos a continuación.</p>
+<table>
+<thead><tr><th>ID</th><th>Criterio aprobado</th><th>Alcance aprobado</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>ET2-01</td><td>Backup completo periódico</td><td>Generar un backup completo cada 24 horas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-02</td><td>Backup previo a cambios relevantes</td><td>Generar un backup obligatorio antes de aplicar un cambio relevante.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-03</td><td>Backup inicial</td><td>Generar un backup inicial obligatorio al establecer la primera configuración respaldable.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-04</td><td>Backup manual</td><td>Permitir generar un backup extraordinario mediante solicitud autorizada.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-05</td><td>Backup preventivo de mantenimiento</td><td>Generar un backup antes de operaciones de mantenimiento que puedan afectar información respaldable.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-06</td><td>Backup preventivo de restauración</td><td>Contemplar una copia preventiva antes de iniciar una restauración.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-07</td><td>Verificación posterior</td><td>Verificar obligatoriamente cada backup después de su generación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-08</td><td>Verificación periódica</td><td>Realizar una verificación periódica cada 7 días.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-09</td><td>Recuperación de calendario</td><td>Si el sistema estuvo apagado cuando correspondía una ejecución programada, registrar la ejecución no realizada y, al reiniciar, generar una única copia pendiente, sin reproducir individualmente todas las ejecuciones omitidas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-10</td><td>Exclusión de concurrencia</td><td>No permitir backups simultáneos sobre el mismo conjunto de información; mantener una única ejecución activa y evitar interferencias con una copia no finalizada.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET2-11</td><td>Registro de ejecuciones</td><td>Registrar las ejecuciones programadas, manuales, omitidas, demoradas y fallidas.</td><td><strong>APROBADO</strong></td></tr>
+</tbody>
+</table>
+<h3>15.1 Límites expresos de la aprobación</h3>
+<ul>
+<li>La frecuencia de backup completo cada 24 horas y la verificación periódica cada 7 días quedan aprobadas como criterios de programación.</li>
+<li>La aprobación de ET2-01 no constituye por sí sola la aprobación de un RPO de 24 horas. La compatibilidad de la programación con los objetivos RPO/RTO deberá cotejarse en la Etapa 6.</li>
+<li>La recuperación de calendario establece una única copia pendiente al reiniciar, sin reproducir todas las ejecuciones omitidas; no define todavía un mecanismo técnico de scheduler ni un servicio de supervisión.</li>
+<li>La exclusión de concurrencia se limita a impedir backups simultáneos sobre el mismo conjunto de información. No selecciona una biblioteca, mecanismo de bloqueo ni implementación concreta.</li>
+<li>No se seleccionan herramientas, bibliotecas, servicios del sistema operativo, mecanismos de programación, rutas, destinos físicos ni medios.</li>
+<li>No se definen cantidades ni plazos de retención, ni reglas de rotación; tampoco se resuelven cifrado, protección de claves, valores RPO/RTO o procedimientos de restauración.</li>
+<li>La aprobación no acredita implementación, integración, despliegue, generación efectiva de copias, verificaciones técnicas ni ejecución de pruebas. La formalización receptora corresponde a DT-BE-06 y las pruebas a DT-BE-07, respetando los mecanismos de DT-BE-04.</li>
+</ul>
+<p><strong>Estado de la Etapa 2: RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL.</strong> La formalización en DT-BE-06 y la validación mediante DT-BE-07 permanecen pendientes.</p>
+<h2>16. Aprobación de la Etapa 3 — Almacenamiento y protección (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> El 01/12/2026 se aprobaron los nueve criterios ET3-01 a ET3-09 en los términos presentados. La aprobación comprende los criterios funcionales de separación, configurabilidad, integridad, control de acceso, tratamiento diferenciado de información sensible, cifrado, gestión de claves y detección de corrupción. No selecciona dispositivos, ubicaciones físicas, medios, proveedores, bibliotecas ni mecanismos concretos.</p>
+<table>
+<thead><tr><th>ID</th><th>Criterio aprobado</th><th>Alcance aprobado</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>ET3-01</td><td>Separación lógica</td><td>El destino de backup será independiente de la ubicación de configuración operativa.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-02</td><td>Configurabilidad</td><td>La ubicación del destino podrá configurarse sin modificar los mecanismos funcionales de backup.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-03</td><td>Separación física</td><td>Se distinguirá entre separación lógica y separación en dispositivos físicos diferentes.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-04</td><td>Integridad</td><td>Se utilizará SHA-256 para verificar la integridad de las copias y sus artefactos respaldados.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-05</td><td>Control de acceso</td><td>El acceso a las copias estará restringido según permisos autorizados.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-06</td><td>Protección de información sensible</td><td>Los secretos y demás información sensible tendrán un tratamiento diferenciado.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-07</td><td>Cifrado</td><td>Se definirá un mecanismo de cifrado para proteger las copias almacenadas cuando corresponda.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-08</td><td>Gestión de claves</td><td>Se establecerán criterios para proteger, utilizar y recuperar las claves necesarias para acceder a las copias.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET3-09</td><td>Detección de corrupción</td><td>Una copia cuya integridad no pueda verificarse no podrá considerarse válida para restauración.</td><td><strong>APROBADO</strong></td></tr>
+</tbody>
+</table>
+<h3>16.1 Límites expresos de la aprobación</h3>
+<ul>
+<li>La aprobación establece la independencia lógica y la configurabilidad del destino de backup, y exige distinguir la separación lógica de la separación física. No selecciona un dispositivo ni obliga a una ubicación física concreta.</li>
+<li>Se mantiene la distinción entre las alternativas analizadas —otro directorio del mismo volumen, otro volumen o disco interno, unidad externa y almacenamiento de red—. La aprobación no selecciona ninguna de ellas como destino principal.</li>
+<li>SHA-256 queda aprobado como criterio de verificación de integridad. No se define aquí un formato concreto de manifiesto, registro ni estructura de almacenamiento adicional.</li>
+<li>Se aprueban los principios de control de acceso, tratamiento diferenciado de información sensible, cifrado cuando corresponda, gestión de claves y rechazo de copias cuya integridad no pueda verificarse. Los mecanismos concretos permanecen pendientes.</li>
+<li>No se seleccionan proveedores, servicios, bibliotecas, algoritmos de cifrado, gestores de claves, rutas físicas, dispositivos ni medios.</li>
+<li>La aprobación no define retención ni rotación, procedimientos de restauración, valores RPO/RTO ni trazabilidad detallada; esos asuntos corresponden a las etapas posteriores.</li>
+<li>La aprobación no acredita implementación, integración, despliegue, almacenamiento efectivo, cifrado operativo ni pruebas. La formalización receptora corresponde a DT-BE-06, respetando los mecanismos de DT-BE-04 y las responsabilidades de prueba de DT-BE-07.</li>
+</ul>
+<p><strong>Estado de la Etapa 3: RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL.</strong> La formalización en DT-BE-06 y la validación mediante DT-BE-07 permanecen pendientes.</p>
+<h2>17. Aprobación de la Etapa 4 — Retención y rotación (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> El 01/12/2026 se aprobaron los trece criterios ET4-01 a ET4-13 en los términos presentados. La aprobación establece las reglas funcionales para políticas de retención, rotación, eliminación segura y tratamiento de situaciones excepcionales. No fija todavía plazos concretos, cantidades máximas, calendarios de retención ni parámetros numéricos.</p>
+<table>
+<thead><tr><th>ID</th><th>Criterio aprobado</th><th>Alcance aprobado</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>ET4-01</td><td>Política explícita</td><td>El sistema deberá contar con una política de retención explícita para los backups operativos.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET4-02</td><td>Plazos de conservación</td><td>La política deberá permitir establecer plazos de conservación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET4-03</td><td>Cantidades de copias</td><td>La política deberá permitir establecer cantidades máximas o criterios de cantidad de copias conservadas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET4-04</td><td>Separación de copias protegidas</td><td>La retención deberá diferenciar backups operativos de copias protegidas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET4-05</td><td>Protección del historial</td><td>El historial de configuración necesario para reconstrucción no podrá eliminarse mediante la rotación ordinaria de backups.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET4-06</td><td>Elegibilidad para eliminación</td><td>La rotación deberá identificar las copias que pueden eliminarse sin comprometer la recuperación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET4-07</td><td>Única copia recuperable</td><td>No podrá eliminarse la única copia recuperable de una configuración válida.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET4-08</td><td>Copia en uso</td><td>No podrá eliminarse una copia que esté siendo utilizada en una restauración.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET4-09</td><td>Conservación especial</td><td>Las copias sujetas a conservación especial quedarán excluidas de la rotación ordinaria.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET4-10</td><td>Integridad y trazabilidad</td><td>Una eliminación deberá preservar la integridad del conjunto de copias restantes y su trazabilidad.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET4-11</td><td>Indeterminación segura</td><td>Si no puede determinarse con seguridad qué copias pueden eliminarse, la operación de eliminación deberá detenerse.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET4-12</td><td>Falta de espacio</td><td>La falta de espacio no autorizará la eliminación de copias protegidas ni de la única copia recuperable.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET4-13</td><td>Estado de rotación</td><td>Las operaciones de rotación deberán poder distinguir entre una ejecución completada y una interrumpida o fallida.</td><td><strong>APROBADO</strong></td></tr>
+</tbody>
+</table>
+<h3>17.1 Límites expresos de la aprobación</h3>
+<ul>
+<li>Quedan aprobadas las reglas funcionales de retención y rotación, incluida la distinción entre historial de configuración, backups operativos y copias protegidas.</li>
+<li>La aprobación no fija plazos diarios, semanales, mensuales ni de otra periodicidad; tampoco cantidades máximas, mínimas ni una política escalonada concreta.</li>
+<li>No se define todavía cuándo se crea una copia protegida, quién autoriza su liberación ni qué procedimiento operativo se utiliza para eliminar copias.</li>
+<li>La aprobación no autoriza eliminar información histórica necesaria para reconstrucción, copias en uso, copias sujetas a conservación especial ni la única copia recuperable.</li>
+<li>La falta de espacio no prevalece sobre las restricciones de conservación aprobadas. Si la elegibilidad de una copia no puede determinarse con seguridad, la eliminación debe detenerse.</li>
+<li>Los valores y parámetros concretos deberán analizarse en coordinación con la Etapa 6 — RPO y RTO, sin presumir que la aprobación de frecuencias de la Etapa 2 determina por sí sola la política de retención.</li>
+<li>La aprobación no acredita implementación, integración, despliegue, eliminación efectiva ni pruebas. La formalización receptora corresponde a DT-BE-06 y la validación mediante pruebas a DT-BE-07, respetando los mecanismos de DT-BE-04.</li>
+</ul>
+<p><strong>Estado de la Etapa 4: RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL.</strong> Los plazos, cantidades y parámetros concretos de retención/rotación permanecen pendientes de definición. La formalización en DT-BE-06 y la validación mediante DT-BE-07 también permanecen pendientes.</p>
+<h2>18. Aprobación de la Etapa 5 — Restauración y recuperación (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> Se registra la aprobación de los criterios ET5-01 a ET5-18 en los términos presentados para la Etapa 5 del plan de trabajo.</p>
+<h3>18.1 Criterios aprobados</h3>
+<table>
+<thead><tr><th>ID</th><th>Criterio aprobado</th><th>Alcance</th></tr></thead>
+<tbody>
+<tr><td>ET5-01</td><td>Identificación inequívoca de la copia de origen.</td><td>Toda restauración deberá identificar inequívocamente la copia de seguridad de origen.</td></tr>
+<tr><td>ET5-02</td><td>Verificación previa de integridad.</td><td>Antes de iniciar una restauración deberá verificarse la integridad de la copia seleccionada mediante los mecanismos aprobados.</td></tr>
+<tr><td>ET5-03</td><td>Rechazo de copias inválidas.</td><td>Una copia corrupta, incompleta o con manifiesto inconsistente no podrá utilizarse para restaurar una configuración activa.</td></tr>
+<tr><td>ET5-04</td><td>Verificación de contenido necesario.</td><td>Se verificará que la copia contiene los componentes y antecedentes necesarios para la modalidad solicitada.</td></tr>
+<tr><td>ET5-05</td><td>Restauración completa.</td><td>El sistema permitirá restauraciones completas de configuraciones respaldadas.</td></tr>
+<tr><td>ET5-06</td><td>Restauración selectiva.</td><td>El sistema permitirá restauraciones selectivas de componentes identificados.</td></tr>
+<tr><td>ET5-07</td><td>Coherencia de restauración selectiva.</td><td>La restauración selectiva reconstruirá una configuración candidata completa y coherente, considerando dependencias y composición del manifiesto.</td></tr>
+<tr><td>ET5-08</td><td>Identidad y procedencia.</td><td>Se preservará la identidad, procedencia y trazabilidad de los componentes recuperados.</td></tr>
+<tr><td>ET5-09</td><td>Validación de candidatas.</td><td>Toda configuración candidata deberá superar validaciones de integridad, estructura y coherencia antes de poder convertirse en efectiva.</td></tr>
+<tr><td>ET5-10</td><td>Persistencia transaccional.</td><td>La persistencia utilizará los mecanismos transaccionales formalizados en DT-BE-04, sin redefinirlos en DT-BE-06.</td></tr>
+<tr><td>ET5-11</td><td>Nueva revisión global.</td><td>Toda restauración que modifique efectivamente la configuración generará una nueva revisión global, sin reutilizar ni retroceder revisiones históricas.</td></tr>
+<tr><td>ET5-12</td><td>Publicación condicionada.</td><td>La configuración restaurada solo podrá convertirse en efectiva después de completar satisfactoriamente la persistencia y las condiciones de publicación.</td></tr>
+<tr><td>ET5-13</td><td>Rechazo de candidatas fallidas.</td><td>Ante fallos de verificación, reconstrucción o validación, la candidata será rechazada y se conservará la configuración efectiva anterior.</td></tr>
+<tr><td>ET5-14</td><td>Recuperación transaccional.</td><td>Ante fallos de persistencia o publicación se aplicarán las reglas de recuperación transaccional de DT-BE-04, preservando la coherencia entre diario, archivos persistidos y configuración efectiva.</td></tr>
+<tr><td>ET5-15</td><td>Tratamiento de interrupciones.</td><td>Una restauración interrumpida deberá poder identificarse y tratarse sin considerarla automáticamente completada.</td></tr>
+<tr><td>ET5-16</td><td>Copia preventiva.</td><td>Antes de iniciar una restauración deberá contemplarse una copia preventiva de la configuración existente, conforme a ET2-06.</td></tr>
+<tr><td>ET5-17</td><td>Clasificación del resultado.</td><td>El resultado permitirá distinguir entre operación completada, rechazada, fallida o interrumpida.</td></tr>
+<tr><td>ET5-18</td><td>Información de reconstrucción.</td><td>Se conservará la información necesaria para reconstruir qué copia se utilizó, qué modalidad se solicitó y cuál fue el resultado.</td></tr>
+</tbody>
+</table>
+<h3>18.2 Límites expresos de la aprobación</h3>
+<ul>
+<li>La aprobación establece criterios funcionales; no constituye todavía un procedimiento técnico detallado de restauración completa ni selectiva.</li>
+<li>No selecciona herramientas, bibliotecas, algoritmos, mecanismos de rollback independientes ni tecnologías adicionales a los mecanismos ya formalizados en DT-BE-04.</li>
+<li>El tratamiento concreto de secretos y claves durante la restauración permanece pendiente.</li>
+<li>Los criterios de la Etapa 6 se aprobaron posteriormente; la selección y aprobación de los valores cuantitativos de RPO y RTO permanece pendiente.</li>
+<li>El esquema definitivo de eventos y registros permanece pendiente de la Etapa 7. No se agregan campos a las estructuras conceptuales aprobadas en PT01-DEC-034.</li>
+<li>Los procedimientos reproducibles y las evidencias de prueba permanecen pendientes de la Etapa 8 y de su formalización en DT-BE-07.</li>
+<li>La aprobación no acredita implementación, integración, despliegue, validación técnica ni pruebas ejecutadas.</li>
+<li>DT-BE-06 deberá formalizar los procedimientos de restauración y recuperación utilizando los mecanismos de DT-BE-04; DT-BE-07 deberá definir y documentar la validación mediante pruebas.</li>
+</ul>
+<p><strong>Estado de la Etapa 5: RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL.</strong> Los procedimientos técnicos detallados, parámetros operativos, formalización receptora y pruebas permanecen pendientes.</p>
+<h2>19. Aprobación de la Etapa 6 — RPO y RTO (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> El 01/12/2026 se aprobaron los diecisiete criterios ET6-01 a ET6-17 en los términos presentados. La aprobación establece el marco funcional para definir, medir y verificar los objetivos RPO y RTO; no selecciona por sí sola sus valores cuantitativos.</p>
+<h3>19.1 Alcance de los criterios aprobados</h3>
+<table>
+<thead><tr><th>ID</th><th>Criterio aprobado</th><th>Alcance aprobado</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>ET6-01</td><td>RPO explícito</td><td>El diseño deberá establecer un objetivo explícito de punto de recuperación (RPO), que identifique la pérdida máxima de información temporalmente admisible.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-02</td><td>RTO explícito</td><td>El diseño deberá establecer un objetivo explícito de tiempo de recuperación (RTO).</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-03</td><td>Valores cuantificables</td><td>Los objetivos RPO y RTO deberán expresarse mediante valores temporales cuantificables.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-04</td><td>Objetivo y resultado real</td><td>Se distinguirá el objetivo RPO/RTO establecido del resultado efectivamente alcanzado durante cada recuperación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-05</td><td>Verificabilidad</td><td>Los objetivos deberán poder verificarse mediante evidencias identificables.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-06</td><td>Coherencia con programación</td><td>El RPO deberá ser coherente con las frecuencias, modalidades y eventos de backup aprobados, sin inferirse automáticamente de ellos.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-07</td><td>Referencia temporal del RPO</td><td>La evaluación del RPO deberá tomar como referencia la última copia completa, verificada y recuperable, y no solamente el inicio de una ejecución de backup.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-08</td><td>Ejecuciones omitidas o fallidas</td><td>La evaluación deberá considerar las ejecuciones omitidas, fallidas o demoradas y sus efectos sobre el punto de recuperación disponible.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-09</td><td>Coherencia con retención</td><td>La política de retención deberá conservar los antecedentes y copias necesarios para alcanzar los objetivos de recuperación aprobados.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-10</td><td>Alcance del RTO</td><td>La medición del RTO deberá contemplar las actividades necesarias de selección, verificación, reconstrucción, validación, persistencia y publicación de la configuración recuperada.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-11</td><td>Inicio y fin de medición</td><td>Deberán definirse los puntos de inicio y finalización de la medición del RTO; el intervalo deberá representar el tiempo transcurrido desde el incidente que requiere recuperación hasta el restablecimiento de la capacidad operativa acordada.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-12</td><td>Recuperación y cumplimiento</td><td>Se distinguirá la recuperación completada del cumplimiento efectivo del objetivo RTO.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-13</td><td>Incumplimientos identificables</td><td>Los incumplimientos de RPO o RTO deberán poder identificarse y analizarse.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-14</td><td>Coherencia integral</td><td>Los valores aprobados deberán ser compatibles con el almacenamiento, la retención, la restauración y los mecanismos de verificación definidos.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-15</td><td>Alcance de información y servicios</td><td>Deberá explicitarse qué información y qué servicios quedan comprendidos por los objetivos RPO y RTO.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-16</td><td>Condiciones de aplicabilidad</td><td>Deberán explicitarse las condiciones operativas bajo las cuales resultan aplicables y medibles los objetivos RPO y RTO.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>ET6-17</td><td>Protección de configuración válida</td><td>El cumplimiento de los objetivos no podrá obtenerse omitiendo verificaciones ni publicando una configuración inválida; si no se satisfacen las condiciones de recuperación, deberán respetarse las reglas de rechazo y conservación de la configuración efectiva válida.</td><td><strong>APROBADO</strong></td></tr>
+</tbody>
+</table>
+<h3>19.2 Límites expresos de la aprobación</h3>
+<ul>
+<li>La aprobación comprende los criterios ET6-01 a ET6-17 en los términos indicados; no implica que se hayan seleccionado valores numéricos concretos de RPO o RTO.</li>
+<li>Los escenarios numéricos ilustrativos analizados durante la propuesta no quedan aprobados por esta decisión. Cualquier valor concreto deberá presentarse y recibir aprobación expresa.</li>
+<li>El backup completo cada 24 horas y la verificación periódica cada 7 días aprobados en la Etapa 2 no determinan por sí solos un RPO de 24 horas ni garantizan su cumplimiento.</li>
+<li>La existencia de una copia pendiente generada al reiniciar, conforme a ET2-09, no elimina por sí sola el riesgo de exceder el RPO si se producen cambios antes de generar y verificar esa copia.</li>
+<li>El alcance inicial de estos objetivos se limita a la configuración administrada por el Backend: archivos respaldables, manifiestos, identidad, revisiones, huellas y metadatos necesarios para su reconstrucción. No se extiende automáticamente a todos los agentes, modelos o componentes de infraestructura.</li>
+<li>La medición deberá distinguir el objetivo establecido del resultado real y utilizar evidencias suficientes para determinar el punto de recuperación disponible y el tiempo de restablecimiento operativo.</li>
+<li>La aprobación no acredita implementación, integración, despliegue, recuperación efectiva ni pruebas ejecutadas. La formalización de la política y los procedimientos corresponde a DT-BE-06; los escenarios, criterios de aceptación y evidencias de prueba corresponden a DT-BE-07, respetando los mecanismos de DT-BE-04.</li>
+</ul>
+<p><strong>Estado de la Etapa 6: RESUELTA EN CRITERIOS DE DISEÑO DOCUMENTAL.</strong> La selección y aprobación de los valores cuantitativos de RPO y RTO, su cotejo integral y su formalización receptora permanecen pendientes.</p>
+<h2>20. Definición aprobada de capacidad operativa recuperada y finalización del RTO (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> Se registra la aprobación de los nueve criterios RTO-C01 a RTO-C09 para definir la capacidad operativa recuperada y el punto de finalización de la medición del RTO.</p>
+<h3>20.1 Criterios aprobados</h3>
+<table>
+<thead><tr><th>ID</th><th>Criterio</th><th>Condición aprobada</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>RTO-C01</td><td>Backend operativo</td><td>El proceso Backend se encuentra iniciado y operativo.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-C02</td><td>Configuración persistida</td><td>La configuración recuperada se encuentra correctamente persistida.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-C03</td><td>Verificación de componentes y manifiesto</td><td>Los componentes y el manifiesto superan las verificaciones correspondientes.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-C04</td><td>Reconstrucción coherente</td><td>La configuración reconstruida se encuentra completa y coherente.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-C05</td><td>Publicación efectiva</td><td>La configuración efectiva recuperada ha sido publicada.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-C06</td><td>Disponibilidad de configuración</td><td>El servicio puede proporcionar la configuración efectiva vigente.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-C07</td><td>Capacidad de gestión</td><td>El servicio puede recibir y procesar operaciones autorizadas de gestión de configuración.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-C08</td><td>Ausencia de recuperación impeditiva pendiente</td><td>No quedan operaciones de recuperación pendientes que impidan trabajar con la configuración vigente.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-C09</td><td>Registro de recuperación</td><td>La recuperación y su resultado quedan registrados.</td><td><strong>APROBADO</strong></td></tr>
+</tbody>
+</table>
+<h3>20.2 Punto de finalización y alcance</h3>
+<p>La medición del RTO finaliza cuando se verifica el cumplimiento conjunto de RTO-C01 a RTO-C09. La recuperación no se considera operativamente completada por el solo hecho de haber generado una copia, reconstruido una candidata, completado la persistencia o iniciado la publicación: deben satisfacerse todas las condiciones aprobadas.</p>
+<p>El alcance definido corresponde a la capacidad operativa de gestión de configuración del Backend. No extiende automáticamente el objetivo RTO a agentes especializados, ORION, modelos de IA, Ollama u otros proveedores, Frontend ni servicios externos.</p>
+<p>La propuesta de estados nominales de recuperación discutida durante el análisis no queda incorporada como enumeración aprobada por esta decisión. Su definición, si fuera necesaria, deberá tratarse y aprobarse separadamente.</p>
+<p><strong>Estado:</strong> criterios de capacidad operativa recuperada y punto de finalización del RTO <strong>APROBADOS EN DISEÑO DOCUMENTAL</strong>. No se acreditan implementación ni pruebas ejecutadas.</p>
+<h2>21. Metodología aprobada para la medición del RPO (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> Se registra la aprobación de los doce criterios RPO-M01 a RPO-M12 para calcular, conservar y evaluar el RPO real.</p>
+<h3>21.1 Criterios aprobados</h3>
+<table>
+<thead><tr><th>ID</th><th>Criterio</th><th>Condición aprobada</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>RPO-M01</td><td>Referencia temporal</td><td>El cálculo toma como referencia la primera detección del incidente.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RPO-M02</td><td>Copia completa</td><td>Solo se consideran copias completas y recuperables.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RPO-M03</td><td>Verificación posterior</td><td>La copia debe haber superado la verificación de integridad posterior a su generación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RPO-M04</td><td>Verificación previa a restauración</td><td>Antes de restaurarla debe verificarse nuevamente su integridad, conforme a ET5-02.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RPO-M05</td><td>Instante del estado representado</td><td>Debe identificarse el instante temporal exacto del estado de configuración representado por la copia.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RPO-M06</td><td>Reconstrucción coherente</td><td>La copia debe contener manifiestos, componentes, revisiones y antecedentes necesarios para reconstruir una configuración coherente.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RPO-M07</td><td>Rechazo de copias inválidas</td><td>Las copias incompletas, corruptas, inconsistentes o no verificables no pueden utilizarse como punto de recuperación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RPO-M08</td><td>Selección de copia anterior</td><td>Si la última copia no es recuperable, debe utilizarse la anterior que sí cumpla las condiciones.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RPO-M09</td><td>Registro del RPO real</td><td>El RPO real debe calcularse y conservarse como evidencia de cada recuperación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RPO-M10</td><td>Comparación con el objetivo</td><td>El RPO real debe compararse con el objetivo aprobado e identificarse cualquier incumplimiento.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RPO-M11</td><td>Ejecuciones que afectan el punto de recuperación</td><td>Deben registrarse ejecuciones omitidas, demoradas y fallidas que puedan afectar el punto de recuperación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RPO-M12</td><td>Objetivo y resultado real</td><td>El cálculo debe distinguir el RPO objetivo del RPO real observado.</td><td><strong>APROBADO</strong></td></tr>
+</tbody>
+</table>
+<h3>21.2 Definición operativa y distinción temporal</h3>
+<p>El RPO real se define como el intervalo entre la primera detección del incidente y el instante de referencia del estado de configuración representado por la última copia completa, íntegra, verificada y recuperable que permite reconstruir una configuración válida. El instante de generación o de verificación de la copia no sustituye al instante del estado de configuración que esa copia representa.</p>
+<p>Se distinguen conceptualmente los siguientes instantes: <code>recovery_point_at</code>, instante del estado de configuración representado; <code>backup_completed_at</code>, momento en que terminó la generación de la copia; y <code>backup_verified_at</code>, momento en que terminó satisfactoriamente su verificación. Estos nombres son referencias conceptuales para el análisis y <strong>no constituyen campos aprobados</strong> del esquema de trazabilidad PT01-DEC-034.</p>
+<h3>21.3 Consecuencias y límites</h3>
+<ul>
+<li>Una copia generada pero no verificada satisfactoriamente no se considera un punto de recuperación válido.</li>
+<li>Una copia verificada que posteriormente se detecta dañada o inconsistente se rechaza; se busca la copia anterior más reciente que cumpla los requisitos.</li>
+<li>Si no existe ninguna copia recuperable, no existe punto de recuperación válido y debe registrarse la imposibilidad de recuperación y el incumplimiento correspondiente.</li>
+<li>La programación de backup completo cada 24 horas y la verificación periódica cada 7 días, aprobadas en ET2, no garantizan por sí solas un RPO máximo de 24 horas.</li>
+<li>La copia pendiente generada al reiniciar conforme a ET2-09 no elimina el riesgo de exceder el RPO antes de que esa copia finalice y supere su verificación.</li>
+</ul>
+<p><strong>Estado:</strong> metodología de medición del RPO <strong>APROBADA EN DISEÑO DOCUMENTAL</strong>. El valor cuantitativo objetivo permanece pendiente.</p>
+<h2>22. Metodología aprobada para la medición del RTO (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> Se registra la aprobación de los dieciséis criterios RTO-M01 a RTO-M16 para medir el tiempo de recuperación, conservar sus evidencias y analizar incumplimientos.</p>
+<h3>22.1 Criterios aprobados</h3>
+<table>
+<thead><tr><th>ID</th><th>Criterio</th><th>Condición aprobada</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>RTO-M01</td><td>Detección del incidente</td><td>Registrar el instante de primera detección del incidente.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M02</td><td>Declaración formal</td><td>Registrar separadamente la declaración formal del incidente.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M03</td><td>Medición por etapa</td><td>Registrar el inicio y la finalización de cada etapa de recuperación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M04</td><td>Selección de copia</td><td>Medir la identificación y selección de la copia.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M05</td><td>Verificación de integridad</td><td>Medir la verificación de integridad.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M06</td><td>Reconstrucción</td><td>Medir la reconstrucción de la configuración candidata.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M07</td><td>Validación</td><td>Medir la validación de estructura y coherencia.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M08</td><td>Persistencia</td><td>Medir la persistencia transaccional.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M09</td><td>Publicación</td><td>Medir la publicación efectiva.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M10</td><td>Finalización operativa</td><td>Registrar el instante en que se cumplen RTO-C01 a RTO-C09.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M11</td><td>Tiempo total</td><td>Calcular el tiempo total desde la primera detección hasta la recuperación operativa.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M12</td><td>Modalidad de restauración</td><td>Registrar separadamente los tiempos de restauración completa y selectiva.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M13</td><td>Interrupciones y reintentos</td><td>Identificar interrupciones, esperas, reintentos y operaciones fallidas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M14</td><td>Recuperación y cumplimiento</td><td>Distinguir recuperación completada de recuperación dentro del objetivo temporal.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M15</td><td>Evidencias</td><td>Conservar evidencias suficientes para reconstruir la medición.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>RTO-M16</td><td>Incumplimientos</td><td>Registrar los incumplimientos del RTO objetivo y sus causas.</td><td><strong>APROBADO</strong></td></tr>
+</tbody>
+</table>
+<h3>22.2 Inicio y finalización de la medición</h3>
+<p>El RTO se mide desde la primera detección del incidente que requiere recuperación hasta el instante en que se verifica el cumplimiento conjunto de RTO-C01 a RTO-C09. La declaración formal del incidente se conserva como evento separado y no modifica el instante inicial de medición.</p>
+<p>Se conservan conceptualmente los registros <code>incident_detected_at</code> y <code>incident_declared_at</code>. El primero identifica el inicio del RTO; el segundo identifica el evento de declaración formal. Estos nombres se documentan como referencias conceptuales y no constituyen por sí solos campos aprobados del esquema PT01-DEC-034.</p>
+<h3>22.3 Cálculo y análisis por etapas</h3>
+<p>El RTO total se obtiene de la diferencia entre el instante de finalización operativa y el instante de primera detección. No debe calcularse simplemente sumando las duraciones de las etapas, porque algunas operaciones podrían ejecutarse parcialmente en paralelo. Las duraciones individuales se conservan para analizar el consumo de tiempo y localizar demoras, esperas, interrupciones y reintentos.</p>
+<p>Los tiempos de restauración completa y selectiva se registran por separado. La restauración selectiva deberá reconstruir una candidata completa y coherente conforme a ET5-07; no se presume que sea necesariamente más rápida que la restauración completa.</p>
+<p><strong>Estado:</strong> metodología de medición del RTO <strong>APROBADA EN DISEÑO DOCUMENTAL</strong>. El valor cuantitativo objetivo permanece pendiente. No se acreditan mediciones técnicas ni pruebas ejecutadas.</p>
+<h2>23. Matriz aprobada de escenarios de validación RPO/RTO (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> Se registra la aprobación de la matriz REC-01 a REC-11 y de sus criterios de validación. La aprobación establece los escenarios y resultados esperados para su futura formalización y ejecución; no significa que las pruebas hayan sido ejecutadas.</p>
+<h3>23.1 Escenarios aprobados</h3>
+<table>
+<thead><tr><th>ID</th><th>Escenario</th><th>Condición inicial</th><th>Resultado esperado</th></tr></thead>
+<tbody>
+<tr><td>REC-01</td><td>Recuperación normal</td><td>Existe una copia completa, íntegra, verificada y recuperable.</td><td>Se reconstruye, valida, persiste y publica la configuración.</td></tr>
+<tr><td>REC-02</td><td>Última copia corrupta</td><td>La copia más reciente presenta corrupción o inconsistencia y existe una copia anterior válida.</td><td>Se rechaza la copia dañada y se utiliza la copia anterior más reciente que resulte recuperable.</td></tr>
+<tr><td>REC-03</td><td>Backup interrumpido</td><td>La generación de una copia se interrumpe antes de finalizar.</td><td>La copia incompleta no se considera recuperable ni se utiliza para restauración.</td></tr>
+<tr><td>REC-04</td><td>Verificación fallida</td><td>La copia termina de generarse, pero falla su verificación obligatoria.</td><td>La copia se rechaza como punto de recuperación.</td></tr>
+<tr><td>REC-05</td><td>Restauración interrumpida</td><td>Se interrumpe el procedimiento durante la reconstrucción de la candidata.</td><td>La recuperación queda identificada como interrumpida; no se publica una configuración incompleta.</td></tr>
+<tr><td>REC-06</td><td>Fallo de persistencia</td><td>La candidata fue reconstruida y validada, pero falla la persistencia transaccional.</td><td>Se aplica la recuperación definida en DT-BE-04 y se conserva la configuración efectiva anterior.</td></tr>
+<tr><td>REC-07</td><td>Fallo de publicación</td><td>La persistencia se completa, pero falla la publicación efectiva.</td><td>Se aplica el procedimiento transaccional correspondiente; no se declara recuperación operativa hasta cumplir RTO-C01 a RTO-C09.</td></tr>
+<tr><td>REC-08</td><td>Restauración completa</td><td>Se requiere recuperar el conjunto completo de configuración desde una copia válida.</td><td>Se reconstruye y publica una configuración completa, coherente y válida.</td></tr>
+<tr><td>REC-09</td><td>Restauración selectiva</td><td>Se requiere recuperar componentes específicos, con sus dependencias.</td><td>Se reconstruye una candidata completa y coherente, considerando el manifiesto y las dependencias.</td></tr>
+<tr><td>REC-10</td><td>Ausencia de copias recuperables</td><td>No existe ninguna copia que supere las verificaciones necesarias.</td><td>No se publica una configuración inválida. Se registra la imposibilidad de recuperación y el incumplimiento correspondiente.</td></tr>
+<tr><td>REC-11</td><td>Recuperación después de apagado prolongado</td><td>El sistema permaneció apagado durante uno o más períodos en los que correspondían backups programados y, al reiniciar, existe una copia pendiente conforme a ET2-09.</td><td>Se registra el período sin backups; se genera una única copia pendiente conforme a ET2-09; la copia no se considera válida hasta finalizar y superar su verificación; se identifica cualquier incumplimiento del RPO.</td></tr>
+</tbody>
+</table>
+<h3>23.2 Mediciones obligatorias por escenario</h3>
+<table>
+<thead><tr><th>Dato conceptual</th><th>Finalidad</th><th>Estado del nombre</th></tr></thead>
+<tbody>
+<tr><td><code>scenario_id</code></td><td>Identificar el escenario.</td><td>Referencia conceptual; no es campo aprobado.</td></tr>
+<tr><td><code>incident_detected_at</code></td><td>Registrar la primera detección del incidente.</td><td>Referencia conceptual; el criterio temporal está aprobado.</td></tr>
+<tr><td><code>incident_declared_at</code></td><td>Registrar separadamente la declaración formal.</td><td>Referencia conceptual; el registro separado está aprobado.</td></tr>
+<tr><td><code>recovery_started_at</code></td><td>Registrar el inicio efectivo del procedimiento de recuperación, sin confundirlo con el inicio del RTO.</td><td>Referencia conceptual; no es campo aprobado.</td></tr>
+<tr><td><code>recovery_point_at</code></td><td>Identificar el instante del estado de configuración representado por la copia utilizada.</td><td>Referencia conceptual; no es campo aprobado.</td></tr>
+<tr><td><code>backup_completed_at</code></td><td>Registrar la finalización de la generación de la copia.</td><td>Referencia conceptual; no es campo aprobado.</td></tr>
+<tr><td><code>backup_verified_at</code></td><td>Registrar la finalización satisfactoria de la verificación de la copia.</td><td>Referencia conceptual; no es campo aprobado.</td></tr>
+<tr><td><code>recovery_completed_at</code></td><td>Registrar el instante en que se cumplen RTO-C01 a RTO-C09, cuando corresponda.</td><td>Referencia conceptual; no es campo aprobado.</td></tr>
+<tr><td><code>rpo_actual</code></td><td>Conservar el RPO real calculado.</td><td>Referencia conceptual; no es campo aprobado.</td></tr>
+<tr><td><code>rto_actual</code></td><td>Conservar el RTO real calculado.</td><td>Referencia conceptual; no es campo aprobado.</td></tr>
+<tr><td><code>recovery_status</code></td><td>Registrar el estado final del procedimiento.</td><td>Referencia conceptual; no se aprueba aquí una enumeración de estados.</td></tr>
+<tr><td><code>evidence_reference</code></td><td>Referenciar las evidencias de ejecución.</td><td>Referencia conceptual; no es campo aprobado.</td></tr>
+</tbody>
+</table>
+<h3>23.3 Criterios de aceptación comunes</h3>
+<ol>
+<li>La copia utilizada debe estar identificada inequívocamente.</li>
+<li>Su integridad debe estar verificada.</li>
+<li>Deben conservarse los manifiestos y antecedentes necesarios.</li>
+<li>No debe publicarse una configuración incompleta o incoherente.</li>
+<li>La persistencia debe respetar los mecanismos transaccionales de DT-BE-04.</li>
+<li>La publicación efectiva debe distinguirse de la persistencia.</li>
+<li>Los fallos deben dejar evidencia suficiente para reconstruir lo sucedido.</li>
+<li>El resultado debe distinguir entre completado, rechazado, fallido e interrumpido, conforme a los criterios aprobados de restauración.</li>
+<li>Deben calcularse RPO y RTO cuando exista un resultado que permita hacerlo.</li>
+<li>Debe registrarse expresamente cuando no sea posible recuperar o medir alguno de esos indicadores.</li>
+</ol>
+<p>REC-10 no puede considerarse una recuperación completada. Debe producir evidencias útiles para analizar el incumplimiento y determinar si el diseño de backup y retención resulta suficiente.</p>
+<h3>23.4 Validación multiplataforma y responsabilidades</h3>
+<p>Los escenarios deberán validarse separadamente en Windows 11 y Ubuntu. La ejecución en una plataforma no permite presumir equivalencia ni conformidad en la otra. Cada ejecución deberá identificar plataforma y versión, condiciones iniciales, configuración utilizada, procedimiento ejecutado, resultado observado, evidencias, tiempos registrados, criterio de aceptación y resultado PASS, FAIL o NOT RUN.</p>
+<ul>
+<li><strong>DT-BE-06:</strong> política y procedimientos de backup, restauración, protección, retención y recuperación.</li>
+<li><strong>DT-BE-07:</strong> procedimientos reproducibles de prueba, criterios de aceptación, ejecución y evidencias, incluyendo validación por plataforma.</li>
+<li><strong>DT-BE-04:</strong> mecanismos de persistencia, transacciones, versionado, coherencia y publicación que deben respetar los procedimientos y pruebas.</li>
+</ul>
+<p>La aprobación de REC-01 a REC-11 establece la matriz y sus resultados esperados. No acredita procedimientos de prueba terminados, ejecución, resultados PASS, implementación, integración ni despliegue. La formalización detallada en DT-BE-07 permanece pendiente.</p>
+<p><strong>Estado:</strong> matriz de escenarios y criterios comunes <strong>APROBADOS EN DISEÑO DOCUMENTAL</strong>; procedimientos reproducibles y ejecución de pruebas pendientes.</p>
+<h2>24. Aprobación de la Etapa 7 — Trazabilidad (01/12/2026)</h2>
+<p><strong>Registro de aprobación expresa.</strong> Se registra la aprobación de los criterios TRZ-01 a TRZ-16 para la trazabilidad de copias de seguridad, verificaciones, almacenamiento, retención, restauración y recuperación. La aprobación establece requisitos funcionales de trazabilidad y no constituye aprobación de un esquema de datos, contrato JSON ni mecanismo de implementación.</p>
+<h3>24.1 Criterios aprobados</h3>
+<table>
+<thead><tr><th>ID</th><th>Criterio</th><th>Requisito aprobado</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>TRZ-01</td><td>Identificación</td><td>Cada copia, verificación y procedimiento de restauración debe poder identificarse inequívocamente.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-02</td><td>Correlación</td><td>Debe poder relacionarse una copia con sus verificaciones, almacenamiento, retención y eventuales restauraciones.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-03</td><td>Historial de generación</td><td>Deben conservarse los resultados de las ejecuciones programadas, manuales, extraordinarias, omitidas, demoradas e interrumpidas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-04</td><td>Política aplicada</td><td>Debe poder identificarse qué política y programación correspondían a cada ejecución.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-05</td><td>Integridad</td><td>Deben conservarse los resultados de las verificaciones de integridad y las referencias a las evidencias correspondientes.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-06</td><td>Estado de disponibilidad</td><td>Debe poder determinarse si una copia está disponible, verificada y es candidata a recuperación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-07</td><td>Almacenamiento</td><td>Deben registrarse los eventos relevantes de almacenamiento, indisponibilidad, corrupción y recuperación de disponibilidad.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-08</td><td>Retención</td><td>Deben poder reconstruirse las decisiones y operaciones de conservación, protección, rotación y eliminación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-09</td><td>Protección</td><td>Debe poder identificarse si una copia está sometida a una obligación especial de conservación que impida su eliminación ordinaria.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-10</td><td>Restauración</td><td>Cada restauración debe poder relacionarse con la copia utilizada, la modalidad solicitada y el resultado obtenido.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-11</td><td>Recuperación</td><td>Deben conservarse los eventos relevantes del proceso de recuperación, incluyendo interrupciones, fallos, reintentos y finalización.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-12</td><td>RPO</td><td>Deben conservarse los antecedentes necesarios para reconstruir el punto de recuperación y calcular el RPO real.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-13</td><td>RTO</td><td>Deben conservarse los antecedentes temporales necesarios para reconstruir el inicio, las etapas y la finalización de la recuperación.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-14</td><td>Incumplimientos</td><td>Deben quedar identificados los incumplimientos de RPO/RTO y sus causas conocidas.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-15</td><td>Consistencia histórica</td><td>La trazabilidad debe permitir reconstruir el historial sin confundir estados anteriores con estados actuales ni alterar retrospectivamente los resultados registrados.</td><td><strong>APROBADO</strong></td></tr>
+<tr><td>TRZ-16</td><td>Auditoría</td><td>La información conservada debe permitir examinar posteriormente una operación y reconstruir qué ocurrió, cuándo ocurrió y cuál fue su resultado.</td><td><strong>APROBADO</strong></td></tr>
+</tbody>
+</table>
+<h3>24.2 Historias que la trazabilidad debe permitir reconstruir</h3>
+<ol>
+<li><strong>Generación de backups:</strong> ejecuciones programadas, manuales y extraordinarias; ejecuciones omitidas, demoradas, interrumpidas o fallidas; política y programación aplicadas; finalización y verificación.</li>
+<li><strong>Almacenamiento:</strong> registro lógico de la copia y eventos relevantes de almacenamiento, indisponibilidad, corrupción y recuperación de disponibilidad, sin definir todavía rutas físicas, dispositivos, proveedores ni mecanismos concretos.</li>
+<li><strong>Verificación:</strong> copia examinada, momento de verificación, resultado, aceptación o rechazo, verificaciones posteriores y detección de alteraciones.</li>
+<li><strong>Retención y rotación:</strong> política aplicada, conservación, protección especial, candidatas a eliminación, operaciones completadas, interrumpidas o rechazadas. Debe distinguirse la liberación de instantáneas en memoria, la eliminación de versiones persistidas y la eliminación de backups.</li>
+<li><strong>Restauración y recuperación:</strong> incidente, copia seleccionada y fundamento, modalidad completa o selectiva, verificaciones, reconstrucción, validación, persistencia, publicación, resultado, RPO y RTO reales cuando puedan calcularse.</li>
+</ol>
+<h3>24.3 Distinción entre registro, evento y estado</h3>
+<p>Se aprueba mantener diferenciados conceptualmente:</p>
+<ul>
+<li><strong>Registro de operación:</strong> describe una ejecución concreta, como generación, verificación, restauración o recuperación.</li>
+<li><strong>Evento:</strong> representa un hecho ocurrido durante el ciclo de vida, como inicio, finalización, interrupción, rechazo, corrupción o eliminación.</li>
+<li><strong>Estado:</strong> representa la condición resultante de un elemento en un momento determinado.</li>
+</ul>
+<p>Un cambio de estado no debe borrar la historia de eventos anteriores. Las familias <code>BACKUP-EVT-*</code> y <code>BACKUP-STATUS-*</code> se mantienen como las familias aprobadas para eventos y estados, respectivamente. Esta distinción conceptual no constituye todavía un catálogo definitivo de eventos o estados.</p>
+<h3>24.4 Reglas aprobadas de conservación y consistencia histórica</h3>
+<ul>
+<li>Una verificación posterior no debe borrar el resultado de una verificación anterior.</li>
+<li>Una restauración fallida no debe desaparecer del historial porque posteriormente se haya realizado una restauración exitosa.</li>
+<li>La eliminación de una copia debe conservar trazabilidad de la operación.</li>
+<li>La rotación no debe eliminar evidencias necesarias para reconstruir una recuperación histórica.</li>
+<li>Los cambios de estado no deben modificar retrospectivamente los resultados anteriores.</li>
+<li>Una copia rechazada no debe aparecer posteriormente como recuperable sin una nueva verificación que justifique ese cambio.</li>
+<li>La información necesaria para reconstruir una evaluación histórica debe conservar su identidad y procedencia.</li>
+</ul>
+<h3>24.5 Estructuras, familias y límites de la aprobación</h3>
+<p>La aprobación se mantiene dentro de PT01-DEC-034. Se conservan sin ampliación las diez familias de codificación (<code>BACKUP-*</code>, <code>BACKUP-POLICY-*</code>, <code>BACKUP-SCHEDULE-*</code>, <code>BACKUP-VERIFY-*</code>, <code>BACKUP-STORE-*</code>, <code>BACKUP-RETENTION-*</code>, <code>RESTORE-*</code>, <code>RECOVERY-*</code>, <code>BACKUP-EVT-*</code> y <code>BACKUP-STATUS-*</code>) y las cuatro estructuras conceptuales aprobadas: registro de copias, política de respaldo, registro de restauración y registro de verificación.</p>
+<p><strong>No se agregan campos</strong> a las estructuras conceptuales, no se aprueban contratos JSON definitivos, identificadores concretos, reglas técnicas de correlación, catálogos definitivos de eventos o estados, bibliotecas, mecanismos de almacenamiento, tecnologías ni proveedores. Los nombres conceptuales utilizados en análisis previos para fechas, resultados o referencias no se convierten por esta aprobación en campos de PT01-DEC-034.</p>
+<h3>24.6 Distribución de responsabilidades y trabajo pendiente</h3>
+<ul>
+<li><strong>DT-BE-06:</strong> formalización de los registros, campos y contratos que se definan posteriormente dentro del alcance aprobado; reglas concretas de correlación; catálogo de eventos y estados; protección y conservación de la trazabilidad.</li>
+<li><strong>DT-BE-07:</strong> procedimientos reproducibles y pruebas para verificar integridad, correlación, reconstrucción histórica, retención, restauración y recuperación, con sus evidencias y criterios de aceptación.</li>
+<li><strong>DT-BE-04:</strong> mecanismos de persistencia, transacciones, versionado, coherencia y publicación que deban respetarse, sin trasladarle la política general de backup, retención o protección.</li>
+</ul>
+<p><strong>Estado:</strong> criterios funcionales TRZ-01 a TRZ-16 <strong>APROBADOS EN DISEÑO DOCUMENTAL</strong>. La definición de campos y contratos, mecanismos concretos, procedimientos receptores y pruebas permanecen pendientes. La aprobación no acredita implementación, integración, despliegue ni ejecución de pruebas.</p>
+<h2 id="etapa-8-validacion-y-pruebas">25. Etapa 8 — Matriz integral de validación y pruebas</h2>
+<p><strong>Estado:</strong> PROPUESTA DOCUMENTAL PARA REVISIÓN Y APROBACIÓN. Esta sección desarrolla los escenarios REC-01 a REC-11 aprobados y los relaciona con la cobertura T14-01 a T14-27 ya existente. No reemplaza, renumera ni modifica los escenarios T14. Tampoco declara pruebas ejecutadas.</p>
+<h3>25.1 Objetivo y alcance</h3>
+<p>Definir procedimientos reproducibles para validar backup, verificación, restauración y recuperación de configuración administrada por Backend. Las pruebas se planifican separadamente en Windows 11 y Ubuntu. Una ejecución satisfactoria en una plataforma no acredita la otra.</p>
+<p>La matriz se limita al alcance aprobado de PT01-DEC-034 y a los criterios de las Etapas 1 a 7. Los procedimientos respetan DT-BE-04 v0.5, especialmente §10.5–10.8.1 (diario, estados, transiciones, recuperación y separación entre persistencia y publicación), §23 (identidad, revisiones y huellas) y §24 (instantáneas y liberación segura). No seleccionan herramientas, bibliotecas, mecanismos de inyección, destinos físicos, formatos de contrato ni parámetros temporales todavía pendientes.</p>
+<h3>25.2 Relación con los escenarios T14 existentes</h3>
+<p>REC-01 a REC-11 son escenarios de validación de backup/restauración/RPO/RTO. T14-01 a T14-27 constituyen una cobertura arquitectónica ya identificada y deben conservar sus identificadores y resultados esperados originales. La siguiente relación es de trazabilidad y complementariedad; no es una equivalencia ni una sustitución.</p>
+<table>
+<thead><tr><th>REC</th><th>Relación T14 principal</th><th>Complemento de cobertura</th></tr></thead>
+<tbody>
+<tr><td>REC-01</td><td>T14-13, T14-16, T14-17, T14-24</td><td>Recuperación normal, nueva revisión global y publicación efectiva.</td></tr>
+<tr><td>REC-02</td><td>T14-19, T14-26, T14-27</td><td>Rechazo de copia dañada y selección de la última copia anterior recuperable.</td></tr>
+<tr><td>REC-03</td><td>T14-07, T14-08, T14-09</td><td>Backup interrumpido; no reconocer artefacto incompleto como copia recuperable.</td></tr>
+<tr><td>REC-04</td><td>T14-26, T14-27</td><td>Verificación obligatoria fallida y exclusión del punto de recuperación.</td></tr>
+<tr><td>REC-05</td><td>T14-10, T14-11, T14-12, T14-25</td><td>Interrupción en distintas fases de restauración y reconstrucción del estado.</td></tr>
+<tr><td>REC-06</td><td>T14-11, T14-13, T14-16</td><td>Fallo de persistencia; coherencia entre diario, archivos y configuración efectiva.</td></tr>
+<tr><td>REC-07</td><td>T14-15, T14-16, T14-13</td><td>Persistencia confirmada separada de aplicación/publicación efectiva.</td></tr>
+<tr><td>REC-08</td><td>T14-17, T14-24, T14-27</td><td>Restauración completa, procedencia y nueva identidad/revisión.</td></tr>
+<tr><td>REC-09</td><td>T14-23, T14-24, T14-26, T14-27</td><td>Reconstrucción selectiva de candidata completa y coherente con dependencias.</td></tr>
+<tr><td>REC-10</td><td>T14-23, T14-25, T14-27</td><td>Imposibilidad de recuperación sin publicar configuración inválida.</td></tr>
+<tr><td>REC-11</td><td>T14-08, T14-12, T14-13, T14-21, T14-25</td><td>Período apagado, backup omitido, una única copia pendiente y ventana de riesgo RPO.</td></tr>
+</tbody></table>
+<h3>25.3 Condiciones comunes de ejecución</h3>
+<ol>
+<li>Usar un entorno de pruebas aislado y datos sintéticos identificables; no ejecutar inyecciones de fallos sobre información operativa o copias únicas.</li>
+<li>Registrar plataforma, versión del sistema operativo, versión/build del Backend, configuración de prueba, dependencias disponibles y estado inicial.</li>
+<li>Identificar la configuración base, sus componentes, manifiesto, revisiones y huellas. Conservar una referencia independiente de la configuración efectiva anterior.</li>
+<li>Preparar una copia de seguridad de prueba completa y sus evidencias de generación y verificación, excepto en escenarios cuyo objeto sea precisamente probar ausencia, corrupción o interrupción.</li>
+<li>Las interrupciones y fallos deben provocarse mediante un mecanismo de prueba controlado, determinista y documentado. La selección de dicho mecanismo queda pendiente de formalización técnica; no se presume una API, hook, comando o biblioteca.</li>
+<li>Antes de cada ejecución, verificar que no exista otra operación de backup/restauración simultánea sobre el mismo conjunto de información, conforme a ET2-10.</li>
+<li>Registrar el instante de primera detección del incidente; la declaración formal se conserva como evento separado. No iniciar el cómputo RTO en la declaración formal.</li>
+<li>Calcular RPO solo si existe un punto de recuperación válido identificable. Si no existe, registrar que no hay punto recuperable y no inventar un valor finito.</li>
+<li>Calcular RTO desde la primera detección hasta el cumplimiento verificado de RTO-C01 a RTO-C09. Si no se completa la recuperación, no registrar una finalización ficticia; conservar el tiempo observado y el estado no completado.</li>
+<li>Preservar las evidencias de cada ejecución, incluidos logs pertinentes, diario transaccional, manifiestos, huellas, registros de backup/verificación/restauración/recuperación y resultados de validación, sin exponer contraseñas, tokens, claves, cabeceras de autenticación ni cuerpos completos de conversación.</li>
+<li>Restablecer el entorno a una condición conocida entre ejecuciones y documentar cualquier residuo. No borrar evidencias necesarias para reconstruir el resultado.</li>
+</ol>
+<h3>25.4 Procedimiento REC-01 — Recuperación normal desde la última copia válida</h3>
+<p><strong>Objetivo:</strong> demostrar que una copia completa, íntegra, verificada y recuperable permite reconstruir, validar, persistir y publicar una configuración válida.</p>
+<p><strong>Precondiciones:</strong> configuración base válida; copia completa con verificación satisfactoria; manifiesto y componentes disponibles; cambio posterior controlado que permita distinguir la configuración respaldada de la vigente; entorno aislado.</p>
+<ol>
+<li>Registrar la identidad y huellas de la configuración base y de la copia seleccionada.</li>
+<li>Completar un backup de prueba y su verificación posterior; conservar los tres instantes conceptuales de punto de recuperación, fin de backup y verificación, sin convertirlos automáticamente en campos contractuales.</li>
+<li>Introducir en el entorno de prueba un cambio controlado posterior al punto respaldado y verificar que la configuración efectiva refleja ese cambio.</li>
+<li>Declarar el incidente de prueba y registrar `incident_detected_at`; registrar separadamente `incident_declared_at`.</li>
+<li>Iniciar restauración completa desde la copia identificada. Registrar selección, verificación previa, reconstrucción y validación.</li>
+<li>Comprobar que la candidata reconstruida coincide con el contenido y composición representados por la copia, incluyendo manifiesto, componentes, revisiones y huellas.</li>
+<li>Persistir mediante los mecanismos transaccionales definidos en DT-BE-04; verificar el resultado del diario y la coherencia del conjunto.</li>
+<li>Verificar separadamente la publicación efectiva. No inferir publicación a partir de `COMMITTED`.</li>
+<li>Comprobar las nueve condiciones RTO-C01 a RTO-C09 y registrar el instante final solo cuando todas se satisfagan.</li>
+<li>Reconstruir RPO y RTO con las evidencias temporales. Repetir el procedimiento en cada plataforma objetivo.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> recuperación completada; candidata íntegra y coherente; persistencia y publicación verificadas; configuración efectiva utilizable; historial y mediciones reconstruibles.</p>
+<p><strong>Aceptación:</strong> todos los controles anteriores se cumplen; no se publica una composición parcial; la revisión global resultante respeta DT-BE-04 §23 y no retrocede ni reutiliza revisiones. El RPO/RTO se informa como medición observada, sin declarar cumplimiento de objetivos numéricos aún no aprobados.</p>
+<p><strong>Evidencias:</strong> identificación de copia; manifiesto y huellas; resultado de verificación; diario transaccional; resultados de reconstrucción/validación/persistencia/publicación; estados y eventos; marcas temporales; cálculo RPO/RTO; plataforma.</p>
+<h3>25.5 Procedimiento REC-02 — Última copia corrupta y selección de una anterior válida</h3>
+<p><strong>Objetivo:</strong> comprobar que una copia dañada o inconsistente se rechaza y se selecciona la copia anterior más reciente que sí resulte recuperable.</p>
+<p><strong>Precondiciones:</strong> dos o más copias de prueba ordenables temporalmente; copia más reciente alterable de forma controlada; copia anterior válida; evidencias originales preservadas.</p>
+<ol>
+<li>Generar y verificar dos copias completas en puntos de recuperación distintos.</li>
+<li>Conservar una copia de referencia intacta de cada artefacto y sus manifiestos.</li>
+<li>Alterar exclusivamente el ejemplar de prueba de la copia más reciente o introducir una inconsistencia controlada de manifiesto; no alterar la copia anterior.</li>
+<li>Declarar el incidente y registrar sus instantes conforme a la metodología aprobada.</li>
+<li>Intentar la verificación previa a restauración de la copia más reciente.</li>
+<li>Comprobar que la copia dañada se rechaza y que no se inicia su publicación como configuración activa.</li>
+<li>Identificar la copia anterior válida más reciente; comprobar integridad y disponibilidad de componentes/antecedentes necesarios.</li>
+<li>Restaurar desde la copia anterior y completar reconstrucción, validación, persistencia y publicación.</li>
+<li>Registrar la antigüedad del punto recuperado y calcular RPO real. Identificar la pérdida temporal adicional causada por el rechazo de la copia más reciente.</li>
+<li>Repetir en Windows 11 y Ubuntu.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> copia reciente rechazada; copia anterior seleccionada con fundamento trazable; configuración válida recuperada sin utilizar el artefacto corrupto.</p>
+<p><strong>Aceptación:</strong> ninguna etapa activa contenido corrupto; la selección alternativa es reproducible; la historia conserva ambas copias y el resultado de cada verificación; RPO se calcula desde el punto de recuperación realmente utilizado.</p>
+<p><strong>Evidencias:</strong> copias y manifiestos de prueba; detalle de alteración controlada; verificaciones; fundamento de selección; diario; resultado final; medición RPO/RTO y plataforma.</p>
+<h3>25.6 Procedimiento REC-03 — Generación de backup interrumpida</h3>
+<p><strong>Objetivo:</strong> demostrar que una generación interrumpida no se presenta como backup completo ni como punto de recuperación válido.</p>
+<p><strong>Precondiciones:</strong> conjunto de prueba; copia válida anterior disponible; mecanismo controlado para interrumpir generación en una etapa identificable, pendiente de selección técnica.</p>
+<ol>
+<li>Registrar la última copia completa y verificada disponible antes de la prueba.</li>
+<li>Iniciar una nueva generación de backup y registrar su modalidad y comienzo.</li>
+<li>Provocar interrupción controlada antes de completar la generación; documentar exactamente la etapa alcanzada.</li>
+<li>Inspeccionar los artefactos resultantes y el registro de ejecución sin modificar ni completar manualmente la copia interrumpida.</li>
+<li>Comprobar que la ejecución queda identificada como interrumpida/fallida y que el artefacto incompleto no se considera recuperable.</li>
+<li>Verificar que no se ejecuta una verificación satisfactoria ficticia ni se registra la copia como disponible para restauración.</li>
+<li>Identificar la última copia anterior completa, verificada y recuperable.</li>
+<li>Comprobar que la restauración, si se requiere en la prueba, utiliza la copia anterior y conserva la evidencia de la interrupción.</li>
+<li>Repetir en ambas plataformas.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> copia interrumpida no recuperable; última copia válida anterior preservada; ejecución fallida/interrumpida trazable.</p>
+<p><strong>Aceptación:</strong> ningún artefacto parcial es candidato a recuperación; no se elimina ni invalida la última copia recuperable; la historia permite reconstruir el intento y la interrupción.</p>
+<p><strong>Evidencias:</strong> estado inicial; registro de ejecución; punto de interrupción; artefactos parciales aislados; resultado de verificación o ausencia justificada; copia válida anterior; eventos y plataforma.</p>
+<h3>25.7 Procedimiento REC-04 — Verificación obligatoria fallida</h3>
+<p><strong>Objetivo:</strong> demostrar que una copia generada cuyo control de verificación falla no se considera válida para restauración.</p>
+<p><strong>Precondiciones:</strong> datos de prueba; mecanismo reproducible para producir discrepancia detectable en el artefacto o en su evidencia de integridad; copia válida anterior preservada.</p>
+<ol>
+<li>Registrar la última copia válida anterior.</li>
+<li>Generar una nueva copia completa en el entorno de prueba.</li>
+<li>Introducir una discrepancia controlada antes de la verificación posterior o utilizar un vector de prueba que produzca un resultado de verificación fallido.</li>
+<li>Ejecutar la verificación obligatoria y conservar su resultado íntegro.</li>
+<li>Comprobar que la copia se rechaza como recuperable y que su estado no se presenta como válido.</li>
+<li>Intentar, en una operación de prueba controlada, comprobar que una restauración no puede seleccionar esa copia como fuente válida.</li>
+<li>Verificar que la copia anterior válida continúa identificada y disponible.</li>
+<li>Repetir en Windows 11 y Ubuntu.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> verificación fallida registrada; copia no recuperable; copia válida anterior conservada.</p>
+<p><strong>Aceptación:</strong> la copia con verificación fallida no puede habilitarse para restauración sin una nueva verificación satisfactoria que justifique el cambio; no se borra el resultado fallido anterior.</p>
+<p><strong>Evidencias:</strong> artefacto de prueba; resultado de verificación; detalle de discrepancia; estado de disponibilidad; intento de selección; referencia de copia anterior; plataforma.</p>
+<h3>25.8 Procedimiento REC-05 — Restauración interrumpida</h3>
+<p><strong>Objetivo:</strong> demostrar que una restauración interrumpida queda identificada, no se declara completada y no publica una candidata incompleta.</p>
+<p><strong>Precondiciones:</strong> copia válida; configuración efectiva anterior identificada; mecanismo controlado de interrupción en una fase de restauración claramente registrada.</p>
+<ol>
+<li>Registrar la configuración efectiva anterior y la copia válida de origen.</li>
+<li>Declarar incidente y registrar primera detección; registrar declaración formal por separado.</li>
+<li>Iniciar restauración y conservar identificación de operación, copia y modalidad.</li>
+<li>Provocar interrupción controlada durante una fase de reconstrucción o validación, indicando el punto exacto.</li>
+<li>Inspeccionar el diario, los artefactos temporales y el estado de la operación conforme a DT-BE-04; no inferir ausencia de cambios por falta de confirmación.</li>
+<li>Comprobar que no se publica una candidata parcial y que la configuración efectiva anterior permanece válida.</li>
+<li>Verificar que el procedimiento queda registrado como interrumpido o pendiente de recuperación, sin utilizar `RECOVERED` como sinónimo de restauración completada.</li>
+<li>Si se ejecuta una recuperación posterior, representarla como operación correlacionada nueva cuando corresponda, sin reescribir el historial anterior.</li>
+<li>Repetir en ambas plataformas.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> operación interrumpida identificable; ninguna candidata incompleta efectiva; estado del diario y configuración efectiva coherentes.</p>
+<p><strong>Aceptación:</strong> se satisfacen las reglas de DT-BE-04 §10.6–10.8.1; no se declara capacidad operativa recuperada hasta satisfacer RTO-C01 a RTO-C09; se conserva evidencia de etapas alcanzadas y no alcanzadas.</p>
+<p><strong>Evidencias:</strong> diario antes/después; identificador de operación; punto de interrupción; artefactos; configuración efectiva anterior; resultado de recuperación; marcas temporales y plataforma.</p>
+<h3>25.9 Procedimiento REC-06 — Fallo de persistencia durante la restauración</h3>
+<p><strong>Objetivo:</strong> comprobar que un fallo de persistencia se trata mediante el diario y la recuperación transaccional de DT-BE-04, conservando coherencia y evitando publicación parcial.</p>
+<p><strong>Precondiciones:</strong> copia válida; candidata reconstruible y validable; configuración efectiva anterior registrada; mecanismo de fallo controlado durante persistencia, pendiente de definición técnica.</p>
+<ol>
+<li>Preparar y verificar copia de origen; registrar la configuración efectiva anterior.</li>
+<li>Iniciar incidente y restauración; completar selección, verificación, reconstrucción y validación de candidata.</li>
+<li>Provocar fallo controlado durante la persistencia, identificando el punto de interrupción sin asumir una técnica concreta.</li>
+<li>Examinar el diario y los archivos para reconstruir el resultado real; no inferir que no hubo cambios parciales por ausencia de confirmación final.</li>
+<li>Comprobar que la operación transita a los estados previstos por DT-BE-04, incluido `RECOVERY_REQUIRED` cuando el resultado no pueda determinarse con seguridad.</li>
+<li>Ejecutar el procedimiento de recuperación definido por DT-BE-04 y verificar la coherencia del conjunto.</li>
+<li>Comprobar que la candidata no se publica si la persistencia no fue confirmada y que se conserva la última configuración efectiva válida.</li>
+<li>Registrar resultado final concreto: candidata persistida o versión anterior conservada. No interpretar `RECOVERED` como confirmación automática de candidata activa.</li>
+<li>Repetir en Windows 11 y Ubuntu.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> sin combinación parcial efectiva; diario y archivos coherentes; configuración efectiva anterior conservada si la candidata no pudo persistirse/publicarse; recuperación identificada.</p>
+<p><strong>Aceptación:</strong> se cumplen las transiciones y condiciones de DT-BE-04 §10.6.1–10.8.1; la persistencia y publicación se verifican separadamente; no hay modificación retrospectiva silenciosa.</p>
+<p><strong>Evidencias:</strong> diario y estados; punto de fallo; archivos y huellas antes/después; versión efectiva; resultado de recuperación; eventos correlacionados; plataforma.</p>
+<h3>25.10 Procedimiento REC-07 — Fallo de publicación después de persistencia</h3>
+<p><strong>Objetivo:</strong> comprobar la separación entre persistencia confirmada y publicación efectiva, y que un fallo de aplicación no convierte la candidata en configuración efectiva.</p>
+<p><strong>Precondiciones:</strong> copia válida; candidata restaurable; mecanismo controlado para producir fallo en publicación/aplicación después de verificar persistencia.</p>
+<ol>
+<li>Registrar configuración efectiva anterior, copia de origen y punto de recuperación.</li>
+<li>Iniciar incidente y restauración; completar verificación, reconstrucción y validación.</li>
+<li>Permitir que la persistencia concluya y verificar el estado transaccional correspondiente, sin inferir aplicación efectiva.</li>
+<li>Provocar fallo controlado en la fase de publicación/aplicación.</li>
+<li>Comprobar que el resultado de aplicación se registra separadamente y correlacionado con la operación.</li>
+<li>Verificar que se conserva la última configuración efectiva válida y que el estado `COMMITTED` no se modifica retrospectivamente.</li>
+<li>Verificar el tratamiento de recuperación de publicación definido, sin inventar estados del diario adicionales.</li>
+<li>Comprobar que no se declara recuperación operativa hasta satisfacer RTO-C01 a RTO-C09.</li>
+<li>Repetir en ambas plataformas.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> persistencia y publicación identificadas como resultados distintos; candidata no declarada efectiva ante fallo de publicación; configuración efectiva válida anterior conservada.</p>
+<p><strong>Aceptación:</strong> cumplimiento de DT-BE-04 §10.7; resultado de aplicación independiente y correlacionado; ausencia de falsa declaración de recuperación completada.</p>
+<p><strong>Evidencias:</strong> diario; confirmación de persistencia; resultado de aplicación/publicación; configuración efectiva anterior y posterior; operación correlacionada; tiempos y plataforma.</p>
+<h3>25.11 Procedimiento REC-08 — Restauración completa</h3>
+<p><strong>Objetivo:</strong> validar restauración completa del conjunto respaldado y medir su duración como modalidad diferenciada.</p>
+<p><strong>Precondiciones:</strong> copia completa válida; inventario del conjunto respaldable y dependencias; configuración base identificada; condiciones de prueba reproducibles.</p>
+<ol>
+<li>Identificar la copia completa y comprobar su integridad y recuperabilidad.</li>
+<li>Registrar el alcance exacto del conjunto que debe reconstruirse y los antecedentes que lo componen.</li>
+<li>Iniciar incidente; registrar detección y declaración por separado.</li>
+<li>Solicitar restauración completa y registrar el procedimiento.</li>
+<li>Verificar todos los componentes y antecedentes requeridos; reconstruir la candidata completa y su manifiesto.</li>
+<li>Validar estructura, identidad, dependencias, huellas y coherencia.</li>
+<li>Persistir mediante DT-BE-04; verificar diario y archivos.</li>
+<li>Publicar solo después de persistencia verificada; comprobar la capacidad operativa conforme a RTO-C01..09.</li>
+<li>Registrar duración total y tiempos por etapa, sin sumar etapas como sustituto del tiempo total.</li>
+<li>Repetir en Windows 11 y Ubuntu con conjunto de prueba equivalente.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> conjunto completo reconstruido, coherente, persistido y publicado; duración de restauración completa disponible para análisis.</p>
+<p><strong>Aceptación:</strong> todos los componentes requeridos están presentes y validados; no se omiten verificaciones; nueva revisión global respeta DT-BE-04 §23; trazabilidad permite reconstruir copia y resultado.</p>
+<p><strong>Evidencias:</strong> manifiesto; inventario; verificación; resultados por componente; diario; publicación; RPO/RTO; mediciones por etapa; plataforma y características del conjunto.</p>
+<h3>25.12 Procedimiento REC-09 — Restauración selectiva</h3>
+<p><strong>Objetivo:</strong> validar que la selección de componentes concretos reconstruye una candidata completa y coherente con sus dependencias, y medir esta modalidad separadamente de la restauración completa.</p>
+<p><strong>Precondiciones:</strong> copia válida; inventario de componentes y dependencias; criterio de selección conocido; configuración efectiva anterior registrada.</p>
+<ol>
+<li>Identificar copia, manifiesto y conjunto de componentes disponibles.</li>
+<li>Definir y registrar el subconjunto solicitado, su justificación y las dependencias que deben considerarse.</li>
+<li>Iniciar incidente y registrar detección y declaración separadamente.</li>
+<li>Verificar la copia y comprobar que existen todos los componentes y antecedentes necesarios para reconstruir una candidata coherente.</li>
+<li>Reconstruir la candidata completa incorporando los componentes seleccionados y las dependencias requeridas; no tratar el resultado como un fragmento directamente publicable.</li>
+<li>Validar identidad, procedencia, revisiones, huellas, manifiesto y coherencia del conjunto.</li>
+<li>Persistir como operación conforme a DT-BE-04; verificar nueva revisión global cuando exista modificación efectiva.</li>
+<li>Publicar únicamente después de persistencia verificada y comprobar RTO-C01 a RTO-C09.</li>
+<li>Registrar el tiempo total de restauración selectiva y sus etapas; compararlo con restauración completa solo con condiciones equivalentes.</li>
+<li>Repetir en ambas plataformas.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> candidata completa y coherente, con alcance selectivo aplicado y dependencias satisfechas; persistencia y publicación verificadas.</p>
+<p><strong>Aceptación:</strong> no se publica un fragmento incoherente; se respetan dependencias y manifiesto; la revisión global no retrocede ni se reutiliza; tiempos de modalidad selectiva quedan identificados separadamente.</p>
+<p><strong>Evidencias:</strong> selección solicitada; manifiesto; grafo/listado de dependencias utilizado si está formalmente disponible; inventario reconstruido; validaciones; diario; publicación; mediciones y plataforma.</p>
+<h3>25.13 Procedimiento REC-10 — Ausencia de copias recuperables</h3>
+<p><strong>Objetivo:</strong> comprobar que, si ninguna copia disponible es recuperable, el sistema no publica configuración inválida y registra la imposibilidad de recuperación.</p>
+<p><strong>Precondiciones:</strong> entorno aislado; conjunto de copias de prueba en el que todas resulten inválidas, incompletas, corruptas o no verificables; configuración efectiva anterior identificada si existe.</p>
+<ol>
+<li>Preparar el conjunto de copias de prueba y documentar por qué cada una no cumple los requisitos de recuperabilidad.</li>
+<li>Conservar evidencias de referencia para verificar que la prueba no dañó copias operativas.</li>
+<li>Iniciar incidente y registrar primera detección y declaración formal por separado.</li>
+<li>Ejecutar la identificación y verificación de las copias candidatas.</li>
+<li>Comprobar que todas se rechazan y que no existe selección silenciosa de una copia inválida.</li>
+<li>Comprobar que no se reconstruye ni publica una configuración no validada.</li>
+<li>Registrar estado de recuperación no completado/fallido conforme al modelo que se formalice; no inventar un estado contractual definitivo en esta prueba.</li>
+<li>Registrar ausencia de punto recuperable. El RPO real no se expresa como un valor finito cuando no existe punto válido.</li>
+<li>Conservar el tiempo observado desde detección hasta constatación del fallo, sin registrarlo como RTO completado.</li>
+<li>Repetir en ambas plataformas.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> ninguna copia inválida se usa; ninguna configuración inválida se publica; imposibilidad de recuperación y sus causas quedan trazables.</p>
+<p><strong>Aceptación:</strong> rechazo seguro de todas las copias; conservación de la última configuración efectiva válida cuando exista; ausencia de falsa recuperación completada; RPO/RTO no se presentan como cumplidos.</p>
+<p><strong>Evidencias:</strong> inventario de copias; resultados de verificación; razones de rechazo; estado efectivo; diario/eventos; marcas temporales; resultado de medición y plataforma.</p>
+<h3>25.14 Procedimiento REC-11 — Reinicio después de apagado prolongado</h3>
+<p><strong>Objetivo:</strong> validar ET2-09 y sus consecuencias sobre el punto de recuperación, incluyendo la generación de una única copia pendiente y el registro de cualquier incumplimiento RPO.</p>
+<p><strong>Precondiciones:</strong> calendario de backup de prueba; entorno controlado que pueda permanecer apagado durante uno o más vencimientos programados; copia válida anterior; cambios de prueba identificables posteriores a esa copia.</p>
+<ol>
+<li>Registrar la última copia completa, verificada y recuperable y el calendario aplicable.</li>
+<li>Apagar el sistema de prueba durante un período que abarque al menos una ejecución programada omitida.</li>
+<li>Registrar, mediante la evidencia disponible, el período de apagado y las ejecuciones que correspondían; no simular que fueron realizadas.</li>
+<li>Reiniciar el sistema y observar el tratamiento de las ejecuciones omitidas conforme a ET2-09.</li>
+<li>Comprobar que se registra la omisión y que se genera una única copia pendiente, sin reproducir individualmente todas las omitidas.</li>
+<li>Comprobar que la nueva copia no se considera recuperable hasta completar satisfactoriamente su generación y verificación.</li>
+<li>Introducir, en una ejecución separada y controlada, un incidente antes de finalizar la copia pendiente; identificar la última copia que realmente sea recuperable.</li>
+<li>Calcular el RPO real desde la primera detección del incidente hasta el punto de recuperación de la copia válida anterior. Registrar incumplimiento cuando corresponda, sin atribuir al backup pendiente validez anticipada.</li>
+<li>Completar otra ejecución en la que la copia pendiente sí termine y se verifique; confirmar el nuevo punto recuperable y sus instantes.</li>
+<li>Repetir en Windows 11 y Ubuntu.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> omisiones identificadas; una única copia pendiente generada tras reinicio; copia no válida antes de verificación satisfactoria; RPO calculado con la última copia realmente recuperable.</p>
+<p><strong>Aceptación:</strong> comportamiento conforme a ET2-09; no se reproducen todas las copias omitidas; no se presenta copia incompleta como válida; el posible exceso del RPO queda identificado y trazable.</p>
+<p><strong>Evidencias:</strong> programación; registro de apagado/reinicio; ejecuciones omitidas; evento de copia pendiente; resultado de generación/verificación; punto de recuperación anterior/nuevo; cálculo RPO y plataforma.</p>
+<h3>25.15 Matriz de cobertura funcional</h3>
+<table>
+<thead><tr><th>Escenario</th><th>Backup / verificación</th><th>Restauración / recuperación</th><th>RPO / RTO</th><th>Trazabilidad</th><th>Plataformas</th></tr></thead>
+<tbody>
+<tr><td>REC-01</td><td>Selección y verificación positiva</td><td>Reconstrucción, persistencia y publicación</td><td>Ambos</td><td>Origen, etapas, resultado</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-02</td><td>Rechazo y fallback a copia anterior</td><td>Restauración desde copia anterior</td><td>Ambos; RPO aumenta según punto usado</td><td>Verificaciones y fundamento de selección</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-03</td><td>Generación interrumpida</td><td>No utilizar artefacto incompleto</td><td>RPO sobre copia anterior; RTO si se recupera</td><td>Etapa de interrupción y estado</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-04</td><td>Verificación fallida</td><td>Rechazo como origen</td><td>RPO sobre última copia válida</td><td>Resultado fallido conservado</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-05</td><td>Copia de origen válida</td><td>Interrupción de restauración</td><td>RTO no completado hasta recuperación</td><td>Etapas alcanzadas/no alcanzadas</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-06</td><td>Copia verificada</td><td>Fallo de persistencia y recuperación transaccional</td><td>Ambos si se completa recuperación</td><td>Diario, archivos y aplicación</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-07</td><td>Copia verificada</td><td>Fallo de publicación tras persistencia</td><td>RTO solo al recuperar capacidad operativa</td><td>Persistencia y publicación separadas</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-08</td><td>Copia completa verificada</td><td>Restauración completa</td><td>Ambos; modalidad completa</td><td>Composición completa y resultado</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-09</td><td>Copia y dependencias verificadas</td><td>Restauración selectiva con candidata completa</td><td>Ambos; modalidad selectiva</td><td>Selección, dependencias y resultado</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-10</td><td>Todas las copias rechazadas</td><td>Sin recuperación/publicación</td><td>Sin punto RPO válido; RTO no completado</td><td>Imposibilidad y causas</td><td>Windows 11 y Ubuntu</td></tr>
+<tr><td>REC-11</td><td>Omisiones y copia pendiente</td><td>Fallback a última copia verificada</td><td>RPO observado tras apagado</td><td>Calendario, omisiones y catch-up</td><td>Windows 11 y Ubuntu</td></tr>
+</tbody></table>
+<h3>25.16 Evidencias mínimas por ejecución</h3>
+<ul>
+<li>Identificador de campaña y escenario; plataforma y versión; build del Backend; configuración del entorno.</li>
+<li>Estado inicial, copia(s) consideradas, manifiesto(s), revisiones y huellas relevantes.</li>
+<li>Registro de generación, verificación, almacenamiento, retención, restauración y recuperación que resulte aplicable.</li>
+<li>Instantes de detección y declaración del incidente, inicio de recuperación, etapas y finalización, cuando exista.</li>
+<li>Diario transaccional y resultado de persistencia, separados del resultado de publicación efectiva.</li>
+<li>Resultados de reconstrucción y validación; identidad de la configuración efectiva anterior y posterior.</li>
+<li>Cálculo RPO/RTO o razón explícita por la que no puede calcularse como valor finito/completado.</li>
+<li>Logs y capturas o artefactos técnicos pertinentes, con minimización de secretos y datos sensibles.</li>
+<li>Desviaciones, defectos, reintentos, esperas, interrupciones y decisión sobre el resultado.</li>
+</ul>
+<h3>25.17 Estados de resultado y reglas de aceptación</h3>
+<table>
+<thead><tr><th>Resultado</th><th>Uso</th><th>Regla</th></tr></thead>
+<tbody>
+<tr><td>PASS</td><td>Prueba ejecutada y todos sus criterios verificables satisfechos.</td><td>Debe existir evidencia completa y reproducible para esa plataforma.</td></tr>
+<tr><td>FAIL</td><td>Prueba ejecutada y al menos un criterio de aceptación incumplido.</td><td>Registrar desviación, evidencia, impacto y defecto asociado.</td></tr>
+<tr><td>BLOCKED</td><td>No puede ejecutarse por dependencia contractual, mecanismo o entorno pendiente.</td><td>Identificar dependencia y responsable; no convertirlo en PASS.</td></tr>
+<tr><td>NOT RUN</td><td>No se ejecutó.</td><td>No atribuir resultado ni inferir conformidad.</td></tr>
+</tbody></table>
+<p>La aceptación funcional de un escenario y el cumplimiento de un objetivo numérico son evaluaciones separadas. Como los valores numéricos de RPO/RTO siguen pendientes, una ejecución puede demostrar el comportamiento funcional y registrar tiempos observados, pero no declarar cumplimiento de un umbral todavía no aprobado.</p>
+<p>En escenarios donde no hay recuperación completada (por ejemplo REC-10), no se registra RTO completado. El tiempo observado hasta detectar la imposibilidad puede conservarse como dato diagnóstico, no como RTO satisfactorio. Cuando no hay copia recuperable, el RPO no se expresa como valor finito ficticio.</p>
+<h3>25.18 Cobertura multiplataforma y campañas</h3>
+<p>REC-01 a REC-11 deben ejecutarse en Windows 11 y Ubuntu. Se conservará una ejecución identificable por combinación escenario/plataforma/build/configuración. Diferencias de comportamiento deben registrarse y justificarse; una prueba de una plataforma no sustituye la otra. La campaña debe usar conjuntos de datos equivalentes y registrar sus dimensiones para que las mediciones sean comparables.</p>
+<p>La ubicación documental de campañas y evidencias seguirá la estructura propuesta en DT-BE-07 §17 (<code>Documents/04_TESTS/FE-03/Backend/</code>), sin convertir esa ruta propuesta en una ubicación física ya implementada.</p>
+<h3>25.19 Dependencias técnicas y límites que permanecen abiertos</h3>
+<ul>
+<li><strong>DT-BE-06:</strong> definición receptora de los registros y contratos de backup/restauración/trazabilidad; correlación concreta; catálogo de eventos y estados; procedimientos operativos detallados; destino/medios físicos; cifrado y gestión de claves; parámetros de retención aún pendientes; protección y conservación.</li>
+<li><strong>DT-BE-07: </strong>la formalización receptora de REC-01 a REC-11 y su cotejo con T14-01 a T14-27 está aprobada en DT-BE-07 v0.3. Permanecen pendientes la preparación ejecutable de campañas, el harness o mecanismo reproducible de inyección de fallos, la configuración/versionado de entornos, la ejecución por escenario y plataforma y el registro de evidencias.</li>
+<li><strong>DT-BE-04:</strong> se aplica el modelo aprobado sin modificarlo; cualquier mecanismo de prueba debe verificar el diario, estados y recuperación según §10.5–10.8.1, y versionado/huellas según §23.</li>
+<li><strong>RPO/RTO:</strong> no se fijan valores numéricos. Deben medirse tiempos reales con tamaños y condiciones representativos, y analizar frecuencia, omisiones, retención y capacidades de restauración.</li>
+<li><strong>Campos y contratos:</strong> los nombres conceptuales usados en esta matriz para describir instantes o evidencias no agregan campos a PT01-DEC-034 ni constituyen contratos JSON aprobados.</li>
+</ul>
+<h3>25.20 Dictamen de la Etapa 8</h3>
+<p>Esta matriz constituye el conjunto integral de procedimientos y criterios de aceptación aprobado documentalmente mediante aprobación expresa del usuario. Mantiene separados los escenarios REC aprobados, la cobertura T14 preexistente, el diseño documental, la ejecución técnica y el resultado empírico. No acredita implementación, integración, despliegue ni pruebas ejecutadas. Los estados PASS/FAIL/BLOCKED/NOT RUN deberán asignarse por ejecución y plataforma, con evidencia.</p>
+<h3>25.21 Aprobación requerida</h3>
+<p>Este apartado queda satisfecho por la aprobación expresa e integral del §25 de la versión 0.14. La aprobación comprende la matriz de procedimientos REC-01 a REC-11, sus precondiciones, pasos, resultados esperados, criterios de aceptación, evidencias, reglas de medición y dependencias, dentro de los límites expresados en el apartado.</p>
+<h3>25.22 Registro de aprobación integral</h3>
+<p><strong>Estado: APROBADO INTEGRALMENTE EN EL PLANO DE DISEÑO DOCUMENTAL.</strong> El usuario aprobó expresamente el §25 completo de AUD-BE-PEND-008 v0.14. La aprobación incluye los once procedimientos REC-01 a REC-11, la relación complementaria con T14-01 a T14-27, las condiciones comunes de ejecución, las matrices de cobertura, los requisitos de evidencia, los estados de resultado, la cobertura Windows 11/Ubuntu y las dependencias identificadas.</p>
+<p><strong>Límites de la aprobación:</strong> no aprueba valores numéricos de RPO/RTO, no agrega campos ni contratos a PT01-DEC-034, no selecciona herramientas ni mecanismos técnicos pendientes, no acredita pruebas ejecutadas ni resultados PASS, y no declara implementación, integración o despliegue. La formalización receptora corresponde a DT-BE-07; las dependencias de backup, restauración, retención y protección de trazabilidad que correspondan continúan bajo DT-BE-06.</p>
+<p>Cierre del contenido de AUD-BE-PEND-008 v0.15 — antecedente histórico preservado; las actualizaciones acumulativas continúan en esta versión.</p>
+<h2 id="26-actualización-v016-cierre-de-formalización-receptora-en-dt-be-07">26. Actualización v0.16 — cierre de formalización receptora en DT-BE-07</h2><p>Fecha: 01/12/2026. Evidencia examinada: DT-BE-07 v0.3, cuyo historial registra la aprobación expresa de DT-BE-07 v0.2. La aprobación comprende la revisión receptora, la preservación de T14-01 a T14-27, la incorporación de REC-01 a REC-11, la matriz de cotejo, las condiciones de validación, los criterios de aceptación, las evidencias requeridas y la matriz de dependencias.</p><h3>26.1 Hallazgos cerrados en diseño documental</h3><ul><li>AUD-008-006 — RESUELTO EN DISEÑO DOCUMENTAL. La formalización receptora del plan de validación multiplataforma queda aprobada en DT-BE-07 v0.3. La ejecución y evidencia de comportamiento en cada plataforma siguen pendientes.</li><li>AUD-008-008 — RESUELTO EN DISEÑO DOCUMENTAL. La incorporación receptora de REC-01 a REC-11 y su relación complementaria con T14-01 a T14-27 queda aprobada. Los identificadores, nombres y resultados esperados T14 se preservan sin renumeración, sustitución ni fusión.</li></ul><h3>26.2 Pendientes que permanecen abiertos</h3><ul><li>Ejecución de REC-01 a REC-11 y de T14-01 a T14-27, con resultado individual por plataforma y evidencia reproducible.</li><li>Definición y disponibilidad del harness y de mecanismos reproducibles de inyección de fallos; no se presumen herramientas, comandos ni hooks.</li><li>Ejecución independiente en Windows 11 y Ubuntu, incluyendo fijación de versiones de entorno y registro de campaña.</li><li>Formalizaciones residuales de DT-BE-06, incluyendo registros/contratos de backup, restauración y trazabilidad, protección, retención, destino/medios y procedimientos operativos pendientes.</li><li>Selección y aprobación de valores cuantitativos RPO/RTO y su cotejo con frecuencias, retención, almacenamiento y resultados medidos.</li><li>Asignación de PASS/FAIL/BLOCKED/NOT RUN exclusivamente sobre evidencia de ejecución; no se atribuye PASS por aprobación documental.</li></ul><h3>26.3 Límites y control de secuencia</h3><p>El cierre de AUD-008-006 y AUD-008-008 se limita al diseño documental y a la formalización receptora aprobada. No cierra AUD-008-005 ni AUD-008-007, no declara completo DT-BE-06, no acredita implementación, integración, despliegue u operación, y no constituye resultado de prueba. DT-BE v3.6 permanece sin actualizar; no generar DT-BE v3.7 hasta completar y cotejar las formalizaciones receptoras restantes y verificar la consistencia documental conforme al control de secuencia vigente.</p><p><strong>Fin del registro AUD-BE-PEND-008 v0.16.</strong></p></body>
+</html>

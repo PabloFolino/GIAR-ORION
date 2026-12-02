@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+
+<html lang="es" xml:lang="es" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>BE07-DT-025 — Plan de pruebas contractuales, técnicas y de integración</title>
+
+<style>
+
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  
+
+
+
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; background: #f3f5f8; }
+  body { box-sizing: border-box; max-width: 1500px; width: min(100% - 48px, 1450px); margin: 28px auto; padding: 48px 64px; background: #fff; color: #202b38; line-height: 1.58; box-shadow: 0 4px 28px rgba(20,40,65,.10); overflow-wrap: anywhere; }
+  #TOC { background: #f5f7fa; border: 1px solid #d8e0e9; border-left: 4px solid #174a78; padding: 22px 30px; margin: 28px 0 42px; }
+  #TOC > ul { columns: 2; column-gap: 42px; }
+  #TOC li { break-inside: avoid; margin: 4px 0; }
+  h1, h2, h3, h4 { color: #123f68; line-height: 1.25; }
+  h1 { border-bottom: 2px solid #174a78; padding-bottom: .35em; }
+  h2 { margin-top: 2.2em; border-bottom: 1px solid #d5dee8; padding-bottom: .25em; }
+  table { display: table; width: 100%; border-collapse: collapse; margin: 1.3em 0 2em; font-size: .94em; }
+  thead { background: #eaf0f6; }
+  th, td { border: 1px solid #cbd5df; padding: 9px 11px; vertical-align: top; text-align: left; }
+  tr { break-inside: avoid; }
+  blockquote { background: #f6f8fa; border-left: 4px solid #7895b2; padding: 12px 18px; margin-left: 0; }
+  pre { background: #f4f6f8; border: 1px solid #dce3ea; padding: 14px; white-space: pre-wrap; }
+  code { overflow-wrap: anywhere; }
+  a { color: #145b91; }
+  @media (max-width: 800px) { body { width: auto; margin: 0; padding: 22px; box-shadow: none; } #TOC > ul { columns: 1; } table { display: block; overflow-x: auto; } }
+  @media print { html { background: #fff; } body { width: auto; max-width: none; margin: 0; padding: 12mm; box-shadow: none; } #TOC > ul { columns: 2; } a { color: inherit; text-decoration: none; } }
+  
+
+
+
+
+/* Ajuste exclusivo de anchuras para la Matriz Maestra del apartado 12. */
+#pendientes-matriz-v12 {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#pendientes-matriz-v12 th:nth-child(1),
+#pendientes-matriz-v12 td:nth-child(1) { width: 7%; }
+#pendientes-matriz-v12 th:nth-child(2),
+#pendientes-matriz-v12 td:nth-child(2) { width: 8%; }
+#pendientes-matriz-v12 th:nth-child(3),
+#pendientes-matriz-v12 td:nth-child(3) { width: 18%; }
+#pendientes-matriz-v12 th:nth-child(4),
+#pendientes-matriz-v12 td:nth-child(4) { width: 10%; }
+#pendientes-matriz-v12 th:nth-child(5),
+#pendientes-matriz-v12 td:nth-child(5) { width: 45%; }
+#pendientes-matriz-v12 th:nth-child(6),
+#pendientes-matriz-v12 td:nth-child(6) { width: 12%; }
+#pendientes-matriz-v12 th,
+#pendientes-matriz-v12 td {
+  box-sizing: border-box;
+  padding: 0.45em 0.55em;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+
+
+/* DT-BE v2.6: contenedores de tablas para desplazamiento horizontal sin alterar el layout tabular. */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.3em 0 2em; -webkit-overflow-scrolling: touch; }
+.table-wrap table { margin: 0; }
+@media (max-width: 800px) { .table-wrap table { display: table; min-width: 640px; } }
+
+
+
+/* Restauración del estilo de tablas de referencia v2.3.
+   Evita que las reglas genéricas de Pandoc alteren bordes, espaciado y filas. */
+table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: .94em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+thead { background: #eaf0f6; }
+tbody {
+  margin-top: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+th, td {
+  border: 1px solid #cbd5df !important;
+  padding: 9px 11px !important;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+th { border-top: 1px solid #cbd5df !important; }
+td { border-top: 1px solid #cbd5df !important; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) { background: #f7f9fb; }
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.3em 0 2em;
+}
+.table-wrap table { width: 100%; min-width: 720px; margin: 0; }
+@media (max-width: 800px) {
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .table-wrap table { display: table !important; min-width: 680px; }
+}
+@media print {
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; }
+}
+
+</style></head>
+<body>
+<h1 id="be07-dt-025-plan-de-pruebas-contractuales-técnicas-y-de-integración">BE07-DT-025
+— Plan de pruebas contractuales, técnicas y de integración</h1>
+<p><strong>Proyecto:</strong> GIAR-ORION<br/>
+<strong>Documento de origen:</strong> BE-PEND-007 — Supervisión de
+runtime y contrato de salud funcional de ORION CORE y Message
+Broker<br/>
+<strong>Versión:</strong> 0.1<br/>
+<strong>Fecha:</strong> 29/11/2026<br/>
+<strong>Estado:</strong> <strong>APROBADO — DISEÑO DOCUMENTAL DEL PLAN Y
+MATRIZ DE COBERTURA</strong><br/>
+<strong>Ámbito:</strong> BP7-P-009 — especificación y ejecución de
+pruebas contractuales, técnicas y de integración<br/>
+<strong>Documento rector:</strong> BE-PEND-007 v1.6<br/>
+<strong>Referencias principales:</strong> BE07-DT-017 a BE07-DT-024;
+BE07-DEC-018 a BE07-DEC-024; BE07-DT-001 a BE07-DT-016; CT-01; CT-02;
+DT-BE-07; DES-M20.</p>
+<blockquote>
+<p><strong>Nota de alcance y evidencia:</strong> este documento
+formaliza el plan, la matriz de cobertura, los criterios y la estructura
+de registro de pruebas. No acredita que se haya ejecutado ningún caso.
+La aprobación documental del plan no equivale a implementación,
+integración ejecutable ni resultados PASS. Los casos que dependan de
+interfaces, parámetros, mecanismos o entornos aún no aprobados
+permanecen BLOCKED.</p>
+</blockquote>
+<hr/>
+<nav id="TOC" role="doc-toc"><p><strong>Índice</strong></p><ul><li><a href="#control-documental-2">Control documental</a></li><li><a href="#historial-de-versiones-2">Historial de versiones</a></li><li><a href="#propósito-2">1. Propósito</a></li><li><a href="#alcance-y-límites-2">2. Alcance y límites</a><ul><li><a href="#incluido-2">2.1 Incluido</a></li><li><a href="#fuera-del-alcance-2">2.2 Fuera del alcance</a></li></ul></li><li><a href="#fuentes-rectoras-y-criterios-de-interpretación-2">3. Fuentes rectoras y criterios de interpretación</a></li><li><a href="#reglas-aprobadas-de-p009-2">4. Reglas aprobadas de P009</a></li><li><a href="#matriz-de-cobertura-2">5. Matriz de cobertura</a></li><li><a href="#inventario-inicial-de-casos-y-escenarios-2">6. Inventario inicial de casos y escenarios</a></li><li><a href="#estructura-obligatoria-del-registro-de-cada-caso-2">7. Estructura obligatoria del registro de cada caso</a></li><li><a href="#datos-y-entornos-de-prueba-2">8. Datos y entornos de prueba</a><ul><li><a href="#datos-2">8.1 Datos</a></li><li><a href="#entornos-2">8.2 Entornos</a></li></ul></li><li><a href="#responsabilidades-2">9. Responsabilidades</a></li><li><a href="#integración-con-dt-be-07-2">10. Integración con DT-BE-07</a></li><li><a href="#dependencias-y-transferencias-técnicas-2">11. Dependencias y transferencias técnicas</a></li><li><a href="#criterios-de-aceptación-documental-de-p009-2">12. Criterios de aceptación documental de P009</a></li><li><a href="#estado-de-bp7-p-009-2">13. Estado de BP7-P-009</a></li></ul></nav><h2 id="control-documental-2">Control documental</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE07-DT-025</td>
+</tr>
+<tr class="even">
+<td>Título</td>
+<td>Plan de pruebas contractuales, técnicas y de integración</td>
+</tr>
+<tr class="odd">
+<td>Versión</td>
+<td>0.1</td>
+</tr>
+<tr class="even">
+<td>Documento rector</td>
+<td>BE-PEND-007 v1.6</td>
+</tr>
+<tr class="odd">
+<td>Pendiente resuelto documentalmente</td>
+<td>BP7-P-009</td>
+</tr>
+<tr class="even">
+<td>Naturaleza</td>
+<td>Plan de pruebas y matriz de trazabilidad documental</td>
+</tr>
+<tr class="odd">
+<td>Estado</td>
+<td>Aprobado — diseño documental del plan y matriz de cobertura</td>
+</tr>
+<tr class="even">
+<td>Ejecución</td>
+<td>NO ACREDITADA — no se asigna PASS a ningún caso</td>
+</tr>
+<tr class="odd">
+<td>Relación con DT-BE-07</td>
+<td>Complementa su cobertura en la frontera Backend–adaptador; no
+duplica las pruebas internas de CORE/Broker</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="historial-de-versiones-2">Historial de versiones</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Versión</th>
+<th>Fecha</th>
+<th>Cambios</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>29/11/2026</td>
+<td>Primera versión aprobada del plan de pruebas, matriz PT-01 a PT-10,
+estructura de casos, responsabilidades, dependencias y reglas de
+evidencia para BP7-P-009.</td>
+<td>APROBADO — DISEÑO DOCUMENTAL</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="propósito-2">1. Propósito</h2>
+<p>Establecer una base documental trazable para planificar y registrar
+las pruebas contractuales, técnicas y de integración relacionadas con la
+supervisión de runtime y la salud funcional de ORION CORE y Message
+Broker.</p>
+<p>El plan convierte los criterios y decisiones aprobados en una matriz
+de cobertura verificable. Mantiene diferenciadas las comprobaciones
+internas de ORION CORE, las comprobaciones internas del Message Broker y
+las pruebas de integración correspondientes al Backend y su
+adaptador.</p>
+<h2 id="alcance-y-límites-2">2. Alcance y límites</h2>
+<h3 id="incluido-2">2.1 Incluido</h3>
+<ul>
+<li>Cobertura de los criterios funcionales y técnicos conceptuales
+aprobados para CORE y Broker.</li>
+<li>Pruebas de los contratos conceptuales CT-01 a CT-10, en la medida en
+que exista especificación técnica aprobada para el contrato bajo
+prueba.</li>
+<li>Casos CP-01, CP-02 y CP-03 del Message Broker, tratados
+individualmente.</li>
+<li>Identidad, correlación, secuenciación, temporalidad, errores,
+resultados no concluyentes, persistencia, seguridad, aislamiento,
+estados operativos y observabilidad.</li>
+<li>Pruebas de integración Backend–adaptador–ORION CORE dentro de la
+frontera de responsabilidad de DT-BE-07.</li>
+<li>Registro de precondiciones, datos de prueba, entorno, procedimiento,
+resultado esperado, evidencia, responsable, dependencias y estado.</li>
+</ul>
+<h3 id="fuera-del-alcance-2">2.2 Fuera del alcance</h3>
+<ul>
+<li>Definir endpoints, payloads, protocolos, transporte, algoritmos,
+campos, tipos, parámetros cuantitativos o mecanismos de implementación
+no aprobados.</li>
+<li>Reemplazar o ampliar DT-BE-07.</li>
+<li>Ejecutar pruebas internas de ORION CORE o Message Broker desde
+DT-BE-07.</li>
+<li>Convertir las pruebas de comprobación funcional mínima en pruebas de
+inferencia o calidad de agentes especializados.</li>
+<li>Modificar CT-01, CT-02, DES-M20, DT-BE-06, BE-PEND-005 o
+BE-PEND-006.</li>
+<li>Declarar ejecución, conformidad, PASS, certificación o despliegue
+sin evidencia real.</li>
+</ul>
+<h2 id="fuentes-rectoras-y-criterios-de-interpretación-2">3. Fuentes
+rectoras y criterios de interpretación</h2>
+<ol type="1">
+<li><strong>BE07-DT-017</strong> establece los diez criterios de la
+comprobación funcional mínima de ORION CORE.</li>
+<li><strong>BE07-DT-018 v0.3</strong> establece el modelo de
+comprobación del Message Broker, sus etapas, evidencias y casos
+CP-01/02/03.</li>
+<li><strong>BE07-DT-019 v0.2</strong> establece identidad, correlación,
+secuenciación y temporalidad.</li>
+<li><strong>BE07-DT-020 v0.2</strong> establece el modelo temporal, la
+separación de timeouts y las modalidades de supervisión, sin parámetros
+cuantitativos.</li>
+<li><strong>BE07-DT-021</strong> establece el tratamiento conceptual de
+errores, excepciones y resultados.</li>
+<li><strong>BE07-DT-022</strong> establece persistencia, conservación,
+integridad y retención en el nivel conceptual.</li>
+<li><strong>BE07-DT-023</strong> establece la correspondencia entre
+resultados funcionales y estados operativos, sin crear
+transiciones.</li>
+<li><strong>BE07-DT-024</strong> establece seguridad y mecanismos de
+contexto controlado en el nivel conceptual y sus transferencias.</li>
+<li><strong>CT-01 y CT-02</strong> son documentos contractuales
+separados. Sus criterios aprobados no equivalen a una especificación
+ejecutable completa; las pruebas contractuales que dependan de detalles
+técnicos permanecen bloqueadas hasta su aprobación.</li>
+<li><strong>DT-BE-07</strong> rige el plan general de pruebas del
+Backend. Su alcance no sustituye las pruebas internas de CORE y
+Broker.</li>
+<li><strong>DES-M20 v0.8</strong> permanece STAND-BY y no se modifica
+por este plan.</li>
+</ol>
+<h2 id="reglas-aprobadas-de-p009-2">4. Reglas aprobadas de P009</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Regla</th>
+<th>Alcance verificable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P009-R01</td>
+<td>Toda prueba debe tener trazabilidad hacia una decisión, requisito o
+criterio de aceptación aprobado.</td>
+<td>Cada caso referencia una fuente y un criterio identificable.</td>
+</tr>
+<tr class="even">
+<td>P009-R02</td>
+<td>Cada prueba debe contar con un procedimiento reproducible y un
+resultado esperado definido previamente.</td>
+<td>El procedimiento y la expectativa se documentan antes de
+ejecutar.</td>
+</tr>
+<tr class="odd">
+<td>P009-R03</td>
+<td>Las pruebas de CORE y Message Broker deben conservar la
+independencia de sus evidencias.</td>
+<td>No se fusionan ni sustituyen evidencias de los dos componentes.</td>
+</tr>
+<tr class="even">
+<td>P009-R04</td>
+<td>CP-01, CP-02 y CP-03 deben verificarse individualmente, respetando
+sus resultados esperados.</td>
+<td>Tres casos diferenciados; no se infiere uno a partir de otro.</td>
+</tr>
+<tr class="odd">
+<td>P009-R05</td>
+<td>Las pruebas contractuales deben cubrir condiciones satisfactorias,
+rechazos, errores y resultados no concluyentes que correspondan.</td>
+<td>La cobertura depende del contrato y de criterios aprobados.</td>
+</tr>
+<tr class="even">
+<td>P009-R06</td>
+<td>Las pruebas de aislamiento deben demostrar que los mensajes de
+prueba no alcanzan agentes reales ni producen efectos secundarios
+productivos.</td>
+<td>Evidencia separada de establecimiento, continuidad, interrupción y
+cierre del aislamiento.</td>
+</tr>
+<tr class="odd">
+<td>P009-R07</td>
+<td>Concurrencia, recuperación, persistencia, seguridad y temporalidad
+deben figurar en la matriz, aunque su ejecución quede bloqueada por
+dependencias técnicas.</td>
+<td>La matriz registra dependencias y no simula resultados.</td>
+</tr>
+<tr class="even">
+<td>P009-R08</td>
+<td>La evidencia de CORE, Broker y adaptador debe conservar procedencia
+y significado original.</td>
+<td>Se preservan productor, referencias y semántica.</td>
+</tr>
+<tr class="odd">
+<td>P009-R09</td>
+<td>Backend evalúa las evidencias y determina el resultado funcional,
+sin sustituir la evidencia original.</td>
+<td>Evaluación separada de la evidencia fuente.</td>
+</tr>
+<tr class="even">
+<td>P009-R10</td>
+<td>Los casos dependientes de mecanismos, interfaces o parámetros no
+aprobados permanecen BLOCKED.</td>
+<td>El bloqueo se documenta con su dependencia concreta.</td>
+</tr>
+<tr class="odd">
+<td>P009-R11</td>
+<td>Ninguna prueba puede declararse PASS sin ejecución real y evidencia
+verificable.</td>
+<td>PASS requiere registro de ejecución y evidencia suficiente.</td>
+</tr>
+<tr class="even">
+<td>P009-R12</td>
+<td>Resultados FAIL, inconclusos, contradictorios o incompletos se
+conservan y tratan conforme a BE07-DT-021/022.</td>
+<td>No se sobrescriben ni eliminan resultados históricos.</td>
+</tr>
+<tr class="odd">
+<td>P009-R13</td>
+<td>La integración con DT-BE-07 cubre la frontera
+Backend–adaptador–CORE, sin duplicar pruebas internas de
+CORE/Broker.</td>
+<td>Se mantiene la separación de responsabilidades y planes.</td>
+</tr>
+<tr class="even">
+<td>P009-R14</td>
+<td>La aprobación del plan y matriz no equivale a implementación,
+integración ejecutada ni validación satisfactoria.</td>
+<td>Estado documental y estado de ejecución permanecen separados.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="matriz-de-cobertura-2">5. Matriz de cobertura</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Grupo</th>
+<th>Alcance de prueba</th>
+<th>Fuentes principales</th>
+<th>Responsable primario de ejecución</th>
+<th>Estado documental</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PT-01</td>
+<td>Comprobación funcional mínima de ORION CORE</td>
+<td>BE07-DT-017; BE07-DEC-018</td>
+<td>ORION CORE / responsable de pruebas de ORION</td>
+<td>PLANIFICADA; ejecución no acreditada</td>
+</tr>
+<tr class="even">
+<td>PT-02</td>
+<td>Comprobación funcional mínima de Message Broker</td>
+<td>BE07-DT-018 v0.3; BE07-DEC-019 a 024</td>
+<td>Message Broker / responsable de pruebas de ORION</td>
+<td>PLANIFICADA; ejecución no acreditada</td>
+</tr>
+<tr class="odd">
+<td>PT-03</td>
+<td>Contexto controlado, aislamiento y ciclo de vida</td>
+<td>BE07-DT-001 a 008; BE07-DT-024</td>
+<td>CORE y Broker según responsabilidad; ORION integra</td>
+<td>BLOCKED por mecanismos técnicos pendientes</td>
+</tr>
+<tr class="even">
+<td>PT-04</td>
+<td>Contratos CORE–Broker y coordinación</td>
+<td>BE07-DT-009/010; CT-01 a CT-10</td>
+<td>ORION CORE y Message Broker; adaptador según frontera</td>
+<td>BLOCKED donde falte especificación ejecutable</td>
+</tr>
+<tr class="odd">
+<td>PT-05</td>
+<td>Identidad, correlación, secuenciación y temporalidad</td>
+<td>BE07-DT-019 v0.2; BE07-DT-014/015; CT-01/02</td>
+<td>Productor de cada evento/evidencia; Backend evalúa</td>
+<td>BLOCKED por formatos y mecanismos pendientes</td>
+</tr>
+<tr class="even">
+<td>PT-06</td>
+<td>Errores, excepciones y resultados no concluyentes</td>
+<td>BE07-DT-021; BE07-DT-016; CT-02</td>
+<td>CORE/Broker producen; Backend evalúa</td>
+<td>PLANIFICADA / BLOCKED según contrato técnico</td>
+</tr>
+<tr class="odd">
+<td>PT-07</td>
+<td>Persistencia, conservación, integridad y retención</td>
+<td>BE07-DT-022; BE07-DT-012/015; CT-02</td>
+<td>Componentes custodios; Backend conserva/evalúa su ámbito</td>
+<td>BLOCKED por tecnología y políticas físicas pendientes</td>
+</tr>
+<tr class="even">
+<td>PT-08</td>
+<td>Correspondencia con estados operativos del Backend</td>
+<td>BE07-DT-023; BE-PEND-005; BE-PEND-006; DT-BE-05</td>
+<td>Backend</td>
+<td>PLANIFICADA; ejecución depende de integración</td>
+</tr>
+<tr class="odd">
+<td>PT-09</td>
+<td>Seguridad y recuperación de confianza</td>
+<td>BE07-DT-024; BE07-DT-011; DT-BE-06; DES-M20</td>
+<td>Cada componente en su frontera de seguridad</td>
+<td>BLOCKED por protocolos y mecanismos pendientes</td>
+</tr>
+<tr class="even">
+<td>PT-10</td>
+<td>Observabilidad, diagnóstico y reconciliación</td>
+<td>BE07-DT-010/013/015; BE07-DT-019/021/022</td>
+<td>CORE/Broker producen; adaptador preserva; Backend evalúa</td>
+<td>PLANIFICADA / BLOCKED según interfaz</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="inventario-inicial-de-casos-y-escenarios-2">6. Inventario inicial
+de casos y escenarios</h2>
+<p>Los siguientes identificadores organizan la cobertura. Describen
+escenarios de prueba a nivel documental; no fijan payloads, endpoints,
+parámetros, datos físicos ni pasos ejecutables que no estén aprobados.
+Cada caso deberá completarse con los campos de §7 antes de su
+ejecución.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID de caso</th>
+<th>Grupo</th>
+<th>Escenario que debe verificarse</th>
+<th>Resultado esperado a nivel documental</th>
+<th>Dependencia / estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CORE-001</td>
+<td>PT-01</td>
+<td>CORE recibe e interpreta la solicitud de comprobación.</td>
+<td>Evidencia de recepción e interpretación identificables.</td>
+<td>Especificación técnica de solicitud; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>CORE-002</td>
+<td>PT-01</td>
+<td>CORE ejecuta efectivamente la operación interna mínima.</td>
+<td>Evidencia de ejecución real, no solo recepción o
+reconocimiento.</td>
+<td>Mecanismo interno aprobado; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>CORE-003</td>
+<td>PT-01</td>
+<td>La operación se ejecuta sin agentes especializados ni coordinación
+multiagente.</td>
+<td>Evidencia de independencia y carácter no productivo.</td>
+<td>Entorno de prueba ORION; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>CORE-004</td>
+<td>PT-01</td>
+<td>El resultado obtenido se contrasta con el resultado esperado
+determinista.</td>
+<td>Correspondencia o discrepancia verificable.</td>
+<td>Definición técnica del resultado esperado; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>CORE-005</td>
+<td>PT-01</td>
+<td>La comprobación conserva identidad, correlación y trazabilidad
+temporal.</td>
+<td>Evidencia vinculada a la solicitud y a la comprobación.</td>
+<td>Formatos y marcas temporales; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>CORE-006</td>
+<td>PT-01</td>
+<td>CORE produce respuesta coherente y evidencia de finalización.</td>
+<td>Respuesta respaldada por evidencia de cierre.</td>
+<td>Contrato técnico; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>CORE-007</td>
+<td>PT-01</td>
+<td>Adaptador preserva la evidencia y Backend realiza evaluación
+independiente.</td>
+<td>Original y evaluación distinguibles; sin alteración semántica.</td>
+<td>Contrato Backend–adaptador; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>CORE-008</td>
+<td>PT-01</td>
+<td>La comprobación incompleta o fallida no se presenta como
+satisfactoria.</td>
+<td>Etapas completadas/faltantes identificables; Backend clasifica.</td>
+<td>Contrato de respuesta y evidencia; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>CORE-009</td>
+<td>PT-01</td>
+<td>Una mera conexión o health_check básico no sustituye la operación
+funcional.</td>
+<td>Evidencia de ejecución interna efectiva.</td>
+<td>Entorno e interfaz de comprobación; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>CORE-010</td>
+<td>PT-01</td>
+<td>La comprobación se repite bajo condiciones controladas.</td>
+<td>Repetibilidad verificable sin efectos secundarios productivos.</td>
+<td>Datos y entorno reproducibles; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>MB-CP-01</td>
+<td>PT-02</td>
+<td>Mensaje válido: estructura y contenido válidos; procesamiento
+controlado completado.</td>
+<td>Evidencia de recepción, validaciones diferenciadas, procesamiento y
+cierre.</td>
+<td>Contexto aislado y contrato técnico; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>MB-CP-02</td>
+<td>PT-02</td>
+<td>Mensaje con estructura inválida.</td>
+<td>Incumplimiento estructural detectado; no continúa como mensaje
+válido ni produce procesamiento esperado.</td>
+<td>Esquema técnico y contexto; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>MB-CP-03</td>
+<td>PT-02</td>
+<td>Mensaje con estructura válida y contenido inválido.</td>
+<td>Incumplimiento de contenido detectado; no se presenta como
+procesamiento válido.</td>
+<td>Reglas técnicas de contenido; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>CT-001</td>
+<td>PT-04</td>
+<td>Solicitud CT-01 de establecimiento de contexto.</td>
+<td>Comportamiento conforme a CT01-P01..P04 y evidencia asociada.</td>
+<td>CT-01 sigue borrador contractual; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>CT-002</td>
+<td>PT-04</td>
+<td>Resultado CT-02 satisfactorio, rechazado o indeterminado.</td>
+<td>Respuesta y semántica conformes a criterios CT02 aprobados
+aplicables.</td>
+<td>CT-02 v2.1 no es especificación ejecutable completa; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>CT-003</td>
+<td>PT-04</td>
+<td>Coordinación y correspondencia entre solicitud, contexto y
+respuesta.</td>
+<td>Trazabilidad sin confundir identidades ni autoridad de
+componentes.</td>
+<td>CT-03..CT-10 y contratos técnicos; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>IDT-001</td>
+<td>PT-05</td>
+<td>Identidades de solicitud, comprobación, contexto, evento y evidencia
+se mantienen diferenciadas.</td>
+<td>Correspondencias trazables sin colapsar identidades.</td>
+<td>Formatos de identidad; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>IDT-002</td>
+<td>PT-05</td>
+<td>Correlación y orden temporal distinguen acontecimiento de
+recepción/observación.</td>
+<td>Orden reconstruible sin presumir causalidad u orden global.</td>
+<td>Formatos temporales/secuenciales; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>TEMP-001</td>
+<td>PT-05</td>
+<td>Autorización temporal renovable, renovación y vencimiento.</td>
+<td>Se respeta vigencia, referencia monotónica y ausencia de período de
+gracia.</td>
+<td>Parámetros y mecanismo temporal; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>TEMP-002</td>
+<td>PT-05</td>
+<td>Timeout de comunicación, procesamiento y vencimiento de autorización
+se distinguen.</td>
+<td>No se convierten automáticamente en rechazo o incumplimiento
+funcional.</td>
+<td>Timeouts técnicos; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>ERR-001</td>
+<td>PT-06</td>
+<td>Error técnico, excepción, resultado funcional y evaluación se
+diferencian.</td>
+<td>No se equipara error técnico con NO SATISFACTORIO.</td>
+<td>Catálogo técnico de errores; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>ERR-002</td>
+<td>PT-06</td>
+<td>Evidencia ausente, parcial, contradictoria o no verificable.</td>
+<td>Se conserva y Backend determina suficiencia; no se sobrescribe
+historia.</td>
+<td>Mecanismo de evidencia y persistencia; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>PERS-001</td>
+<td>PT-07</td>
+<td>Eventos, evidencias y evaluaciones se conservan como objetos
+diferenciados.</td>
+<td>Reconstrucción histórica con procedencia e integridad
+verificables.</td>
+<td>Tecnología/estructura de persistencia; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>PERS-002</td>
+<td>PT-07</td>
+<td>Corrección, retirada, sustitución o nueva evidencia.</td>
+<td>Historial preservado y reevaluaciones trazables sin
+sobrescritura.</td>
+<td>CT-02 y persistencia física; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>STATE-001</td>
+<td>PT-08</td>
+<td>Resultado funcional satisfactorio/no satisfactorio/no concluyente se
+interpreta sin convertirlo directamente en estado operativo.</td>
+<td>Backend aplica DT-BE-05 y BE-PEND-006; no hay transición
+inventada.</td>
+<td>Integración Backend; PLANIFICADA</td>
+</tr>
+<tr class="even">
+<td>STATE-002</td>
+<td>PT-08</td>
+<td>Evidencias de CORE y Broker se mantienen separadas y no infieren
+salud global por sí solas.</td>
+<td>Evaluación por capacidad y configuración aplicable.</td>
+<td>Integración Backend; PLANIFICADA</td>
+</tr>
+<tr class="odd">
+<td>SEC-001</td>
+<td>PT-09</td>
+<td>Autenticación mutua e identidad técnica independiente.</td>
+<td>Acceso protegido solo con confianza verificable.</td>
+<td>Protocolo/credenciales; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>SEC-002</td>
+<td>PT-09</td>
+<td>Autorización por identidad, operación y contexto; integridad y
+protección contra repetición.</td>
+<td>Solicitudes no autorizadas o no íntegras se rechazan/interrumpen
+conforme al diseño.</td>
+<td>Mecanismos de seguridad; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>SEC-003</td>
+<td>PT-09</td>
+<td>Revocación y recuperación de confianza.</td>
+<td>Contextos invalidados no se reactivan automáticamente; confianza
+restablecida antes de reanudar.</td>
+<td>Infraestructura de credenciales; BLOCKED</td>
+</tr>
+<tr class="even">
+<td>OBS-001</td>
+<td>PT-10</td>
+<td>Eventos, evidencias y evaluaciones conservan productor, identidad y
+referencias.</td>
+<td>Reconstrucción y diagnóstico trazables.</td>
+<td>Esquemas/eventos; BLOCKED</td>
+</tr>
+<tr class="odd">
+<td>OBS-002</td>
+<td>PT-10</td>
+<td>Reconciliación después de interrupción, reinicio o evidencia
+tardía.</td>
+<td>Historia preservada, discrepancias identificadas y sin duplicar
+efectos.</td>
+<td>Interfaces y mecanismos de recuperación; BLOCKED</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="estructura-obligatoria-del-registro-de-cada-caso-2">7. Estructura
+obligatoria del registro de cada caso</h2>
+<p>Antes de ejecutar cualquier caso, el registro deberá incluir:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Contenido obligatorio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>Código único del caso.</td>
+</tr>
+<tr class="even">
+<td>Requisito relacionado</td>
+<td>Decisión, requisito o criterio de aceptación aprobado.</td>
+</tr>
+<tr class="odd">
+<td>Objetivo</td>
+<td>Comportamiento que se busca demostrar.</td>
+</tr>
+<tr class="even">
+<td>Precondiciones</td>
+<td>Condiciones necesarias antes de iniciar.</td>
+</tr>
+<tr class="odd">
+<td>Entorno</td>
+<td>Componentes, versiones y configuración del entorno de prueba.</td>
+</tr>
+<tr class="even">
+<td>Datos de prueba</td>
+<td>Datos controlados, conocidos y no productivos.</td>
+</tr>
+<tr class="odd">
+<td>Procedimiento</td>
+<td>Pasos reproducibles, ordenados y versionados.</td>
+</tr>
+<tr class="even">
+<td>Resultado esperado</td>
+<td>Observación y evidencia que deberían producirse.</td>
+</tr>
+<tr class="odd">
+<td>Evidencia requerida</td>
+<td>Registros, eventos, respuestas, capturas o artefactos que acreditan
+el resultado, según corresponda.</td>
+</tr>
+<tr class="even">
+<td>Productor de evidencia</td>
+<td>CORE, Broker, adaptador u otro componente bajo prueba.</td>
+</tr>
+<tr class="odd">
+<td>Responsable de ejecución</td>
+<td>Rol o equipo que ejecuta el caso.</td>
+</tr>
+<tr class="even">
+<td>Responsable de evaluación</td>
+<td>Backend para la clasificación funcional; responsable técnico para el
+resultado de ejecución.</td>
+</tr>
+<tr class="odd">
+<td>Dependencias</td>
+<td>Contratos, interfaces, parámetros o mecanismos cuya aprobación
+habilita el caso.</td>
+</tr>
+<tr class="even">
+<td>Estado</td>
+<td>PLANIFICADA, BLOCKED, PASS, FAIL, NOT RUN o NO APLICA.</td>
+</tr>
+<tr class="odd">
+<td>Fecha y versión</td>
+<td>Fecha, versión de software/configuración y versión del caso al
+ejecutar.</td>
+</tr>
+<tr class="even">
+<td>Incidencias</td>
+<td>Diferencias, defectos, excepciones o limitaciones observadas.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los campos no aplicables deberán marcarse como tales con
+justificación. No se permite dejar vacíos los campos de requisito,
+procedimiento, resultado esperado, evidencia y estado al registrar una
+ejecución.</p>
+<h2 id="datos-y-entornos-de-prueba-2">8. Datos y entornos de prueba</h2>
+<h3 id="datos-2">8.1 Datos</h3>
+<p>Los datos deberán ser controlados, conocidos, reproducibles y no
+productivos. Los mensajes de prueba deberán corresponder a los casos
+CP-01/02/03 y a las reglas aprobadas. No se usarán datos reales de
+agentes o tareas productivas para demostrar el aislamiento.</p>
+<p>Los datos concretos, fixtures, valores de campos y archivos de prueba
+se definirán en los documentos técnicos y repositorios responsables una
+vez aprobados los esquemas y mecanismos. Este documento no inventa
+payloads ni valores ejecutables.</p>
+<h3 id="entornos-2">8.2 Entornos</h3>
+<p>Se distinguen conceptualmente:</p>
+<ol type="1">
+<li>Entorno interno de comprobación de ORION CORE.</li>
+<li>Entorno controlado del Message Broker con aislamiento
+verificable.</li>
+<li>Entorno de integración Backend–adaptador–ORION CORE.</li>
+<li>Entorno de pruebas de persistencia, recuperación y seguridad según
+los mecanismos que se aprueben.</li>
+</ol>
+<p>Los entornos deben impedir efectos productivos y permitir conservar
+evidencia íntegra. La configuración concreta, versiones, aislamiento de
+infraestructura y requisitos de plataforma se fijarán en los planes de
+ejecución responsables.</p>
+<h2 id="responsabilidades-2">9. Responsabilidades</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Componente/documento</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ORION CORE</td>
+<td>Ejecutar las comprobaciones internas que le corresponden y producir
+evidencia propia.</td>
+</tr>
+<tr class="even">
+<td>Message Broker</td>
+<td>Ejecutar las comprobaciones internas que le corresponden y producir
+evidencia propia, incluida la evidencia de aislamiento.</td>
+</tr>
+<tr class="odd">
+<td>Adaptador Backend–ORION</td>
+<td>Intermediar y preservar identidad, correlación y significado; no
+reemplaza la evidencia de origen.</td>
+</tr>
+<tr class="even">
+<td>Backend</td>
+<td>Evaluar evidencias funcionales y determinar SATISFACTORIO, NO
+SATISFACTORIO o NO CONCLUYENTE; conservar la evaluación
+correspondiente.</td>
+</tr>
+<tr class="odd">
+<td>DT-BE-07</td>
+<td>Plan general de pruebas Backend y pruebas de la frontera
+Backend–adaptador dentro de su alcance.</td>
+</tr>
+<tr class="even">
+<td>Responsable de pruebas de ORION</td>
+<td>Coordinar la ejecución de los casos internos de CORE y Broker y
+conservar sus evidencias.</td>
+</tr>
+<tr class="odd">
+<td>DES-M20</td>
+<td>Referencia arquitectónica de ORION CORE y Message Broker; permanece
+STAND-BY.</td>
+</tr>
+<tr class="even">
+<td>DT-BE-06</td>
+<td>Especificaciones técnicas de seguridad del ámbito Backend; no
+absorbe la seguridad interna del Broker.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="integración-con-dt-be-07-2">10. Integración con DT-BE-07</h2>
+<p>La integración se limita a la frontera Backend–adaptador–ORION CORE y
+a los casos de prueba que corresponden al Backend. DT-BE-07 conserva su
+autoridad sobre el plan general de pruebas Backend.</p>
+<p>Las pruebas internas de operación mínima de CORE y de procesamiento
+del Broker se ejecutan bajo el plan de pruebas de ORION y las
+responsabilidades de esos componentes. DT-BE-07 no se amplía por
+inferencia para absorber esas pruebas.</p>
+<p>El estado de DT-BE-07 v0.1 como plan aprobado se mantiene
+diferenciado de la versión v0.2 preparada para aprobación que figura en
+el corpus. La aprobación de BE07-DT-025 no aprueba DT-BE-07 v0.2 ni
+corrige discrepancias de metadatos en su Anexo G.</p>
+<h2 id="dependencias-y-transferencias-técnicas-2">11. Dependencias y
+transferencias técnicas</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dependencia</th>
+<th>Documento responsable</th>
+<th>Condición para habilitar ejecución</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Endpoints, payloads, protocolo y transporte Backend–adaptador</td>
+<td>DT-BE-03 / contrato de integración responsable</td>
+<td>Especificación técnica aprobada y versión identificada.</td>
+</tr>
+<tr class="even">
+<td>Seguridad del Backend</td>
+<td>DT-BE-06</td>
+<td>Mecanismos técnicos aprobados y entorno de prueba habilitado.</td>
+</tr>
+<tr class="odd">
+<td>Seguridad interna CORE/Broker</td>
+<td>Diseño técnico de ORION correspondiente</td>
+<td>Mecanismos aprobados sin alterar DES-M20 por este documento.</td>
+</tr>
+<tr class="even">
+<td>Contexto, recepción, aislamiento y cierre del Broker</td>
+<td>DES-M20 / especificación técnica del Broker</td>
+<td>Mecanismos de aislamiento y evidencia técnica definidos.</td>
+</tr>
+<tr class="odd">
+<td>Identidad, correlación, secuenciación y marcas temporales</td>
+<td>Especificaciones técnicas responsables</td>
+<td>Formatos y reglas ejecutables aprobados.</td>
+</tr>
+<tr class="even">
+<td>Timeouts y parámetros temporales</td>
+<td>DT-BE-05/06 y especificaciones responsables</td>
+<td>Valores cuantitativos aprobados por los documentos
+responsables.</td>
+</tr>
+<tr class="odd">
+<td>Persistencia, integridad, retención y recuperación</td>
+<td>Documentos técnicos responsables</td>
+<td>Tecnología, políticas y procedimientos aprobados.</td>
+</tr>
+<tr class="even">
+<td>Contratos CT-01 a CT-10</td>
+<td>Documentos contractuales responsables</td>
+<td>Especificación técnica del contrato correspondiente aprobada.</td>
+</tr>
+<tr class="odd">
+<td>Ejecución interna CORE/Broker</td>
+<td>ORION / responsables de cada componente</td>
+<td>Casos ejecutables y entorno controlado disponibles.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="criterios-de-aceptación-documental-de-p009-2">12. Criterios de
+aceptación documental de P009</h2>
+<p>P009 se considera resuelto en diseño documental cuando:</p>
+<ol type="1">
+<li>existe una matriz de cobertura PT-01 a PT-10;</li>
+<li>los casos y escenarios tienen identificadores y trazabilidad a
+criterios aprobados;</li>
+<li>se define la estructura obligatoria de registro de cada prueba;</li>
+<li>se especifican conceptualmente los datos y entornos de prueba, sin
+inventar valores o mecanismos;</li>
+<li>las responsabilidades de CORE, Broker, adaptador, Backend y DT-BE-07
+están delimitadas;</li>
+<li>se identifican dependencias y condiciones de bloqueo;</li>
+<li>se separa la validación interna de CORE/Broker de las pruebas de
+integración Backend–adaptador;</li>
+<li>se establece que ningún PASS se asigna sin ejecución real y
+evidencia verificable;</li>
+<li>se preservan resultados históricos, fallidos, parciales,
+contradictorios e inconclusos;</li>
+<li>la aprobación documental no se confunde con implementación,
+integración ni ejecución.</li>
+</ol>
+<p><strong>Resultado:</strong> criterios documentales de P009
+satisfechos con la aprobación de BE07-DT-025 v0.1. Los casos permanecen
+PLANIFICADOS o BLOCKED; no se acredita ejecución.</p>
+<h2 id="estado-de-bp7-p-009-2">13. Estado de BP7-P-009</h2>
+<p><strong>BP7-P-009: RESUELTO EN DISEÑO DOCUMENTAL.</strong> La
+cobertura, las reglas, los escenarios, la estructura de registro, las
+responsabilidades y las transferencias quedan formalizados.</p>
+<p><strong>Ejecución de pruebas:</strong> NO ACREDITADA. No se asigna
+PASS, FAIL ni resultado de conformidad a ningún caso sin evidencia real
+de ejecución.</p>
+<p><strong>Estado de BE-PEND-007:</strong> RESUELTO EN DISEÑO DOCUMENTAL
+tras la consolidación de P001–P011 en la versión 1.6. La implementación,
+integración ejecutable, validación técnica y pruebas permanecen
+pendientes.</p>
+<hr/>
+<p><strong>Fin de BE07-DT-025 v0.1</strong></p>
+</body>
+</html>

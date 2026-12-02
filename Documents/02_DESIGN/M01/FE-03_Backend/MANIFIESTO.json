@@ -1,0 +1,254 @@
+[
+  {
+    "file": "AUD-BE-PEND-007_Auditoria_Consistencia_Documental_v0.4.html",
+    "source": "AUD-BE-PEND-007_Auditoria_Consistencia_Documental_v0.4(1).html",
+    "duplicates": 1,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 58986
+  },
+  {
+    "file": "AUD-BE-PEND-007_Auditoria_Consistencia_Documental_v0.5.html",
+    "source": "AUD-BE-PEND-007_Auditoria_Consistencia_Documental_v0.5.html",
+    "duplicates": 1,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 27564
+  },
+  {
+    "file": "BE-PEND-005_Gestor_Arranque_Independiente_v2.7.html",
+    "source": "BE-PEND-005_Gestor_Arranque_Independiente_v2.7(2).html",
+    "duplicates": 1,
+    "toc_existing": true,
+    "toc_added": false,
+    "text_preserved": true,
+    "bytes": 365437
+  },
+  {
+    "file": "BE-PEND-006_v0.9.html",
+    "source": "BE-PEND-006_v0.9(3).html",
+    "duplicates": 1,
+    "toc_existing": true,
+    "toc_added": false,
+    "text_preserved": true,
+    "bytes": 203154
+  },
+  {
+    "file": "BE-PEND-007_Contrato_CT-01_Establecimiento_Contexto_v0.1.html",
+    "source": "BE-PEND-007_Contrato_CT-01_Establecimiento_Contexto_v0.1(1).html",
+    "duplicates": 2,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 34616
+  },
+  {
+    "file": "BE-PEND-007_Contrato_CT-02_Resultado_Establecimiento_Contexto_v2.1.html",
+    "source": "BE-PEND-007_Contrato_CT-02_Resultado_Establecimiento_Contexto_v2.1(3).html",
+    "duplicates": 3,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 300712
+  },
+  {
+    "file": "BE-PEND-007_Supervision_Runtime_Contrato_Salud_Funcional_ORION_CORE_Message_Broker_v1.5.html",
+    "source": "BE-PEND-007_Supervision_Runtime_Contrato_Salud_Funcional_ORION_CORE_Message_Broker_v1.5(2).html",
+    "duplicates": 1,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 208722
+  },
+  {
+    "file": "BE-PEND-007_Supervision_Runtime_Contrato_Salud_Funcional_ORION_CORE_Message_Broker_v1.6.html",
+    "source": "BE-PEND-007_Supervision_Runtime_Contrato_Salud_Funcional_ORION_CORE_Message_Broker_v1.6.html",
+    "duplicates": 2,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 221946
+  },
+  {
+    "file": "BE07-DT-017_Comprobacion_Funcional_Minima_ORION_CORE_v0.1.html",
+    "source": "BE07-DT-017_Comprobacion_Funcional_Minima_ORION_CORE_v0.1.html",
+    "duplicates": 2,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 32161
+  },
+  {
+    "file": "BE07-DT-018_Comprobacion_Funcional_Minima_Message_Broker_v0.1.html",
+    "source": "BE07-DT-018_Comprobacion_Funcional_Minima_Message_Broker_v0.1.html",
+    "duplicates": 1,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 54192
+  },
+  {
+    "file": "BE07-DT-018_Comprobacion_Funcional_Minima_Message_Broker_v0.2.html",
+    "source": "BE07-DT-018_Comprobacion_Funcional_Minima_Message_Broker_v0.2.html",
+    "duplicates": 1,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 59463
+  },
+  {
+    "file": "BE07-DT-018_Comprobacion_Funcional_Minima_Message_Broker_v0.3.html",
+    "source": "BE07-DT-018_Comprobacion_Funcional_Minima_Message_Broker_v0.3.html",
+    "duplicates": 2,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 65227
+  },
+  {
+    "file": "BE07-DT-019_Identidad_Correlacion_Secuenciacion_Temporal.html",
+    "source": "BE07-DT-019_Identidad_Correlacion_Secuenciacion_Temporal.html",
+    "duplicates": 1,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 27681
+  },
+  {
+    "file": "BE07-DT-019_Identidad_Correlacion_Secuenciacion_Temporal_v0.2.html",
+    "source": "BE07-DT-019_Identidad_Correlacion_Secuenciacion_Temporal_v0.2.html",
+    "duplicates": 2,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 28832
+  },
+  {
+    "file": "BE07-DT-020_Modelo_Temporal_Timeouts_Supervision.html",
+    "source": "BE07-DT-020_Modelo_Temporal_Timeouts_Supervision.html",
+    "duplicates": 1,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 30433
+  },
+  {
+    "file": "BE07-DT-020_Modelo_Temporal_Timeouts_Supervision_v0.2.html",
+    "source": "BE07-DT-020_Modelo_Temporal_Timeouts_Supervision_v0.2.html",
+    "duplicates": 2,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 31477
+  },
+  {
+    "file": "BE07-DT-021_Tratamiento_Errores_Excepciones_Resultados.html",
+    "source": "BE07-DT-021_Tratamiento_Errores_Excepciones_Resultados.html",
+    "duplicates": 2,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 27515
+  },
+  {
+    "file": "BE07-DT-022_Persistencia_Conservacion_Integridad_Retencion.html",
+    "source": "BE07-DT-022_Persistencia_Conservacion_Integridad_Retencion.html",
+    "duplicates": 2,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 33647
+  },
+  {
+    "file": "BE07-DT-023_Correspondencia_Resultados_Funcionales_Estados_Operativos_v0.1.html",
+    "source": "BE07-DT-023_Correspondencia_Resultados_Funcionales_Estados_Operativos_v0.1.html",
+    "duplicates": 2,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 32799
+  },
+  {
+    "file": "BE07-DT-024_Seguridad_y_Mecanismos_Contexto_Controlado_v0.1.html",
+    "source": "BE07-DT-024_Seguridad_y_Mecanismos_Contexto_Controlado_v0.1.html",
+    "duplicates": 2,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 35187
+  },
+  {
+    "file": "BE07-DT-025_Plan_Pruebas_Contractuales_Tecnicas_Integracion_v0.1.html",
+    "source": "BE07-DT-025_Plan_Pruebas_Contractuales_Tecnicas_Integracion_v0.1.html",
+    "duplicates": 2,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 45296
+  },
+  {
+    "file": "DES-M16_Agent_Register_Configuration_Management_v0.6.html",
+    "source": "DES-M16_Agent_Register_Configuration_Management_v0.6(6).html",
+    "duplicates": 1,
+    "toc_existing": true,
+    "toc_added": false,
+    "text_preserved": true,
+    "bytes": 4065131
+  },
+  {
+    "file": "DES-M20_Technical_Design_v0.8.html",
+    "source": "DES-M20_Technical_Design_v0.8(6).html",
+    "duplicates": 1,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 189787
+  },
+  {
+    "file": "DT-BE-03_Contratos_REST_Modelos_JSON_v0.1.html",
+    "source": "DT-BE-03_Contratos_REST_Modelos_JSON_v0.1(3).html",
+    "duplicates": 1,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 57552
+  },
+  {
+    "file": "DT-BE-05_Gestion_Estados_Disponibilidad_Ciclo_Vida_Agentes_v0.1.html",
+    "source": "DT-BE-05_Gestion_Estados_Disponibilidad_Ciclo_Vida_Agentes_v0.1(2).html",
+    "duplicates": 1,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 64953
+  },
+  {
+    "file": "DT-BE-06_Seguridad_Errores_Recuperacion_Operacion_v0.1.html",
+    "source": "DT-BE-06_Seguridad_Errores_Recuperacion_Operacion_v0.1(2).html",
+    "duplicates": 1,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 55557
+  },
+  {
+    "file": "DT-BE-07_Plan_Pruebas_Validacion_Multiplataforma_Backend_v0.1.html",
+    "source": "DT-BE-07_Plan_Pruebas_Validacion_Multiplataforma_Backend_v0.1(2).html",
+    "duplicates": 1,
+    "toc_existing": false,
+    "toc_added": true,
+    "text_preserved": true,
+    "bytes": 50409
+  },
+  {
+    "file": "DT-BE_Diseno_Tecnico_Integral_Backend_GIAR-ORION_v3.1.html",
+    "source": "DT-BE_Diseno_Tecnico_Integral_Backend_GIAR-ORION_v3.1(2).html",
+    "duplicates": 1,
+    "toc_existing": true,
+    "toc_added": false,
+    "text_preserved": true,
+    "bytes": 2487984
+  }
+]

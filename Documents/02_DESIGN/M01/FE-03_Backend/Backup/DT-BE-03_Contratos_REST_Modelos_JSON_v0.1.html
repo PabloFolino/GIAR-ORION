@@ -1,0 +1,1126 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DT-BE-03 — Contratos REST y modelos JSON v0.1</title><style>
+:root{--navy:#123f63;--blue:#0b5d88;--line:#c8d7e3;--ink:#18344b;--accent:#12a6c5}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55}
+.page{max-width:1500px;margin:28px auto;padding:0 26px 60px}article{background:#fff;padding:34px 42px;box-shadow:0 2px 12px rgba(15,50,75,.08);border:1px solid #e0e8ee}
+h1{color:var(--navy);font-size:30px;line-height:1.2;margin:0 0 22px;padding-bottom:15px;border-bottom:4px solid var(--accent)}
+h2{color:var(--navy);font-size:23px;margin:36px 0 14px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+h3{color:var(--blue);font-size:18px;margin:25px 0 10px}p{margin:10px 0 14px}strong{color:#153e5d}
+table{width:100%;border-collapse:collapse;margin:16px 0 25px;font-size:14px}thead th{background:#e8f1f6;color:#153e5d;font-weight:700;text-align:left}
+th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top}tbody tr:nth-child(even){background:#fbfdfe}
+blockquote{margin:18px 0;padding:12px 16px;background:#f1f5f7;border-left:4px solid var(--accent);color:#29485e}
+pre{white-space:pre;overflow-x:auto;background:#f1f4f6;border-left:4px solid var(--accent);padding:17px 16px;margin:15px 0 22px;color:#18344b;font:13px/1.55 Consolas,"Courier New",monospace}
+code{font-family:Consolas,"Courier New",monospace;background:#eef3f6;padding:1px 4px;border-radius:3px;color:#173e5d}pre code{background:transparent;padding:0}
+ul,ol{padding-left:27px}li{margin:5px 0}hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+@media(max-width:800px){.page{padding:0 8px;margin:8px auto}article{padding:20px 16px}h1{font-size:24px}table{font-size:12px}th,td{padding:7px}}
+</style></head><body><div class="page"><article><h1>DT-BE-03 — Contratos REST y modelos JSON</h1>
+<table>
+<thead>
+<tr>
+  <th>Campo</th>
+  <th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Código</strong></td>
+  <td>DT-BE-03</td>
+</tr>
+<tr>
+  <td><strong>Título</strong></td>
+  <td>Contratos REST y modelos JSON</td>
+</tr>
+<tr>
+  <td><strong>Iniciativa</strong></td>
+  <td>FE-03.1 — Backend</td>
+</tr>
+<tr>
+  <td><strong>Versión</strong></td>
+  <td>0.1</td>
+</tr>
+<tr>
+  <td><strong>Fecha</strong></td>
+  <td>14/11/2026</td>
+</tr>
+<tr>
+  <td><strong>Estado</strong></td>
+  <td><strong>BORRADOR PARA REVISIÓN</strong></td>
+</tr>
+<tr>
+  <td><strong>Documento arquitectónico de referencia</strong></td>
+  <td>DT-BE-01 — Arquitectura general del Backend, v0.3</td>
+</tr>
+<tr>
+  <td><strong>Documento de organización de referencia</strong></td>
+  <td>DT-BE-02 — Organización de directorios y componentes del Backend, v0.1 (aprobado por el usuario)</td>
+</tr>
+<tr>
+  <td><strong>Referencias funcionales y técnicas</strong></td>
+  <td>DES-M01 v0.3; DES-M20 v0.8; FE03-DEC-001, FE03-DEC-006, FE03-DEC-007 y FE03-DEC-008; ARC-003, ARC-005 y ARC-006</td>
+</tr>
+<tr>
+  <td><strong>Ubicación documental</strong></td>
+  <td><code>GIAR-ORION/Documents/02_DESIGN/M01/FE-03_Backend/</code></td>
+</tr>
+<tr>
+  <td><strong>Artefacto fuente</strong></td>
+  <td>Este archivo Markdown (<code>.md</code>)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Nota de estado:</strong> este documento propone contratos de comunicación para revisión. La tecnología base Python + FastAPI + Uvicorn, REST local, JSON, compatibilidad Windows 11/Ubuntu y escucha inicial en <code>127.0.0.1</code> son restricciones aprobadas. Los endpoints, métodos, payloads, nombres de campos, códigos de error y detalles de transporte definidos aquí son propuestas técnicas, salvo que se indique expresamente lo contrario. Este documento no demuestra implementación ni pruebas de conformidad.</p>
+</blockquote>
+<h2>1. Propósito</h2>
+<p>Definir los contratos de comunicación que necesita FE-03.1 para intercambiar solicitudes, respuestas, estados y errores entre:</p>
+<ol>
+<li><strong>Frontend y Backend</strong>, mediante una API REST local.</li>
+<li><strong>Backend y agentes especializados</strong>, mediante adaptadores desacoplados.</li>
+<li><strong>Backend y ORION</strong>, mediante el adaptador correspondiente.</li>
+<li><strong>Backend y ORION CORE</strong>, cuando el flujo requiera integración con servicios de ORION CORE.</li>
+</ol>
+<p>Se establecen modelos JSON comunes y reglas de identificación, correlación, validación y evolución de contratos. Se mantiene la separación entre la interfaz REST externa y los protocolos internos de integración.</p>
+<h2>2. Alcance y exclusiones</h2>
+<h3>2.1 Incluido</h3>
+<ul>
+<li>Convenciones generales de API REST.</li>
+<li>Propuesta de versionado de API.</li>
+<li>Contrato común de solicitud y respuesta.</li>
+<li>Contratos de conversación individual con ORION o con un agente especializado.</li>
+<li>Contratos conceptuales para operaciones síncronas y asíncronas.</li>
+<li>Consulta de solicitudes y resultados.</li>
+<li>Cancelación, cuando sea admitida por la operación destino.</li>
+<li>Streaming como modalidad de entrega que requiere contrato complementario.</li>
+<li>Contratos internos abstractos de adaptadores.</li>
+<li>Modelo de error y correlación.</li>
+<li>Reglas de compatibilidad y trazabilidad.</li>
+</ul>
+<h3>2.2 Fuera del alcance</h3>
+<ul>
+<li>Implementación de endpoints o adaptadores.</li>
+<li>Contratos definitivos de configuración global (<code>agents_registry.json</code>, <code>agents_display.json</code> y sus esquemas): DT-BE-04 y especificaciones de M01.</li>
+<li>Catálogo definitivo de estados de agentes y transiciones: DT-BE-05.</li>
+<li>Política detallada de autenticación, autorización, secretos y seguridad: DT-BE-06.</li>
+<li>Política completa de reintentos, recuperación y operación: DT-BE-06.</li>
+<li>Estrategia de pruebas y matriz de compatibilidad: DT-BE-07.</li>
+<li>Contrato técnico completo del Message Broker de ORION CORE, que pertenece a DES-M20.</li>
+<li>Contratos específicos de inferencia del Model Manager, que pertenecen a su propio diseño técnico.</li>
+<li>Modificación de la arquitectura interna de ORION-ROBOTICS o de cualquier otro agente.</li>
+</ul>
+<h2>3. Referencias y restricciones aplicables</h2>
+<h3>3.1 Decisiones de Backend</h3>
+<table>
+<thead>
+<tr>
+  <th>Referencia</th>
+  <th>Disposición aplicable</th>
+  <th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>FE03-DEC-001</td>
+  <td>Backend en Python + FastAPI + Uvicorn; API REST local; JSON; Windows 11 y Ubuntu; escucha inicial en <code>127.0.0.1</code>.</td>
+  <td>APROBADA</td>
+</tr>
+<tr>
+  <td>FE03-DEC-006</td>
+  <td>El Backend debe admitir agentes ejecutados como procesos independientes mediante adaptadores; no se exige esa modalidad para todos desde el inicio.</td>
+  <td>APROBADA</td>
+</tr>
+<tr>
+  <td>FE03-DEC-007</td>
+  <td>Un gestor externo inicia Backend y ORION como procesos separados. Backend supervisa disponibilidad de ORION y se comunica mediante adaptador; no inicia ORION.</td>
+  <td>APROBADA</td>
+</tr>
+<tr>
+  <td>FE03-DEC-008</td>
+  <td>Conversación individual directa con agente y coordinación multiagente son flujos distintos.</td>
+  <td>APROBADA</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Restricciones de ORION CORE</h3>
+<table>
+<thead>
+<tr>
+  <th>Referencia</th>
+  <th>Restricción</th>
+  <th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ARC-003</td>
+  <td>La comunicación entre agentes especializados pasa inicialmente por el Message Broker de ORION CORE.</td>
+  <td>APROBADA</td>
+</tr>
+<tr>
+  <td>ARC-005</td>
+  <td>JSON es el formato común de intercambio de mensajes de ORION CORE.</td>
+  <td>APROBADA</td>
+</tr>
+<tr>
+  <td>ARC-006</td>
+  <td>Los agentes especializados implementan un contrato común mínimo, conservando libertad sobre su arquitectura interna.</td>
+  <td>APROBADA</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Límite:</strong> los contratos REST definidos en DT-BE-03 no reemplazan ni redefinen los contratos del Message Broker ni el contrato común de agentes de DES-M20. La traducción entre contratos es responsabilidad de los adaptadores correspondientes.</p>
+<h2>4. Principios de diseño de contratos</h2>
+<ol>
+<li><strong>Separación de interfaces:</strong> REST Frontend–Backend no es el mismo contrato que Backend–agente.</li>
+<li><strong>Independencia del agente:</strong> el Frontend no conoce protocolos internos, bibliotecas, rutas ni detalles de ejecución de los agentes.</li>
+<li><strong>Identidad estable:</strong> las solicitudes identifican al agente mediante un ID canónico, no mediante su nombre visible.</li>
+<li><strong>Correlación:</strong> cada operación debe poder relacionarse con una conversación, solicitud y, cuando corresponda, tarea.</li>
+<li><strong>JSON:</strong> los cuerpos REST se intercambian en JSON UTF-8.</li>
+<li><strong>Validación:</strong> el Backend valida estructura, destino, habilitación, autorización y disponibilidad antes de despachar.</li>
+<li><strong>No asumir disponibilidad:</strong> estar registrado o habilitado no significa que un agente esté operativo.</li>
+<li><strong>No duplicar coordinación:</strong> el Backend enruta conversaciones individuales; ORION conserva la coordinación multiagente.</li>
+<li><strong>Evolución compatible:</strong> cambios de contrato deben versionarse y documentarse.</li>
+<li><strong>Seguridad por defecto:</strong> la API escucha inicialmente en <code>127.0.0.1</code>; no acepta comandos de sistema ni rutas arbitrarias enviados por el Frontend.</li>
+</ol>
+<h2>5. Convenciones generales de API REST</h2>
+<h3>5.1 Base y transporte</h3>
+<p>Se propone la siguiente base:</p>
+<pre><code class="language-text">http://127.0.0.1:&lt;BACKEND_PORT&gt;/api/v1
+</code></pre>
+<ul>
+<li>Esquema inicial: HTTP local.</li>
+<li>Host de escucha aprobado: <code>127.0.0.1</code>.</li>
+<li>Puerto: <strong>PENDIENTE</strong> de definición operativa.</li>
+<li>Prefijo de versión propuesto: <code>/api/v1</code>.</li>
+<li>Codificación: UTF-8.</li>
+<li>Formato de cuerpos: <code>application/json</code>.</li>
+<li>El uso de WebSocket o Server-Sent Events no queda aprobado por este documento.</li>
+</ul>
+<p>El uso de HTTPS local, certificados, tokens y controles de origen se definirá en DT-BE-06. No se interpreta la escucha loopback como sustituto de la seguridad de aplicación.</p>
+<h3>5.2 Convenciones HTTP</h3>
+<table>
+<thead>
+<tr>
+  <th>Método</th>
+  <th>Uso previsto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>GET</code></td>
+  <td>Consultar recursos o estados sin modificarlos.</td>
+</tr>
+<tr>
+  <td><code>POST</code></td>
+  <td>Crear una solicitud, iniciar una operación o ejecutar una acción explícita.</td>
+</tr>
+<tr>
+  <td><code>DELETE</code></td>
+  <td>Solicitar cancelación o eliminación lógica cuando el contrato lo permita.</td>
+</tr>
+<tr>
+  <td><code>PATCH</code></td>
+  <td>Modificar parcialmente un recurso administrativo, si se define en el contrato correspondiente.</td>
+</tr>
+</tbody>
+</table>
+<p>No se propone utilizar <code>PUT</code> en esta primera definición, salvo necesidad identificada posteriormente.</p>
+<h3>5.3 Convenciones de nombres</h3>
+<ul>
+<li>Rutas REST: minúsculas, sustantivos en plural cuando representen colecciones.</li>
+<li>Campos JSON: <code>snake_case</code>.</li>
+<li>Identificadores: cadenas opacas, estables y no interpretables por el cliente.</li>
+<li>Fechas: ISO 8601 / RFC 3339 con zona horaria explícita.</li>
+<li>Duraciones: unidad explícita en el nombre (<code>timeout_ms</code>, por ejemplo).</li>
+<li>Enumeraciones: valores canónicos en mayúsculas con guion bajo.</li>
+<li>Los nombres visibles de agentes no sustituyen sus IDs.</li>
+</ul>
+<h3>5.4 Identificadores propuestos</h3>
+<table>
+<thead>
+<tr>
+  <th>Identificador</th>
+  <th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>conversation_id</code></td>
+  <td>Identifica una conversación.</td>
+</tr>
+<tr>
+  <td><code>request_id</code></td>
+  <td>Identifica una solicitud concreta enviada al Backend.</td>
+</tr>
+<tr>
+  <td><code>operation_id</code></td>
+  <td>Identifica una operación asíncrona administrada por Backend.</td>
+</tr>
+<tr>
+  <td><code>task_id</code></td>
+  <td>Identifica una tarea cuando el flujo de ORION o del agente la genere.</td>
+</tr>
+<tr>
+  <td><code>correlation_id</code></td>
+  <td>Relaciona operaciones y mensajes pertenecientes a un mismo flujo.</td>
+</tr>
+<tr>
+  <td><code>agent_id</code></td>
+  <td>ID canónico del agente destino.</td>
+</tr>
+<tr>
+  <td><code>message_id</code></td>
+  <td>Identifica un mensaje conversacional individual.</td>
+</tr>
+</tbody>
+</table>
+<p>Los formatos concretos (UUID u otro identificador) quedan como propuesta y deberán fijarse en la revisión de contratos.</p>
+<h2>6. Modelo común de respuesta REST</h2>
+<p>Se propone que las respuestas JSON exitosas utilicen una envoltura común:</p>
+<pre><code class="language-json">{
+  &quot;success&quot;: true,
+  &quot;request_id&quot;: &quot;req-example&quot;,
+  &quot;correlation_id&quot;: &quot;corr-example&quot;,
+  &quot;timestamp&quot;: &quot;2026-11-14T12:00:00Z&quot;,
+  &quot;data&quot;: {}
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+  <th>Campo</th>
+  <th>Tipo</th>
+  <th style="text-align:right">Obligatorio</th>
+  <th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>success</code></td>
+  <td>boolean</td>
+  <td style="text-align:right">Sí</td>
+  <td>Indica si la operación HTTP fue aceptada y procesada conforme al contrato.</td>
+</tr>
+<tr>
+  <td><code>request_id</code></td>
+  <td>string</td>
+  <td style="text-align:right">Sí</td>
+  <td>Identificador de la solicitud HTTP lógica.</td>
+</tr>
+<tr>
+  <td><code>correlation_id</code></td>
+  <td>string</td>
+  <td style="text-align:right">Sí</td>
+  <td>Identificador de correlación del flujo.</td>
+</tr>
+<tr>
+  <td><code>timestamp</code></td>
+  <td>string, date-time</td>
+  <td style="text-align:right">Sí</td>
+  <td>Instante de generación de la respuesta.</td>
+</tr>
+<tr>
+  <td><code>data</code></td>
+  <td>object / array / null</td>
+  <td style="text-align:right">Sí</td>
+  <td>Resultado específico de la operación.</td>
+</tr>
+</tbody>
+</table>
+<p>La envoltura es una propuesta para respuestas de la API Backend. No debe confundirse con el envelope de eventos de Model Manager ni con el formato de mensajes de ORION CORE.</p>
+<h2>7. Modelo común de error</h2>
+<p>Se propone el siguiente formato:</p>
+<pre><code class="language-json">{
+  &quot;success&quot;: false,
+  &quot;request_id&quot;: &quot;req-example&quot;,
+  &quot;correlation_id&quot;: &quot;corr-example&quot;,
+  &quot;timestamp&quot;: &quot;2026-11-14T12:00:00Z&quot;,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;AGENT_UNAVAILABLE&quot;,
+    &quot;message&quot;: &quot;El agente solicitado no está disponible.&quot;,
+    &quot;details&quot;: {},
+    &quot;retryable&quot;: false
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+  <th>Campo</th>
+  <th>Tipo</th>
+  <th style="text-align:right">Obligatorio</th>
+  <th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>success</code></td>
+  <td>boolean</td>
+  <td style="text-align:right">Sí</td>
+  <td>Siempre <code>false</code> en una respuesta de error.</td>
+</tr>
+<tr>
+  <td><code>request_id</code></td>
+  <td>string</td>
+  <td style="text-align:right">Sí</td>
+  <td>Solicitud que produjo el error.</td>
+</tr>
+<tr>
+  <td><code>correlation_id</code></td>
+  <td>string</td>
+  <td style="text-align:right">Sí</td>
+  <td>Correlación del flujo.</td>
+</tr>
+<tr>
+  <td><code>timestamp</code></td>
+  <td>string, date-time</td>
+  <td style="text-align:right">Sí</td>
+  <td>Instante de emisión.</td>
+</tr>
+<tr>
+  <td><code>error.code</code></td>
+  <td>string</td>
+  <td style="text-align:right">Sí</td>
+  <td>Código estable y legible por máquina.</td>
+</tr>
+<tr>
+  <td><code>error.message</code></td>
+  <td>string</td>
+  <td style="text-align:right">Sí</td>
+  <td>Descripción breve para diagnóstico o presentación controlada.</td>
+</tr>
+<tr>
+  <td><code>error.details</code></td>
+  <td>object</td>
+  <td style="text-align:right">Sí</td>
+  <td>Detalle estructurado; no debe incluir secretos ni información interna sensible.</td>
+</tr>
+<tr>
+  <td><code>error.retryable</code></td>
+  <td>boolean</td>
+  <td style="text-align:right">Sí</td>
+  <td>Indica si una repetición podría ser válida; no garantiza éxito.</td>
+</tr>
+</tbody>
+</table>
+<h3>7.1 Catálogo inicial propuesto</h3>
+<table>
+<thead>
+<tr>
+  <th>Código</th>
+  <th>Significado</th>
+  <th style="text-align:right">HTTP sugerido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>INVALID_REQUEST</code></td>
+  <td>Cuerpo o parámetros inválidos.</td>
+  <td style="text-align:right">400</td>
+</tr>
+<tr>
+  <td><code>UNAUTHENTICATED</code></td>
+  <td>Falta autenticación válida.</td>
+  <td style="text-align:right">401</td>
+</tr>
+<tr>
+  <td><code>FORBIDDEN</code></td>
+  <td>Operación no autorizada.</td>
+  <td style="text-align:right">403</td>
+</tr>
+<tr>
+  <td><code>RESOURCE_NOT_FOUND</code></td>
+  <td>Recurso inexistente.</td>
+  <td style="text-align:right">404</td>
+</tr>
+<tr>
+  <td><code>AGENT_NOT_REGISTERED</code></td>
+  <td>El ID de agente no está registrado.</td>
+  <td style="text-align:right">404</td>
+</tr>
+<tr>
+  <td><code>AGENT_DISABLED</code></td>
+  <td>El agente está registrado pero deshabilitado.</td>
+  <td style="text-align:right">409</td>
+</tr>
+<tr>
+  <td><code>AGENT_UNAVAILABLE</code></td>
+  <td>El agente no está operativo o no responde.</td>
+  <td style="text-align:right">503</td>
+</tr>
+<tr>
+  <td><code>REQUEST_CONFLICT</code></td>
+  <td>Conflicto con el estado actual del recurso.</td>
+  <td style="text-align:right">409</td>
+</tr>
+<tr>
+  <td><code>REQUEST_TIMEOUT</code></td>
+  <td>Se agotó el tiempo de espera.</td>
+  <td style="text-align:right">504</td>
+</tr>
+<tr>
+  <td><code>OPERATION_CANCELLED</code></td>
+  <td>La operación fue cancelada.</td>
+  <td style="text-align:right">409</td>
+</tr>
+<tr>
+  <td><code>DEPENDENCY_UNAVAILABLE</code></td>
+  <td>Un servicio requerido no está disponible.</td>
+  <td style="text-align:right">503</td>
+</tr>
+<tr>
+  <td><code>INTERNAL_ERROR</code></td>
+  <td>Error interno no clasificado.</td>
+  <td style="text-align:right">500</td>
+</tr>
+</tbody>
+</table>
+<p>Los códigos y su correspondencia HTTP son <strong>PROPUESTAS</strong>. El catálogo definitivo, la exposición de detalles y las reglas de recuperación se resolverán en DT-BE-06.</p>
+<h2>8. Contrato de conversación</h2>
+<h3>8.1 Destinos</h3>
+<p>Se propone representar el destino mediante <code>target</code>:</p>
+<pre><code class="language-json">{
+  &quot;target&quot;: {
+    &quot;type&quot;: &quot;AGENT&quot;,
+    &quot;agent_id&quot;: &quot;ORION-ROBOTICS&quot;
+  }
+}
+</code></pre>
+<p>Valores iniciales propuestos de <code>target.type</code>:</p>
+<table>
+<thead>
+<tr>
+  <th>Valor</th>
+  <th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>ORION</code></td>
+  <td>La solicitud se dirige al coordinador central ORION.</td>
+</tr>
+<tr>
+  <td><code>AGENT</code></td>
+  <td>La solicitud se dirige a un agente especializado concreto.</td>
+</tr>
+</tbody>
+</table>
+<p>Para <code>type = ORION</code>, no se requiere <code>agent_id</code>. Para <code>type = AGENT</code>, <code>agent_id</code> es obligatorio y debe ser un identificador canónico registrado.</p>
+<p>La selección de destino no concede permisos ni implica disponibilidad.</p>
+<h3>8.2 Crear una conversación</h3>
+<p><strong>Endpoint propuesto</strong></p>
+<pre><code class="language-http">POST /api/v1/conversations
+Content-Type: application/json
+</code></pre>
+<p><strong>Solicitud propuesta</strong></p>
+<pre><code class="language-json">{
+  &quot;target&quot;: {
+    &quot;type&quot;: &quot;AGENT&quot;,
+    &quot;agent_id&quot;: &quot;ORION-ROBOTICS&quot;
+  },
+  &quot;title&quot;: &quot;Análisis del modelo robótico&quot;,
+  &quot;metadata&quot;: {}
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+  <th>Campo</th>
+  <th>Tipo</th>
+  <th style="text-align:right">Obligatorio</th>
+  <th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>target.type</code></td>
+  <td>string</td>
+  <td style="text-align:right">Sí</td>
+  <td><code>ORION</code> o <code>AGENT</code>.</td>
+</tr>
+<tr>
+  <td><code>target.agent_id</code></td>
+  <td>string</td>
+  <td style="text-align:right">Condicional</td>
+  <td>Obligatorio cuando <code>target.type</code> es <code>AGENT</code>.</td>
+</tr>
+<tr>
+  <td><code>title</code></td>
+  <td>string</td>
+  <td style="text-align:right">No</td>
+  <td>Título visible de la conversación.</td>
+</tr>
+<tr>
+  <td><code>metadata</code></td>
+  <td>object</td>
+  <td style="text-align:right">No</td>
+  <td>Metadatos no críticos definidos por el cliente.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Respuesta propuesta — HTTP 201</strong></p>
+<pre><code class="language-json">{
+  &quot;success&quot;: true,
+  &quot;request_id&quot;: &quot;req-example&quot;,
+  &quot;correlation_id&quot;: &quot;corr-example&quot;,
+  &quot;timestamp&quot;: &quot;2026-11-14T12:00:00Z&quot;,
+  &quot;data&quot;: {
+    &quot;conversation_id&quot;: &quot;conv-example&quot;,
+    &quot;target&quot;: {
+      &quot;type&quot;: &quot;AGENT&quot;,
+      &quot;agent_id&quot;: &quot;ORION-ROBOTICS&quot;
+    },
+    &quot;created_at&quot;: &quot;2026-11-14T12:00:00Z&quot;
+  }
+}
+</code></pre>
+<h3>8.3 Enviar un mensaje</h3>
+<p><strong>Endpoint propuesto</strong></p>
+<pre><code class="language-http">POST /api/v1/conversations/{conversation_id}/messages
+Content-Type: application/json
+</code></pre>
+<p><strong>Solicitud propuesta</strong></p>
+<pre><code class="language-json">{
+  &quot;message_id&quot;: &quot;msg-example&quot;,
+  &quot;content&quot;: {
+    &quot;type&quot;: &quot;TEXT&quot;,
+    &quot;text&quot;: &quot;Analizá este resultado y explicá las causas.&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;mode&quot;: &quot;SYNC&quot;,
+    &quot;timeout_ms&quot;: 60000
+  },
+  &quot;attachments&quot;: [],
+  &quot;metadata&quot;: {}
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+  <th>Campo</th>
+  <th>Tipo</th>
+  <th style="text-align:right">Obligatorio</th>
+  <th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>message_id</code></td>
+  <td>string</td>
+  <td style="text-align:right">No</td>
+  <td>Si no se envía, Backend genera uno.</td>
+</tr>
+<tr>
+  <td><code>content.type</code></td>
+  <td>string</td>
+  <td style="text-align:right">Sí</td>
+  <td>Modalidad del contenido.</td>
+</tr>
+<tr>
+  <td><code>content.text</code></td>
+  <td>string</td>
+  <td style="text-align:right">Condicional</td>
+  <td>Obligatorio para <code>TEXT</code>; no se exige para otros tipos.</td>
+</tr>
+<tr>
+  <td><code>execution.mode</code></td>
+  <td>string</td>
+  <td style="text-align:right">Sí</td>
+  <td><code>SYNC</code> o <code>ASYNC</code>, según capacidades del destino.</td>
+</tr>
+<tr>
+  <td><code>execution.timeout_ms</code></td>
+  <td>integer</td>
+  <td style="text-align:right">No</td>
+  <td>Límite solicitado por el cliente, sujeto a límites del Backend.</td>
+</tr>
+<tr>
+  <td><code>attachments</code></td>
+  <td>array</td>
+  <td style="text-align:right">No</td>
+  <td>Referencias a archivos o recursos autorizados.</td>
+</tr>
+<tr>
+  <td><code>metadata</code></td>
+  <td>object</td>
+  <td style="text-align:right">No</td>
+  <td>Metadatos complementarios.</td>
+</tr>
+</tbody>
+</table>
+<p>Tipos iniciales de contenido propuestos: <code>TEXT</code>, <code>MULTIMODAL</code> y <code>STRUCTURED</code>. La definición detallada de adjuntos, imágenes, audio, vídeo y datos estructurados queda pendiente de un contrato multimodal específico; no se deben transportar rutas locales arbitrarias.</p>
+<h3>8.4 Respuesta síncrona</h3>
+<p>Cuando <code>execution.mode = SYNC</code>, el Backend espera el resultado hasta el límite efectivo de tiempo establecido.</p>
+<p><strong>Respuesta propuesta — HTTP 200</strong></p>
+<pre><code class="language-json">{
+  &quot;success&quot;: true,
+  &quot;request_id&quot;: &quot;req-example&quot;,
+  &quot;correlation_id&quot;: &quot;corr-example&quot;,
+  &quot;timestamp&quot;: &quot;2026-11-14T12:00:20Z&quot;,
+  &quot;data&quot;: {
+    &quot;conversation_id&quot;: &quot;conv-example&quot;,
+    &quot;message_id&quot;: &quot;msg-example&quot;,
+    &quot;operation_id&quot;: &quot;op-example&quot;,
+    &quot;status&quot;: &quot;COMPLETED&quot;,
+    &quot;response&quot;: {
+      &quot;content&quot;: {
+        &quot;type&quot;: &quot;TEXT&quot;,
+        &quot;text&quot;: &quot;Resultado del análisis...&quot;
+      }
+    }
+  }
+}
+</code></pre>
+<p>Si el resultado no está disponible dentro del tiempo permitido, el Backend devolverá el resultado de timeout definido en DT-BE-06. El timeout de espera no debe interpretarse automáticamente como cancelación de la operación remota.</p>
+<h3>8.5 Respuesta asíncrona</h3>
+<p>Cuando <code>execution.mode = ASYNC</code>, el Backend acepta la solicitud y devuelve un identificador de operación.</p>
+<p><strong>Respuesta propuesta — HTTP 202</strong></p>
+<pre><code class="language-json">{
+  &quot;success&quot;: true,
+  &quot;request_id&quot;: &quot;req-example&quot;,
+  &quot;correlation_id&quot;: &quot;corr-example&quot;,
+  &quot;timestamp&quot;: &quot;2026-11-14T12:00:00Z&quot;,
+  &quot;data&quot;: {
+    &quot;conversation_id&quot;: &quot;conv-example&quot;,
+    &quot;message_id&quot;: &quot;msg-example&quot;,
+    &quot;operation_id&quot;: &quot;op-example&quot;,
+    &quot;status&quot;: &quot;ACCEPTED&quot;,
+    &quot;status_url&quot;: &quot;/api/v1/operations/op-example&quot;
+  }
+}
+</code></pre>
+<p>El HTTP 202 indica aceptación para procesamiento, no finalización ni éxito de la inferencia.</p>
+<h3>8.6 Consultar una operación</h3>
+<p><strong>Endpoint propuesto</strong></p>
+<pre><code class="language-http">GET /api/v1/operations/{operation_id}
+</code></pre>
+<p><strong>Respuesta propuesta</strong></p>
+<pre><code class="language-json">{
+  &quot;success&quot;: true,
+  &quot;request_id&quot;: &quot;req-status-example&quot;,
+  &quot;correlation_id&quot;: &quot;corr-example&quot;,
+  &quot;timestamp&quot;: &quot;2026-11-14T12:00:10Z&quot;,
+  &quot;data&quot;: {
+    &quot;operation_id&quot;: &quot;op-example&quot;,
+    &quot;status&quot;: &quot;RUNNING&quot;,
+    &quot;progress&quot;: null,
+    &quot;result&quot;: null,
+    &quot;error&quot;: null,
+    &quot;created_at&quot;: &quot;2026-11-14T12:00:00Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-11-14T12:00:10Z&quot;
+  }
+}
+</code></pre>
+<p>Estados ilustrativos para la operación: <code>ACCEPTED</code>, <code>QUEUED</code>, <code>RUNNING</code>, <code>COMPLETED</code>, <code>FAILED</code>, <code>CANCEL_REQUESTED</code>, <code>CANCELLED</code>, <code>TIMED_OUT</code>. Son estados propuestos para operaciones Backend y no sustituyen el catálogo de estados de agentes de DT-BE-05 ni los estados internos de Model Manager.</p>
+<h3>8.7 Consultar mensajes de una conversación</h3>
+<p><strong>Endpoint propuesto</strong></p>
+<pre><code class="language-http">GET /api/v1/conversations/{conversation_id}/messages
+</code></pre>
+<p>Parámetros de paginación propuestos: <code>limit</code> y <code>cursor</code>. La ordenación predeterminada será cronológica ascendente en el resultado lógico, con paginación estable. Los límites máximos y la política de retención quedan pendientes.</p>
+<h3>8.8 Cancelar una operación</h3>
+<p><strong>Endpoint propuesto</strong></p>
+<pre><code class="language-http">POST /api/v1/operations/{operation_id}/cancel
+</code></pre>
+<p><strong>Solicitud propuesta</strong></p>
+<pre><code class="language-json">{
+  &quot;reason&quot;: &quot;El usuario solicitó detener la operación.&quot;
+}
+</code></pre>
+<p><strong>Respuesta propuesta — HTTP 202</strong></p>
+<pre><code class="language-json">{
+  &quot;success&quot;: true,
+  &quot;request_id&quot;: &quot;req-cancel-example&quot;,
+  &quot;correlation_id&quot;: &quot;corr-example&quot;,
+  &quot;timestamp&quot;: &quot;2026-11-14T12:00:15Z&quot;,
+  &quot;data&quot;: {
+    &quot;operation_id&quot;: &quot;op-example&quot;,
+    &quot;status&quot;: &quot;CANCEL_REQUESTED&quot;
+  }
+}
+</code></pre>
+<p>La aceptación de la solicitud de cancelación no equivale a cancelación confirmada. El resultado definitivo se consulta mediante el endpoint de operación. La cancelación dependerá de que el destino y el protocolo interno la soporten.</p>
+<h2>9. Contrato interno Backend–agente</h2>
+<h3>9.1 Objetivo</h3>
+<p>El Backend utilizará una interfaz abstracta común para desacoplar los casos de uso de los protocolos y modalidades concretas de cada agente. La interfaz concreta y sus métodos definitivos son una propuesta de este documento.</p>
+<h3>9.2 Operaciones conceptuales del adaptador</h3>
+<table>
+<thead>
+<tr>
+  <th>Operación conceptual</th>
+  <th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>get_capabilities</code></td>
+  <td>Consultar capacidades declaradas y admitidas por el agente.</td>
+</tr>
+<tr>
+  <td><code>get_status</code></td>
+  <td>Consultar disponibilidad operativa del agente.</td>
+</tr>
+<tr>
+  <td><code>submit_message</code></td>
+  <td>Entregar un mensaje al agente.</td>
+</tr>
+<tr>
+  <td><code>get_operation</code></td>
+  <td>Consultar el resultado o estado de una operación.</td>
+</tr>
+<tr>
+  <td><code>cancel_operation</code></td>
+  <td>Solicitar cancelación cuando esté soportada.</td>
+</tr>
+<tr>
+  <td><code>health_check</code></td>
+  <td>Verificar la conectividad básica del adaptador/destino.</td>
+</tr>
+</tbody>
+</table>
+<p>Los nombres anteriores describen operaciones conceptuales. No se establece todavía que deban ser métodos Python con esos nombres.</p>
+<h3>9.3 Resultado normalizado del adaptador</h3>
+<p>Se propone que el adaptador traduzca las respuestas específicas del agente a un modelo interno común:</p>
+<pre><code class="language-json">{
+  &quot;agent_id&quot;: &quot;ORION-ROBOTICS&quot;,
+  &quot;operation_id&quot;: &quot;op-example&quot;,
+  &quot;status&quot;: &quot;COMPLETED&quot;,
+  &quot;output&quot;: {
+    &quot;type&quot;: &quot;TEXT&quot;,
+    &quot;content&quot;: &quot;Resultado...&quot;
+  },
+  &quot;error&quot;: null,
+  &quot;metadata&quot;: {}
+}
+</code></pre>
+<p>El adaptador debe preservar identificadores y metadatos de correlación. No debe reinterpretar el contenido semántico ni alterar la respuesta del agente, salvo normalización estructural explícita.</p>
+<h3>9.4 Independencia de modalidad de ejecución</h3>
+<p>El contrato no debe exigir que todos los agentes se ejecuten en procesos separados desde la primera implementación. Debe permitir que un adaptador conecte con un agente integrado en el proceso o con uno externo, siempre que respete la interfaz y las restricciones de FE03-DEC-006.</p>
+<h3>9.5 Integración específica de ORION-ROBOTICS</h3>
+<p>El adaptador de ORION-ROBOTICS deberá preservar su implementación vigente y su punto de entrada oficial <code>main_multilinea.py</code>. DT-BE-03 no define todavía si la integración inicial será por importación controlada, proceso separado, HTTP local, IPC u otro mecanismo. Esa decisión permanece <strong>PENDIENTE</strong> y no autoriza modificar el agente.</p>
+<h2>10. Integración Backend–ORION y coordinación multiagente</h2>
+<h3>10.1 Conversación directa</h3>
+<p>Cuando el destino es un agente especializado, el Backend puede enrutar el mensaje mediante el adaptador de ese agente sin utilizar a ORION como interlocutor obligatorio. Este flujo corresponde a una conversación individual.</p>
+<h3>10.2 Conversación con ORION</h3>
+<p>Cuando el destino es ORION, el Backend utiliza el adaptador de ORION. ORION decide si resuelve la solicitud o coordina la intervención de agentes especializados.</p>
+<h3>10.3 Comunicación entre agentes</h3>
+<p>La comunicación entre agentes especializados pasa inicialmente por el Message Broker de ORION CORE conforme a ARC-003. El Backend no implementará un canal punto a punto alternativo ni un segundo Message Broker.</p>
+<h3>10.4 Traducción de contratos</h3>
+<p>Cuando Backend deba interactuar con ORION CORE, el adaptador correspondiente traducirá los modelos de aplicación al contrato que ORION CORE exponga. DT-BE-03 no redefine el envelope, los tipos de mensaje ni el esquema del Broker.</p>
+<h2>11. Streaming y entrega incremental</h2>
+<p>El streaming se considera una capacidad deseable, pero <strong>no queda especificado ni aprobado como transporte en esta versión</strong>.</p>
+<p>Se identifican dos alternativas para revisión:</p>
+<ul>
+<li><strong>SSE (Server-Sent Events):</strong> entrega incremental unidireccional desde Backend al Frontend, manteniendo REST para iniciar y controlar operaciones.</li>
+<li><strong>WebSocket:</strong> canal bidireccional persistente, con mayor complejidad de ciclo de vida y seguridad.</li>
+</ul>
+<p>No se selecciona ninguna alternativa en DT-BE-03 v0.1. Antes de decidir se deberán evaluar necesidad real, compatibilidad con FastAPI/Uvicorn, reconexión, autenticación, cancelación, orden de fragmentos y comportamiento cuando el agente no ofrezca streaming.</p>
+<h2>12. Correlación, idempotencia y duplicados</h2>
+<ol>
+<li>Cada solicitud HTTP lógica tendrá <code>request_id</code>.</li>
+<li>Las operaciones derivadas conservarán <code>correlation_id</code>.</li>
+<li>Los mensajes de conversación tendrán <code>message_id</code>.</li>
+<li>Las operaciones asíncronas tendrán <code>operation_id</code>.</li>
+<li>El Backend deberá evitar que un reintento HTTP cree accidentalmente dos ejecuciones cuando la operación requiera idempotencia.</li>
+<li>Se propone admitir <code>Idempotency-Key</code> para solicitudes de creación/ejecución; alcance, caducidad y almacenamiento quedan pendientes.</li>
+<li>Los identificadores externos del agente o de ORION CORE podrán conservarse en metadatos internos sin exponer detalles innecesarios al Frontend.</li>
+<li>Los mecanismos de deduplicación y recuperación se especificarán en DT-BE-06 y en los contratos de los componentes correspondientes.</li>
+</ol>
+<h2>13. Validación y autorización de solicitudes</h2>
+<p>Antes de despachar una solicitud, el Backend deberá aplicar las comprobaciones correspondientes:</p>
+<ol>
+<li>Validar método, ruta, tipo de contenido y estructura JSON.</li>
+<li>Validar que la conversación exista y que el destino corresponda a ella.</li>
+<li>Validar que <code>agent_id</code> sea canónico y esté registrado.</li>
+<li>Verificar habilitación administrativa y disponibilidad operativa, que son conceptos diferentes.</li>
+<li>Verificar autorización del usuario/proceso para la operación.</li>
+<li>Validar tamaño y referencias de adjuntos.</li>
+<li>Aplicar límites de tiempo y recursos.</li>
+<li>Rechazar rutas de archivos arbitrarias, comandos de sistema y parámetros no permitidos.</li>
+<li>Registrar la operación sin almacenar secretos ni contenido sensible innecesario.</li>
+</ol>
+<p>Las reglas completas de identidad, permisos, límites y seguridad pertenecen a DT-BE-06 y a las especificaciones de M01/M16.</p>
+<h2>14. Compatibilidad y versionado</h2>
+<p>Se propone versionado explícito en la ruta (<code>/api/v1</code>). Las reglas de evolución serán:</p>
+<ul>
+<li>Cambios aditivos compatibles podrán incorporarse dentro de la misma versión si no alteran el significado de campos existentes.</li>
+<li>No se cambiará el tipo ni el significado de un campo ya publicado sin nueva versión o mecanismo de migración.</li>
+<li>Los campos desconocidos deberán tratarse según una política uniforme que se definirá antes de implementación.</li>
+<li>Los clientes no deben depender del orden de las propiedades JSON.</li>
+<li>Los valores de enumeraciones se consideran parte del contrato.</li>
+<li>Las incompatibilidades deberán documentarse y acompañarse de una estrategia de transición.</li>
+<li>El contrato de adaptadores deberá poder evolucionar sin obligar a modificar la API externa cuando la semántica funcional no cambie.</li>
+</ul>
+<h2>15. Matriz de endpoints propuestos</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Método</th>
+  <th>Ruta</th>
+  <th>Propósito</th>
+  <th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>API-001</td>
+  <td><code>POST</code></td>
+  <td><code>/api/v1/conversations</code></td>
+  <td>Crear conversación dirigida a ORION o a un agente.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>API-002</td>
+  <td><code>GET</code></td>
+  <td><code>/api/v1/conversations</code></td>
+  <td>Listar conversaciones accesibles.</td>
+  <td>PENDIENTE de contrato</td>
+</tr>
+<tr>
+  <td>API-003</td>
+  <td><code>GET</code></td>
+  <td><code>/api/v1/conversations/{conversation_id}</code></td>
+  <td>Consultar conversación.</td>
+  <td>PENDIENTE de contrato</td>
+</tr>
+<tr>
+  <td>API-004</td>
+  <td><code>POST</code></td>
+  <td><code>/api/v1/conversations/{conversation_id}/messages</code></td>
+  <td>Enviar mensaje.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>API-005</td>
+  <td><code>GET</code></td>
+  <td><code>/api/v1/conversations/{conversation_id}/messages</code></td>
+  <td>Consultar mensajes.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>API-006</td>
+  <td><code>GET</code></td>
+  <td><code>/api/v1/operations/{operation_id}</code></td>
+  <td>Consultar estado/resultado de operación.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>API-007</td>
+  <td><code>POST</code></td>
+  <td><code>/api/v1/operations/{operation_id}/cancel</code></td>
+  <td>Solicitar cancelación.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>API-008</td>
+  <td><code>GET</code></td>
+  <td><code>/api/v1/agents</code></td>
+  <td>Consultar agentes visibles/registrados según permisos.</td>
+  <td>PENDIENTE de coordinación con M01/M16</td>
+</tr>
+<tr>
+  <td>API-009</td>
+  <td><code>GET</code></td>
+  <td><code>/api/v1/agents/{agent_id}</code></td>
+  <td>Consultar información de agente.</td>
+  <td>PENDIENTE de coordinación con M01/M16</td>
+</tr>
+<tr>
+  <td>API-010</td>
+  <td><code>GET</code></td>
+  <td><code>/api/v1/health</code></td>
+  <td>Comprobar disponibilidad básica del Backend.</td>
+  <td>PROPUESTA</td>
+</tr>
+</tbody>
+</table>
+<p>Esta matriz no define todavía las operaciones administrativas de configuración. El Backend será el único responsable de modificar el registro general, pero los endpoints de administración se especificarán coordinadamente con DT-BE-04 y DES-M01.</p>
+<h2>16. Decisiones propuestas para revisión</h2>
+<table>
+<thead>
+<tr>
+  <th>ID propuesto</th>
+  <th>Decisión</th>
+  <th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>DTBE03-PROP-001</td>
+  <td>Utilizar <code>/api/v1</code> como prefijo inicial de versión de la API REST.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>DTBE03-PROP-002</td>
+  <td>Adoptar una envoltura común de respuesta exitosa y otra de error.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>DTBE03-PROP-003</td>
+  <td>Representar el destino conversacional mediante <code>target.type</code> (<code>ORION</code> o <code>AGENT</code>) y <code>agent_id</code> condicional.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>DTBE03-PROP-004</td>
+  <td>Admitir solicitudes síncronas y asíncronas en el contrato conversacional, cuando el destino lo soporte.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>DTBE03-PROP-005</td>
+  <td>Devolver <code>operation_id</code> y HTTP 202 para solicitudes asíncronas aceptadas.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>DTBE03-PROP-006</td>
+  <td>Definir una interfaz abstracta común de adaptadores y normalizar resultados.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>DTBE03-PROP-007</td>
+  <td>Mantener streaming como decisión pendiente, sin seleccionar SSE o WebSocket en esta versión.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>DTBE03-PROP-008</td>
+  <td>Incorporar identificadores de solicitud, correlación, mensaje y operación.</td>
+  <td>PROPUESTA</td>
+</tr>
+<tr>
+  <td>DTBE03-PROP-009</td>
+  <td>Evaluar <code>Idempotency-Key</code> para prevenir ejecuciones duplicadas por reintentos.</td>
+  <td>PROPUESTA</td>
+</tr>
+</tbody>
+</table>
+<h2>17. Pendientes técnicos</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Pendiente</th>
+  <th>Responsable documental previsto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>BE03-PEND-001</td>
+  <td>Confirmar puerto del Backend y configuración operativa.</td>
+  <td>DT-BE-06 / configuración de despliegue</td>
+</tr>
+<tr>
+  <td>BE03-PEND-002</td>
+  <td>Aprobar endpoints, métodos y modelos JSON definitivos.</td>
+  <td>Revisión DT-BE-03</td>
+</tr>
+<tr>
+  <td>BE03-PEND-003</td>
+  <td>Definir formato final de IDs y política de generación.</td>
+  <td>DT-BE-03</td>
+</tr>
+<tr>
+  <td>BE03-PEND-004</td>
+  <td>Definir contrato multimodal detallado para texto, imágenes, audio, vídeo y adjuntos.</td>
+  <td>Especificación multimodal / contratos de agentes</td>
+</tr>
+<tr>
+  <td>BE03-PEND-005</td>
+  <td>Seleccionar transporte interno Backend–agentes (IPC, HTTP local u otro).</td>
+  <td>DT-BE-03 / integración de agentes</td>
+</tr>
+<tr>
+  <td>BE03-PEND-006</td>
+  <td>Definir el modo inicial de integración de ORION-ROBOTICS preservando <code>main_multilinea.py</code>.</td>
+  <td>DT-BE-03 y revisión de integración</td>
+</tr>
+<tr>
+  <td>BE03-PEND-007</td>
+  <td>Definir el contrato de integración Backend–ORION CORE sin duplicar el Broker.</td>
+  <td>Contrato de integración con DES-M20</td>
+</tr>
+<tr>
+  <td>BE03-PEND-008</td>
+  <td>Decidir si se implementa streaming y seleccionar SSE, WebSocket u otra alternativa.</td>
+  <td>Revisión técnica</td>
+</tr>
+<tr>
+  <td>BE03-PEND-009</td>
+  <td>Definir límites de tamaño, paginación, timeouts y cuotas.</td>
+  <td>DT-BE-06</td>
+</tr>
+<tr>
+  <td>BE03-PEND-010</td>
+  <td>Definir catálogo definitivo de errores y su traducción HTTP.</td>
+  <td>DT-BE-06</td>
+</tr>
+<tr>
+  <td>BE03-PEND-011</td>
+  <td>Definir autenticación, autorización, CORS/CSRF cuando corresponda y protección de API local.</td>
+  <td>DT-BE-06</td>
+</tr>
+<tr>
+  <td>BE03-PEND-012</td>
+  <td>Definir idempotencia, deduplicación, reintentos y recuperación.</td>
+  <td>DT-BE-06</td>
+</tr>
+<tr>
+  <td>BE03-PEND-013</td>
+  <td>Definir eventos/notificaciones de cambios de estado y entrega incremental.</td>
+  <td>DT-BE-05/DT-BE-06</td>
+</tr>
+<tr>
+  <td>BE03-PEND-014</td>
+  <td>Definir consulta y persistencia de historial de conversaciones.</td>
+  <td>Especificación de conversaciones/persistencia</td>
+</tr>
+<tr>
+  <td>BE03-PEND-015</td>
+  <td>Coordinar los endpoints de consulta de agentes con los contratos de M01 y M16.</td>
+  <td>DES-M01 / DES-M16</td>
+</tr>
+</tbody>
+</table>
+<h2>18. Criterios de aceptación</h2>
+<p>DT-BE-03 podrá considerarse aprobado cuando:</p>
+<ol>
+<li>Se distingan claramente los contratos REST Frontend–Backend y los contratos internos Backend–agente.</li>
+<li>Los endpoints aprobados tengan método, ruta, parámetros, payloads, respuestas y errores definidos.</li>
+<li>Los modelos JSON sean coherentes y estén versionados.</li>
+<li>La conversación individual directa con un agente no requiera a ORION como interlocutor.</li>
+<li>La coordinación multiagente permanezca bajo responsabilidad de ORION.</li>
+<li>La comunicación entre agentes respete el Message Broker de ORION CORE conforme a ARC-003.</li>
+<li>La interfaz de adaptadores no dependa de la arquitectura interna de un agente particular.</li>
+<li>Se contemplen operaciones síncronas y asíncronas sin afirmar que todos los agentes soportan ambas.</li>
+<li>Se distingan aceptación de una operación, ejecución, finalización, fallo y cancelación confirmada.</li>
+<li>Se definan correlación e identificación suficientes para trazabilidad.</li>
+<li>No se dupliquen los contratos de configuración de M01 ni los contratos internos de ORION CORE/Model Manager.</li>
+<li>Los mecanismos de seguridad y recuperación queden asignados a los documentos correspondientes.</li>
+<li>Ninguna propuesta se presente como decisión aprobada o funcionalidad implementada sin evidencia.</li>
+</ol>
+<h2>19. Control de versiones</h2>
+<table>
+<thead>
+<tr>
+  <th>Versión</th>
+  <th>Fecha</th>
+  <th>Cambios</th>
+  <th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.1</td>
+  <td>14/11/2026</td>
+  <td>Primera especificación propuesta de contratos REST, modelos JSON, conversación, operaciones síncronas/asíncronas, adaptadores, correlación, errores e integración con ORION CORE. Se identifican decisiones propuestas y pendientes.</td>
+  <td>Borrador para revisión</td>
+</tr>
+</tbody>
+</table>
+<h2>20. Relación con los siguientes documentos</h2>
+<ul>
+<li><strong>DT-BE-04:</strong> Servicio de configuración y validación.</li>
+<li><strong>DT-BE-05:</strong> Gestión de estados y ciclo de vida.</li>
+<li><strong>DT-BE-06:</strong> Seguridad, errores, recuperación y operación.</li>
+<li><strong>DT-BE-07:</strong> Pruebas multiplataforma y validación de contratos.</li>
+</ul>
+<p>DT-BE-03 define la propuesta de contratos de comunicación. Los detalles que correspondan a configuración, ciclo de vida, seguridad, recuperación y pruebas se desarrollarán en sus documentos específicos, evitando duplicar responsabilidades o redefinir contratos de otros módulos.</p>
+<hr />
+<p><strong>Fin del documento — DT-BE-03 v0.1</strong></p>
+</article></div></body></html>

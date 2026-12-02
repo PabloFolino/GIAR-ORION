@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+
+<html lang="es" xml:lang="es" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>BE07-DT-022_Persistencia_Conservacion_Integridad_Retencion</title>
+
+<style>
+
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  
+
+
+
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; background: #f3f5f8; }
+  body { box-sizing: border-box; max-width: 1500px; width: min(100% - 48px, 1450px); margin: 28px auto; padding: 48px 64px; background: #fff; color: #202b38; line-height: 1.58; box-shadow: 0 4px 28px rgba(20,40,65,.10); overflow-wrap: anywhere; }
+  #TOC { background: #f5f7fa; border: 1px solid #d8e0e9; border-left: 4px solid #174a78; padding: 22px 30px; margin: 28px 0 42px; }
+  #TOC > ul { columns: 2; column-gap: 42px; }
+  #TOC li { break-inside: avoid; margin: 4px 0; }
+  h1, h2, h3, h4 { color: #123f68; line-height: 1.25; }
+  h1 { border-bottom: 2px solid #174a78; padding-bottom: .35em; }
+  h2 { margin-top: 2.2em; border-bottom: 1px solid #d5dee8; padding-bottom: .25em; }
+  table { display: table; width: 100%; border-collapse: collapse; margin: 1.3em 0 2em; font-size: .94em; }
+  thead { background: #eaf0f6; }
+  th, td { border: 1px solid #cbd5df; padding: 9px 11px; vertical-align: top; text-align: left; }
+  tr { break-inside: avoid; }
+  blockquote { background: #f6f8fa; border-left: 4px solid #7895b2; padding: 12px 18px; margin-left: 0; }
+  pre { background: #f4f6f8; border: 1px solid #dce3ea; padding: 14px; white-space: pre-wrap; }
+  code { overflow-wrap: anywhere; }
+  a { color: #145b91; }
+  @media (max-width: 800px) { body { width: auto; margin: 0; padding: 22px; box-shadow: none; } #TOC > ul { columns: 1; } table { display: block; overflow-x: auto; } }
+  @media print { html { background: #fff; } body { width: auto; max-width: none; margin: 0; padding: 12mm; box-shadow: none; } #TOC > ul { columns: 2; } a { color: inherit; text-decoration: none; } }
+  
+
+
+
+
+/* Ajuste exclusivo de anchuras para la Matriz Maestra del apartado 12. */
+#pendientes-matriz-v12 {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#pendientes-matriz-v12 th:nth-child(1),
+#pendientes-matriz-v12 td:nth-child(1) { width: 7%; }
+#pendientes-matriz-v12 th:nth-child(2),
+#pendientes-matriz-v12 td:nth-child(2) { width: 8%; }
+#pendientes-matriz-v12 th:nth-child(3),
+#pendientes-matriz-v12 td:nth-child(3) { width: 18%; }
+#pendientes-matriz-v12 th:nth-child(4),
+#pendientes-matriz-v12 td:nth-child(4) { width: 10%; }
+#pendientes-matriz-v12 th:nth-child(5),
+#pendientes-matriz-v12 td:nth-child(5) { width: 45%; }
+#pendientes-matriz-v12 th:nth-child(6),
+#pendientes-matriz-v12 td:nth-child(6) { width: 12%; }
+#pendientes-matriz-v12 th,
+#pendientes-matriz-v12 td {
+  box-sizing: border-box;
+  padding: 0.45em 0.55em;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+
+
+/* DT-BE v2.6: contenedores de tablas para desplazamiento horizontal sin alterar el layout tabular. */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.3em 0 2em; -webkit-overflow-scrolling: touch; }
+.table-wrap table { margin: 0; }
+@media (max-width: 800px) { .table-wrap table { display: table; min-width: 640px; } }
+
+
+
+/* Restauración del estilo de tablas de referencia v2.3.
+   Evita que las reglas genéricas de Pandoc alteren bordes, espaciado y filas. */
+table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: .94em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+thead { background: #eaf0f6; }
+tbody {
+  margin-top: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+th, td {
+  border: 1px solid #cbd5df !important;
+  padding: 9px 11px !important;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+th { border-top: 1px solid #cbd5df !important; }
+td { border-top: 1px solid #cbd5df !important; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) { background: #f7f9fb; }
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.3em 0 2em;
+}
+.table-wrap table { width: 100%; min-width: 720px; margin: 0; }
+@media (max-width: 800px) {
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .table-wrap table { display: table !important; min-width: 680px; }
+}
+@media print {
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; }
+}
+
+</style></head>
+<body>
+<h1 id="be07-dt-022-persistencia-conservación-integridad-y-retención">BE07-DT-022
+— Persistencia, conservación, integridad y retención</h1>
+<p><strong>Proyecto:</strong> GIAR-ORION<br/>
+<strong>Documento de origen:</strong> BE-PEND-007 — Supervisión Runtime
+y Contrato de Salud Funcional de ORION CORE y Message Broker<br/>
+<strong>Versión:</strong> 0.1<br/>
+<strong>Estado:</strong> APROBADO — DISEÑO TÉCNICO CONCEPTUAL<br/>
+<strong>Fecha de aprobación:</strong> 29/11/2026</p>
+<nav id="TOC" role="doc-toc"><p><strong>Índice</strong></p><ul><li><a href="#control-documental-2">Control documental</a></li><li><a href="#historial-de-versiones-2">Historial de versiones</a></li><li><a href="#propósito-2">1. Propósito</a></li><li><a href="#alcance-2">2. Alcance</a></li><li><a href="#referencias-y-autoridad-documental-2">3. Referencias y autoridad documental</a></li><li><a href="#modelo-conceptual-de-información-conservada-2">4. Modelo conceptual de información conservada</a></li><li><a href="#responsabilidades-de-conservación-2">5. Responsabilidades de conservación</a></li><li><a href="#reglas-aprobadas-de-bp7-p-007-2">6. Reglas aprobadas de BP7-P-007</a></li><li><a href="#integridad-procedencia-y-admisibilidad-2">7. Integridad, procedencia y admisibilidad</a></li><li><a href="#modificaciones-rectificaciones-y-evaluaciones-históricas-2">8. Modificaciones, rectificaciones y evaluaciones históricas</a></li><li><a href="#recuperación-reinicios-y-reconciliación-2">9. Recuperación, reinicios y reconciliación</a></li><li><a href="#reconstrucción-histórica-y-reejecución-2">10. Reconstrucción histórica y reejecución</a><ul><li><a href="#reconstrucción-histórica-2">10.1. Reconstrucción histórica</a></li><li><a href="#reejecución-2">10.2. Reejecución</a></li><li><a href="#regla-de-separación-2">10.3. Regla de separación</a></li></ul></li><li><a href="#cierre-operativo-conservación-y-retención-2">11. Cierre operativo, conservación y retención</a></li><li><a href="#copias-de-seguridad-recuperación-y-auditoría-2">12. Copias de seguridad, recuperación y auditoría</a></li><li><a href="#límites-y-transferencias-técnicas-2">13. Límites y transferencias técnicas</a></li><li><a href="#criterios-de-aceptación-documental-2">14. Criterios de aceptación documental</a></li><li><a href="#estado-2">15. Estado</a></li></ul></nav><h2 id="control-documental-2">Control documental</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE07-DT-022</td>
+</tr>
+<tr class="even">
+<td>Título</td>
+<td>Persistencia, conservación, integridad y retención</td>
+</tr>
+<tr class="odd">
+<td>Versión</td>
+<td>0.1</td>
+</tr>
+<tr class="even">
+<td>Documento rector</td>
+<td>BE-PEND-007</td>
+</tr>
+<tr class="odd">
+<td>Ámbito</td>
+<td>BP7-P-007 — persistencia, conservación, integridad y retención</td>
+</tr>
+<tr class="even">
+<td>Naturaleza</td>
+<td>Diseño técnico conceptual complementario</td>
+</tr>
+<tr class="odd">
+<td>Estado</td>
+<td>Aprobado por decisión del usuario; pendiente de incorporación
+acumulativa al documento rector</td>
+</tr>
+<tr class="even">
+<td>Referencias principales</td>
+<td>BE07-DT-010/012/014/015/016; CT02-P06/P15/P24/P25–P31; DT-BE-06/07;
+arquitectura ORION</td>
+</tr>
+</tbody>
+</table>
+<h2 id="historial-de-versiones-2">Historial de versiones</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Versión</th>
+<th>Descripción</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>Formaliza las quince reglas conceptuales aprobadas para BP7-P-007 y
+sus límites y transferencias técnicas.</td>
+<td>APROBADO</td>
+</tr>
+</tbody>
+</table>
+<h2 id="propósito-2">1. Propósito</h2>
+<p>Formalizar qué información debe conservarse, qué componente es
+responsable, qué relaciones históricas deben mantenerse y qué garantías
+conceptuales deben ofrecer los mecanismos de persistencia, integridad,
+recuperación, auditoría y retención. Complementa BE07-DT-012 y DT-015 y
+respeta CT02-P15 y los criterios de tratamiento de evidencias de
+CT-02.</p>
+<h2 id="alcance-2">2. Alcance</h2>
+<p>Incluye registros, eventos, evidencias, resultados, evaluaciones,
+referencias, modificaciones, reconciliaciones, recuperación histórica,
+reejecución, retención y eliminación controlada.</p>
+<p>No selecciona tecnología de almacenamiento, estructuras físicas,
+algoritmos criptográficos, mecanismos concretos de backup/restauración,
+plazos cuantitativos de retención ni procedimientos ejecutables de
+eliminación.</p>
+<h2 id="referencias-y-autoridad-documental-2">3. Referencias y autoridad
+documental</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Referencia</th>
+<th>Alcance utilizado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE07-DT-012</td>
+<td>Dieciséis criterios aprobados de persistencia, responsabilidades,
+conservación, integridad y recuperación.</td>
+</tr>
+<tr class="even">
+<td>BE07-DT-015</td>
+<td>Diferenciación y relaciones entre eventos, evidencias, evaluaciones
+y referencias; conservación histórica.</td>
+</tr>
+<tr class="odd">
+<td>BE07-DT-010</td>
+<td>Autoridades independientes, reconciliación y recuperación después de
+fallos.</td>
+</tr>
+<tr class="even">
+<td>BE07-DT-014</td>
+<td>Identidad, correlación, secuenciación y temporalidad de
+registros.</td>
+</tr>
+<tr class="odd">
+<td>BE07-DT-016</td>
+<td>Errores de persistencia/recuperación y separación de resultados y
+evaluaciones.</td>
+</tr>
+<tr class="even">
+<td>CT02-P15</td>
+<td>Pérdida, corrupción e inconsistencia de registros y evidencias.</td>
+</tr>
+<tr class="odd">
+<td>CT02-P25–P31</td>
+<td>Correspondencia, contradicción, admisibilidad, parcialidad,
+rectificación, retirada, sustitución y propagación del impacto de
+evidencias.</td>
+</tr>
+<tr class="even">
+<td>DT-BE-06</td>
+<td>Especificación técnica de persistencia, seguridad, integridad,
+auditoría y recuperación del Backend.</td>
+</tr>
+<tr class="odd">
+<td>DT-BE-07</td>
+<td>Pruebas contractuales, técnicas y de integración.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="modelo-conceptual-de-información-conservada-2">4. Modelo
+conceptual de información conservada</h2>
+<p>Se mantienen diferenciados, como mínimo, los siguientes objetos:</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objeto</th>
+<th>Contenido/función conceptual</th>
+<th>Autoridad primaria</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Registro histórico</td>
+<td>Constancia de acontecimientos y transiciones dentro del ámbito del
+componente.</td>
+<td>Componente productor.</td>
+</tr>
+<tr class="even">
+<td>Mensaje contractual</td>
+<td>Intercambio y contenido transmitido por una operación
+contractual.</td>
+<td>Productor contractual correspondiente.</td>
+</tr>
+<tr class="odd">
+<td>Evento</td>
+<td>Acontecimiento identificado, con productor y contexto temporal.</td>
+<td>Componente que lo produce.</td>
+</tr>
+<tr class="even">
+<td>Evidencia</td>
+<td>Información que respalda una condición o criterio comprobable.</td>
+<td>Componente que la produce.</td>
+</tr>
+<tr class="odd">
+<td>Evaluación</td>
+<td>Resultado derivado de criterios aplicados a evidencias
+disponibles.</td>
+<td>Componente evaluador; Backend para evaluación funcional del ámbito
+de supervisión.</td>
+</tr>
+<tr class="even">
+<td>Referencia</td>
+<td>Relación identificable con otro objeto, incluso cuando su contenido
+no esté disponible.</td>
+<td>Componente que registra la relación.</td>
+</tr>
+<tr class="odd">
+<td>Modificación/rectificación</td>
+<td>Nuevo registro que documenta cambio, retirada, sustitución o
+corrección sin borrar el antecedente.</td>
+<td>Componente autorizado para producirla.</td>
+</tr>
+</tbody>
+</table>
+<p>La recepción de un evento no implica recepción de su evidencia; la
+recepción de una evidencia no implica que exista una evaluación. La
+evaluación no modifica los eventos ni evidencias originales.</p>
+<h2 id="responsabilidades-de-conservación-2">5. Responsabilidades de
+conservación</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Componente</th>
+<th>Responsabilidad aprobada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Message Broker</td>
+<td>Conserva el registro operativo y las evidencias técnicas de su
+actuación, incluidos contexto, autorizaciones, eventos y resultados
+dentro de su autoridad.</td>
+</tr>
+<tr class="even">
+<td>ORION CORE</td>
+<td>Conserva decisiones de coordinación, autorización, solicitudes,
+respuestas recibidas, correlaciones y evaluaciones de su ámbito.</td>
+</tr>
+<tr class="odd">
+<td>Backend</td>
+<td>Conserva evidencias recibidas y resultados de evaluación funcional,
+manteniendo referencias a los elementos utilizados.</td>
+</tr>
+<tr class="even">
+<td>Adaptador Backend–ORION</td>
+<td>Preserva la información transmitida durante la intermediación; no es
+repositorio canónico de evidencias.</td>
+</tr>
+</tbody>
+</table>
+<p>Cada componente conserva y verifica la información correspondiente a
+su propia actuación. La correlación entre repositorios no transfiere
+autoridad ni convierte un componente en custodio canónico de los
+registros de otro.</p>
+<h2 id="reglas-aprobadas-de-bp7-p-007-2">6. Reglas aprobadas de
+BP7-P-007</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Regla aprobada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P007-R01</td>
+<td>Cada componente conservará los registros y evidencias
+correspondientes a su propia autoridad y responsabilidad.</td>
+</tr>
+<tr class="even">
+<td>P007-R02</td>
+<td>Se mantendrán repositorios y responsabilidades diferenciadas para
+Broker, CORE y Backend.</td>
+</tr>
+<tr class="odd">
+<td>P007-R03</td>
+<td>El adaptador preservará la información transmitida, pero no será
+considerado repositorio canónico.</td>
+</tr>
+<tr class="even">
+<td>P007-R04</td>
+<td>Los registros de solicitudes, operaciones, contextos,
+autorizaciones, eventos, evidencias y evaluaciones mantendrán
+identidades y relaciones diferenciadas.</td>
+</tr>
+<tr class="odd">
+<td>P007-R05</td>
+<td>Los registros originales serán acumulativos e inmutables durante su
+período de conservación.</td>
+</tr>
+<tr class="even">
+<td>P007-R06</td>
+<td>Las rectificaciones, retiradas, sustituciones, reconciliaciones y
+reevaluaciones producirán registros adicionales, sin sobrescribir
+antecedentes.</td>
+</tr>
+<tr class="odd">
+<td>P007-R07</td>
+<td>La integridad y procedencia de los registros y evidencias deberán
+poder verificarse.</td>
+</tr>
+<tr class="even">
+<td>P007-R08</td>
+<td>La recuperación posterior a reinicios deberá distinguir información
+recuperada, información incompleta, información dañada y elementos no
+recuperables.</td>
+</tr>
+<tr class="odd">
+<td>P007-R09</td>
+<td>La recuperación histórica no restablecerá por sí misma
+autorizaciones, aislamiento, habilitación ni condiciones operativas
+anteriores.</td>
+</tr>
+<tr class="even">
+<td>P007-R10</td>
+<td>La conservación de evidencias será independiente del cierre
+operativo y de la liberación de recursos del contexto.</td>
+</tr>
+<tr class="odd">
+<td>P007-R11</td>
+<td>La retención y eliminación deberán respetar las responsabilidades,
+la trazabilidad y la necesidad de reconstruir evaluaciones
+históricas.</td>
+</tr>
+<tr class="even">
+<td>P007-R12</td>
+<td>La eliminación de información deberá ser controlada, verificable y
+compatible con las obligaciones de conservación aplicables.</td>
+</tr>
+<tr class="odd">
+<td>P007-R13</td>
+<td>Las copias de seguridad y los mecanismos de recuperación deberán
+permitir detectar pérdidas, corrupción e inconsistencias.</td>
+</tr>
+<tr class="even">
+<td>P007-R14</td>
+<td>La auditoría deberá permitir reconstruir quién produjo, modificó,
+rectificó, retiró o utilizó información, sin alterar los registros
+originales.</td>
+</tr>
+<tr class="odd">
+<td>P007-R15</td>
+<td>La reconstrucción histórica deberá distinguirse de la reejecución de
+una operación o evaluación.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="integridad-procedencia-y-admisibilidad-2">7. Integridad,
+procedencia y admisibilidad</h2>
+<ol type="1">
+<li>Los registros y evidencias deberán permitir verificar su integridad
+y procedencia conforme a mecanismos que se definirán técnicamente.</li>
+<li>La información incompleta o dañada no se considerará evidencia
+íntegra.</li>
+<li>La evidencia cuya integridad o autenticidad no pueda verificarse no
+será fundamento suficiente para reconocer un resultado que dependa de
+ella.</li>
+<li>La referencia a una evidencia no recuperable se conservará, junto
+con la constancia de que no pudo verificarse; no se sustituirá por una
+afirmación de cumplimiento.</li>
+<li>Las evidencias contradictorias se conservarán junto con la
+discrepancia detectada. No se sobrescribirán ni descartarán registros
+originales para producir una reconstrucción artificialmente
+coherente.</li>
+<li>La admisibilidad y suficiencia de las evidencias se determinarán de
+acuerdo con CT02-P25 a P31 y las responsabilidades del componente
+evaluador.</li>
+<li>La pérdida de un registro no demuestra que la operación no haya
+ocurrido; un registro parcial tampoco demuestra que se haya completado
+satisfactoriamente.</li>
+</ol>
+<h2 id="modificaciones-rectificaciones-y-evaluaciones-históricas-2">8.
+Modificaciones, rectificaciones y evaluaciones históricas</h2>
+<p>Las rectificaciones, retiradas, sustituciones, reconciliaciones y
+nuevas evaluaciones se registrarán como elementos adicionales vinculados
+con sus antecedentes. Se conservará la relación entre la evidencia
+original, la modificación y las evaluaciones que dependan de ella.</p>
+<p>La modificación de una evidencia podrá afectar evaluaciones
+dependientes conforme a CT02-P30 y CT02-P31. Esa propagación no autoriza
+a borrar ni alterar el contenido histórico de evaluaciones anteriores:
+deberá quedar identificada la evaluación original y la nueva evaluación,
+junto con su fundamento y la información utilizada.</p>
+<p>Los registros de modificaciones deberán permitir determinar, en la
+medida verificable, quién produjo la modificación, qué objeto afectó,
+cuándo quedó registrada y qué evaluaciones o relaciones fueron
+afectadas. Los campos y mecanismos concretos se definirán
+técnicamente.</p>
+<h2 id="recuperación-reinicios-y-reconciliación-2">9. Recuperación,
+reinicios y reconciliación</h2>
+<p>La recuperación deberá distinguir al menos:</p>
+<ul>
+<li>información recuperada y verificable;</li>
+<li>información recuperada parcialmente;</li>
+<li>información dañada o con integridad no verificable;</li>
+<li>referencias cuyo contenido no puede recuperarse;</li>
+<li>información contradictoria o no reconciliada.</li>
+</ul>
+<p>Cuando la información no permita reconstruir de manera confiable una
+operación, la situación permanecerá no reconciliada o no concluyente. No
+se completarán datos faltantes mediante inferencias presentadas como
+hechos.</p>
+<p>La recuperación documental no restablecerá autorizaciones temporales,
+aislamiento, habilitación ni condiciones operativas previas al fallo. Si
+el contexto alcanzó <code>CERRADO</code>, conservará su carácter
+terminal: la recuperación no lo reabre ni permite reutilizarlo.</p>
+<h2 id="reconstrucción-histórica-y-reejecución-2">10. Reconstrucción
+histórica y reejecución</h2>
+<h3 id="reconstrucción-histórica-2">10.1. Reconstrucción histórica</h3>
+<p>La reconstrucción histórica permite determinar, a partir de los
+registros y evidencias conservados y verificables:</p>
+<ul>
+<li>qué información conocía CORE en un momento determinado;</li>
+<li>qué evidencias estaban disponibles y cuáles fueron utilizadas;</li>
+<li>qué criterios se aplicaron;</li>
+<li>qué resultado se produjo;</li>
+<li>cuál fue el fundamento registrado de ese resultado.</li>
+</ul>
+<p>La reconstrucción histórica no requiere volver a ejecutar la
+operación o evaluación. Su calidad depende de la integridad, procedencia
+y cobertura de los registros conservados. Si faltan datos, la
+reconstrucción deberá explicitar la limitación y no completarlos por
+inferencia.</p>
+<h3 id="reejecución-2">10.2. Reejecución</h3>
+<p>La reejecución consiste en ejecutar nuevamente una operación o
+evaluación con la información, configuración y condiciones disponibles
+en el momento de esa nueva ejecución. Es posible que sean diferentes de
+las originales y que el resultado también difiera.</p>
+<p>La reejecución no reemplaza el resultado histórico ni demuestra por
+sí sola qué ocurrió en la ejecución original.</p>
+<h3 id="regla-de-separación-2">10.3. Regla de separación</h3>
+<p>Toda reconstrucción y toda reejecución deberán identificarse como
+actividades distintas. Un resultado nuevo no sobrescribe ni invalida
+automáticamente el resultado histórico; cualquier relación o impacto
+deberá registrarse y evaluarse conforme a las reglas aplicables.</p>
+<h2 id="cierre-operativo-conservación-y-retención-2">11. Cierre operativo,
+conservación y retención</h2>
+<p>El cierre operativo del contexto, el cierre de coordinación y el
+cierre de evaluación son procesos diferenciados. La liberación de
+recursos operativos no implica eliminación de registros históricos ni
+evidencias.</p>
+<p>La política de retención deberá considerar la responsabilidad del
+productor, la trazabilidad, la reconstrucción de evaluaciones y las
+obligaciones de conservación aplicables. La eliminación solo podrá
+realizarse de manera controlada y verificable, una vez satisfechas las
+condiciones de conservación que correspondan.</p>
+<p>Este documento no determina períodos cuantitativos de retención,
+plazos legales, ciclos de vida físicos ni reglas concretas de borrado.
+Esas definiciones deberán resolverse en las especificaciones técnicas y
+normativas responsables.</p>
+<h2 id="copias-de-seguridad-recuperación-y-auditoría-2">12. Copias de
+seguridad, recuperación y auditoría</h2>
+<p>El diseño técnico posterior deberá especificar mecanismos de copia de
+seguridad y recuperación que permitan detectar pérdidas, corrupción e
+inconsistencias. También deberá definir cómo se verifica la integridad
+de la información recuperada y cómo se registra una restauración,
+reparación o reconciliación.</p>
+<p>La auditoría deberá permitir reconstruir quién produjo, modificó,
+rectificó, retiró o utilizó información, sin alterar los registros
+originales. La auditoría no se convertirá en un canal alternativo de
+ejecución ni transferirá autoridad sobre los objetos registrados.</p>
+<p>No se seleccionan aquí productos, tecnologías, frecuencias de backup,
+algoritmos criptográficos ni procedimientos concretos de
+restauración.</p>
+<h2 id="límites-y-transferencias-técnicas-2">13. Límites y transferencias
+técnicas</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema pendiente de especificación concreta</th>
+<th>Documento responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tecnología y estructuras físicas de persistencia del Backend;
+políticas de conservación propias del Backend</td>
+<td>DT-BE-06</td>
+</tr>
+<tr class="even">
+<td>Integridad, autenticidad, protección, auditoría, backups,
+recuperación y eliminación controlada del Backend</td>
+<td>DT-BE-06</td>
+</tr>
+<tr class="odd">
+<td>Persistencia, recuperación y auditoría propias de CORE y Broker</td>
+<td>Arquitectura técnica ORION y documentos de diseño responsables</td>
+</tr>
+<tr class="even">
+<td>Esquemas, referencias, metadatos y contratos de intercambio
+necesarios para transportar registros/evidencias</td>
+<td>DT-BE-03 / contratos correspondientes</td>
+</tr>
+<tr class="odd">
+<td>Casos de prueba de pérdida, corrupción, recuperación, contradicción,
+retención, reconstrucción y reejecución</td>
+<td>DT-BE-07 y planes de prueba ORION</td>
+</tr>
+<tr class="even">
+<td>Códigos de error y comunicación de fallos de
+persistencia/recuperación</td>
+<td>BE07-DT-021 y DT-BE-03/06</td>
+</tr>
+</tbody>
+</table>
+<p>Este documento no absorbe P006 ni P009. Tampoco define tecnología de
+almacenamiento o modifica CT-02.</p>
+<h2 id="criterios-de-aceptación-documental-2">14. Criterios de aceptación
+documental</h2>
+<p>Se considera satisfecho el alcance documental de P007 cuando:</p>
+<ol type="1">
+<li>están identificadas las responsabilidades de conservación de Broker,
+CORE, Backend y adaptador;</li>
+<li>permanecen diferenciados registros, mensajes, eventos, evidencias,
+evaluaciones y referencias;</li>
+<li>se establece conservación acumulativa de originales y modificaciones
+sin sobrescritura histórica;</li>
+<li>se establecen garantías conceptuales de integridad, procedencia y
+tratamiento de información incompleta, dañada o contradictoria;</li>
+<li>la recuperación no restablece condiciones operativas previas ni
+reabre contextos cerrados;</li>
+<li>se diferencia reconstrucción histórica de reejecución;</li>
+<li>se separan cierre operativo, liberación de recursos y conservación
+histórica;</li>
+<li>se transfieren las definiciones técnicas a DT-BE-03/06/07 y a la
+arquitectura ORION responsable.</li>
+</ol>
+<p>La aprobación documental no acredita implementación, integración ni
+ejecución satisfactoria de pruebas.</p>
+<h2 id="estado-2">15. Estado</h2>
+<p><strong>BP7-P-007: RESUELTO EN DISEÑO DOCUMENTAL.</strong></p>
+<p>El alcance conceptual de persistencia, conservación, integridad y
+retención queda formalizado mediante las quince reglas P007-R01 a
+P007-R15, en compatibilidad con BE07-DT-012/015 y CT02-P15/P25–P31.
+Permanecen pendientes las definiciones técnicas ejecutables, los valores
+cuantitativos, la selección tecnológica y las pruebas, transferidas a
+los documentos responsables.</p>
+<p>La resolución no selecciona tecnología de almacenamiento, estructuras
+físicas, algoritmos criptográficos, frecuencias de backup, plazos
+cuantitativos de retención ni procedimientos ejecutables de
+eliminación.</p>
+</body>
+</html>

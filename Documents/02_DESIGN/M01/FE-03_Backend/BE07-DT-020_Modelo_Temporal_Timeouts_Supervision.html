@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="es" xml:lang="es" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>BE07-DT-020 — Modelo temporal, timeouts y modalidades de supervisión</title>
+
+<style>
+
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  
+
+
+
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; background: #f3f5f8; }
+  body { box-sizing: border-box; max-width: 1500px; width: min(100% - 48px, 1450px); margin: 28px auto; padding: 48px 64px; background: #fff; color: #202b38; line-height: 1.58; box-shadow: 0 4px 28px rgba(20,40,65,.10); overflow-wrap: anywhere; }
+  #TOC { background: #f5f7fa; border: 1px solid #d8e0e9; border-left: 4px solid #174a78; padding: 22px 30px; margin: 28px 0 42px; }
+  #TOC > ul { columns: 2; column-gap: 42px; }
+  #TOC li { break-inside: avoid; margin: 4px 0; }
+  h1, h2, h3, h4 { color: #123f68; line-height: 1.25; }
+  h1 { border-bottom: 2px solid #174a78; padding-bottom: .35em; }
+  h2 { margin-top: 2.2em; border-bottom: 1px solid #d5dee8; padding-bottom: .25em; }
+  table { display: table; width: 100%; border-collapse: collapse; margin: 1.3em 0 2em; font-size: .94em; }
+  thead { background: #eaf0f6; }
+  th, td { border: 1px solid #cbd5df; padding: 9px 11px; vertical-align: top; text-align: left; }
+  tr { break-inside: avoid; }
+  blockquote { background: #f6f8fa; border-left: 4px solid #7895b2; padding: 12px 18px; margin-left: 0; }
+  pre { background: #f4f6f8; border: 1px solid #dce3ea; padding: 14px; white-space: pre-wrap; }
+  code { overflow-wrap: anywhere; }
+  a { color: #145b91; }
+  @media (max-width: 800px) { body { width: auto; margin: 0; padding: 22px; box-shadow: none; } #TOC > ul { columns: 1; } table { display: block; overflow-x: auto; } }
+  @media print { html { background: #fff; } body { width: auto; max-width: none; margin: 0; padding: 12mm; box-shadow: none; } #TOC > ul { columns: 2; } a { color: inherit; text-decoration: none; } }
+  
+
+
+
+
+/* Ajuste exclusivo de anchuras para la Matriz Maestra del apartado 12. */
+#pendientes-matriz-v12 {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#pendientes-matriz-v12 th:nth-child(1),
+#pendientes-matriz-v12 td:nth-child(1) { width: 7%; }
+#pendientes-matriz-v12 th:nth-child(2),
+#pendientes-matriz-v12 td:nth-child(2) { width: 8%; }
+#pendientes-matriz-v12 th:nth-child(3),
+#pendientes-matriz-v12 td:nth-child(3) { width: 18%; }
+#pendientes-matriz-v12 th:nth-child(4),
+#pendientes-matriz-v12 td:nth-child(4) { width: 10%; }
+#pendientes-matriz-v12 th:nth-child(5),
+#pendientes-matriz-v12 td:nth-child(5) { width: 45%; }
+#pendientes-matriz-v12 th:nth-child(6),
+#pendientes-matriz-v12 td:nth-child(6) { width: 12%; }
+#pendientes-matriz-v12 th,
+#pendientes-matriz-v12 td {
+  box-sizing: border-box;
+  padding: 0.45em 0.55em;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+
+
+/* DT-BE v2.6: contenedores de tablas para desplazamiento horizontal sin alterar el layout tabular. */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.3em 0 2em; -webkit-overflow-scrolling: touch; }
+.table-wrap table { margin: 0; }
+@media (max-width: 800px) { .table-wrap table { display: table; min-width: 640px; } }
+
+
+
+/* Restauración del estilo de tablas de referencia v2.3.
+   Evita que las reglas genéricas de Pandoc alteren bordes, espaciado y filas. */
+table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: .94em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+thead { background: #eaf0f6; }
+tbody {
+  margin-top: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+th, td {
+  border: 1px solid #cbd5df !important;
+  padding: 9px 11px !important;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+th { border-top: 1px solid #cbd5df !important; }
+td { border-top: 1px solid #cbd5df !important; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) { background: #f7f9fb; }
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.3em 0 2em;
+}
+.table-wrap table { width: 100%; min-width: 720px; margin: 0; }
+@media (max-width: 800px) {
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .table-wrap table { display: table !important; min-width: 680px; }
+}
+@media print {
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; }
+}
+
+</style></head>
+<body><main>
+<header id="title-block-header">
+<h1 class="title">BE07-DT-020_Modelo_Temporal_Timeouts_Supervision</h1>
+</header><nav id="TOC" role="doc-toc"><p><strong>Índice</strong></p><ul><li><a href="#control-documental-2">Control documental</a></li><li><a href="#historial-de-versiones-2">Historial de versiones</a></li><li><a href="#propósito-2">1. Propósito</a></li><li><a href="#alcance-2">2. Alcance</a></li><li><a href="#referencias-de-base-2">3. Referencias de base</a></li><li><a href="#separación-de-dimensiones-temporales-2">4. Separación de dimensiones temporales</a></li><li><a href="#autorización-temporal-renovación-y-vencimiento-2">5. Autorización temporal, renovación y vencimiento</a></li><li><a href="#timeouts-de-comunicación-y-procesamiento-2">6. Timeouts de comunicación y procesamiento</a></li><li><a href="#tratamiento-de-ausencia-de-respuesta-y-recuperación-2">7. Tratamiento de ausencia de respuesta y recuperación</a></li><li><a href="#vigencia-de-ct-01-y-necesidad-funcional-2">8. Vigencia de CT-01 y necesidad funcional</a></li><li><a href="#modalidades-de-comprobación-funcional-2">9. Modalidades de comprobación funcional</a></li><li><a href="#temporalidad-y-aplicabilidad-de-evidencias-2">10. Temporalidad y aplicabilidad de evidencias</a></li><li><a href="#reglas-aprobadas-para-bp7-p-005-2">11. Reglas aprobadas para BP7-P-005</a></li><li><a href="#transferencias-y-límites-2">12. Transferencias y límites</a></li><li><a href="#fuera-de-alcance-2">13. Fuera de alcance</a></li><li><a href="#criterios-de-aceptación-documental-2">14. Criterios de aceptación documental</a></li><li><a href="#estado-2">15. Estado</a></li></ul></nav>
+<h1 id="be07-dt-020-modelo-temporal-timeouts-y-modalidades-de-supervisión">BE07-DT-020
+— Modelo temporal, timeouts y modalidades de supervisión</h1>
+<p><strong>Proyecto:</strong> GIAR-ORION<br/>
+<strong>Documento de origen:</strong> BE-PEND-007 — Supervisión Runtime
+y Contrato de Salud Funcional de ORION CORE y Message Broker<br/>
+<strong>Versión:</strong> 0.1<br/>
+<strong>Estado:</strong> VERSIÓN CONSOLIDADA PARA VALIDACIÓN
+DOCUMENTAL<br/>
+<strong>Fecha de elaboración:</strong> 29/11/2026</p>
+<h2 id="control-documental-2">Control documental</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE07-DT-020</td>
+</tr>
+<tr class="even">
+<td>Título</td>
+<td>Modelo temporal, timeouts y modalidades de supervisión</td>
+</tr>
+<tr class="odd">
+<td>Versión</td>
+<td>0.1</td>
+</tr>
+<tr class="even">
+<td>Documento rector</td>
+<td>BE-PEND-007</td>
+</tr>
+<tr class="odd">
+<td>Ámbito</td>
+<td>BP7-P-005 — parámetros temporales, timeouts y periodicidad de
+supervisión</td>
+</tr>
+<tr class="even">
+<td>Naturaleza</td>
+<td>Diseño técnico conceptual</td>
+</tr>
+<tr class="odd">
+<td>Estado</td>
+<td>Versión consolidada para validación documental</td>
+</tr>
+<tr class="even">
+<td>Dependencias principales</td>
+<td>BE07-DT-005/006; CT02-P16/P18/P24; BE05-DEC-005;
+BE07-DT-014/015</td>
+</tr>
+</tbody>
+</table>
+<h2 id="historial-de-versiones-2">Historial de versiones</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Versión</th>
+<th>Descripción</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>Primera consolidación de las reglas aprobadas para el bloque
+BP7-P-004 + BP7-P-005.</td>
+<td>Para validación documental</td>
+</tr>
+</tbody>
+</table>
+<h2 id="propósito-2">1. Propósito</h2>
+<p>Formalizar las reglas temporales conceptuales de la autorización del
+contexto, su renovación y vencimiento, los tiempos de espera de los
+intercambios contractuales y las modalidades de comprobación funcional
+bajo demanda y periódica. Mantiene diferenciados los fenómenos
+temporales que tienen autoridades y efectos distintos.</p>
+<h2 id="alcance-2">2. Alcance</h2>
+<p>Incluye la separación entre vigencia de autorización, tiempo de
+espera de comunicación, tiempo de procesamiento, vigencia de solicitud
+si alguna vez se aprobara, temporalidad de evidencia y modalidad de
+supervisión funcional.</p>
+<p>No fija duraciones, frecuencias, anticipaciones, tolerancias,
+timeouts, ventanas ni políticas ejecutables de reintento.</p>
+<h2 id="referencias-de-base-2">3. Referencias de base</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Referencia</th>
+<th>Aplicación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE07-DT-005</td>
+<td>Autorización temporal renovable, verificación local por Broker y
+ausencia de continuidad si no puede verificarse aislamiento.</td>
+</tr>
+<tr class="even">
+<td>BE07-DT-006</td>
+<td>Inicio de vigencia, renovación efectiva, idempotencia, vencimiento,
+ausencia de gracia, referencia monotónica y reinicio.</td>
+</tr>
+<tr class="odd">
+<td>CT02-P16</td>
+<td>Indisponibilidad, conservación, retransmisión y recuperación sin
+presumir recepción/procesamiento ni repetir efectos.</td>
+</tr>
+<tr class="even">
+<td>CT02-P18</td>
+<td>Diferencia entre necesidad funcional de CORE, eventual vigencia
+contractual de CT-01 y autorización temporal. El mero transcurso del
+tiempo no expira CT-01.</td>
+</tr>
+<tr class="odd">
+<td>CT02-P24</td>
+<td>Alcance temporal y vigencia probatoria de evidencias.</td>
+</tr>
+<tr class="even">
+<td>CT02-T24/T26/T32</td>
+<td>Transferencias técnicas de comunicación, eventual vigencia CT-01 y
+referencias temporales/evidencias.</td>
+</tr>
+<tr class="odd">
+<td>BE05-DEC-005</td>
+<td>Separación entre supervisión de ejecución de procesos y supervisión
+funcional de ORION por Backend.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="separación-de-dimensiones-temporales-2">4. Separación de
+dimensiones temporales</h2>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimensión</th>
+<th>Qué regula</th>
+<th>Autoridad/ámbito</th>
+<th>Qué no debe confundirse con</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Autorización del contexto</td>
+<td>Vigencia de la autorización aceptada y registrada por Broker.</td>
+<td>CORE emite/renueva; Broker valida localmente.</td>
+<td>Timeout de comunicación o vigencia de CT-01.</td>
+</tr>
+<tr class="even">
+<td>Comunicación</td>
+<td>Espera de recepción o respuesta de un intercambio.</td>
+<td>Contrato y componentes comunicantes.</td>
+<td>Rechazo, resultado funcional o vencimiento de autorización.</td>
+</tr>
+<tr class="odd">
+<td>Procesamiento</td>
+<td>Tiempo que una operación puede permanecer sin confirmación de
+finalización.</td>
+<td>Operación y productor responsable.</td>
+<td>Ausencia de respuesta o expiración automática de CT-01.</td>
+</tr>
+<tr class="even">
+<td>Necesidad funcional de CORE</td>
+<td>Si CORE continúa necesitando la operación solicitada.</td>
+<td>ORION CORE.</td>
+<td>Vigencia contractual o autorización del contexto.</td>
+</tr>
+<tr class="odd">
+<td>Vigencia contractual CT-01</td>
+<td>Plazo contractual eventual de la solicitud.</td>
+<td>No aprobado actualmente.</td>
+<td>No puede inferirse del timeout ni del paso del tiempo.</td>
+</tr>
+<tr class="even">
+<td>Aplicabilidad probatoria</td>
+<td>Alcance temporal en que una evidencia puede respaldar una
+evaluación.</td>
+<td>Según CT02-P24 y evaluación de CORE/Backend.</td>
+<td>Autorización vigente o habilitación del contexto.</td>
+</tr>
+<tr class="odd">
+<td>Supervisión funcional</td>
+<td>Ejecución de comprobaciones bajo demanda o periódicas.</td>
+<td>Backend mediante el adaptador correspondiente.</td>
+<td>Supervisión de procesos por gestor o renovación de
+autorización.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="autorización-temporal-renovación-y-vencimiento-2">5. Autorización
+temporal, renovación y vencimiento</h2>
+<p>Se mantienen íntegramente las reglas aprobadas en BE07-DT-005 y
+DT-006:</p>
+<ol type="1">
+<li>La vigencia comienza cuando Broker acepta y registra la
+autorización.</li>
+<li>CORE emite y renueva autorizaciones.</li>
+<li>Cada autorización pertenece a un único contexto.</li>
+<li>La renovación debe producirse antes del vencimiento.</li>
+<li>La renovación solo es efectiva después de su validación y registro
+por Broker.</li>
+<li>Las renovaciones son idempotentes.</li>
+<li>Una renovación tardía no recupera una autorización vencida.</li>
+<li>El vencimiento provoca interrupción.</li>
+<li>No existe período de gracia.</li>
+<li>Broker utiliza una referencia temporal monotónica para controlar
+vencimientos.</li>
+<li>Ante pérdida de comunicación, la continuidad solo se permite con
+autorización vigente y aislamiento verificable.</li>
+<li>Tras un reinicio no se presume autorización vigente; debe
+verificarse satisfactoriamente.</li>
+</ol>
+<p>La duración, frecuencia, anticipación, tiempo de procesamiento,
+tolerancia de comunicación, sincronización temporal y recuperación
+posterior al reinicio permanecen sin valor cuantitativo aprobado.</p>
+<h2 id="timeouts-de-comunicación-y-procesamiento-2">6. Timeouts de
+comunicación y procesamiento</h2>
+<p>Se diferencian como mínimo:</p>
+<ul>
+<li>espera de confirmación de recepción;</li>
+<li>espera de respuesta contractual;</li>
+<li>espera de finalización o evolución de procesamiento;</li>
+<li>espera asociada a recuperación de comunicación.</li>
+</ul>
+<p>La especificación técnica deberá establecer a qué operación y etapa
+se aplica cada límite, qué evidencia permite afirmar que comenzó o
+concluyó el cómputo y qué conducta corresponde al vencimiento. No se
+presume que todos estos tiempos deban compartir un único valor.</p>
+<p>El vencimiento de un tiempo de espera es una condición de
+comunicación o procesamiento, no una prueba de que la operación fue
+rechazada, cancelada, no recibida o no ejecutada.</p>
+<h2 id="tratamiento-de-ausencia-de-respuesta-y-recuperación-2">7.
+Tratamiento de ausencia de respuesta y recuperación</h2>
+<ol type="1">
+<li>La falta de respuesta no demuestra que Broker no haya recibido o
+procesado CT-01.</li>
+<li>La falta de recepción confirmada no equivale a rechazo.</li>
+<li>CORE conserva la solicitud y la información disponible,
+distinguiendo recepción confirmada de recepción indeterminada.</li>
+<li>La recuperación conserva las identidades y correlaciones
+originales.</li>
+<li>La recuperación no crea una nueva operación de establecimiento ni
+repite efectos de una operación que Broker pudiera haber procesado.</li>
+<li>Las retransmisiones y respuestas progresivas respetan las reglas
+diferenciadas de CT02-P16.</li>
+<li>La recuperación de comunicación no restablece automáticamente
+autorización, aislamiento ni habilitación anteriores.</li>
+<li>La respuesta tardía se somete a los controles contractuales de
+identidad, correlación, duplicación, evolución y cierre.</li>
+</ol>
+<p>Un timeout no produce automáticamente <code>REJECTED</code>,
+<code>INDETERMINATE</code>, <code>ESTABLISHED</code> ni una evaluación
+funcional <code>NO SATISFACTORIO</code>. La clasificación dependerá de
+la respuesta y de la evidencia disponible, conforme al contrato.</p>
+<h2 id="vigencia-de-ct-01-y-necesidad-funcional-2">8. Vigencia de CT-01 y
+necesidad funcional</h2>
+<p>CT02-P18 distingue la vigencia de la necesidad funcional de CORE, la
+eventual vigencia contractual de CT-01, la ausencia de respuesta y la
+expiración de la autorización temporal.</p>
+<p>Hasta una decisión específica posterior, el mero transcurso del
+tiempo no expira CT-01. Este documento no crea una vigencia contractual,
+cancelación automática ni un nuevo resultado CT-02. Si se propusiera una
+vigencia contractual, deberá resolverse mediante la tarea CT02-T26 y
+decisión específica, incluyendo autoridad, inicio, condiciones,
+evidencia y tratamiento de operaciones ya iniciadas.</p>
+<h2 id="modalidades-de-comprobación-funcional-2">9. Modalidades de
+comprobación funcional</h2>
+<p>Se contemplan dos modalidades conceptuales:</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Modalidad</th>
+<th>Descripción</th>
+<th>Límite</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bajo demanda</td>
+<td>Comprobación iniciada ante una solicitud o necesidad concreta.</td>
+<td>No implica por sí misma periodicidad ni renovación de
+autorización.</td>
+</tr>
+<tr class="even">
+<td>Periódica</td>
+<td>Comprobaciones recurrentes destinadas a observar la condición
+funcional a lo largo del tiempo.</td>
+<td>No implica una frecuencia, intervalo ni umbral aprobado.</td>
+</tr>
+</tbody>
+</table>
+<p>La supervisión funcional de ORION corresponde al Backend mediante el
+adaptador. La supervisión de ejecución de procesos corresponde al gestor
+conforme a BE05-DEC-005. Ninguno de estos niveles sustituye al otro.</p>
+<p>Una comprobación periódica no renueva por sí misma la autorización
+del contexto. Una renovación de autorización tampoco demuestra que una
+comprobación funcional haya resultado satisfactoria. Los resultados de
+comprobación y los estados operativos globales continúan separados.</p>
+<h2 id="temporalidad-y-aplicabilidad-de-evidencias-2">10. Temporalidad y
+aplicabilidad de evidencias</h2>
+<ol type="1">
+<li>El momento del acontecimiento, producción de evidencia, transmisión,
+recepción y evaluación se mantienen diferenciados.</li>
+<li>La evidencia histórica no adquiere vigencia actual por permanecer
+conservada.</li>
+<li>La aplicabilidad probatoria se determina respecto de una evaluación
+concreta, sin ampliar su alcance por inferencia.</li>
+<li>La evaluación histórica y la evaluación de vigencia posterior se
+distinguen.</li>
+<li>Una evidencia anterior no autoriza reanudar un contexto interrumpido
+o cerrado.</li>
+<li>La representación técnica de referencias temporales y su
+conservación se transfiere a las especificaciones correspondientes, sin
+fijar formatos ni sincronización aquí.</li>
+</ol>
+<h2 id="reglas-aprobadas-para-bp7-p-005-2">11. Reglas aprobadas para
+BP7-P-005</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Regla</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P005-R01</td>
+<td>Mantener separada la vigencia de la autorización del contexto de los
+timeouts de las operaciones contractuales.</td>
+<td>Aprobada</td>
+</tr>
+<tr class="even">
+<td>P005-R02</td>
+<td>Diferenciar timeout de comunicación, timeout de procesamiento y
+vencimiento de autorización.</td>
+<td>Aprobada</td>
+</tr>
+<tr class="odd">
+<td>P005-R03</td>
+<td>El vencimiento de un timeout no implica por sí mismo rechazo,
+cancelación ni resultado funcional no satisfactorio.</td>
+<td>Aprobada</td>
+</tr>
+<tr class="even">
+<td>P005-R04</td>
+<td>La recuperación de comunicación conserva identidades y correlaciones
+originales y no repite efectos.</td>
+<td>Aprobada</td>
+</tr>
+<tr class="odd">
+<td>P005-R05</td>
+<td>La renovación sigue las reglas aprobadas en BE07-DT-005/006.</td>
+<td>Aprobada</td>
+</tr>
+<tr class="even">
+<td>P005-R06</td>
+<td>No existe período de gracia para autorizaciones vencidas.</td>
+<td>Aprobada</td>
+</tr>
+<tr class="odd">
+<td>P005-R07</td>
+<td>Se distinguen comprobaciones bajo demanda y periódicas.</td>
+<td>Aprobada</td>
+</tr>
+<tr class="even">
+<td>P005-R08</td>
+<td>La ejecución periódica no sustituye la renovación ni modifica el
+ciclo de vida del contexto.</td>
+<td>Aprobada</td>
+</tr>
+<tr class="odd">
+<td>P005-R09</td>
+<td>Intervalos, duraciones, anticipaciones, tolerancias y timeouts
+cuantitativos se definirán en especificaciones técnicas
+posteriores.</td>
+<td>Aprobada</td>
+</tr>
+<tr class="even">
+<td>P005-R10</td>
+<td>La falta de respuesta o evidencia suficiente conserva su condición
+de incertidumbre y no se transforma automáticamente en incumplimiento
+funcional.</td>
+<td>Aprobada</td>
+</tr>
+</tbody>
+</table>
+<h2 id="transferencias-y-límites-2">12. Transferencias y límites</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pendiente/documento</th>
+<th>Transferencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BP7-P-004 / BE07-DT-019</td>
+<td>Identidades, correlación, secuenciación y semántica de
+acontecimientos temporales.</td>
+</tr>
+<tr class="even">
+<td>BP7-P-006 / DT-BE-03/06</td>
+<td>Catálogo técnico de errores, reason codes, estructuras de respuesta
+y políticas técnicas de recuperación/reintento.</td>
+</tr>
+<tr class="odd">
+<td>BP7-P-007 / DT-BE-06</td>
+<td>Conservación de registros temporales, autorizaciones, solicitudes,
+respuestas y evidencias.</td>
+</tr>
+<tr class="even">
+<td>BP7-P-009 / DT-BE-07</td>
+<td>Casos de prueba para vencimientos, renovación, pérdida/recuperación
+de comunicación y modalidades de comprobación.</td>
+</tr>
+<tr class="odd">
+<td>CT02-T24</td>
+<td>Mecanismos técnicos de comunicación, confirmación, recuperación,
+retransmisión y coordinación de reintentos.</td>
+</tr>
+<tr class="even">
+<td>CT02-T26</td>
+<td>Evaluación y eventual decisión específica sobre vigencia contractual
+de CT-01.</td>
+</tr>
+<tr class="odd">
+<td>CT02-T32</td>
+<td>Representación y conservación técnica de referencias temporales y
+aplicabilidad probatoria.</td>
+</tr>
+<tr class="even">
+<td>DT-BE-03/06 y diseño ORION</td>
+<td>Valores cuantitativos, formatos, relojes, sincronización, mecanismos
+y configuración ejecutable.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fuera-de-alcance-2">13. Fuera de alcance</h2>
+<p>No se establecen duraciones, frecuencias, intervalos, anticipaciones,
+tolerancias, timeouts, cantidad de reintentos, expiración contractual de
+CT-01, formatos de timestamps, algoritmos de reloj, protocolos, colas ni
+tecnologías. No se acredita implementación, integración ni pruebas
+ejecutadas.</p>
+<h2 id="criterios-de-aceptación-documental-2">14. Criterios de aceptación
+documental</h2>
+<ul>
+<li>Las dimensiones temporales están diferenciadas.</li>
+<li>Se preservan las doce reglas aprobadas de DT-006.</li>
+<li>La falta de respuesta no se transforma en resultado funcional ni
+rechazo automático.</li>
+<li>La recuperación respeta CT02-P16 y no repite efectos.</li>
+<li>CT-01 no adquiere expiración automática por inferencia.</li>
+<li>Supervisión bajo demanda y periódica están contempladas y
+diferenciadas de la renovación.</li>
+<li>Supervisión funcional y supervisión de procesos mantienen sus
+autoridades separadas.</li>
+<li>Los valores cuantitativos y mecanismos ejecutables se transfieren
+sin inventarlos.</li>
+</ul>
+<h2 id="estado-2">15. Estado</h2>
+<p><strong>BE07-DT-020 v0.1: VERSIÓN CONSOLIDADA PARA VALIDACIÓN
+DOCUMENTAL.</strong> Formaliza las reglas aprobadas para BP7-P-005. La
+aprobación del contenido de las reglas no sustituye la validación de
+consistencia del artefacto. Los parámetros cuantitativos, mecanismos
+ejecutables, integración y pruebas permanecen transferidos a los
+documentos responsables.</p>
+</main></body>
+</html>

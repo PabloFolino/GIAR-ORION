@@ -1,0 +1,376 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>
+body{font:15px/1.55 Segoe UI,Arial,sans-serif;max-width:1120px;margin:36px auto;padding:0 26px;color:#202a35}
+h1,h2,h3{color:#153e5d}h1{border-bottom:3px solid #16a6bf;padding-bottom:12px}h2{margin-top:32px;border-bottom:1px solid #cbd9e3;padding-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:14px 0 22px}td,th{border:1px solid #c9d5df;padding:8px;text-align:left;vertical-align:top}th{background:#eaf2f7}
+pre{background:#f2f6f8;border-left:4px solid #14a7bf;padding:14px;overflow:auto;font:13px/1.35 Consolas,monospace}
+code{background:#eef2f5;padding:2px 4px;border-radius:3px}.bullet{margin-left:16px}
+</style></head><body><h1>GIAR-ORION — Agent Registry &amp; Configuration Management</h1>
+<p><strong>Código:</strong> DES-M16</p>
+<p><strong>Archivo:</strong> <code>DES-M16_Agent_Register_Configuration_Management_v0.1.md</code></p>
+<p><strong>Versión:</strong> 0.2</p>
+<p><strong>Fecha:</strong> 13/11/2026</p>
+<p><strong>Módulo:</strong> 16 — Administration &amp; Configuration Manager</p>
+<p><strong>Estado:</strong> DRAFT — diseño funcional ampliado para revisión</p>
+<p><strong>Trazabilidad:</strong> REG-001 v0.8, Módulo 16; decisiones REG-DEC-001 a REG-DEC-024.</p>
+<p>---</p>
+<h2>Control de versiones</h2>
+<table>
+<tr><th>Versión</th><th>Fecha</th><th>Cambios</th><th>Estado</th></tr>
+<tr><td>0.1</td><td>13/11/2026</td><td>Primera consolidación del diseño de registro, identidad, runtime, estados, visualización, validaciones e integridad de configuración.</td><td>DRAFT</td></tr>
+<tr><td>0.2</td><td>13/11/2026</td><td>Se amplía el diseño de M16 con la organización del Administration Center, Dashboard, navegación persistente y criterio documental gráfico: diagramas funcionales, wireframes y mockups de alta fidelidad. Se incorpora la relación Backend–Frontend mediante eventos y consultas periódicas.</td><td>DRAFT — pendiente de revisión</td></tr>
+</table>
+<h2>1. Propósito</h2>
+<p>Definir el diseño del alcance M16.1 — Agent Registry &amp; Configuration Management, responsable de mantener el registro administrativo de agentes de GIAR-ORION y la configuración que determina la presentación de los agentes especializados en la interfaz.</p>
+<p>Este documento formaliza el trabajo realizado hasta la fecha. No declara implementado el Backend ni completa la especificación de todo el Módulo 16.</p>
+<h2>2. Referencias y trazabilidad</h2>
+<p class='bullet'>• `REG-001-GIAR-ORION_Especificacion_Funcional_Maestra_v0.8.md`, Módulo 16.</p>
+<p class='bullet'>• Decisiones `REG-DEC-001` a `REG-DEC-024`.</p>
+<p class='bullet'>• `agent.schema.json` — revisión aprobada `agent.schema.revised.json`.</p>
+<p class='bullet'>• `agents_registry.schema.json`.</p>
+<p class='bullet'>• `agents_display.schema.json`.</p>
+<p class='bullet'>• `agents_registry.json`.</p>
+<p class='bullet'>• `agents_display.json`.</p>
+<p>La aprobación funcional de una decisión no implica que exista implementación ni que se hayan superado pruebas de integración.</p>
+<h2>3. Alcance</h2>
+<h3>3.1 Incluido</h3>
+<p class='bullet'>1. Identidad y registro de agentes.</p>
+<p class='bullet'>2. Clasificación de agentes coordinadores y especializados.</p>
+<p class='bullet'>3. Estado administrativo y habilitación.</p>
+<p class='bullet'>4. Declaración de runtime y rutas.</p>
+<p class='bullet'>5. Declaración de capacidades, requisitos y dependencias.</p>
+<p class='bullet'>6. Configuración de visibilidad y orden de agentes especializados.</p>
+<p class='bullet'>7. Validación estructural, semántica y física.</p>
+<p class='bullet'>8. Integridad, actualización controlada y recuperación de la última configuración válida.</p>
+<p class='bullet'>9. Responsabilidad del Backend sobre las modificaciones del registro.</p>
+<h3>3.2 Fuera de alcance</h3>
+<p>No se especifican todavía la administración completa de modelos, recursos, secretos, roles, permisos, integraciones, dispositivos, actualizaciones ni el sistema integral de auditoría y aprobaciones. Son responsabilidades del Módulo 16 que requieren diseños posteriores.</p>
+<h2>4. Principios de diseño</h2>
+<p class='bullet'>• ORION es el coordinador central.</p>
+<p class='bullet'>• ORION no puede deshabilitarse mediante administración ordinaria.</p>
+<p class='bullet'>• El registro administrativo es centralizado.</p>
+<p class='bullet'>• La interfaz no modifica directamente los archivos de configuración.</p>
+<p class='bullet'>• El Backend valida y realiza las modificaciones del registro.</p>
+<p class='bullet'>• Visibilidad, habilitación, ciclo de vida y estado operativo son conceptos independientes.</p>
+<p class='bullet'>• Los agentes pueden estar registrados aunque aún no tengan implementación ejecutable.</p>
+<p class='bullet'>• Las rutas del registro son relativas a la raíz de GIAR-ORION.</p>
+<p class='bullet'>• Una configuración inválida no debe reemplazar ni destruir la última configuración válida.</p>
+<p class='bullet'>• Los cambios deben poder aplicarse dinámicamente sin reiniciar el Backend; el mecanismo concreto queda pendiente.</p>
+<p class='bullet'>• Se preservan originales y versiones aprobadas.</p>
+<h2>5. Arquitectura lógica y responsabilidades</h2>
+<h3>5.1 Archivos</h3>
+<table>
+<tr><th>Archivo</th><th>Responsabilidad</th></tr>
+<tr><td>`agents_registry.json`</td><td>Registro administrativo de todos los agentes reconocidos.</td></tr>
+<tr><td>`agents_display.json`</td><td>Selección y orden de los agentes especializados visibles.</td></tr>
+<tr><td>`agent.schema.json`</td><td>Estructura de un objeto agente.</td></tr>
+<tr><td>`agents_registry.schema.json`</td><td>Estructura del registro completo.</td></tr>
+<tr><td>`agents_display.schema.json`</td><td>Estructura de la configuración de visualización.</td></tr>
+</table>
+<h3>5.2 Responsabilidades</h3>
+<p><strong>Backend</strong></p>
+<p class='bullet'>• Cargar las configuraciones.</p>
+<p class='bullet'>• Validar JSON y esquemas.</p>
+<p class='bullet'>• Aplicar validaciones semánticas y físicas.</p>
+<p class='bullet'>• Ser el único responsable de modificar el registro general.</p>
+<p class='bullet'>• Gestionar actualizaciones y recuperación.</p>
+<p class='bullet'>• Exponer operaciones mediante contratos/API que se definirán posteriormente.</p>
+<p><strong>Frontend</strong></p>
+<p class='bullet'>• Consultar y presentar agentes y estados.</p>
+<p class='bullet'>• Enviar solicitudes administrativas al Backend.</p>
+<p class='bullet'>• No escribir directamente en los JSON ni eludir validaciones.</p>
+<p><strong>Sistema de archivos</strong></p>
+<p class='bullet'>• Alojar configuraciones y directorios de agentes.</p>
+<p class='bullet'>• Resolver las rutas configuradas desde la raíz del proyecto GIAR-ORION.</p>
+<h2>6. Modelo de registro de agentes</h2>
+<h3>6.1 Agentes iniciales</h3>
+<table>
+<tr><th>ID</th><th>Tipo</th><th>Función</th></tr>
+<tr><td>`ORION`</td><td>`coordinator`</td><td>Coordinador central de GIAR-ORION.</td></tr>
+<tr><td>`ORION-ROBOTICS`</td><td>`specialized`</td><td>Robótica, simulación, RL e investigación.</td></tr>
+<tr><td>`ORION-SOFTWARE`</td><td>`specialized`</td><td>Programación e ingeniería de software.</td></tr>
+<tr><td>`ORION-SECURITY`</td><td>`specialized`</td><td>Seguridad informática y análisis de amenazas.</td></tr>
+<tr><td>`ORION-LANGUAGES`</td><td>`specialized`</td><td>Idiomas, traducción e interpretación.</td></tr>
+<tr><td>`ORION-MARKETING`</td><td>`specialized`</td><td>Investigación de mercado y análisis comercial.</td></tr>
+</table>
+<h3>6.2 Campos</h3>
+<p>Obligatorios: <code>agent_id</code>, <code>agent_name</code>, <code>agent_version</code>, <code>agent_type</code>, <code>description</code>, <code>registration_date</code>, <code>enabled</code>, <code>lifecycle_state</code> y <code>runtime</code>.</p>
+<p>Opcionales: <code>capabilities</code>, <code>requirements</code> y <code>dependencies</code>.</p>
+<h3>6.3 Runtime</h3>
+<p><code>runtime</code> contiene <code>agent_root</code>, <code>entry_point</code>, <code>working_directory</code> y <code>execution_mode</code>.</p>
+<p>Las rutas se expresan relativas a la raíz GIAR-ORION. No deben permitir escapar del directorio raíz mediante rutas absolutas no autorizadas o traversal (<code>..</code>).</p>
+<p><code>entry_point</code> admite una ruta relativa o <code>null</code> para agentes todavía no implementados. Un agente <code>ACTIVE</code> debe tener un punto de entrada de tipo string y el Backend debe verificar su existencia física.</p>
+<p>Modos declarados: <code>local_process</code>, <code>local_embedded</code>, <code>remote</code> y <code>container</code>.</p>
+<p>La modalidad inicial prevista para los seis agentes es <code>local_process</code>. Es una declaración de configuración, no evidencia de ejecución real.</p>
+<h2>7. Estados del agente</h2>
+<h3>7.1 Ciclo de vida administrativo</h3>
+<table>
+<tr><th>Estado</th><th>Significado</th></tr>
+<tr><td>`REGISTERED`</td><td>Agente registrado, aún no habilitado para operar.</td></tr>
+<tr><td>`ACTIVE`</td><td>Agente habilitado administrativamente.</td></tr>
+<tr><td>`DISABLED`</td><td>Agente deshabilitado.</td></tr>
+<tr><td>`DEPRECATED`</td><td>Agente obsoleto, en proceso de retirada.</td></tr>
+<tr><td>`RETIRED`</td><td>Agente retirado.</td></tr>
+</table>
+<p>Reglas de coherencia:</p>
+<p class='bullet'>• `REGISTERED`, `DISABLED`, `DEPRECATED` y `RETIRED` corresponden a `enabled: false`.</p>
+<p class='bullet'>• `ACTIVE` corresponde a `enabled: true`.</p>
+<h3>7.2 Estado operativo</h3>
+<p>El estado operativo es dinámico y lo determina el Backend; no debe confundirse con <code>lifecycle_state</code>.</p>
+<p>Valores: <code>INITIALIZING</code>, <code>READY</code>, <code>BUSY</code>, <code>DEGRADED</code>, <code>UNAVAILABLE</code> y <code>ERROR</code>.</p>
+<p>El mecanismo de almacenamiento, actualización y publicación de este estado queda pendiente de contrato técnico.</p>
+<h2>8. Capacidades, requisitos y dependencias</h2>
+<h3>8.1 Capacidades</h3>
+<p>Las capacidades se declaran estructuradamente. Tipos de operación definidos: <code>inference</code>, <code>execution</code>, <code>analysis</code>, <code>research</code>, <code>management</code> y <code>communication</code>.</p>
+<p>Declarar una capacidad no concede permisos para ejecutarla.</p>
+<h3>8.2 Requisitos</h3>
+<p>Se contemplan requisitos de software, hardware y plataforma. Su esquema detallado y la política de satisfacción se definirán posteriormente.</p>
+<h3>8.3 Dependencias</h3>
+<p>Tipos definidos: <code>component</code>, <code>agent</code>, <code>service</code> y <code>software</code>.</p>
+<p>Cada dependencia contempla si es requerida (<code>required</code>) y una restricción de versión. El Backend debe comprobar que las dependencias requeridas sean resolubles y detectar ciclos obligatorios.</p>
+<h2>9. Configuración de visualización</h2>
+<p><code>agents_display.json</code> determina el orden de presentación de los cinco agentes especializados. No controla su habilitación ni sustituye al registro.</p>
+<p>Orden inicial aprobado:</p>
+<table>
+<tr><th>Orden</th><th>ID</th></tr>
+<tr><td>1</td><td>`ORION-ROBOTICS`</td></tr>
+<tr><td>2</td><td>`ORION-SOFTWARE`</td></tr>
+<tr><td>3</td><td>`ORION-SECURITY`</td></tr>
+<tr><td>4</td><td>`ORION-LANGUAGES`</td></tr>
+<tr><td>5</td><td>`ORION-MARKETING`</td></tr>
+</table>
+<p>ORION no aparece en <code>visible_agents</code>: su condición de coordinador central se gestiona separadamente.</p>
+<p>Reglas:</p>
+<p class='bullet'>• exactamente cinco entradas;</p>
+<p class='bullet'>• IDs permitidos y únicos;</p>
+<p class='bullet'>• órdenes únicos y consecutivos del 1 al 5;</p>
+<p class='bullet'>• presencia de los cinco IDs especializados;</p>
+<p class='bullet'>• el Backend comprueba que cada ID exista en `agents_registry.json` y tenga tipo `specialized`.</p>
+<h2>10. Validación</h2>
+<p>Se distinguen tres niveles.</p>
+<h3>10.1 Estructural</h3>
+<p class='bullet'>• Sintaxis JSON.</p>
+<p class='bullet'>• Conformidad con JSON Schema Draft 2020-12.</p>
+<p class='bullet'>• Tipos, campos obligatorios, enumeraciones y restricciones declaradas.</p>
+<h3>10.2 Semántica</h3>
+<p class='bullet'>• Unicidad de IDs.</p>
+<p class='bullet'>• Coherencia entre `enabled` y `lifecycle_state`.</p>
+<p class='bullet'>• Exactamente un coordinador ORION.</p>
+<p class='bullet'>• Correspondencia entre registro y lista de visualización.</p>
+<p class='bullet'>• Unicidad y continuidad de posiciones.</p>
+<p class='bullet'>• Dependencias requeridas resolubles y detección de ciclos.</p>
+<p class='bullet'>• Coherencia de versiones y tipos.</p>
+<h3>10.3 Física</h3>
+<p class='bullet'>• Existencia de `agent_root` y `working_directory` cuando corresponda.</p>
+<p class='bullet'>• Resolución segura de rutas dentro de la raíz del proyecto.</p>
+<p class='bullet'>• Existencia del `entry_point` para agentes `ACTIVE`.</p>
+<p class='bullet'>• Compatibilidad de ruta y entorno de ejecución con la plataforma.</p>
+<p>La validación estructural no sustituye a la semántica ni a la física.</p>
+<h2>11. Carga, actualización e integridad</h2>
+<h3>11.1 Carga inicial</h3>
+<p>El Backend debe cargar los archivos, validar estructura y coherencia y solo entonces publicar la configuración como válida para el resto de la plataforma.</p>
+<h3>11.2 Actualización dinámica</h3>
+<p>Se requiere detectar cambios y aplicarlos sin reiniciar el Backend. Antes de publicar una modificación se debe validar el conjunto afectado y comprobar su coherencia con los demás archivos.</p>
+<p>El mecanismo de detección, sincronización, bloqueo y resolución de modificaciones concurrentes está pendiente.</p>
+<h3>11.3 Transaccionalidad y recuperación</h3>
+<p class='bullet'>• La configuración nueva se prepara y valida antes de sustituir la activa.</p>
+<p class='bullet'>• Un error crítico impide publicar la configuración nueva.</p>
+<p class='bullet'>• Se conserva la última configuración válida.</p>
+<p class='bullet'>• La sustitución debe ser atómica o disponer de un mecanismo equivalente.</p>
+<p class='bullet'>• Se registra la operación y su resultado.</p>
+<p class='bullet'>• La recuperación no habilita agentes ni restaura permisos de forma implícita.</p>
+<p>La tecnología concreta de almacenamiento, backup y rollback queda pendiente.</p>
+<h2>12. Clasificación de errores</h2>
+<p class='bullet'>• **Crítico:** invalida el registro completo o compromete la integridad; se rechaza la nueva configuración.</p>
+<p class='bullet'>• **Mayor:** afecta a un agente; debe aislarse ese agente según las reglas de validación, sin comprometer el resto cuando sea seguro.</p>
+<p class='bullet'>• **Menor:** permite continuar con advertencia o degradación controlada.</p>
+<p>La taxonomía exhaustiva de códigos, mensajes, acciones y contratos de respuesta queda pendiente.</p>
+<h2>13. Seguridad, autorización y auditoría</h2>
+<p>El diseño debe integrarse con las políticas transversales de GIAR-ORION y el alcance completo del Módulo 16:</p>
+<p class='bullet'>• el Backend controla las escrituras;</p>
+<p class='bullet'>• no se permite eludir validaciones;</p>
+<p class='bullet'>• ORION no se deshabilita mediante administración ordinaria;</p>
+<p class='bullet'>• los cambios administrativos deben quedar trazables;</p>
+<p class='bullet'>• capacidad técnica no implica autorización;</p>
+<p class='bullet'>• cambios críticos, permisos y operaciones destructivas requieren autorización reforzada según REG-001.</p>
+<p>El modelo completo de roles, permisos, secretos, aprobaciones y estructura de auditoría no se define aquí; queda pendiente de especificación del Módulo 16.</p>
+<h2>14. Estructura de archivos y directorios</h2>
+<pre><code>
+GIAR-ORION/
+└── Interfaces/
+    └── Configuration/
+        ├── agents_registry.json
+        ├── agents_display.json
+        └── schemas/
+            ├── agent.schema.json
+            ├── agents_registry.schema.json
+            └── agents_display.schema.json
+</code></pre>
+<p>Directorio de agentes:</p>
+<pre><code>
+GIAR-ORION/
+└── Agents/
+    ├── ORION/
+    ├── ORION-LANGUAGES/
+    ├── ORION-MARKETING/
+    ├── ORION-ROBOTICS/
+    ├── ORION-SECURITY/
+    └── ORION-SOFTWARE/
+</code></pre>
+<p>Cada agente dispone de los subdirectorios previstos <code>Configuration/</code>, <code>Core/</code>, <code>Knowledge/</code>, <code>Logs/</code>, <code>Memory/</code> y <code>Tools/</code>. Su existencia no implica que contengan implementaciones.</p>
+<h2>15. Artefactos y estado</h2>
+<table>
+<tr><th>Artefacto</th><th>Estado documental</th></tr>
+<tr><td>`agent.schema.revised.json`</td><td>Revisión aprobada; debe instalarse con nombre/ruta coherente con la referencia del registro.</td></tr>
+<tr><td>`agents_registry.schema.json`</td><td>Generado y revisado; cerrar aprobación formal y referencia local definitiva.</td></tr>
+<tr><td>`agents_display.schema.json`</td><td>Borrador propuesto; falta aprobación formal y validación completa.</td></tr>
+<tr><td>`agents_registry.json`</td><td>Generado y validado contra los esquemas disponibles durante el trabajo.</td></tr>
+<tr><td>`agents_display.json`</td><td>Generado y validado contra el esquema disponible durante el trabajo.</td></tr>
+</table>
+<p>Estas validaciones corresponden a los archivos generados, no a un Backend implementado. La referencia <code>$ref</code> debe resolverse localmente con los nombres definitivos instalados en <code>Interfaces/Configuration/schemas/</code>.</p>
+<h2>16. Contratos e interfaces pendientes</h2>
+<p>Los contratos técnicos/API del Backend aún no están definidos. Como mínimo, deberán cubrir:</p>
+<p class='bullet'>• consultar registro y configuración de visualización;</p>
+<p class='bullet'>• consultar detalle y estado de un agente;</p>
+<p class='bullet'>• registrar un agente;</p>
+<p class='bullet'>• modificar metadatos y configuración permitidos;</p>
+<p class='bullet'>• habilitar y deshabilitar agentes, respetando la protección de ORION;</p>
+<p class='bullet'>• actualizar el orden de visualización;</p>
+<p class='bullet'>• validar una configuración antes de aplicarla;</p>
+<p class='bullet'>• obtener el resultado de una operación administrativa;</p>
+<p class='bullet'>• consultar errores y auditoría.</p>
+<p>Esta lista identifica operaciones necesarias para diseñar; no constituye un contrato aprobado ni una API existente.</p>
+<h2>17. Criterios de aceptación del diseño</h2>
+<p class='bullet'>1. Se distingue registro administrativo de configuración de visualización.</p>
+<p class='bullet'>2. ORION se identifica como único coordinador y queda protegido frente a deshabilitación ordinaria.</p>
+<p class='bullet'>3. Se registran cinco agentes especializados además de ORION.</p>
+<p class='bullet'>4. Se separan ciclo de vida y estado operativo.</p>
+<p class='bullet'>5. `entry_point: null` es admisible para agentes no implementados; ACTIVE exige punto de entrada válido.</p>
+<p class='bullet'>6. Las rutas son relativas y se validan de forma segura.</p>
+<p class='bullet'>7. La visualización contiene exactamente los cinco IDs especializados, sin duplicados.</p>
+<p class='bullet'>8. Se especifican validaciones estructurales, semánticas y físicas.</p>
+<p class='bullet'>9. Se contempla rechazo de configuraciones inválidas y conservación de la última configuración válida.</p>
+<p class='bullet'>10. Se diferencian reglas aprobadas de mecanismos técnicos pendientes.</p>
+<p class='bullet'>11. No se afirma implementación ni pruebas de integración no realizadas.</p>
+<h2>18. Pendientes para DES-M16 v0.2 o documentos relacionados</h2>
+<p class='bullet'>• Formalizar aprobación y versionado definitivo de los tres esquemas.</p>
+<p class='bullet'>• Resolver la referencia `$ref` con nombres y rutas locales definitivos.</p>
+<p class='bullet'>• Definir contratos/API y modelos de solicitud/respuesta.</p>
+<p class='bullet'>• Definir transacciones, bloqueo y concurrencia.</p>
+<p class='bullet'>• Definir observación de cambios y actualización dinámica.</p>
+<p class='bullet'>• Definir códigos de error y políticas de aislamiento.</p>
+<p class='bullet'>• Especificar auditoría, roles, permisos, secretos y aprobaciones en coordinación con M16 y M17.</p>
+<p class='bullet'>• Definir pruebas automatizadas y de integración en Windows 11 y Ubuntu.</p>
+<p class='bullet'>• Verificar comportamiento real del Backend cuando exista implementación.</p>
+<h2>19. Dictamen de esta versión</h2>
+<p>DES-M16 v0.1 consolida el diseño inicial del registro de agentes y su configuración de visualización a partir de las decisiones y artefactos disponibles al 13/11/2026.</p>
+<p><strong>Estado: DRAFT.</strong> El alcance está documentado parcialmente. No se declara implementado, integrado ni probado en la plataforma. El resto del Módulo 16 permanece pendiente de especificación.</p>
+<p>---</p>
+<p><strong>Fin — DES-M16_Agent_Register_Configuration_Management_v0.1.md</strong></p>
+<p>---</p>
+<h2>13. Administración Center — organización funcional</h2>
+<p>El acceso <code>ADMINISTRATION</code> desde la barra superior de la interfaz principal abre el <code>ADMINISTRATION CENTER</code> en pantalla completa. El centro administrativo mantiene una navegación lateral propia, un área central de trabajo y un acceso permanente para regresar a la interfaz principal.</p>
+<p>El menú lateral permanece visible en las distintas secciones y fichas. La sección activa se identifica visualmente y las subsecciones pueden expandirse o contraerse.</p>
+<p>Áreas administrativas:</p>
+<p class='bullet'>1. Dashboard.</p>
+<p class='bullet'>2. Agentes.</p>
+<p class='bullet'>3. Modelos.</p>
+<p class='bullet'>4. Recursos.</p>
+<p class='bullet'>5. Permisos y seguridad.</p>
+<p class='bullet'>6. Configuración y autonomía.</p>
+<p class='bullet'>7. Auditoría y actualizaciones.</p>
+<p>La enumeración anterior refleja las áreas aprobadas y desarrolladas en las decisiones M16-DEC-001 y M16-DEC-002, incluida la sección Dashboard. El alcance interno de cada área se especificará en sus documentos correspondientes.</p>
+<h2>14. Dashboard administrativo</h2>
+<h3>14.1 Propósito</h3>
+<p>El Dashboard es la pantalla inicial del Administration Center y ofrece un resumen general del estado administrativo de la plataforma. No reemplaza las secciones especializadas: permite consultar indicadores y navegar directamente hacia ellas.</p>
+<h3>14.2 Componentes aprobados</h3>
+<p>Seis tarjetas resumen:</p>
+<p class='bullet'>• Agentes.</p>
+<p class='bullet'>• Modelos.</p>
+<p class='bullet'>• Recursos.</p>
+<p class='bullet'>• Seguridad.</p>
+<p class='bullet'>• Servicios.</p>
+<p class='bullet'>• Aprobaciones.</p>
+<p>Las tarjetas permiten acceso directo a las secciones correspondientes.</p>
+<p>Además, el Dashboard contiene:</p>
+<p class='bullet'>• Actividad administrativa reciente.</p>
+<p class='bullet'>• Alertas y notificaciones.</p>
+<p>La información procede del Backend. El Frontend no genera, completa ni simula estados operativos.</p>
+<h3>14.3 Actualización de información</h3>
+<p>Se adopta un mecanismo híbrido:</p>
+<p class='bullet'>• Recepción de eventos del sistema.</p>
+<p class='bullet'>• Consultas periódicas de respaldo.</p>
+<p>La frecuencia de las consultas, el protocolo de eventos, la política de reconexión y los contratos técnicos quedan pendientes del diseño técnico. Esta especificación no presupone endpoints ni tecnologías concretas.</p>
+<h3>14.4 Diagrama funcional de actualización</h3>
+<pre><code>
+                 BACKEND GIAR-ORION
+                         |
+              +----------+----------+
+              |                     |
+       EVENTOS DEL SISTEMA   CONSULTAS PERIODICAS
+              |                     |
+              +----------+----------+
+                         |
+                         v
+                  FRONTEND M16
+                         |
+              +----------+----------+
+              |          |          |
+              v          v          v
+           AGENTES    RECURSOS   SERVICIOS
+              |          |          |
+              +----------+----------+
+                         |
+                         v
+                    DASHBOARD
+</code></pre>
+<p>El diagrama es conceptual: muestra la procedencia de la información y las dos vías de actualización aprobadas. No define el protocolo ni el orden interno de procesamiento.</p>
+<h3>14.5 Wireframe de referencia — Dashboard</h3>
+<pre><code>
++--------------------------------------------------------------------+
+| GIAR-ORION / ADMINISTRATION CENTER             [Volver] [Estado]   |
++----------------+---------------------------------------------------+
+| ADMINISTRATION | DASHBOARD                                         |
+|                | Resumen general de la plataforma                  |
+| &gt; Dashboard    |                                                   |
+|                | +----------+ +----------+ +----------+            |
+| &gt; Agentes      | | AGENTES  | | MODELOS  | | RECURSOS |            |
+|                | +----------+ +----------+ +----------+            |
+| &gt; Modelos      |                                                   |
+|                | +----------+ +----------+ +----------+            |
+| &gt; Recursos     | | SEGURIDAD| | SERVICIOS| |APROBACIONES|          |
+|                | +----------+ +----------+ +----------+            |
+| &gt; Permisos     |                                                   |
+|   y seguridad  | +-------------------+ +-------------------------+ |
+|                | | ACTIVIDAD RECIENTE| | ALERTAS Y NOTIFICACIONES| |
+| &gt; Configuracion| |                   | |                         | |
+|   y autonomia  | +-------------------+ +-------------------------+ |
+|                |                                                   |
+| &gt; Auditoria    |                                                   |
+|   y actualiz.  |                                                   |
++----------------+---------------------------------------------------+
+</code></pre>
+<p>El esquema representa la organización funcional, no medidas definitivas ni un diseño pixel-perfect.</p>
+<h2>15. Criterio gráfico documental de los diseños M16</h2>
+<p>Los documentos de diseño de M16 incorporarán representaciones gráficas adecuadas al objeto descrito. Se establecen tres niveles complementarios:</p>
+<table>
+<tr><th>Nivel</th><th>Tipo de representación</th><th>Objetivo</th></tr>
+<tr><td>1</td><td>Diagrama funcional / arquitectura</td><td>Explicar componentes, responsabilidades, relaciones y circulación de información.</td></tr>
+<tr><td>2</td><td>Wireframe de baja fidelidad</td><td>Definir distribución, jerarquía y organización de cada pantalla.</td></tr>
+<tr><td>3</td><td>Mockup de alta fidelidad</td><td>Representar la apariencia visual prevista de la interfaz.</td></tr>
+</table>
+<p>Cuando el proceso lo requiera podrán añadirse diagramas de flujo, estados e interacción.</p>
+<h3>15.1 Referencia visual</h3>
+<p>La captura de la interfaz principal aportada para GIAR-ORION se considera referencia visual de identidad y estilo para los mockups administrativos: tema oscuro grafito/azul, bordes y acentos cian, paneles delimitados, tipografía clara, iconografía tecnológica e indicadores de estado.</p>
+<p>La referencia debe conservarse como patrón estético. No implica que el Administration Center esté implementado ni que la captura constituya un mockup de las pantallas administrativas.</p>
+<p><strong>Archivo de referencia:</strong> <code>GIAR-ORION_Interfaz_Principal_Referencia.png</code> (incluido en el paquete documental de esta actualización).</p>
+<h3>15.2 Interpretación de los artefactos</h3>
+<p class='bullet'>• Diagrama funcional: describe relaciones lógicas; no especifica necesariamente la distribución visual.</p>
+<p class='bullet'>• Wireframe: describe estructura y ubicación relativa; no fija el estilo gráfico definitivo.</p>
+<p class='bullet'>• Mockup: representa una propuesta visual; no acredita funcionamiento ni conexión al Backend.</p>
+<p class='bullet'>• Interfaz implementada: solo podrá declararse como tal después de su desarrollo y validación.</p>
+<p>Los mockups de cada pantalla administrativa se elaborarán en los diseños específicos de cada sección. No se considera que todos estén ya producidos por la aprobación de este criterio.</p>
+<h2>16. Trazabilidad de decisiones M16</h2>
+<p class='bullet'>• M16-DEC-001 y M16-DEC-002: acceso, pantalla completa, navegación lateral persistente y estructura del Administration Center.</p>
+<p class='bullet'>• M16-DEC-003 a M16-DEC-008: Dashboard inicial, seis tarjetas, accesos directos, actividad, alertas, datos desde Backend y actualización híbrida.</p>
+<p class='bullet'>• M16-DEC-009 a M16-DEC-015: organización funcional de la sección AGENTES, desarrollada en DES-M16.1.</p>
+<p>Las decisiones se consideran aprobadas funcionalmente en el alcance indicado. La especificación técnica y la implementación siguen pendientes.</p></body></html>

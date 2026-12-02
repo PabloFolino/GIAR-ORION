@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "display_version": "1.0.0",
+  "last_updated": "2026-11-13T16:55:21Z",
+  "visible_agents": [
+    {
+      "agent_id": "ORION-ROBOTICS",
+      "display_order": 1
+    },
+    {
+      "agent_id": "ORION-SOFTWARE",
+      "display_order": 2
+    },
+    {
+      "agent_id": "ORION-SECURITY",
+      "display_order": 3
+    },
+    {
+      "agent_id": "ORION-LANGUAGES",
+      "display_order": 4
+    },
+    {
+      "agent_id": "ORION-MARKETING",
+      "display_order": 5
+    }
+  ]
+}

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>GIAR-ORION — DES-M01 Arquitectura Técnica de la Interfaz Principal v0.3</title>
+<style>
+:root { color-scheme: light; --text:#263238; --border:#718096; --header:#e8eef5; --row:#f6f8fb; }
+* { box-sizing:border-box; }
+html { width:100%; }
+body { width:100%; max-width:none; margin:0; padding:34px clamp(18px,3vw,52px) 60px; color:var(--text); font:15px/1.58 "Segoe UI",Arial,sans-serif; }
+h1,h2,h3,h4 { color:#203449; line-height:1.25; }
+h1 { margin-top:2.2em; padding-bottom:.35em; border-bottom:2px solid #526579; }
+h2 { margin-top:1.8em; } h3 { margin-top:1.4em; }
+table { width:100%; border-collapse:collapse; margin:1.1em 0 1.5em; font-size:.94em; display:table; }
+thead { display:table-header-group; } tr { page-break-inside:avoid; }
+th,td { border:1px solid var(--border); padding:7px 9px; text-align:left; vertical-align:top; }
+th { background:var(--header); border-bottom:2px solid #526579; }
+tbody tr:nth-child(even) { background:var(--row); }
+pre { overflow-x:auto; padding:14px 16px; border:1px solid #d4dce5; border-radius:5px; background:#f3f5f7; line-height:1.45; font-size:.9em; }
+code { font-family:Consolas,"Courier New",monospace; overflow-wrap:anywhere; }
+:not(pre)>code { padding:1px 4px; border-radius:3px; background:#eef1f4; }
+blockquote { margin:1em 0; padding:.2em 1em; border-left:4px solid #718096; color:#46596b; background:#f6f8fb; }
+hr { border:0; border-top:1px solid #aab6c2; margin:2em 0; }
+li { margin:.22em 0; }
+img { max-width:100%; height:auto; }
+@media (max-width:700px) { body { padding:18px 14px 40px; font-size:14px; } table { display:block; overflow-x:auto; } }
+@media print { body { max-width:none; margin:12mm; padding:0; font-size:10pt; } pre { white-space:pre-wrap; word-break:break-word; } }
+</style>
+</head>
+<body>
+<h1>GIAR-ORION — Technical Design</h1>
+<h2>DES-M01 — Arquitectura Técnica de la Interfaz Principal v0.3</h2>
+<p><strong>Código:</strong> DES-M01<br/>
+<strong>Versión:</strong> 0.2<br/>
+<strong>Fecha:</strong> 14/11/2026<br/>
+<strong>Estado:</strong> Borrador técnico inicial para revisión<br/>
+<strong>Documento funcional de referencia:</strong> REG-001 — GIAR-ORION, Especificación Funcional Maestra v1.3<br/>
+<strong>Alcance:</strong> Arquitectura técnica inicial de la interfaz principal, organización de configuración, responsabilidades de Frontend y Backend, registro de agentes, selección de agentes visibles, validación y aplicación dinámica de cambios.<br/>
+<strong>Ubicación prevista en el repositorio:</strong> <code>GIAR-ORION/02_DESIGN/M01/</code></p>
+<blockquote>
+<p><strong>Nota de estado:</strong> este documento desarrolla técnicamente las decisiones funcionales aprobadas M01-DEC-001 a M01-DEC-005. La aprobación funcional no significa que los contratos, esquemas, servicios o mecanismos descritos como pendientes estén implementados ni probados. Las estructuras JSON de esta versión son orientativas cuando se identifican expresamente como ejemplos.</p>
+</blockquote>
+<hr/>
+<h1>Control documental</h1>
+<h2>Historial de versiones</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Versión</th>
+<th style="text-align:left">Fecha</th>
+<th style="text-align:left">Cambios</th>
+<th style="text-align:left">Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">0.1</td>
+<td style="text-align:left">13/11/2026</td>
+<td style="text-align:left">Primera versión de la arquitectura técnica del Módulo 1. Se establecen límites Frontend/Backend, configuración global, registro de agentes, selección de cinco agentes visibles, validación y aplicación dinámica de cambios.</td>
+<td style="text-align:left">Borrador técnico inicial para revisión</td>
+</tr>
+</tbody>
+<tr><td>0.2</td><td>14/11/2026</td><td>Se incorpora FE03-DEC-001: Python + FastAPI + Uvicorn y API REST local como tecnología inicial del Backend. Se establecen compatibilidad Windows 11/Ubuntu, operación local, escucha inicial en 127.0.0.1 y JSON. Se aclara la separación respecto de ORION-ROBOTICS y ORION CORE.</td><td>Borrador técnico actualizado; tecnología inicial aprobada; contratos e implementación pendientes</td></tr></table>
+<h2>Convenciones de estado</h2>
+<ul>
+<li><strong>APROBADA:</strong> decisión aceptada expresamente.</li>
+<li><strong>PROPUESTA:</strong> solución técnica planteada que requiere aprobación.</li>
+<li><strong>PENDIENTE:</strong> definición que debe resolverse.</li>
+<li><strong>BORRADOR:</strong> contenido sujeto a revisión.</li>
+<li><strong>NO IMPLEMENTADO:</strong> no debe interpretarse como funcionalidad existente.</li>
+<li><strong>NO PROBADO:</strong> no existen resultados de pruebas que permitan afirmar conformidad.</li>
+</ul>
+<h2>Documentos y decisiones de referencia</h2>
+<ul>
+<li><code>REG-001-GIAR-ORION_Especificacion_Funcional_Maestra_v0.8</code>.</li>
+<li>Decisiones funcionales M01-DEC-001 a M01-DEC-005.</li>
+<li>Estructura de carpetas <code>GIAR-ORION/Interfaces/</code> acordada.</li>
+<li>Prototipo Frontend responsive v0.3, como referencia visual y de comportamiento existente.</li>
+</ul>
+<h2>Relación entre diseño funcional y diseño técnico</h2>
+<p>REG-001 establece el comportamiento funcional aprobado. DES-M01 define responsabilidades, límites, organización de datos y mecanismos técnicos necesarios para implementarlo. Cuando una decisión técnica no esté aprobada expresamente, se identifica como propuesta o pendiente.</p>
+<hr/>
+<h1>Registro de decisiones</h1>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Código</th>
+<th style="text-align:left">Decisión</th>
+<th style="text-align:left">Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">M01-DEC-001</td>
+<td style="text-align:left">Configuración de los cinco agentes especializados visibles desde la interfaz administrativa y mediante archivos.</td>
+<td style="text-align:left">APROBADA</td>
+</tr>
+<tr>
+<td style="text-align:left">M01-DEC-002</td>
+<td style="text-align:left">Aplicación de cambios sin reinicio, con detección automática y validación.</td>
+<td style="text-align:left">APROBADA</td>
+</tr>
+<tr>
+<td style="text-align:left">M01-DEC-003</td>
+<td style="text-align:left">Ubicación de la configuración global en <code>Interfaces/Configuration/</code>.</td>
+<td style="text-align:left">APROBADA</td>
+</tr>
+<tr>
+<td style="text-align:left">M01-DEC-004</td>
+<td style="text-align:left">El Backend es el único responsable de modificar el registro general de agentes.</td>
+<td style="text-align:left">APROBADA</td>
+</tr>
+<tr>
+<td style="text-align:left">M01-DEC-005</td>
+<td style="text-align:left">Se conservan <code>avatar_config.json</code> y <code>voice_config.json</code> en la carpeta individual de cada agente.</td>
+<td style="text-align:left">APROBADA</td>
+</tr>
+</tbody>
+<tr><td>FE03-DEC-001</td><td>Python + FastAPI + Uvicorn y API REST local para el Backend inicial de M01/FE-03; compatibilidad Windows 11/Ubuntu, operación local, JSON y escucha inicial en 127.0.0.1.</td><td>APROBADA</td></tr></table>
+<hr/>
+<h1>DT-01 — Arquitectura técnica general del Módulo 1</h1>
+<p>Estado: Borrador para revisión<br/>Versión: 0.2</p>
+<h2>1. Objetivo</h2>
+<p>Definir la arquitectura técnica inicial del Módulo 1 — Interfaz Principal, estableciendo la separación de responsabilidades entre Frontend, Backend y archivos de configuración; la gestión de agentes; la selección de agentes especializados visibles; y el ciclo de validación y aplicación de cambios.</p>
+<h2>2. Alcance</h2>
+<p>Este diseño comprende:</p>
+<ul>
+<li>Organización técnica de <code>Interfaces/</code>.</li>
+<li>Responsabilidades del Frontend, Backend y Configuration.</li>
+<li>Registro general de agentes.</li>
+<li>Configuración de agentes especializados visibles.</li>
+<li>Configuración individual de avatar y voz.</li>
+<li>Validación, detección y aplicación dinámica de cambios.</li>
+<li>Gestión de errores, consistencia y recuperación de configuraciones.</li>
+<li>Interfaces de comunicación entre Frontend y Backend a nivel conceptual.</li>
+</ul>
+<p>No define todavía la tecnología definitiva del Backend, el framework del Frontend, el protocolo HTTP/WebSocket, los contratos API completos ni los esquemas JSON finales.</p>
+<h2>3. Principios técnicos</h2>
+<ol>
+<li><strong>Separación de responsabilidades:</strong> cada componente tendrá una función delimitada.</li>
+<li><strong>Backend como autoridad de escritura:</strong> solo el Backend podrá modificar el registro general de agentes.</li>
+<li><strong>Frontend desacoplado:</strong> no escribirá directamente archivos globales ni accederá al sistema de archivos del Backend.</li>
+<li><strong>Configuración declarativa:</strong> los datos configurables se conservarán en archivos JSON versionables.</li>
+<li><strong>Validación previa:</strong> ninguna configuración inválida reemplazará a la última configuración válida.</li>
+<li><strong>Aplicación dinámica:</strong> los cambios válidos se aplicarán sin reiniciar la plataforma.</li>
+<li><strong>Consistencia:</strong> las modificaciones se aplicarán de forma controlada, evitando estados parciales.</li>
+<li><strong>Trazabilidad:</strong> las modificaciones administrativas y los errores relevantes deberán registrarse.</li>
+<li><strong>Compatibilidad:</strong> diseño multiplataforma para Windows 11 y Ubuntu.</li>
+<li><strong>Operación local:</strong> la funcionalidad básica no dependerá obligatoriamente de servicios externos.</li>
+<li><strong>Evolución progresiva:</strong> no introducir microservicios ni infraestructura adicional sin necesidad demostrable.</li>
+<li><strong>Preservación del prototipo:</strong> la modularización y conexión con Backend no deberán alterar el diseño visual y responsive aprobado del Frontend v0.3 sin una decisión específica.</li>
+</ol>
+<h2>4. Arquitectura lógica</h2>
+<p>La arquitectura inicial se compone de tres bloques:</p>
+<h3>4.1 Frontend</h3>
+<p>Responsabilidades:</p>
+<ul>
+<li>Presentar agentes, conversaciones, estados y paneles.</li>
+<li>Permitir seleccionar el agente o modo de interacción.</li>
+<li>Presentar la interfaz administrativa de configuración.</li>
+<li>Solicitar al Backend la consulta y modificación de configuraciones.</li>
+<li>Mostrar el resultado de validaciones, cambios aplicados y errores.</li>
+<li>Actualizar la vista cuando el Backend notifique o devuelva cambios de configuración.</li>
+</ul>
+<p>El Frontend no podrá escribir directamente <code>agents_registry.json</code>, <code>agents_display.json</code>, <code>avatar_config.json</code> ni <code>voice_config.json</code>.</p>
+<h3>4.2 Backend</h3>
+<p>Responsabilidades:</p>
+<ul>
+<li>Ser la autoridad de lectura/escritura para la configuración global.</li>
+<li>Mantener y validar el registro general de agentes.</li>
+<li>Mantener y validar la selección de agentes visibles.</li>
+<li>Leer y validar las configuraciones individuales de avatar y voz cuando corresponda.</li>
+<li>Recibir solicitudes administrativas del Frontend.</li>
+<li>Detectar cambios externos en los archivos de configuración.</li>
+<li>Validar y aplicar cambios sin reinicio.</li>
+<li>Rechazar cambios inválidos y conservar la última configuración válida.</li>
+<li>Publicar el estado de configuración vigente y los resultados de aplicación.</li>
+<li>Registrar cambios, errores y resultados de validación.</li>
+</ul>
+<p>El Backend será el único componente autorizado para modificar el registro general. Otros componentes deberán utilizar sus interfaces.</p>
+<h3>4.3 Configuration</h3>
+<p>Directorio de archivos de configuración globales:</p>
+<pre><code class="language-text">GIAR-ORION/
+└── Interfaces/
+    └── Configuration/
+        ├── agents_registry.json
+        ├── agents_display.json
+        └── Schemas/
+            ├── agent.schema.json
+            ├── agents_registry.schema.json
+            └── agents_display.schema.json
+</code></pre>
+<p>Responsabilidad de los archivos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Archivo</th>
+<th style="text-align:left">Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>agents_registry.json</code></td>
+<td style="text-align:left">Registro general de agentes reconocidos por la interfaz/plataforma.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>agents_display.json</code></td>
+<td style="text-align:left">Configuración de los cinco agentes especializados que se muestran en la interfaz.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>agent.schema.json</code></td>
+<td style="text-align:left">Esquema de validación de la entidad agente.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>agents_registry.schema.json</code></td>
+<td style="text-align:left">Esquema de validación del registro general.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>agents_display.schema.json</code></td>
+<td style="text-align:left">Esquema de validación de la selección y orden de agentes visibles.</td>
+</tr>
+</tbody>
+</table>
+<p>Los nombres y ubicación indicados están aprobados funcionalmente. Los campos y restricciones de los esquemas permanecen pendientes de formalización.</p>
+<h2>5. Organización de carpetas de agentes</h2>
+<p>Se conserva la siguiente estructura de referencia:</p>
+<pre><code class="language-text">Interfaces/
+├── Avatars/
+│   ├── ORION/
+│   │   ├── avatar_config.json
+│   │   └── voice_config.json
+│   ├── ORION-ROBOTICS/
+│   │   ├── avatar_config.json
+│   │   └── voice_config.json
+│   ├── ORION-SOFTWARE/
+│   ├── ORION-SECURITY/
+│   ├── ORION-LANGUAGES/
+│   └── ORION-MARKETING/
+├── Frontend/
+├── Backend/
+├── UI/
+└── Configuration/
+</code></pre>
+<p>Cada agente mantiene sus archivos individuales de avatar y voz en su propia carpeta. Estos archivos no sustituyen al registro general ni a la selección de agentes visibles.</p>
+<p>El Backend deberá comprobar la coherencia entre <code>agent_id</code> del registro y la carpeta individual correspondiente. La ausencia de recursos visuales o de voz no deberá provocar, por sí sola, que un agente válido desaparezca del registro; el tratamiento concreto de recursos faltantes queda pendiente.</p>
+<h2>6. Modelo de agentes y visibilidad</h2>
+<h3>6.1 Identidad y selección</h3>
+<p>La plataforma contempla ORION como coordinador central y cinco agentes especializados iniciales:</p>
+<ul>
+<li><code>ORION-ROBOTICS</code></li>
+<li><code>ORION-SOFTWARE</code></li>
+<li><code>ORION-SECURITY</code></li>
+<li><code>ORION-LANGUAGES</code></li>
+<li><code>ORION-MARKETING</code></li>
+</ul>
+<p>ORION permanece como coordinador central y no integra la selección administrativa de cinco agentes especializados visibles.</p>
+<h3>6.2 Separación de dimensiones</h3>
+<p>Se deberán mantener diferenciados:</p>
+<ul>
+<li><strong>Registrado:</strong> el agente existe en el registro general.</li>
+<li><strong>Visible:</strong> el agente está seleccionado para mostrarse en la interfaz.</li>
+<li><strong>Habilitado:</strong> el agente está autorizado para operar.</li>
+<li><strong>Disponible:</strong> el agente puede aceptar trabajo en ese momento.</li>
+<li><strong>Estado operativo:</strong> disponible, ocupado, comunicándose, desconectado, deshabilitado o error.</li>
+</ul>
+<p>La visibilidad no debe inferirse a partir del estado operativo ni modificarlo. Ocultar un agente no equivale a deshabilitarlo o detenerlo.</p>
+<h3>6.3 Configuración de visualización</h3>
+<p><code>agents_display.json</code> definirá qué cinco agentes especializados se presentan y en qué orden. La regla de cinco elementos deberá validarse en el Backend.</p>
+<p>Queda pendiente decidir si la configuración admitirá temporalmente menos de cinco agentes cuando alguno esté ausente o deshabilitado, o si se mantendrá la selección de cinco identificadores aunque alguno no pueda operar. No se debe resolver esta cuestión mediante una regla implícita.</p>
+<h2>7. Flujo de lectura y modificación</h2>
+<h3>7.1 Carga inicial</h3>
+<ol>
+<li>El Backend localiza los archivos globales de configuración.</li>
+<li>Lee los archivos y comprueba que existan y puedan interpretarse.</li>
+<li>Valida su estructura y coherencia.</li>
+<li>Comprueba las referencias entre agentes, selección visible y carpetas individuales.</li>
+<li>Construye el estado efectivo de configuración.</li>
+<li>El Frontend solicita y recibe la configuración necesaria para representar la interfaz.</li>
+<li>Los errores se informan y registran; no se debe presentar como válido un estado que no haya superado la validación.</li>
+</ol>
+<p>La política de arranque ante ausencia o corrupción de archivos, incluidos valores por defecto y recuperación, queda pendiente.</p>
+<h3>7.2 Modificación desde la interfaz administrativa</h3>
+<ol>
+<li>El usuario modifica una propiedad mediante el Frontend.</li>
+<li>El Frontend envía una solicitud al Backend.</li>
+<li>El Backend comprueba autorización y valida la solicitud.</li>
+<li>El Backend construye una nueva versión candidata de la configuración.</li>
+<li>Valida el conjunto afectado y sus referencias.</li>
+<li>Si la validación es satisfactoria, persiste el cambio de forma controlada.</li>
+<li>Actualiza el estado efectivo y notifica el resultado.</li>
+<li>El Frontend actualiza la presentación.</li>
+</ol>
+<p>El Frontend no deberá escribir directamente archivos de configuración.</p>
+<h3>7.3 Modificación externa de archivos</h3>
+<ol>
+<li>El mecanismo de observación detecta que un archivo cambió.</li>
+<li>El Backend vuelve a leer el archivo completo.</li>
+<li>Valida sintaxis, esquema y coherencia con los demás archivos.</li>
+<li>Si es válido, aplica la nueva configuración y actualiza el estado efectivo.</li>
+<li>Si es inválido, conserva la última configuración válida, registra el error y comunica la incidencia.</li>
+</ol>
+<p>El mecanismo concreto de observación de archivos y la estrategia para evitar lecturas durante escrituras incompletas quedan pendientes.</p>
+<h2>8. Validación y consistencia</h2>
+<p>La validación deberá contemplar, como mínimo:</p>
+<ul>
+<li>JSON sintácticamente válido.</li>
+<li>Versión de esquema reconocida.</li>
+<li>Campos obligatorios presentes.</li>
+<li>Tipos de datos correctos.</li>
+<li>Identificadores únicos y normalizados.</li>
+<li>Referencias a agentes existentes.</li>
+<li>Ausencia de identificadores duplicados en la selección visible.</li>
+<li>Cumplimiento de la regla de cinco agentes especializados seleccionados, según la política que se apruebe para agentes no disponibles.</li>
+<li>Rutas relativas controladas y sin escape del directorio permitido.</li>
+<li>Compatibilidad de la configuración con la versión de la aplicación.</li>
+</ul>
+<p>Una modificación inválida no deberá sobrescribir la última versión válida. La escritura atómica, las copias de recuperación y el control de concurrencia se detallarán en DT-03.</p>
+<h2>9. Comunicación Frontend–Backend</h2>
+<p>Se adopta como principio que el Frontend se comunica con el Backend mediante una interfaz definida. No se establece todavía el protocolo ni el transporte.</p>
+<p>Operaciones conceptuales necesarias:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Operación</th>
+<th style="text-align:left">Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Consultar registro</td>
+<td style="text-align:left">Obtener los agentes reconocidos.</td>
+</tr>
+<tr>
+<td style="text-align:left">Consultar visualización</td>
+<td style="text-align:left">Obtener la selección y el orden de agentes visibles.</td>
+</tr>
+<tr>
+<td style="text-align:left">Consultar configuración individual</td>
+<td style="text-align:left">Obtener los datos de avatar/voz que la interfaz necesite presentar.</td>
+</tr>
+<tr>
+<td style="text-align:left">Solicitar modificación</td>
+<td style="text-align:left">Proponer cambios de configuración desde la interfaz administrativa.</td>
+</tr>
+<tr>
+<td style="text-align:left">Recibir resultado</td>
+<td style="text-align:left">Conocer si el cambio fue validado, rechazado o aplicado.</td>
+</tr>
+<tr>
+<td style="text-align:left">Recibir actualización</td>
+<td style="text-align:left">Actualizar la interfaz ante cambios detectados externamente.</td>
+</tr>
+</tbody>
+</table>
+<p>La definición de endpoints, métodos, payloads, códigos de error, autenticación, eventos y versionado corresponde a DT-02.</p>
+<h2>10. Seguridad y permisos</h2>
+<ul>
+<li>Las operaciones de administración deberán estar protegidas por autorización.</li>
+<li>El Frontend no tendrá acceso de escritura directo al directorio <code>Configuration/</code>.</li>
+<li>El Backend validará los datos recibidos antes de persistirlos.</li>
+<li>Las rutas y nombres de archivo se resolverán dentro de directorios autorizados.</li>
+<li>Los cambios deberán quedar registrados con fecha, origen, resultado y versión afectada.</li>
+<li>No se permitirá que un agente modifique por sí mismo el registro general sin autorización del Backend y las políticas correspondientes.</li>
+</ul>
+<p>El modelo detallado de autenticación, autorización y roles administrativos queda pendiente.</p>
+<h2>11. Gestión de errores y recuperación</h2>
+<p>Se deberán distinguir, al menos:</p>
+<ul>
+<li>Archivo inexistente.</li>
+<li>JSON mal formado.</li>
+<li>Esquema incompatible.</li>
+<li>Campo obligatorio ausente.</li>
+<li>Identificador duplicado o desconocido.</li>
+<li>Referencia a agente inexistente.</li>
+<li>Ruta no permitida.</li>
+<li>Conflicto entre modificaciones concurrentes.</li>
+<li>Error de persistencia.</li>
+<li>Error al aplicar la nueva configuración.</li>
+<li>Recurso individual de avatar/voz ausente o no disponible.</li>
+</ul>
+<p>Ante una configuración inválida, se conservará la última configuración válida en memoria y en almacenamiento recuperable. La estrategia exacta de backup, rollback y reparación automática queda pendiente.</p>
+<h2>12. Registro y trazabilidad</h2>
+<p>Cada modificación deberá poder asociarse, como mínimo, con:</p>
+<ul>
+<li>Identificador de operación.</li>
+<li>Fecha y hora.</li>
+<li>Origen (interfaz administrativa o cambio externo de archivo).</li>
+<li>Archivo o conjunto de configuración afectado.</li>
+<li>Resultado de validación.</li>
+<li>Resultado de aplicación.</li>
+<li>Identidad del usuario o proceso responsable, cuando esté disponible.</li>
+<li>Referencia a la versión anterior y nueva.</li>
+</ul>
+<p>No se define aún el formato definitivo del log ni su política de retención.</p>
+<h2>13. Compatibilidad y despliegue</h2>
+<p>La solución deberá funcionar en Windows 11 y Ubuntu. Las rutas internas deberán gestionarse mediante mecanismos multiplataforma, evitando concatenaciones dependientes del separador de directorios.</p>
+<p>El despliegue inicial será local. No se requiere un servicio remoto ni una infraestructura distribuida para el funcionamiento del Módulo 1.</p>
+<h2>14. Aspectos pendientes</h2>
+<ol>
+<li>Contrato definitivo de <code>agents_registry.json</code>.</li>
+<li>Contrato definitivo de <code>agents_display.json</code>.</li>
+<li>Campos y enumeraciones del objeto agente.</li>
+<li>Política exacta cuando falte o se deshabilite uno de los cinco agentes seleccionados.</li>
+<li>Esquemas JSON definitivos y estrategia de versionado.</li>
+<li>Tecnología de observación de archivos y debounce.</li>
+<li>Escritura atómica, control de concurrencia y rollback.</li>
+<li>API Frontend–Backend: protocolo, endpoints, eventos y payloads.</li>
+<li>Autenticación, roles y autorización administrativa.</li>
+<li>Política de arranque ante configuración ausente o inválida.</li>
+<li>Política de recursos faltantes de avatar y voz.</li>
+<li>Registro, retención y auditoría.</li>
+<li>Pruebas unitarias, integración, recuperación y compatibilidad.</li>
+<li>Decisión sobre modularización final del JavaScript del Frontend, preservando el prototipo v0.3.</li>
+</ol>
+<h2>15. Criterios de aceptación</h2>
+<p>DT-01 podrá considerarse consolidado cuando:</p>
+<ul>
+<li>Las responsabilidades de Frontend, Backend y Configuration estén delimitadas.</li>
+<li>Se formalice el modelo de registro de agentes.</li>
+<li>Se formalice la selección de cinco agentes especializados visibles.</li>
+<li>Se definan las reglas de validación y aplicación dinámica.</li>
+<li>Se especifiquen los flujos de modificación desde interfaz y desde archivos.</li>
+<li>Se defina el comportamiento ante errores y conflictos.</li>
+<li>Se establezcan las interfaces Frontend–Backend.</li>
+<li>No existan contradicciones con REG-001 v0.8 ni con las decisiones M01-DEC-001 a M01-DEC-005.</li>
+</ul>
+<hr/>
+<h1>DT-02 — Contratos de configuración y comunicación</h1>
+<p><strong>Estado:</strong> Pendiente de especificación detallada<br/>
+<strong>Versión prevista:</strong> 0.1</p>
+<p>Este bloque formalizará los contratos de datos y la interfaz entre Frontend y Backend. No se consideran aprobados en esta versión los nombres de campos, tipos, enumeraciones ni payloads definitivos.</p>
+<h2>1. Contrato de registro general</h2>
+<p><code>agents_registry.json</code> contendrá la colección de agentes registrados y metadatos de versión del documento. Como mínimo deberá poder representar:</p>
+<ul>
+<li>Identificador estable del agente.</li>
+<li>Nombre visible.</li>
+<li>Especialidad o descripción.</li>
+<li>Versión/configuración del agente cuando corresponda.</li>
+<li>Referencia a la carpeta de configuración individual.</li>
+<li>Capacidades o referencias a capacidades, si forman parte del alcance del registro.</li>
+<li>Estado administrativo de habilitación, separado de disponibilidad operativa.</li>
+</ul>
+<p>El conjunto exacto de campos queda pendiente.</p>
+<h2>2. Contrato de visualización</h2>
+<p><code>agents_display.json</code> contendrá la selección y el orden de los cinco agentes especializados visibles. Deberá referenciar agentes mediante identificadores estables, no mediante nombres de presentación.</p>
+<p>El formato exacto y la política de sustitución quedan pendientes.</p>
+<h2>3. Esquemas JSON</h2>
+<p>Se prevén tres esquemas:</p>
+<ul>
+<li><code>agent.schema.json</code></li>
+<li><code>agents_registry.schema.json</code></li>
+<li><code>agents_display.schema.json</code></li>
+</ul>
+<p>Se deberá definir la versión de JSON Schema utilizada, la política de compatibilidad y la estrategia para migrar configuraciones.</p>
+<h2>4. Interfaz Frontend–Backend</h2>
+<p>La interfaz deberá ofrecer operaciones de lectura, solicitud de cambios, respuesta de validación y notificación de actualizaciones. Los contratos completos se definirán antes de implementar la integración.</p>
+<hr/>
+<h1>DT-03 — Aplicación dinámica y persistencia segura de configuración</h1>
+<p><strong>Estado:</strong> Pendiente de especificación detallada<br/>
+<strong>Versión prevista:</strong> 0.1</p>
+<p>Este diseño detallará:</p>
+<ul>
+<li>Observación de cambios en archivos.</li>
+<li>Detección de escrituras completas y prevención de lecturas parciales.</li>
+<li>Validación de configuración candidata.</li>
+<li>Aplicación atómica del nuevo estado efectivo.</li>
+<li>Control de concurrencia entre cambios administrativos y externos.</li>
+<li>Persistencia segura y copias de recuperación.</li>
+<li>Rollback ante fallos.</li>
+<li>Conservación de la última configuración válida.</li>
+<li>Auditoría de cambios y errores.</li>
+</ul>
+<p>La aprobación funcional de la aplicación dinámica no selecciona por sí sola una biblioteca ni una estrategia concreta de implementación.</p>
+<hr/>
+<h1>DT-04 — Integración visual y estados de interfaz</h1>
+<p><strong>Estado:</strong> Pendiente de especificación detallada<br/>
+<strong>Versión prevista:</strong> 0.1</p>
+<p>Este diseño detallará cómo la interfaz representa:</p>
+<ul>
+<li>Agentes visibles y su orden.</li>
+<li>Estados operativos.</li>
+<li>Agentes registrados pero no visibles.</li>
+<li>Agentes deshabilitados o desconectados.</li>
+<li>Cambios de configuración aplicados y rechazados.</li>
+<li>Errores de carga y recursos faltantes.</li>
+<li>Adaptación responsive en escritorio y móvil.</li>
+</ul>
+<p>La integración deberá conservar la línea visual y el comportamiento responsive del prototipo v0.3, salvo decisiones posteriores expresas.</p>
+<hr/>
+<h1>DT-05 — Plan de verificación y pruebas</h1>
+<p><strong>Estado:</strong> Pendiente de especificación detallada<br/>
+<strong>Versión prevista:</strong> 0.1</p>
+<p>Las pruebas deberán cubrir como mínimo:</p>
+<ol>
+<li>Carga de configuraciones válidas.</li>
+<li>Rechazo de JSON mal formado.</li>
+<li>Rechazo de esquemas incompatibles.</li>
+<li>Detección de agentes desconocidos o duplicados.</li>
+<li>Validación de la selección visible.</li>
+<li>Modificación desde la interfaz administrativa.</li>
+<li>Detección de modificación externa de archivos.</li>
+<li>Aplicación sin reinicio.</li>
+<li>Conservación de la última configuración válida ante errores.</li>
+<li>Conflictos entre modificaciones simultáneas.</li>
+<li>Ausencia de permisos de escritura del Frontend sobre los archivos globales.</li>
+<li>Compatibilidad Windows 11 y Ubuntu.</li>
+<li>Conservación del diseño responsive del prototipo.</li>
+<li>Trazabilidad de operaciones y errores.</li>
+</ol>
+<p>No se afirma que estas pruebas estén implementadas ni ejecutadas.</p>
+<hr/>
+<h1>Estado general del diseño</h1>
+<p>DES-M01 v0.1 establece una primera arquitectura técnica coherente con las decisiones funcionales aprobadas. Los contratos JSON, la API, la estrategia de observación y persistencia, la seguridad detallada y las pruebas permanecen pendientes.</p>
+<p>La siguiente actividad recomendada es formalizar los contratos de <code>agents_registry.json</code> y <code>agents_display.json</code>, sin modificar todavía el código del Frontend ni implementar el Backend.</p>
+<h1>DT-06 — Selección tecnológica inicial del Backend</h1><p>Estado: tecnología APROBADA; diseño detallado de contratos e implementación PENDIENTES. Trazabilidad: FE03-DEC-001; REG-001 v1.3.</p><h2>1. Decisión aprobada</h2><p>El Backend inicial de la plataforma M01 utilizará Python, FastAPI, Uvicorn, API REST local sobre HTTP y JSON. Se ejecutará como proceso local independiente del Frontend.</p><h2>2. Requisitos de plataforma y operación</h2><p>Compatibilidad obligatoria con Windows 11 y Ubuntu; escucha inicial en 127.0.0.1; no depender obligatoriamente de servicios externos ni de Internet; resolver rutas desde la raíz del proyecto; declarar dependencias reproducibles; mantener al Frontend desacoplado del sistema de archivos; preservar el punto de entrada oficial main_multilinea.py de ORION-ROBOTICS.</p><h2>3. Límites de la decisión</h2><p>No se definen endpoints, métodos, payloads, códigos de estado, autenticación, autorización, versionado de API, eventos ni concurrencia. Tampoco se selecciona la tecnología de ORION CORE, Message Broker o M20.</p><h2>4. Criterios de aceptación</h2><p>El Backend deberá iniciar en ambos sistemas operativos, escuchar en loopback, intercambiar JSON conforme a contratos documentados y superar pruebas automatizadas y de integración en Windows 11 y Ubuntu. La aprobación tecnológica no significa implementación ni pruebas superadas.</p><h2>Aclaración de interacción — ORION y acceso directo a agentes</h2><p>ORION es el punto de entrada permanente de la plataforma y conserva la coordinación global. La interfaz también permitirá que el usuario seleccione un agente especializado e inicie o continúe una conversación individual directamente con ese agente. La selección directa determina el interlocutor y no exige que ORION procese cada mensaje. Los contratos REST necesarios siguen sujetos a especificación técnica.</p></body>
+</html>

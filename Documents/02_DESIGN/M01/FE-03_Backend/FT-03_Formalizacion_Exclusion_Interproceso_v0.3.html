@@ -1,0 +1,1855 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FT-03 — Formalización del mecanismo de exclusión interproceso v0.3</title><style>
+:root{--navy:#123f63;--blue:#0b5d88;--line:#c8d7e3;--ink:#18344b;--accent:#12a6c5}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.55}
+.page{max-width:1500px;margin:28px auto;padding:0 26px 60px}article{background:#fff;padding:34px 42px;box-shadow:0 2px 12px rgba(15,50,75,.08);border:1px solid #e0e8ee}
+h1{color:var(--navy);font-size:30px;line-height:1.2;margin:0 0 22px;padding-bottom:15px;border-bottom:4px solid var(--accent)}
+h2{color:var(--navy);font-size:23px;margin:36px 0 14px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+h3{color:var(--blue);font-size:18px;margin:25px 0 10px}p{margin:10px 0 14px}strong{color:#153e5d}
+table{width:100%;border-collapse:collapse;margin:16px 0 25px;font-size:14px}thead th{background:#e8f1f6;color:#153e5d;font-weight:700;text-align:left}
+th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top}tbody tr:nth-child(even){background:#fbfdfe}
+blockquote{margin:18px 0;padding:12px 16px;background:#f1f5f7;border-left:4px solid var(--accent);color:#29485e}
+pre{white-space:pre;overflow-x:auto;background:#f1f4f6;border-left:4px solid var(--accent);padding:17px 16px;margin:15px 0 22px;color:#18344b;font:13px/1.55 Consolas,"Courier New",monospace}
+code{font-family:Consolas,"Courier New",monospace;background:#eef3f6;padding:1px 4px;border-radius:3px;color:#173e5d}pre code{background:transparent;padding:0}
+ul,ol{padding-left:27px}li{margin:5px 0}hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+@media(max-width:800px){.page{padding:0 8px;margin:8px auto}article{padding:20px 16px}h1{font-size:24px}table{font-size:12px}th,td{padding:7px}}
+</style></head><body><div class="page"><article><h1>FT-03 — Formalización del mecanismo de exclusión interproceso</h1>
+<table>
+<thead>
+<tr>
+  <th>Campo</th>
+  <th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Código</strong></td>
+  <td>FT-03</td>
+</tr>
+<tr>
+  <td><strong>Título</strong></td>
+  <td>Formalización del mecanismo de exclusión interproceso</td>
+</tr>
+<tr>
+  <td><strong>Iniciativa</strong></td>
+  <td>GIAR-ORION — Backend / FE-03.1</td>
+</tr>
+<tr>
+  <td><strong>Versión</strong></td>
+  <td>0.3</td>
+</tr>
+<tr>
+  <td><strong>Fecha</strong></td>
+  <td>29/11/2026</td>
+</tr>
+<tr>
+  <td><strong>Estado</strong></td>
+  <td><strong>FT03-ACC APROBADA DOCUMENTALMENTE; FT03-FAL / FT03-CMP / FT03-TEST EN DESARROLLO</strong></td>
+</tr>
+<tr>
+  <td><strong>Documento receptor principal</strong></td>
+  <td>DT-BE-04 — Servicio de gestión y validación de configuración</td>
+</tr>
+<tr>
+  <td><strong>Línea base documental</strong></td>
+  <td>DT-BE-04 v0.2 — APROBADO DOCUMENTALMENTE</td>
+</tr>
+<tr>
+  <td><strong>Referencias</strong></td>
+  <td>FT-01; FT-02; FT03-R01 a FT03-R40; DT-BE-04 v0.2, §11.4 y §18</td>
+</tr>
+<tr>
+  <td><strong>Ubicación documental prevista</strong></td>
+  <td><code>GIAR-ORION/Documents/02_DESIGN/M01/FE-03_Backend/</code></td>
+</tr>
+<tr>
+  <td><strong>Artefacto fuente</strong></td>
+  <td>Este archivo Markdown (<code>.md</code>)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Nota de estado y alcance:</strong> FT-03 v0.3 actualiza el estado de la línea FT03-ACC: los 40 criterios ACC-01 a ACC-40 fueron aprobados expresamente por el usuario en el intercambio de trabajo del 29/11/2026. La aprobación es documental y no acredita ejecución ni validación técnica. FT03-FAL, FT03-CMP y FT03-TEST permanecen como propuestas pendientes de revisión y aprobación. DT-BE-04 v0.2 permanece como línea base aprobada e inalterada. La aprobación de decisiones de diseño no acredita implementación, integración ejecutable, despliegue, validación técnica ni ejecución satisfactoria de pruebas en Windows 11 o Ubuntu.</p>
+</blockquote>
+<h2>1. Propósito</h2>
+<p>Consolidar la formalización documental del mecanismo de exclusión interproceso requerido por DT-BE-04, preservando las decisiones aprobadas, su trazabilidad, las cuestiones técnicas que todavía requieren tratamiento y el estado diferenciado de las cuatro líneas de trabajo: FT03-ACC aprobada documentalmente; FT03-FAL, FT03-CMP y FT03-TEST pendientes.</p>
+<p>Este documento funciona como artefacto de trabajo controlado. No constituye por sí mismo una especificación de implementación terminada ni una evidencia de funcionamiento.</p>
+<h2>2. Alcance y límites</h2>
+<h3>2.1 Incluido</h3>
+<ul>
+<li>Registro de las decisiones aprobadas FT-01 y FT-02.</li>
+<li>Consolidación de las reglas FT03-R01 a FT03-R40.</li>
+<li>Matriz de formalización y trazabilidad.</li>
+<li>Identificación de decisiones técnicas que todavía requieren tratamiento.</li>
+<li>Organización del trabajo en cuatro líneas: FT03-ACC, FT03-FAL, FT03-CMP y FT03-TEST.</li>
+<li>Criterios de control documental y de estado.</li>
+</ul>
+<h3>2.2 Fuera del alcance</h3>
+<ul>
+<li>Implementación de adaptadores o primitivas de bloqueo.</li>
+<li>Selección de bibliotecas adicionales o APIs no aprobadas.</li>
+<li>Declaración de compatibilidad técnica efectiva con Windows 11 o Ubuntu.</li>
+<li>Ejecución de pruebas, mediciones o validaciones no realizadas.</li>
+<li>Modificación de contratos, estados del diario o reglas ya aprobadas en DT-BE-04 v0.2.</li>
+<li>Cierre automático de pendientes asignados a DT-BE-03, DT-BE-06 o DT-BE-07.</li>
+</ul>
+<h2>3. Referencias y línea base</h2>
+<table>
+<thead>
+<tr>
+  <th>Referencia</th>
+  <th>Contenido aplicable</th>
+  <th>Estado considerado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>DT-BE-04 v0.2</td>
+  <td>Servicio de gestión y validación de configuración; §11.4 formaliza el protocolo lógico EXC-01..EXC-07</td>
+  <td>APROBADO DOCUMENTALMENTE</td>
+</tr>
+<tr>
+  <td>FT-01-DEC-001</td>
+  <td>Criterios para seleccionar el mecanismo de exclusión</td>
+  <td>APROBADO EN DISEÑO DOCUMENTAL</td>
+</tr>
+<tr>
+  <td>FT-01-DEC-002</td>
+  <td>Primitivas nativas con adaptadores por plataforma</td>
+  <td>APROBADO EN DISEÑO DOCUMENTAL</td>
+</tr>
+<tr>
+  <td>FT-02</td>
+  <td>Contrato funcional común del adaptador</td>
+  <td>Base funcional aprobada; detalles de firma y tipos pendientes</td>
+</tr>
+<tr>
+  <td>FT03-R01..R40</td>
+  <td>Reglas de consistencia, ciclo de vida, fallos, trazabilidad y compatibilidad</td>
+  <td>APROBADAS DOCUMENTALMENTE</td>
+</tr>
+<tr>
+  <td>DT-BE-06</td>
+  <td>Formalizaciones receptoras de recuperación general y aspectos de trazabilidad que le correspondan</td>
+  <td>Pendiente según asignación aplicable</td>
+</tr>
+<tr>
+  <td>DT-BE-07</td>
+  <td>Formalización y ejecución de pruebas técnicas</td>
+  <td>Pendiente</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Decisiones técnicas aprobadas</h2>
+<h3>4.1 FT-01 — Selección del mecanismo de exclusión</h3>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Decisión</th>
+  <th>Definición aprobada</th>
+  <th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>FT-01-DEC-001</td>
+  <td>Criterio de selección</td>
+  <td>La selección debe considerar exclusión efectiva entre procesos independientes, liberación segura ante terminación inesperada, posibilidad de detectar/investigar operaciones abandonadas, timeout controlado y comportamiento verificable en Windows 11 y Ubuntu. La compatibilidad de API por sí sola no es suficiente.</td>
+  <td>APROBADA</td>
+</tr>
+<tr>
+  <td>FT-01-DEC-002</td>
+  <td>Primitivas por plataforma</td>
+  <td>Se adopta una estrategia de primitivas nativas con adaptadores por plataforma: Mutex nombrado en Windows 11 y <code>flock()</code> exclusivo en Ubuntu, bajo un contrato funcional común, con timeout controlado, tratamiento diferenciado de terminación inesperada e inspección obligatoria del diario cuando corresponda.</td>
+  <td>APROBADA</td>
+</tr>
+</tbody>
+</table>
+<p>La diferencia semántica entre plataformas debe conservarse: Windows puede informar <code>WAIT_ABANDONED</code>; <code>flock()</code> libera el bloqueo al cerrarse los descriptores, pero no proporciona una señal equivalente. En ninguna de las plataformas la liberación del bloqueo equivale a recuperar la transacción.</p>
+<p><strong>Condición de validación:</strong> los adaptadores requieren pruebas específicas en ambas plataformas antes de considerar validada la solución. Esa validación no se acredita en v0.1.</p>
+<h3>4.2 FT-02 — Contrato funcional común</h3>
+<p>Las siguientes operaciones constituyen la base funcional aprobada. Las firmas exactas, tipos, excepciones, errores detallados y reglas de consistencia aún requieren formalización.</p>
+<table>
+<thead>
+<tr>
+  <th>Operación</th>
+  <th>Función aprobada</th>
+  <th>Resultados / semántica aprobada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>acquire(timeout)</code></td>
+  <td>Solicitar adquisición de la exclusión con espera limitada</td>
+  <td><code>ACQUIRED</code>, <code>ACQUIRED_AFTER_ABANDONMENT</code>, <code>TIMEOUT</code>, <code>ERROR</code>. Si se obtiene después de abandono, inspeccionar el diario antes de cualquier nueva publicación.</td>
+</tr>
+<tr>
+  <td><code>release()</code></td>
+  <td>Solicitar liberación de la exclusión mantenida por el contexto propietario</td>
+  <td><code>RELEASED</code>, <code>NOT_HELD</code>, <code>ERROR</code>. Ante <code>ERROR</code>, no asumir que quedó liberada ni que continúa mantenida: el resultado es indeterminado.</td>
+</tr>
+<tr>
+  <td><code>get_acquisition_status()</code></td>
+  <td>Consultar el estado de adquisición conocido por el adaptador</td>
+  <td><code>NORMAL</code>, <code>ABANDONED</code>, <code>UNKNOWN</code>, <code>NOT_ACQUIRED</code>. No representa estados de transacción ni sustituye al diario.</td>
+</tr>
+<tr>
+  <td><code>get_owner_context()</code></td>
+  <td>Obtener contexto de identificación y trazabilidad del propietario</td>
+  <td><code>process_id</code>, <code>process_start_time</code>, <code>operation_id</code> (nullable), <code>agent_id</code> (nullable cuando no corresponda), <code>hostname</code>. No prueba que el proceso siga activo ni que la operación continúe vigente.</td>
+</tr>
+<tr>
+  <td><code>is_held()</code></td>
+  <td>Consultar si el adaptador mantiene exclusión adquirida en el contexto actual</td>
+  <td><code>true</code> si el contexto actual mantiene la exclusión; <code>false</code> en caso contrario. No adquiere, renueva ni libera, ni determina recuperación o modificaciones externas.</td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 Relación entre FT-01, FT-02 y FT-03</h3>
+<table>
+<thead>
+<tr>
+  <th>Nivel</th>
+  <th>Artefacto</th>
+  <th>Responsabilidad</th>
+  <th>No debe confundirse con</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Selección</td>
+  <td>FT-01</td>
+  <td>Define criterios y primitivas elegidas por plataforma</td>
+  <td>Validación real de las primitivas</td>
+</tr>
+<tr>
+  <td>Contrato</td>
+  <td>FT-02</td>
+  <td>Define operaciones y semántica funcional común</td>
+  <td>Firma técnica definitiva o implementación</td>
+</tr>
+<tr>
+  <td>Consistencia</td>
+  <td>FT-03</td>
+  <td>Define reglas de ciclo de vida, fallos, identificación, trazabilidad y compatibilidad</td>
+  <td>Evidencia de ejecución satisfactoria</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Matriz de formalización y trazabilidad</h2>
+<p>La matriz identifica qué se ha aprobado, qué línea desarrolla cada dimensión y qué documento receptor puede requerir formalización posterior. La asignación no implica que el contenido receptor ya esté incorporado.</p>
+<table>
+<thead>
+<tr>
+  <th>Dominio</th>
+  <th>Referencia</th>
+  <th>Formalización registrada</th>
+  <th>Línea de trabajo</th>
+  <th>Receptor / dependencia</th>
+  <th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Selección de primitivas</td>
+  <td>FT-01-DEC-001/002</td>
+  <td>Criterio y elección de Mutex nombrado / <code>flock()</code></td>
+  <td>FT03-CMP</td>
+  <td>DT-BE-04</td>
+  <td>APROBADO DOCUMENTALMENTE; validación pendiente</td>
+</tr>
+<tr>
+  <td>Contrato funcional</td>
+  <td>FT-02</td>
+  <td>Cinco operaciones base, resultados y contexto de propietario</td>
+  <td>FT03-ACC / FT03-CMP</td>
+  <td>DT-BE-04</td>
+  <td>BASE APROBADA; detalles técnicos pendientes</td>
+</tr>
+<tr>
+  <td>Propiedad y liberación</td>
+  <td>FT03-R01..R03, R19</td>
+  <td>Propiedad exclusiva, resultado y liberación idempotente</td>
+  <td>FT03-ACC / FT03-FAL / FT03-TEST</td>
+  <td>DT-BE-04</td>
+  <td>REGLAS APROBADAS</td>
+</tr>
+<tr>
+  <td>Indeterminación y ámbito</td>
+  <td>FT03-R04..R12</td>
+  <td>Aislamiento, identidad estable, colisiones, persistencia y protección del espacio de nombres</td>
+  <td>FT03-ACC / FT03-FAL / FT03-CMP</td>
+  <td>DT-BE-04</td>
+  <td>REGLAS APROBADAS; criterios detallados pendientes</td>
+</tr>
+<tr>
+  <td>Inicialización y adquisición</td>
+  <td>FT03-R13..R18</td>
+  <td>Fallos, timeout, reintentos y cancelación</td>
+  <td>FT03-ACC / FT03-FAL / FT03-TEST</td>
+  <td>DT-BE-04</td>
+  <td>REGLAS APROBADAS; ampliación de resultados pendiente</td>
+</tr>
+<tr>
+  <td>Terminación y recuperación</td>
+  <td>FT03-R20..R26</td>
+  <td>Reinicios, recuperación sucesiva, evidencias y correlación</td>
+  <td>FT03-FAL / FT03-TEST</td>
+  <td>DT-BE-04 / DT-BE-06</td>
+  <td>REGLAS APROBADAS; formalización receptora pendiente</td>
+</tr>
+<tr>
+  <td>Registro y observabilidad</td>
+  <td>FT03-R27..R32</td>
+  <td>Eventos, conservación, fallos, tiempo, duplicados y correlación</td>
+  <td>FT03-FAL / FT03-ACC / FT03-TEST</td>
+  <td>DT-BE-06 / DT-BE-07</td>
+  <td>REGLAS APROBADAS; políticas y pruebas pendientes</td>
+</tr>
+<tr>
+  <td>Comunicación y reinicialización</td>
+  <td>FT03-R33..R34</td>
+  <td>Resultado indeterminado y reinicialización segura</td>
+  <td>FT03-FAL / FT03-TEST</td>
+  <td>DT-BE-04 / DT-BE-07</td>
+  <td>REGLAS APROBADAS; escenarios pendientes</td>
+</tr>
+<tr>
+  <td>Equivalencia de adaptadores</td>
+  <td>FT03-R35..R40</td>
+  <td>Contrato común, capacidades, rechazo seguro y evidencia</td>
+  <td>FT03-CMP / FT03-ACC / FT03-TEST</td>
+  <td>DT-BE-04 / DT-BE-07</td>
+  <td>REGLAS APROBADAS; verificación multiplataforma pendiente</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Reglas FT-03 aprobadas</h2>
+<p>Las reglas siguientes se registran como aprobadas en el plano documental. Sus criterios de aceptación, matriz de fallos, evaluación multiplataforma y escenarios de prueba se desarrollarán en las líneas de trabajo indicadas.</p>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Regla</th>
+  <th>Formalización aprobada</th>
+  <th>Líneas relacionadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>FT03-R01</td>
+  <td>Liberación exclusiva por el proceso propietario</td>
+  <td>Solo el proceso/contexto propietario puede liberar la exclusión que adquirió; otro proceso no puede liberarla en su nombre.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R02</td>
+  <td>Liberación y resultado de la operación</td>
+  <td>La liberación debe ser coherente con el resultado identificable de la operación protegida; no se libera de forma que habilite una publicación incompatible o no resuelta.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R03</td>
+  <td>Fallo durante la liberación</td>
+  <td>Si la liberación informa error, el estado de la exclusión se considera indeterminado; no se presume liberación ni permanencia.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R04</td>
+  <td>Exclusión ante estado indeterminado</td>
+  <td>Ante incertidumbre sobre adquisición, propiedad o liberación, no se permite continuar una publicación como si la exclusión estuviera garantizada.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R05</td>
+  <td>Aislamiento por ámbito protegido</td>
+  <td>La exclusión se aplica al ámbito de recurso que debe serializarse, evitando interferencias entre ámbitos independientes.</td>
+  <td>ACC, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R06</td>
+  <td>Identificación estable del ámbito</td>
+  <td>Cada ámbito protegido debe contar con una identidad estable para que procesos independientes soliciten la misma exclusión.</td>
+  <td>ACC, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R07</td>
+  <td>Independencia respecto del identificador de operación</td>
+  <td>La identidad del ámbito no depende de <code>operation_id</code>; distintas operaciones sobre el mismo ámbito comparten la exclusión correspondiente.</td>
+  <td>ACC, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R08</td>
+  <td>Consistencia de identificación entre plataformas</td>
+  <td>Un mismo ámbito lógico debe resolverse a una identidad funcionalmente equivalente en Windows 11 y Ubuntu.</td>
+  <td>ACC, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R09</td>
+  <td>Colisiones de identificación</td>
+  <td>Las colisiones de identidad deben detectarse o prevenirse; no pueden provocar que ámbitos distintos compartan exclusión inadvertidamente.</td>
+  <td>ACC, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R10</td>
+  <td>Persistencia de la identidad del ámbito</td>
+  <td>La identidad debe mantenerse estable a través de reinicios y nuevas instancias, conforme a la definición del ámbito.</td>
+  <td>ACC, FAL, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R11</td>
+  <td>Protección del espacio de nombres</td>
+  <td>El espacio de nombres usado para identificar recursos de exclusión debe estar protegido frente a interferencias o suplantaciones no autorizadas.</td>
+  <td>FAL, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R12</td>
+  <td>Validación del recurso de exclusión</td>
+  <td>Antes de operar, debe verificarse que el recurso de exclusión corresponde al ámbito esperado y satisface las condiciones requeridas.</td>
+  <td>ACC, FAL, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R13</td>
+  <td>Fallo durante la inicialización</td>
+  <td>Un fallo de inicialización debe impedir que el adaptador se considere operativo o que se inicie una operación protegida sin garantías.</td>
+  <td>ACC, FAL, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R14</td>
+  <td>Fallo durante la adquisición</td>
+  <td>Un error de adquisición no puede interpretarse como adquisición exitosa; el resultado debe comunicarse y tratarse de forma segura.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R15</td>
+  <td>Tratamiento del timeout</td>
+  <td>El vencimiento del tiempo de espera produce un resultado identificable de timeout y no habilita la sección crítica.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R16</td>
+  <td>Política de reintentos</td>
+  <td>Los reintentos deben responder a una política explícita, limitada y trazable; no se permiten bucles indefinidos ni reintentos que oculten errores.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R17</td>
+  <td>Cancelación durante la espera</td>
+  <td>La cancelación mientras se espera adquisición debe detener la espera de forma controlada y dejar un resultado distinguible. La incorporación de un resultado específico de cancelación a <code>acquire(timeout)</code> requiere formalización y aprobación posterior; no altera los cuatro resultados ya aprobados.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R18</td>
+  <td>Cancelación después de adquirir</td>
+  <td>Una cancelación posterior a la adquisición no puede provocar pérdida inadvertida de propiedad ni liberar recursos ajenos; debe completar el tratamiento seguro de la operación y la exclusión.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R19</td>
+  <td>Idempotencia de la liberación</td>
+  <td>La repetición de una solicitud de liberación debe tratarse de forma segura, distinguiendo liberación ya efectuada de ausencia de adquisición; nunca puede liberar el bloqueo de otro proceso.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R20</td>
+  <td>Terminación inesperada del proceso propietario</td>
+  <td>Un proceso posterior puede solicitar la exclusión; si la plataforma informa abandono, debe inspeccionarse el diario antes de nueva publicación. La ausencia de señal de abandono no prueba finalización correcta.</td>
+  <td>FAL, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R21</td>
+  <td>Reinicio del Backend durante una operación</td>
+  <td>Tras reinicio, Backend debe adquirir la exclusión antes de inspeccionar o intervenir, consultar el diario y no presumir que la operación anterior finalizó.</td>
+  <td>FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R22</td>
+  <td>Reinicio del equipo</td>
+  <td>Tras reinicio del equipo, debe reconstruirse la identidad, inicializarse el adaptador, adquirirse la exclusión e inspeccionarse el diario antes de continuar.</td>
+  <td>FAL, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R23</td>
+  <td>Reinicio mientras existe una recuperación pendiente</td>
+  <td>Debe adquirirse la exclusión e inspeccionarse el diario para determinar el estado del procedimiento interrumpido; no se reinicia la recuperación a ciegas.</td>
+  <td>FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R24</td>
+  <td>Recuperaciones sucesivas</td>
+  <td>Cada intento conserva trazabilidad, verifica el estado persistido y respeta una política explícita de reiteración.</td>
+  <td>FAL, ACC, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R25</td>
+  <td>Integridad de las evidencias de recuperación</td>
+  <td>Las evidencias deben conservar integridad, origen, temporalidad y vinculación; no se reemplazan ni modifican silenciosamente.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R26</td>
+  <td>Correlación entre exclusión y recuperación</td>
+  <td>Deben correlacionarse adquisición, ámbito, operación, intento de recuperación, proceso y liberación, sin confundir sus identidades.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R27</td>
+  <td>Registro de eventos del mecanismo de exclusión</td>
+  <td>Deben registrarse solicitudes, adquisiciones, abandono, timeout, errores, cancelaciones, liberaciones y fallos de liberación. El registro no sustituye al diario transaccional.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R28</td>
+  <td>Protección y conservación de los registros</td>
+  <td>Los registros deben protegerse contra modificación o eliminación no autorizada. Retención y rotación requieren definición explícita.</td>
+  <td>FAL, ACC, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R29</td>
+  <td>Fallos del sistema de registro</td>
+  <td>Si falla un registro obligatorio, no se declara trazabilidad completa ni se publica ignorando los controles requeridos.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R30</td>
+  <td>Consistencia temporal de los eventos</td>
+  <td>La secuencia temporal debe ser interpretable; no debe depender exclusivamente de relojes locales cuando no sean confiables.</td>
+  <td>ACC, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R31</td>
+  <td>Identificación de eventos duplicados</td>
+  <td>Deben identificarse duplicados sin eliminar eventos legítimos ni alterar el historial.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R32</td>
+  <td>Correlación de eventos entre procesos</td>
+  <td>Los eventos de distintos procesos deben correlacionarse sin confundir identidades ni transferir propiedad de la exclusión.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R33</td>
+  <td>Fallo de comunicación entre componentes</td>
+  <td>Si falla la comunicación Backend-adaptador, el resultado es indeterminado; el envío de una solicitud no prueba adquisición ni liberación.</td>
+  <td>FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R34</td>
+  <td>Reinicialización del adaptador</td>
+  <td>La reinicialización no debe liberar inadvertidamente la exclusión ni perder estado; si no puede determinarse, se aplica tratamiento indeterminado.</td>
+  <td>FAL, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R35</td>
+  <td>Compatibilidad funcional entre adaptadores</td>
+  <td>Los adaptadores deben cumplir el mismo contrato funcional; las diferencias de plataforma quedan encapsuladas.</td>
+  <td>CMP, ACC, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R36</td>
+  <td>Fallo de compatibilidad funcional</td>
+  <td>Si un adaptador no cumple el contrato en una plataforma, debe informar incompatibilidad; no puede simular cumplimiento ni degradar silenciosamente.</td>
+  <td>CMP, FAL, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R37</td>
+  <td>Validación de capacidades al inicializar</td>
+  <td>Las capacidades obligatorias deben verificarse durante la inicialización; si no están disponibles o no son verificables, el adaptador no queda operativo.</td>
+  <td>CMP, ACC, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R38</td>
+  <td>Evidencia de validación de capacidades</td>
+  <td>Debe producirse evidencia reproducible de las capacidades verificadas, plataforma, versión del adaptador y contexto de inicialización.</td>
+  <td>CMP, ACC, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R39</td>
+  <td>Rechazo seguro ante condiciones no verificadas</td>
+  <td>Si no puede verificarse una condición necesaria, se rechaza la operación y se comunica el motivo; la ausencia de errores no demuestra funcionamiento.</td>
+  <td>ACC, FAL, CMP, TEST</td>
+</tr>
+<tr>
+  <td>FT03-R40</td>
+  <td>Evidencia de rechazo seguro</td>
+  <td>El rechazo seguro debe registrarse con ámbito, operación, condición y evidencia disponible, diferenciándolo de timeout, error y cancelación.</td>
+  <td>ACC, FAL, TEST</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Decisiones técnicas que todavía requieren tratamiento</h2>
+<p>Esta sección reúne cuestiones abiertas o que requieren una formalización más precisa. No revoca las decisiones aprobadas ni autoriza a resolverlas por inferencia.</p>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Tema</th>
+  <th>Situación conocida</th>
+  <th>Tratamiento requerido</th>
+  <th>Línea / receptor</th>
+  <th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>PEND-FT03-01</td>
+  <td>Firmas y tipos de FT-02</td>
+  <td>Las cinco operaciones y su semántica base están aprobadas; las firmas exactas, tipos, excepciones y errores detallados no.</td>
+  <td>Definir contrato técnico completo sin alterar la semántica aprobada.</td>
+  <td>FT03-ACC / FT03-CMP; DT-BE-04</td>
+  <td>PENDIENTE</td>
+</tr>
+<tr>
+  <td>PEND-FT03-02</td>
+  <td>Resultado de cancelación de <code>acquire(timeout)</code></td>
+  <td>FT03-R17 requiere distinguir cancelación durante la espera; los cuatro resultados de <code>acquire</code> aprobados se conservan.</td>
+  <td>Proponer resultado/representación y someter cualquier ampliación a aprobación expresa.</td>
+  <td>FT03-ACC / FT03-TEST</td>
+  <td>PENDIENTE DE DECISIÓN</td>
+</tr>
+<tr>
+  <td>PEND-FT03-03</td>
+  <td>Identidad del ámbito y nombres de recurso</td>
+  <td>Se aprobaron identidad estable, independencia de <code>operation_id</code>, consistencia entre plataformas y tratamiento de colisiones; falta formalizar el esquema concreto.</td>
+  <td>Definir derivación, normalización, namespace y persistencia, preservando separación de ámbitos.</td>
+  <td>FT03-CMP / FT03-ACC</td>
+  <td>PENDIENTE</td>
+</tr>
+<tr>
+  <td>PEND-FT03-04</td>
+  <td>Seguridad del espacio de nombres</td>
+  <td>La protección del espacio de nombres está aprobada como requisito, no como mecanismo implementado.</td>
+  <td>Precisar permisos, creación, validación y protección por plataforma.</td>
+  <td>FT03-CMP / FT03-FAL</td>
+  <td>PENDIENTE</td>
+</tr>
+<tr>
+  <td>PEND-FT03-05</td>
+  <td>Contexto del propietario</td>
+  <td>Los campos de identificación están aprobados; no se ha definido el contrato técnico completo ni se debe inferir actividad del proceso a partir de esos datos.</td>
+  <td>Formalizar tipos, obtención, consistencia y tratamiento de datos no disponibles.</td>
+  <td>FT03-ACC / FT03-CMP</td>
+  <td>PENDIENTE</td>
+</tr>
+<tr>
+  <td>PEND-FT03-06</td>
+  <td>Timeout, reintentos y cancelación</td>
+  <td>Las reglas están aprobadas, pero faltan parámetros, unidades, límites y política concreta.</td>
+  <td>Definir política explícita, resultados y evidencia verificable.</td>
+  <td>FT03-ACC / FT03-FAL / FT03-TEST</td>
+  <td>PENDIENTE</td>
+</tr>
+<tr>
+  <td>PEND-FT03-07</td>
+  <td>Abandono y recuperación</td>
+  <td>Windows puede informar <code>WAIT_ABANDONED</code>; <code>flock()</code> no ofrece señal equivalente. La liberación no recupera la transacción.</td>
+  <td>Formalizar tratamiento común sin fingir equivalencia de señales; integrar inspección del diario y recuperación.</td>
+  <td>FT03-FAL / FT03-CMP / DT-BE-06</td>
+  <td>PENDIENTE</td>
+</tr>
+<tr>
+  <td>PEND-FT03-08</td>
+  <td>Fallos durante adquisición/liberación y resultado indeterminado</td>
+  <td>Las reglas de seguridad están aprobadas, pero falta catálogo técnico de fallos y consecuencias.</td>
+  <td>Construir matriz de fallos, estado observable, acción segura y evidencia.</td>
+  <td>FT03-FAL</td>
+  <td>PENDIENTE</td>
+</tr>
+<tr>
+  <td>PEND-FT03-09</td>
+  <td>Registro, retención y rotación</td>
+  <td>Se aprobaron eventos y protección; retención y rotación se dejaron expresamente para definición.</td>
+  <td>Determinar política y responsabilidades receptoras sin confundir registro con diario.</td>
+  <td>FT03-FAL / DT-BE-06</td>
+  <td>PENDIENTE</td>
+</tr>
+<tr>
+  <td>PEND-FT03-10</td>
+  <td>Consistencia temporal y duplicados</td>
+  <td>Se aprobaron los requisitos; faltan mecanismos concretos y criterios verificables.</td>
+  <td>Definir estrategia de secuencia temporal, correlación e idempotencia de eventos.</td>
+  <td>FT03-ACC / FT03-TEST</td>
+  <td>PENDIENTE</td>
+</tr>
+<tr>
+  <td>PEND-FT03-11</td>
+  <td>Capacidades y evidencia por plataforma</td>
+  <td>Se aprobó verificar capacidades al inicializar y rechazar condiciones no verificadas.</td>
+  <td>Determinar capacidades obligatorias y formato de evidencia por adaptador.</td>
+  <td>FT03-CMP / FT03-ACC / FT03-TEST</td>
+  <td>PENDIENTE</td>
+</tr>
+<tr>
+  <td>PEND-FT03-12</td>
+  <td>Validación Windows 11 / Ubuntu</td>
+  <td>La selección de primitivas está aprobada documentalmente; no se han acreditado pruebas en ambas plataformas.</td>
+  <td>Diseñar y ejecutar pruebas separadas, conservar evidencias y registrar limitaciones.</td>
+  <td>FT03-CMP / FT03-TEST</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>PEND-FT03-13</td>
+  <td>Criterios de aceptación</td>
+  <td>Los 40 criterios ACC-01..ACC-40 fueron formalizados y aprobados documentalmente en FT-03 v0.3.</td>
+  <td>Mantener trazabilidad y ejecutar verificaciones con evidencia cuando corresponda.</td>
+  <td>FT03-ACC</td>
+  <td>RESUELTO EN DISEÑO DOCUMENTAL — EJECUCIÓN PENDIENTE</td>
+</tr>
+<tr>
+  <td>PEND-FT03-14</td>
+  <td>Escenarios y evidencias</td>
+  <td>No se ha completado el catálogo de pruebas FT-03.</td>
+  <td>Definir escenarios, precondiciones, pasos, resultados esperados y evidencias, sin declarar ejecución.</td>
+  <td>FT03-TEST / DT-BE-07</td>
+  <td>PENDIENTE</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Organización del trabajo posterior</h2>
+<p>Se aprobó desarrollar las cuatro líneas en paralelo. La identificación A–D es organizativa y no establece precedencia ni dependencia secuencial. Cada línea puede avanzar simultáneamente sobre la misma línea base FT03-R01..R40; las dependencias de contenido se registran y gestionan sin bloquear el trabajo independiente. La integración y auditoría cruzada sí serán posteriores al desarrollo de los bloques.</p>
+<table>
+<thead>
+<tr>
+  <th>Línea</th>
+  <th>Identificador</th>
+  <th>Alcance</th>
+  <th>Producto documental esperado</th>
+  <th>Dependencias principales</th>
+  <th>Estado inicial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td><strong>FT03-ACC</strong></td>
+  <td>Criterios de aceptación funcional</td>
+  <td>Matriz de 40 criterios aprobados, trazados a FT03-R01..R40 y FT-02</td>
+  <td>Reglas FT-03, contrato FT-02</td>
+  <td>APROBADA DOCUMENTALMENTE — NO EJECUTADA</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td><strong>FT03-FAL</strong></td>
+  <td>Matriz de fallos, consecuencias y recuperación</td>
+  <td>Catálogo de fallos, detección, consecuencia, estado, acción segura y recuperación</td>
+  <td>FT03-R01..R34; DT-BE-04; DT-BE-06</td>
+  <td>EN DESARROLLO — PROPUESTA v0.2</td>
+</tr>
+<tr>
+  <td>C</td>
+  <td><strong>FT03-CMP</strong></td>
+  <td>Compatibilidad Windows 11 / Ubuntu</td>
+  <td>Matriz comparativa de capacidades, diferencias semánticas, límites y evidencias requeridas</td>
+  <td>FT-01-DEC-002; FT03-R05..R12 y R20, R22, R30, R34..R38</td>
+  <td>EN DESARROLLO — PROPUESTA v0.2</td>
+</tr>
+<tr>
+  <td>D</td>
+  <td><strong>FT03-TEST</strong></td>
+  <td>Escenarios de prueba y evidencias</td>
+  <td>Catálogo de escenarios con precondiciones, pasos, resultados esperados y evidencia</td>
+  <td>FT03-R01..R40; matrices ACC/FAL/CMP como referencias coordinadas</td>
+  <td>EN DESARROLLO — PROPUESTA v0.2</td>
+</tr>
+</tbody>
+</table>
+<h3>8.1 FT03-ACC — Criterios de aceptación funcional</h3>
+<p>Los 40 criterios fueron formalizados y aprobados documentalmente. Cada criterio se vincula con su regla fuente y conserva su estado de aprobación separado del estado de ejecución. La definición y aprobación no significan que haya sido ejecutado.</p>
+<h3>8.2 FT03-FAL — Matriz de fallos, consecuencias y recuperación</h3>
+<p>Describirá, como mínimo, condición de fallo, punto del ciclo de vida, detección, resultado observable, riesgo, acción segura, relación con diario/recuperación, trazabilidad y evidencia. No elegirá un algoritmo de recuperación que no esté aprobado en el documento receptor correspondiente.</p>
+<h3>8.3 FT03-CMP — Compatibilidad Windows 11 / Ubuntu</h3>
+<p>Comparará el adaptador Windows basado en Mutex nombrado y el adaptador Ubuntu basado en <code>flock()</code> frente al contrato común. Debe documentar diferencias reales de semántica y separar: requisito, expectativa de diseño, comportamiento documentado de plataforma y resultado efectivamente probado. No se declarará equivalencia técnica sin evidencia.</p>
+<h3>8.4 FT03-TEST — Escenarios de prueba y evidencias</h3>
+<p>Definirá escenarios reproducibles con identificador, objetivo, plataforma, precondiciones, configuración, pasos, resultado esperado, evidencia a conservar y estado de ejecución. Los estados de ejecución deberán distinguir al menos NO EJECUTADO, EJECUTADO CONFORME, EJECUTADO NO CONFORME y BLOQUEADO, con evidencia asociada.</p>
+<h2>9. Modalidad de ejecución paralela</h2>
+<p>Las cuatro líneas se desarrollan en paralelo. La numeración A–D identifica cada frente y no representa un orden secuencial.</p>
+<table>
+<thead>
+<tr>
+  <th>Línea</th>
+  <th>Identificador</th>
+  <th>Modalidad</th>
+  <th>Puede avanzar con</th>
+  <th>Coordinación requerida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td>FT03-ACC</td>
+  <td>Paralela</td>
+  <td>FT03-R01..R40 y contrato FT-02</td>
+  <td>Comunicar criterios que requieran precisión adicional o ampliación de contrato</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>FT03-FAL</td>
+  <td>Paralela</td>
+  <td>FT03-R01..R40, DT-BE-04 v0.2 y límites de recuperación conocidos</td>
+  <td>No inventar algoritmo de recuperación; elevar dependencias a DT-BE-06</td>
+</tr>
+<tr>
+  <td>C</td>
+  <td>FT03-CMP</td>
+  <td>Paralela</td>
+  <td>FT-01-DEC-002, FT-02 y reglas aplicables</td>
+  <td>Separar decisión de diseño, semántica documentada de plataforma y evidencia empírica</td>
+</tr>
+<tr>
+  <td>D</td>
+  <td>FT03-TEST</td>
+  <td>Paralela</td>
+  <td>Reglas aprobadas y matrices en desarrollo como referencias coordinadas</td>
+  <td>Puede definir escenarios preliminares; marcar dependencias aún no resueltas sin bloquear su elaboración</td>
+</tr>
+</tbody>
+</table>
+<h3>9.1 Reglas de coordinación</h3>
+<ol>
+<li>Ninguna línea modifica FT03-R01..R40 ni las decisiones FT-01/FT-02 aprobadas.</li>
+<li>Cada línea conserva identificadores propios, trazabilidad, estado y evidencia esperada.</li>
+<li>Si se detecta una contradicción, insuficiencia o dependencia, se registra como hallazgo; no se corrige unilateralmente.</li>
+<li>Las decisiones que afecten a más de una línea se revisan conjuntamente y requieren aprobación expresa.</li>
+<li>FT03-TEST puede preparar escenarios usando resultados esperados provisionales claramente identificados, sin esperar el cierre total de ACC, FAL o CMP.</li>
+<li>La auditoría cruzada y la consolidación son posteriores al desarrollo paralelo; no son requisitos para iniciar cada línea.</li>
+</ol>
+<h2>10. Reglas de control y estados</h2>
+<h3>10.1 Estados documentales</h3>
+<table>
+<thead>
+<tr>
+  <th>Estado</th>
+  <th>Significado</th>
+  <th>Uso permitido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>APROBADO DOCUMENTALMENTE</td>
+  <td>Contenido revisado y aprobado en el plano documental</td>
+  <td>Puede utilizarse como línea base dentro de su alcance</td>
+</tr>
+<tr>
+  <td>PROPUESTO PARA REVISIÓN</td>
+  <td>Contenido elaborado pero aún no aprobado</td>
+  <td>No tratar como decisión vigente</td>
+</tr>
+<tr>
+  <td>PENDIENTE DE DECISIÓN</td>
+  <td>Requiere una elección o aprobación expresa</td>
+  <td>No completar por inferencia</td>
+</tr>
+<tr>
+  <td>PENDIENTE DE FORMALIZACIÓN</td>
+  <td>Existe una regla o decisión general, pero falta especificación receptora</td>
+  <td>Mantener la limitación explícita</td>
+</tr>
+<tr>
+  <td>PENDIENTE DE IMPLEMENTACIÓN</td>
+  <td>Diseño aprobado sin implementación acreditada</td>
+  <td>No afirmar disponibilidad funcional</td>
+</tr>
+<tr>
+  <td>PENDIENTE DE VALIDACIÓN TÉCNICA</td>
+  <td>Implementación o diseño aún no verificado en el entorno objetivo</td>
+  <td>No declarar compatibilidad validada</td>
+</tr>
+<tr>
+  <td>NO EJECUTADO</td>
+  <td>No existe evidencia de ejecución de la prueba</td>
+  <td>No inferir resultado</td>
+</tr>
+<tr>
+  <td>BLOQUEADO</td>
+  <td>No puede avanzarse por dependencia o condición faltante</td>
+  <td>Registrar causa y dependencia</td>
+</tr>
+</tbody>
+</table>
+<h3>10.2 Reglas de preservación</h3>
+<ol>
+<li>FT03-R01..R40 no se modifican ni reinterpretan al desarrollar las cuatro líneas.</li>
+<li>Toda propuesta que amplíe o altere FT-02 o FT-03 requiere identificación propia y aprobación expresa.</li>
+<li>Los resultados de cada línea deben conservar trazabilidad hacia las reglas fuente.</li>
+<li>Las diferencias entre Windows 11 y Ubuntu se documentan; no se ocultan bajo una equivalencia nominal.</li>
+<li>La liberación de la exclusión no se confunde con recuperación transaccional.</li>
+<li>La ausencia de señal de abandono no prueba que una operación haya finalizado correctamente.</li>
+<li>Ningún criterio o escenario se marca como ejecutado sin evidencia verificable.</li>
+<li>Los documentos aprobados DT-BE-04 v0.2 y DT-BE v3.4 permanecen inalterados durante este trabajo.</li>
+</ol>
+<h2>11. Control de versiones</h2>
+<table>
+<thead>
+<tr>
+  <th>Versión</th>
+  <th>Fecha</th>
+  <th>Descripción</th>
+  <th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.1</td>
+  <td>29/11/2026</td>
+  <td>Primera consolidación documental de FT-01, FT-02, FT03-R01..R40, matriz de trazabilidad, decisiones por tratar y organización FT03-ACC/FAL/CMP/TEST.</td>
+  <td>DOCUMENTO DE TRABAJO — ANTECEDENTE</td>
+</tr>
+<tr>
+  <td>0.2</td>
+  <td>29/11/2026</td>
+  <td>Corrección de la modalidad de trabajo a ejecución paralela e incorporación de matrices iniciales coordinadas FT03-ACC, FT03-FAL, FT03-CMP y FT03-TEST.</td>
+  <td>DOCUMENTO DE TRABAJO — PROPUESTAS PARA REVISIÓN</td>
+</tr>
+<tr>
+  <td>0.3</td>
+  <td>29/11/2026</td>
+  <td>Registro de aprobación documental expresa de ACC-01 a ACC-40; actualización del estado de FT03-ACC. FT03-FAL, FT03-CMP y FT03-TEST continúan pendientes.</td>
+  <td>FT03-ACC APROBADA DOCUMENTALMENTE</td>
+</tr>
+</tbody>
+</table>
+<h2>12. Criterios de control y revisión de FT-03 v0.3</h2>
+<p>La revisión de esta versión deberá comprobar:</p>
+<ol>
+<li>Que las decisiones FT-01-DEC-001 y FT-01-DEC-002 se reproducen sin ampliar su alcance.</li>
+<li>Que las cinco operaciones y resultados de FT-02 se conservan sin alterar su semántica.</li>
+<li>Que FT03-R01..R40 mantienen su identificación y contenido aprobado.</li>
+<li>Que las decisiones pendientes se presentan como pendientes, sin resolverlas por inferencia.</li>
+<li>Que las cuatro líneas de trabajo conservan sus identificadores, alcances y modalidad paralela aprobada.</li>
+<li>Que los criterios, fallos, comparativa y escenarios tienen trazabilidad hacia FT03-R01..R40.</li>
+<li>Que los estados de las matrices no se confunden con ejecución o validación técnica.</li>
+<li>Que las matrices permiten rastrear decisiones, reglas, líneas y documentos receptores.</li>
+<li>Que no se afirma implementación, integración, despliegue, validación técnica ni ejecución de pruebas.</li>
+<li>Que DT-BE-04 v0.2 y DT-BE v3.4 permanecen como líneas base inalteradas.</li>
+</ol>
+<h2>13. FT03-ACC — Matriz de criterios de aceptación funcional</h2>
+<p><strong>Estado:</strong> APROBADA DOCUMENTALMENTE. Los 40 criterios ACC-01 a ACC-40 fueron aprobados expresamente por el usuario el 29/11/2026. La aprobación corresponde al contenido funcional en el plano documental. No significa que los criterios hayan sido ejecutados ni que exista evidencia técnica de conformidad. Las evidencias indicadas son evidencias requeridas para futuras verificaciones, no evidencias ya obtenidas.</p>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Regla fuente</th>
+  <th>Criterio de aceptación propuesto</th>
+  <th>Evidencia esperada</th>
+  <th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ACC-01</td>
+  <td>FT03-R01</td>
+  <td>La liberación solicitada por un contexto no propietario es rechazada y no altera la exclusión mantenida por el propietario.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-02</td>
+  <td>FT03-R02</td>
+  <td>La exclusión no se libera para habilitar una publicación incompatible o cuyo resultado permanezca sin resolver.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-03</td>
+  <td>FT03-R03</td>
+  <td>Ante error de liberación, el adaptador informa ERROR/indeterminado y no afirma liberación ni permanencia.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-04</td>
+  <td>FT03-R04</td>
+  <td>Si adquisición, propiedad o liberación no pueden determinarse, la operación protegida no entra ni continúa en publicación.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-05</td>
+  <td>FT03-R05</td>
+  <td>Dos ámbitos independientes no se bloquean entre sí; operaciones del mismo ámbito compiten por la misma exclusión.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-06</td>
+  <td>FT03-R06</td>
+  <td>Procesos independientes que representan el mismo ámbito obtienen la misma identidad funcional de exclusión.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-07</td>
+  <td>FT03-R07</td>
+  <td>Cambiar operation_id no crea una exclusión distinta para el mismo ámbito protegido.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-08</td>
+  <td>FT03-R08</td>
+  <td>La misma definición de ámbito produce identidad funcional equivalente en Windows 11 y Ubuntu.</td>
+  <td>Resultado por plataforma, versión/configuración del adaptador, registro y artefactos reproducibles.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-09</td>
+  <td>FT03-R09</td>
+  <td>Dos ámbitos distintos no comparten exclusión por colisión no detectada; colisión detectada produce rechazo/diagnóstico.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-10</td>
+  <td>FT03-R10</td>
+  <td>Tras reinicio o nueva instancia, el ámbito se resuelve con la misma identidad estable definida.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-11</td>
+  <td>FT03-R11</td>
+  <td>Un actor no autorizado no puede alterar/suplantar el recurso de identificación sin que la validación lo detecte o rechace.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-12</td>
+  <td>FT03-R12</td>
+  <td>Antes de adquirir/usar, se verifica que el recurso corresponde al ámbito y satisface condiciones obligatorias.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-13</td>
+  <td>FT03-R13</td>
+  <td>Si falla inicialización, adaptador queda no operativo y no acepta operaciones protegidas.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-14</td>
+  <td>FT03-R14</td>
+  <td>ERROR de adquisición nunca se interpreta como ACQUIRED ni habilita sección crítica.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-15</td>
+  <td>FT03-R15</td>
+  <td>Al vencer timeout se devuelve TIMEOUT y no se habilita sección crítica.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-16</td>
+  <td>FT03-R16</td>
+  <td>Los reintentos respetan política explícita, límite y trazabilidad; no hay bucle indefinido ni ocultamiento del error.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-17</td>
+  <td>FT03-R17</td>
+  <td>La cancelación detiene espera de forma controlada y se distingue de TIMEOUT/ERROR; ampliación de resultado queda pendiente de aprobación.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-18</td>
+  <td>FT03-R18</td>
+  <td>La cancelación no transfiere ni pierde inadvertidamente propiedad y ejecuta tratamiento seguro antes de liberar.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-19</td>
+  <td>FT03-R19</td>
+  <td>Repetir liberación distingue ya liberado de nunca adquirido y nunca libera recurso ajeno.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-20</td>
+  <td>FT03-R20</td>
+  <td>Tras terminación, siguiente adquisición respeta señal disponible; si hay abandono informado inspecciona diario antes de publicar.</td>
+  <td>Resultado por plataforma, versión/configuración del adaptador, registro y artefactos reproducibles.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-21</td>
+  <td>FT03-R21</td>
+  <td>Backend reiniciado adquiere exclusión antes de inspeccionar/intervenir y consulta diario sin presumir finalización.</td>
+  <td>Diario/estado antes y después, IDs correlacionados y evidencias preservadas.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-22</td>
+  <td>FT03-R22</td>
+  <td>Tras reinicio se reconstruye identidad, inicializa adaptador, adquiere exclusión e inspecciona diario antes de continuar.</td>
+  <td>Resultado por plataforma, versión/configuración del adaptador, registro y artefactos reproducibles.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-23</td>
+  <td>FT03-R23</td>
+  <td>La recuperación interrumpida se inspecciona y determina antes de reanudar; no se reinicia a ciegas.</td>
+  <td>Diario/estado antes y después, IDs correlacionados y evidencias preservadas.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-24</td>
+  <td>FT03-R24</td>
+  <td>Cada intento queda correlacionado y verifica estado persistido conforme a política explícita.</td>
+  <td>Diario/estado antes y después, IDs correlacionados y evidencias preservadas.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-25</td>
+  <td>FT03-R25</td>
+  <td>Evidencias conservan origen, integridad, temporalidad y vínculo; no se reemplazan silenciosamente.</td>
+  <td>Diario/estado antes y después, IDs correlacionados y evidencias preservadas.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-26</td>
+  <td>FT03-R26</td>
+  <td>Se puede relacionar ámbito, adquisición, operación, proceso, intento de recuperación y liberación sin confundir IDs.</td>
+  <td>Diario/estado antes y después, IDs correlacionados y evidencias preservadas.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-27</td>
+  <td>FT03-R27</td>
+  <td>Se registran los eventos obligatorios definidos y se distingue registro operativo del diario transaccional.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-28</td>
+  <td>FT03-R28</td>
+  <td>Los registros están protegidos frente a modificación/eliminación no autorizada; retención/rotación se rigen por política explícita pendiente.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-29</td>
+  <td>FT03-R29</td>
+  <td>Si falla registro obligatorio, no se declara trazabilidad completa ni se publica ignorando controles requeridos.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-30</td>
+  <td>FT03-R30</td>
+  <td>La secuencia de eventos puede reconstruirse sin depender exclusivamente de reloj local no confiable.</td>
+  <td>Resultado por plataforma, versión/configuración del adaptador, registro y artefactos reproducibles.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-31</td>
+  <td>FT03-R31</td>
+  <td>Duplicados se identifican sin borrar eventos legítimos ni alterar historia.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-32</td>
+  <td>FT03-R32</td>
+  <td>Eventos de procesos distintos se correlacionan sin confundir identidades ni transferir propiedad.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-33</td>
+  <td>FT03-R33</td>
+  <td>Fallo Backend-adaptador deja resultado indeterminado; solicitud enviada no se toma como adquisición/liberación confirmada.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-34</td>
+  <td>FT03-R34</td>
+  <td>Reinicializar no libera inadvertidamente ni pierde estado; si estado no determinable, se aplica indeterminación.</td>
+  <td>Resultado por plataforma, versión/configuración del adaptador, registro y artefactos reproducibles.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-35</td>
+  <td>FT03-R35</td>
+  <td>Cada adaptador satisface el mismo contrato funcional aprobado; diferencias quedan encapsuladas.</td>
+  <td>Resultado por plataforma, versión/configuración del adaptador, registro y artefactos reproducibles.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-36</td>
+  <td>FT03-R36</td>
+  <td>Si adaptador no cumple contrato en plataforma, informa incompatibilidad y no simula ni degrada cumplimiento.</td>
+  <td>Resultado por plataforma, versión/configuración del adaptador, registro y artefactos reproducibles.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-37</td>
+  <td>FT03-R37</td>
+  <td>Capacidades obligatorias se verifican en inicialización; ausencia/no verificabilidad deja adaptador no operativo.</td>
+  <td>Resultado por plataforma, versión/configuración del adaptador, registro y artefactos reproducibles.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-38</td>
+  <td>FT03-R38</td>
+  <td>Se conserva evidencia reproducible con plataforma, versión de adaptador y contexto de inicialización.</td>
+  <td>Resultado por plataforma, versión/configuración del adaptador, registro y artefactos reproducibles.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-39</td>
+  <td>FT03-R39</td>
+  <td>Condición necesaria no verificable produce rechazo comunicado, no continuidad por ausencia de error.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>ACC-40</td>
+  <td>FT03-R40</td>
+  <td>Rechazo registra ámbito, operación, condición y evidencia disponible, diferenciado de timeout/error/cancelación.</td>
+  <td>Resultado estructurado, registro correlacionado y estado del adaptador; prueba negativa/positiva según corresponda.</td>
+  <td>APROBADO DOCUMENTALMENTE — NO EJECUTADO</td>
+</tr>
+</tbody>
+</table>
+<h3>14.1 Cobertura y límites de FT03-ACC</h3>
+<ul>
+<li>La matriz cubre individualmente FT03-R01..R40; no introduce reglas nuevas.</li>
+<li>Los parámetros concretos de timeout, reintentos, retención, rotación y formatos de evidencia permanecen pendientes donde corresponda.</li>
+<li>FT03-R17 no autoriza agregar por inferencia un quinto resultado a <code>acquire(timeout)</code>; cualquier ampliación requiere decisión identificada y aprobación.</li>
+<li>Un criterio puede estar documentalmente aprobado y continuar NO EJECUTADO; ambos estados deben mantenerse separados.</li>
+</ul>
+<h3>13.1 Registro de aprobación documental</h3>
+<table>
+<thead>
+<tr>
+  <th>Elemento</th>
+  <th>Registro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Alcance aprobado</td>
+  <td>ACC-01 a ACC-40, íntegramente como línea FT03-ACC</td>
+</tr>
+<tr>
+  <td>Fecha</td>
+  <td>29/11/2026</td>
+</tr>
+<tr>
+  <td>Autoridad de aprobación</td>
+  <td>Usuario / responsable del proyecto</td>
+</tr>
+<tr>
+  <td>Estado</td>
+  <td>APROBADO DOCUMENTALMENTE</td>
+</tr>
+<tr>
+  <td>Ejecución técnica</td>
+  <td>NO EJECUTADA / NO ACREDITADA</td>
+</tr>
+<tr>
+  <td>Evidencias de prueba</td>
+  <td>Pendientes de obtención</td>
+</tr>
+<tr>
+  <td>Efecto sobre otras líneas</td>
+  <td>Ninguno; FT03-FAL, FT03-CMP y FT03-TEST conservan sus estados pendientes</td>
+</tr>
+</tbody>
+</table>
+<p>La aprobación comprende los cuarenta criterios de aceptación funcional y sus formulaciones revisadas durante el intercambio de trabajo. No amplía ni modifica FT-02, FT03-R01..R40, ni las decisiones pendientes identificadas en este documento. En particular, la aprobación de ACC-17 no aprueba la incorporación de un resultado <code>CANCELLED</code> a <code>acquire(timeout)</code>; esa cuestión contractual permanece pendiente de decisión expresa.</p>
+<h3>13.2 Trazabilidad de las formalizaciones individuales recuperadas</h3>
+<p>El registro conversacional incorporado como antecedente contiene el desarrollo completo de los criterios ACC-03, ACC-04, ACC-07, ACC-08, ACC-17, ACC-28, ACC-29, ACC-35, ACC-36 y ACC-40, además de las confirmaciones de aprobación de otros criterios. La matriz principal conserva los cuarenta criterios y su trazabilidad. Cuando el detalle individual de nueve campos no está reproducido en el archivo fuente v0.2 ni en el extracto conversacional recuperado, no se reconstruye como cita literal ni se presenta como una nueva decisión: prevalece la aprobación registrada del criterio, y la formalización detallada debe consultarse en el historial de trabajo correspondiente.</p>
+<h2>14. FT03-FAL — Matriz inicial de fallos, consecuencias y recuperación</h2>
+<p><strong>Estado:</strong> PROPUESTA PARA REVISIÓN. La matriz describe respuestas seguras derivadas de reglas aprobadas. No selecciona algoritmo de recuperación ni reemplaza las formalizaciones receptoras de DT-BE-06.</p>
+<p>| ID | Condición / fallo | Reglas | Detección o indicio | Consecuencia / riesgo | Respuesta segura requerida | Relación con recuperación | Estado |
+|---|---|---|---|---|---|---|---|
+| FAL-01 | Inicialización del adaptador falla | R13, R37, R38 | Error de inicialización o capacidad no verificable | Adaptador aparenta estar disponible sin garantías | Marcar no operativo; rechazar operación y registrar motivo | No iniciar recuperación/publicación sin adaptador operativo |
+| FAL-02 | Recurso de exclusión inválido o de ámbito incorrecto | R06, R09, R11, R12 | Validación de identidad, namespace o recurso falla | Bloqueo cruzado, suplantación o ausencia de exclusión | Rechazar adquisición/operación; conservar diagnóstico | Inspección posterior antes de reintentar |
+| FAL-03 | Adquisición devuelve ERROR | R04, R14 | Resultado <code>ERROR</code> | Sección crítica ejecutada sin exclusión | No entrar en sección crítica; tratar estado según resultado disponible | Determinar estado antes de nueva operación |
+| FAL-04 | Adquisición vence timeout | R15, R16 | Resultado <code>TIMEOUT</code> | Espera indefinida o entrada sin bloqueo | Informar timeout; no entrar; aplicar política acotada de reintentos | No constituye por sí mismo recuperación |
+| FAL-05 | Cancelación durante espera | R17 | Señal de cancelación durante acquire | Confusión con timeout o adquisición completada | Detener espera controladamente; resultado diferenciado pendiente de formalización | Verificar si la adquisición llegó a producirse antes de continuar |
+| FAL-06 | Cancelación después de adquirir | R18 | Cancelación con exclusión mantenida | Pérdida de propiedad o liberación prematura | Completar tratamiento seguro bajo propiedad; liberar solo según resultado protegido | No abandonar estado transaccional pendiente |
+| FAL-07 | Liberación devuelve ERROR | R03, R04 | Resultado <code>ERROR</code> | Suposición falsa de liberación o permanencia | Marcar indeterminado; impedir publicación incompatible y acciones que presuman estado | Inspeccionar diario/estado antes de continuar |
+| FAL-08 | Liberación solicitada por no propietario | R01, R19 | Contexto no coincide con propietario | Liberación de bloqueo ajeno | Rechazar; no modificar exclusión del propietario | No corresponde recuperar propiedad por transferencia |
+| FAL-09 | Terminación inesperada del propietario | R20 | Señal de abandono si plataforma la ofrece; cierre inesperado | Operación interrumpida y estado persistido incierto | Nuevo proceso adquiere según semántica y examina diario antes de publicar | Aplicar matriz de recuperación receptora; no equiparar desbloqueo con recuperación |
+| FAL-10 | Reinicio de Backend durante operación | R21 | Arranque con operación/diario previo | Reanudación sobre estado parcial | Adquirir exclusión antes de inspeccionar o intervenir | Consultar diario y determinar resultado |
+| FAL-11 | Reinicio del equipo | R10, R22 | Inicio posterior al reinicio | Identidad perdida o transacción inconclusa | Reconstruir identidad, inicializar, adquirir y revisar diario | No continuar antes de determinar coherencia |
+| FAL-12 | Reinicio durante recuperación | R23 | Diario indica recuperación previa no concluida | Repetición ciega o corrupción adicional | Adquirir exclusión e inspeccionar procedimiento interrumpido | Determinar punto alcanzado antes de reanudar |
+| FAL-13 | Intentos sucesivos de recuperación | R24, R25, R26 | Más de un intento sobre misma operación afectada | Pérdida de historia o repetición no controlada | Identificar cada intento, preservar evidencia y verificar estado persistido | Aplicar política explícita; algoritmo permanece fuera de esta matriz |
+| FAL-14 | Falla el registro obligatorio | R27, R28, R29 | Error de escritura/confirmación del registro | Trazabilidad incompleta | No declarar trazabilidad completa ni publicar ignorando controles requeridos | Preservar información disponible y registrar incidente por mecanismo definido |
+| FAL-15 | Eventos con orden temporal incierto | R30 | Relojes divergentes o marcas temporales no confiables | Reconstrucción errónea de secuencia | No ordenar exclusivamente por reloj local; conservar datos temporales disponibles | Correlacionar con secuencias/IDs si se formalizan |
+| FAL-16 | Eventos duplicados o concurrentes | R31, R32 | Mismo evento aparente o eventos de varios procesos | Borrado de eventos legítimos o asociación incorrecta | Identificar duplicidad sin alterar historia; preservar identidad del proceso | No transferir propiedad por correlación |
+| FAL-17 | Comunicación Backend-adaptador se interrumpe | R33 | Timeout/error de canal o respuesta ausente | Solicitud enviada confundida con resultado ejecutado | Declarar indeterminado; no asumir adquisición ni liberación | Reconciliar estado con adaptador/recurso y diario antes de seguir |
+| FAL-18 | Reinicialización del adaptador | R34 | Reinicio de componente con operación en curso | Liberación accidental o pérdida de estado local | No reinicializar de modo que pierda propiedad; estado incierto se trata como indeterminado | Inspección protegida antes de continuar |
+| FAL-19 | Adaptador incompatible con contrato | R35, R36 | Criterio de contrato no satisfecho | Comportamiento divergente entre plataformas | Informar incompatibilidad; dejar adaptador no operativo | No hay recuperación que convierta incompatibilidad en conformidad |
+| FAL-20 | Capacidad obligatoria no verificable | R37, R38, R39, R40 | Prueba de capacidad ausente/falla/no reproducible | Falsa declaración de disponibilidad | Rechazar operación, registrar condición, plataforma y evidencia disponible | Corregir causa y repetir validación; no asumir éxito por ausencia de error |</p>
+<h3>15.1 Reglas de interpretación de la matriz FT03-FAL</h3>
+<ol>
+<li>La liberación física del mecanismo no implica que la transacción esté recuperada.</li>
+<li><code>WAIT_ABANDONED</code> es una señal específica de Windows; no se atribuye una señal equivalente a <code>flock()</code>.</li>
+<li>La falta de señal de abandono no prueba finalización correcta.</li>
+<li>Los resultados indeterminados bloquean la continuación que dependa de exclusión confirmada.</li>
+<li>La matriz no define completar/revertir, formato del diario, retención general ni algoritmo de recuperación; esas materias conservan sus asignaciones receptoras.</li>
+</ol>
+<h2>15. FT03-CMP — Matriz inicial de compatibilidad Windows 11 / Ubuntu</h2>
+<p><strong>Estado:</strong> PROPUESTA PARA REVISIÓN. La comparación refleja decisiones de diseño ya aprobadas y diferencias semánticas identificadas. No acredita pruebas ni compatibilidad efectiva.</p>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Capacidad / aspecto</th>
+  <th>Windows 11 — diseño adoptado</th>
+  <th>Ubuntu — diseño adoptado</th>
+  <th>Criterio de equivalencia funcional</th>
+  <th>Evidencia requerida</th>
+  <th>Estado técnico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CMP-01</td>
+  <td>Primitiva base</td>
+  <td>Mutex nombrado</td>
+  <td><code>flock()</code> exclusivo</td>
+  <td>Ambos deben serializar procesos independientes para el mismo ámbito lógico</td>
+  <td>Prueba multi-proceso concurrente y registro de adquisición</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-02</td>
+  <td>Contrato funcional</td>
+  <td>Adaptador Windows expone FT-02</td>
+  <td>Adaptador Ubuntu expone FT-02</td>
+  <td>Mismas operaciones y semántica observable aprobada</td>
+  <td>Suite contractual común por plataforma</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-03</td>
+  <td>Timeout</td>
+  <td>Espera acotada sobre mutex</td>
+  <td>Espera acotada implementada sobre mecanismo compatible con flock</td>
+  <td>Resultado común <code>TIMEOUT</code>; detalles API específicos encapsulados</td>
+  <td>Medición, tolerancia y evidencia de timeout</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-04</td>
+  <td>Terminación inesperada</td>
+  <td>Puede informarse <code>WAIT_ABANDONED</code></td>
+  <td>Cierre de descriptores libera flock; sin señal equivalente de abandono</td>
+  <td>No exigir igualdad de señal; ambos deben forzar inspección segura según contexto</td>
+  <td>Terminación forzada y revisión de diario en ambas plataformas</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-05</td>
+  <td>Liberación</td>
+  <td>Liberación conforme a propiedad del mutex</td>
+  <td>Liberación conforme al descriptor/lock propietario</td>
+  <td>No liberar desde contexto ajeno; resultado indeterminado ante error</td>
+  <td>Pruebas de propietario/no propietario y error de liberación</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-06</td>
+  <td>Identidad del ámbito</td>
+  <td>Nombre estable del mutex, estrategia exacta pendiente</td>
+  <td>Identidad estable del recurso/archivo de bloqueo, estrategia exacta pendiente</td>
+  <td>Mismo ámbito lógico converge; ámbitos distintos permanecen aislados</td>
+  <td>Pruebas de igualdad, separación y reinicio</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-07</td>
+  <td>Namespace y permisos</td>
+  <td>Nombre/namespace y ACL/permisos por precisar</td>
+  <td>Ruta/archivo y permisos del sistema por precisar</td>
+  <td>Protección contra interferencia/suplantación equivalente en objetivo</td>
+  <td>Pruebas de acceso autorizado/no autorizado</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-08</td>
+  <td>Reinicio del proceso</td>
+  <td>Recurso puede señalar abandono al adquirir</td>
+  <td>Lock se libera al cerrarse descriptor; no indica por sí solo causa</td>
+  <td>Inspección del diario en ambos; no inferir recuperación desde liberación</td>
+  <td>Reinicio/terminación con diario en estados relevantes</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-09</td>
+  <td>Reinicio del equipo</td>
+  <td>Reconstrucción del nombre y recurso</td>
+  <td>Reconstrucción de identidad y recurso</td>
+  <td>Identidad funcional persistente y recuperación protegida</td>
+  <td>Prueba de reinicio de equipo o entorno controlado equivalente</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-10</td>
+  <td>Reinicialización adaptador</td>
+  <td>Conservar/consultar propiedad y estado de mutex</td>
+  <td>Conservar/consultar descriptor y estado de flock</td>
+  <td>No liberar inadvertidamente ni perder estado; indeterminado si no verificable</td>
+  <td>Pruebas de reinicialización en ciclo de vida</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-11</td>
+  <td>Capacidades al iniciar</td>
+  <td>Verificar disponibilidad de primitivas y permisos necesarios</td>
+  <td>Verificar disponibilidad de flock y permisos necesarios</td>
+  <td>No operativo si capacidad obligatoria no disponible/no verificable</td>
+  <td>Informe de capacidades por plataforma y versión</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-12</td>
+  <td>Tiempo y registros</td>
+  <td>Fuente temporal y secuenciación por formalizar</td>
+  <td>Fuente temporal y secuenciación por formalizar</td>
+  <td>No depender exclusivamente de reloj local no confiable</td>
+  <td>Pruebas de secuencia, correlación y cambios de reloj</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-13</td>
+  <td>Comunicación con Backend</td>
+  <td>Canal local y errores por formalizar</td>
+  <td>Canal local y errores por formalizar</td>
+  <td>Solicitud enviada no prueba resultado; error produce indeterminado</td>
+  <td>Inyección de fallos de comunicación</td>
+  <td>NO VALIDADO</td>
+</tr>
+<tr>
+  <td>CMP-14</td>
+  <td>Rechazo seguro</td>
+  <td>Mismo contrato de rechazo</td>
+  <td>Mismo contrato de rechazo</td>
+  <td>Condición no verificable no habilita operación en ninguna plataforma</td>
+  <td>Evidencia estructurada de rechazo en ambas</td>
+  <td>NO VALIDADO</td>
+</tr>
+</tbody>
+</table>
+<h3>16.1 Diferencias que no deben ocultarse</h3>
+<ul>
+<li><code>WAIT_ABANDONED</code> no debe convertirse en requisito literal para Ubuntu.</li>
+<li>La liberación automática de <code>flock()</code> al cerrarse descriptores no demuestra que la operación protegida haya terminado correctamente.</li>
+<li>Las primitivas son diferentes; la equivalencia se evalúa por contrato funcional y resultados seguros, no por identidad de API.</li>
+<li>La estrategia exacta de identidad del recurso, permisos, namespace, timeout y adaptación de errores continúa pendiente de formalización.</li>
+</ul>
+<h2>16. FT03-TEST — Catálogo inicial de escenarios y evidencias</h2>
+<p><strong>Estado:</strong> PROPUESTA PARA REVISIÓN — TODOS LOS ESCENARIOS NO EJECUTADOS. Se proponen escenarios comunes y específicos por plataforma. Los pasos son criterios de diseño de prueba, no resultados de ejecución.</p>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Objetivo</th>
+  <th>Plataforma</th>
+  <th>Reglas / criterio</th>
+  <th>Precondiciones y estímulo</th>
+  <th>Resultado esperado</th>
+  <th>Evidencia a conservar</th>
+  <th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>TEST-01</td>
+  <td>Exclusión entre dos procesos sobre mismo ámbito</td>
+  <td>Ambas</td>
+  <td>R05-R08 / ACC-05..08</td>
+  <td>Dos procesos independientes solicitan simultáneamente mismo ámbito</td>
+  <td>Solo uno mantiene exclusión a la vez; el segundo espera o vence timeout</td>
+  <td>IDs de proceso, ámbito, tiempos y resultados</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-02</td>
+  <td>Independencia de operation_id</td>
+  <td>Ambas</td>
+  <td>R07 / ACC-07</td>
+  <td>Dos operaciones distintas sobre mismo ámbito</td>
+  <td>Compiten por la misma exclusión</td>
+  <td>operation_id, identidad de ámbito y resultados</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-03</td>
+  <td>Aislamiento de ámbitos distintos</td>
+  <td>Ambas</td>
+  <td>R05, R09 / ACC-05,09</td>
+  <td>Dos procesos solicitan ámbitos independientes</td>
+  <td>No se bloquean entre sí por colisión accidental</td>
+  <td>Identidades y cronología de adquisición</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-04</td>
+  <td>Liberación por propietario</td>
+  <td>Ambas</td>
+  <td>R01, R19 / ACC-01,19</td>
+  <td>Proceso A adquiere; proceso B intenta liberar</td>
+  <td>B no libera recurso de A</td>
+  <td>Contextos propietarios y resultados de release</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-05</td>
+  <td>Liberación repetida</td>
+  <td>Ambas</td>
+  <td>R19 / ACC-19</td>
+  <td>Adquirir y solicitar release repetidamente</td>
+  <td>Se distingue liberado previamente de nunca adquirido; no afecta a otro propietario</td>
+  <td>Resultados de cada llamada y estado</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-06</td>
+  <td>Error de liberación</td>
+  <td>Ambas</td>
+  <td>R03-R04 / ACC-03,04</td>
+  <td>Provocar condición controlada de error de liberación</td>
+  <td>Estado indeterminado; no se presume liberación ni permanencia</td>
+  <td>Error, contexto, estado posterior y diario</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-07</td>
+  <td>Timeout de adquisición</td>
+  <td>Ambas</td>
+  <td>R15-R16 / ACC-15,16</td>
+  <td>A mantiene lock; B adquiere con timeout finito</td>
+  <td>B devuelve TIMEOUT y no entra en sección crítica</td>
+  <td>Duración, timeout configurado y resultado</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-08</td>
+  <td>Cancelación durante espera</td>
+  <td>Ambas</td>
+  <td>R17 / ACC-17</td>
+  <td>B espera lock retenido por A y recibe cancelación</td>
+  <td>Espera termina controladamente; resultado distinguible; ampliación API pendiente</td>
+  <td>Señal, tiempos y resultado observado</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-09</td>
+  <td>Cancelación después de adquirir</td>
+  <td>Ambas</td>
+  <td>R18 / ACC-18</td>
+  <td>Proceso adquiere y luego recibe cancelación</td>
+  <td>No pierde propiedad inadvertidamente; operación sigue tratamiento seguro</td>
+  <td>Secuencia de cancelación y liberación</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-10</td>
+  <td>Fallo de inicialización</td>
+  <td>Ambas</td>
+  <td>R13, R37 / ACC-13,37</td>
+  <td>Retirar permiso/capacidad requerida o inducir fallo controlado</td>
+  <td>Adaptador no operativo; operación rechazada</td>
+  <td>Diagnóstico de inicialización y capacidades</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-11</td>
+  <td>Recurso de ámbito inválido</td>
+  <td>Ambas</td>
+  <td>R11-R12 / ACC-11,12</td>
+  <td>Presentar recurso que no corresponda al ámbito esperado</td>
+  <td>Validación rechaza operación</td>
+  <td>Identidad esperada/observada y motivo</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-12</td>
+  <td>Colisión de identidad</td>
+  <td>Ambas</td>
+  <td>R09 / ACC-09</td>
+  <td>Simular dos ámbitos con identificador candidato colisionante</td>
+  <td>Colisión detectada/prevenida; no comparten lock inadvertidamente</td>
+  <td>Entradas, identidad resultante y rechazo</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-13</td>
+  <td>Terminación inesperada con mutex abandonado</td>
+  <td>Windows 11</td>
+  <td>R20 / ACC-20</td>
+  <td>Proceso propietario termina abruptamente manteniendo mutex; segundo proceso adquiere</td>
+  <td>Se reconoce resultado de abandono según API y se inspecciona diario antes de publicar</td>
+  <td>Código/resultado WAIT_ABANDONED, diario y trazas</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-14</td>
+  <td>Terminación inesperada con flock</td>
+  <td>Ubuntu</td>
+  <td>R20 / ACC-20</td>
+  <td>Proceso propietario termina abruptamente con descriptor abierto; segundo proceso solicita lock</td>
+  <td>Lock puede liberarse al cerrar descriptor; no se infiere causa/recuperación; se inspecciona diario</td>
+  <td>PID, descriptor, resultado adquisición y diario</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-15</td>
+  <td>Reinicio de Backend con operación pendiente</td>
+  <td>Ambas</td>
+  <td>R21 / ACC-21</td>
+  <td>Dejar estado transaccional no terminal y reiniciar Backend</td>
+  <td>Adquiere exclusión antes de inspección; no presume finalización</td>
+  <td>Estado diario antes/después y secuencia de arranque</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-16</td>
+  <td>Reinicio de equipo</td>
+  <td>Ambas</td>
+  <td>R10, R22 / ACC-10,22</td>
+  <td>Preparar estado previo y reiniciar entorno</td>
+  <td>Reconstruye identidad, inicializa, adquiere e inspecciona diario</td>
+  <td>Identidad pre/post, diario y registros</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-17</td>
+  <td>Reinicio durante recuperación</td>
+  <td>Ambas</td>
+  <td>R23 / ACC-23</td>
+  <td>Interrumpir procedimiento de recuperación en punto controlado y reiniciar</td>
+  <td>Determina estado alcanzado antes de reanudar; no reinicia a ciegas</td>
+  <td>Diario, checkpoint y trazas de reanudación</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-18</td>
+  <td>Recuperaciones sucesivas</td>
+  <td>Ambas</td>
+  <td>R24-R26 / ACC-24..26</td>
+  <td>Ejecutar más de un intento autorizado sobre misma operación afectada</td>
+  <td>Cada intento se identifica, correlaciona y verifica estado persistido</td>
+  <td>IDs de intentos, diario y evidencias preservadas</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-19</td>
+  <td>Fallo de registro obligatorio</td>
+  <td>Ambas</td>
+  <td>R27-R29 / ACC-27..29</td>
+  <td>Inducir fallo controlado del sistema de registro</td>
+  <td>No se declara trazabilidad completa ni se publica ignorando control requerido</td>
+  <td>Error de registro y decisión operativa</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-20</td>
+  <td>Orden temporal con relojes divergentes</td>
+  <td>Ambas</td>
+  <td>R30 / ACC-30</td>
+  <td>Simular desfase/cambio de reloj entre procesos</td>
+  <td>Secuencia reconstruible sin depender exclusivamente de reloj local</td>
+  <td>Marcas temporales, secuencias y correlación</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-21</td>
+  <td>Eventos duplicados</td>
+  <td>Ambas</td>
+  <td>R31 / ACC-31</td>
+  <td>Reproducir mismo evento aparente y eventos legítimos repetidos</td>
+  <td>Duplicados identificables sin borrar historia legítima</td>
+  <td>IDs/eventos originales y clasificación</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-22</td>
+  <td>Correlación entre procesos</td>
+  <td>Ambas</td>
+  <td>R26, R32 / ACC-26,32</td>
+  <td>Ejecutar adquisición/recuperación/liberación con varios procesos</td>
+  <td>Eventos correlacionados sin transferencia de propiedad</td>
+  <td>IDs de proceso, operación, ámbito y recuperación</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-23</td>
+  <td>Fallo de comunicación Backend-adaptador</td>
+  <td>Ambas</td>
+  <td>R33 / ACC-33</td>
+  <td>Interrumpir comunicación en solicitud de acquire/release</td>
+  <td>Resultado indeterminado; solicitud enviada no se toma como éxito</td>
+  <td>Logs de ambos extremos y estado reconciliado</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-24</td>
+  <td>Reinicialización del adaptador</td>
+  <td>Ambas</td>
+  <td>R34 / ACC-34</td>
+  <td>Solicitar reinicialización con y sin exclusión mantenida</td>
+  <td>No libera inadvertidamente; si no determina estado, rechaza continuación</td>
+  <td>Estado antes/después y registros</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-25</td>
+  <td>Contrato común en ambas plataformas</td>
+  <td>Ambas</td>
+  <td>R35-R36 / ACC-35,36</td>
+  <td>Ejecutar suite contractual equivalente en Windows y Ubuntu</td>
+  <td>Resultados funcionales compatibles; incompatibilidad explícita si falla</td>
+  <td>Resultados completos por plataforma y versión</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-26</td>
+  <td>Capacidad obligatoria no disponible</td>
+  <td>Ambas</td>
+  <td>R37-R40 / ACC-37..40</td>
+  <td>Deshabilitar o impedir verificar capacidad necesaria</td>
+  <td>Adaptador no operativo; rechazo documentado</td>
+  <td>Informe de capacidades y evento de rechazo</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-27</td>
+  <td>Evidencia reproducible de capacidades</td>
+  <td>Ambas</td>
+  <td>R38 / ACC-38</td>
+  <td>Inicializar adaptador en entorno identificado</td>
+  <td>Evidencia identifica plataforma, versión y contexto</td>
+  <td>Informe íntegro, hash/identificador y configuración</td>
+  <td>NO EJECUTADO</td>
+</tr>
+<tr>
+  <td>TEST-28</td>
+  <td>Rechazo seguro por condición no verificable</td>
+  <td>Ambas</td>
+  <td>R39-R40 / ACC-39,40</td>
+  <td>Introducir condición necesaria desconocida/no verificable</td>
+  <td>Operación rechazada y diferenciada de timeout/error/cancelación</td>
+  <td>Ámbito, operación, condición y motivo</td>
+  <td>NO EJECUTADO</td>
+</tr>
+</tbody>
+</table>
+<h3>17.1 Estados de ejecución</h3>
+<table>
+<thead>
+<tr>
+  <th>Estado</th>
+  <th>Significado</th>
+  <th>Condición de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>NO EJECUTADO</td>
+  <td>No existe ejecución acreditada</td>
+  <td>Estado inicial de todos los escenarios de esta versión</td>
+</tr>
+<tr>
+  <td>EJECUTADO CONFORME</td>
+  <td>Ejecución completada con resultado esperado</td>
+  <td>Requiere evidencia revisable y entorno identificado</td>
+</tr>
+<tr>
+  <td>EJECUTADO NO CONFORME</td>
+  <td>Ejecución completada con desviación</td>
+  <td>Requiere registrar resultado observado y hallazgo</td>
+</tr>
+<tr>
+  <td>BLOQUEADO</td>
+  <td>No pudo ejecutarse por dependencia o condición</td>
+  <td>Registrar causa, plataforma y dependencia</td>
+</tr>
+</tbody>
+</table>
+<p>Ningún escenario de la matriz se considera ejecutado por el hecho de haber sido definido.</p>
+<h2>17. Estado de las matrices en FT-03 v0.3</h2>
+<table>
+<thead>
+<tr>
+  <th>Línea</th>
+  <th>Cobertura incorporada</th>
+  <th>Estado</th>
+  <th>Qué falta para cierre documental</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>FT03-ACC</td>
+  <td>40 criterios ACC-01..ACC-40, trazados a FT03-R01..R40</td>
+  <td>APROBADA DOCUMENTALMENTE — NO EJECUTADA</td>
+  <td>La aprobación documental está registrada; resta implementar y ejecutar las verificaciones y conservar evidencias</td>
+</tr>
+<tr>
+  <td>FT03-FAL</td>
+  <td>20 familias de fallos y respuestas seguras</td>
+  <td>PROPUESTA PARA REVISIÓN</td>
+  <td>Revisar cobertura, severidad/prioridad si corresponde y límites receptores de recuperación</td>
+</tr>
+<tr>
+  <td>FT03-CMP</td>
+  <td>14 aspectos comparativos Windows 11 / Ubuntu</td>
+  <td>PROPUESTA PARA REVISIÓN</td>
+  <td>Confirmar capacidades obligatorias y requisitos por plataforma; validar técnicamente más adelante</td>
+</tr>
+<tr>
+  <td>FT03-TEST</td>
+  <td>28 escenarios iniciales</td>
+  <td>PROPUESTA PARA REVISIÓN — NO EJECUTADOS</td>
+  <td>Revisar precondiciones, pasos, resultados y evidencias; aprobar plan antes de ejecutar</td>
+</tr>
+</tbody>
+</table>
+<p>Las cuatro líneas se desarrollaron en paralelo a nivel documental inicial. La auditoría cruzada, la resolución de hallazgos y la aprobación de cada matriz permanecen pendientes.</p>
+<h2>18. Relación con los documentos receptores</h2>
+<table>
+<thead>
+<tr>
+  <th>Documento</th>
+  <th>Relación con FT-03</th>
+  <th>Tratamiento previsto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>DT-BE-04</td>
+  <td>Documento receptor principal del mecanismo de exclusión asociado a la publicación de configuración</td>
+  <td>Evaluar incorporación de formalizaciones aprobadas en una revisión posterior; no modificar v0.2 durante este trabajo</td>
+</tr>
+<tr>
+  <td>DT-BE-06</td>
+  <td>Receptor de formalizaciones de recuperación general y aspectos de trazabilidad que le correspondan</td>
+  <td>Transferir únicamente contenidos dentro de su responsabilidad y con trazabilidad</td>
+</tr>
+<tr>
+  <td>DT-BE-07</td>
+  <td>Receptor de escenarios y pruebas técnicas</td>
+  <td>Incorporar escenarios y evidencias cuando estén formalizados y aprobados</td>
+</tr>
+<tr>
+  <td>DT-BE integral</td>
+  <td>Documento rector del diseño integral del Backend</td>
+  <td>Actualizar solo después de aprobar los documentos receptores y preparar una revisión acumulativa</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Fin de FT-03 v0.3 — FT03-ACC aprobada documentalmente; restantes matrices en desarrollo.</strong></p>
+</article></div></body></html>

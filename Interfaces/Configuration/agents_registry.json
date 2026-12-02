@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "registry_version": "0.1.0",
+  "last_updated": "2026-11-13T14:59:55Z",
+  "agents": [
+    {
+      "agent_id": "ORION",
+      "agent_name": "ORION",
+      "agent_type": "coordinator",
+      "description": "Coordinador central de GIAR-ORION: políticas, asignación de tareas, permisos, supervisión y consolidación de resultados.",
+      "agent_version": "0.0.0",
+      "registration_date": "2026-11-13T14:59:55Z",
+      "enabled": false,
+      "lifecycle_state": "REGISTERED",
+      "runtime": {
+        "agent_root": "Agents/ORION/",
+        "entry_point": null,
+        "working_directory": "Agents/ORION/",
+        "execution_mode": "local_process"
+      }
+    },
+    {
+      "agent_id": "ORION-LANGUAGES",
+      "agent_name": "ORION Languages",
+      "agent_type": "specialized",
+      "description": "Agente especializado en traducción, interpretación y enseñanza de idiomas.",
+      "agent_version": "0.0.0",
+      "registration_date": "2026-11-13T14:59:55Z",
+      "enabled": false,
+      "lifecycle_state": "REGISTERED",
+      "runtime": {
+        "agent_root": "Agents/ORION-LANGUAGES/",
+        "entry_point": null,
+        "working_directory": "Agents/ORION-LANGUAGES/",
+        "execution_mode": "local_process"
+      }
+    },
+    {
+      "agent_id": "ORION-MARKETING",
+      "agent_name": "ORION Marketing",
+      "agent_type": "specialized",
+      "description": "Agente especializado en investigación de mercado, proveedores, productos, comparaciones y costes.",
+      "agent_version": "0.0.0",
+      "registration_date": "2026-11-13T14:59:55Z",
+      "enabled": false,
+      "lifecycle_state": "REGISTERED",
+      "runtime": {
+        "agent_root": "Agents/ORION-MARKETING/",
+        "entry_point": null,
+        "working_directory": "Agents/ORION-MARKETING/",
+        "execution_mode": "local_process"
+      }
+    },
+    {
+      "agent_id": "ORION-ROBOTICS",
+      "agent_name": "ORION Robotics",
+      "agent_type": "specialized",
+      "description": "Agente especializado en robótica, simulación, aprendizaje por refuerzo, investigación y desarrollo.",
+      "agent_version": "0.0.0",
+      "registration_date": "2026-11-13T14:59:55Z",
+      "enabled": false,
+      "lifecycle_state": "REGISTERED",
+      "runtime": {
+        "agent_root": "Agents/ORION-ROBOTICS/",
+        "entry_point": null,
+        "working_directory": "Agents/ORION-ROBOTICS/",
+        "execution_mode": "local_process"
+      }
+    },
+    {
+      "agent_id": "ORION-SECURITY",
+      "agent_name": "ORION Security",
+      "agent_type": "specialized",
+      "description": "Agente especializado en seguridad informática y análisis de amenazas.",
+      "agent_version": "0.0.0",
+      "registration_date": "2026-11-13T14:59:55Z",
+      "enabled": false,
+      "lifecycle_state": "REGISTERED",
+      "runtime": {
+        "agent_root": "Agents/ORION-SECURITY/",
+        "entry_point": null,
+        "working_directory": "Agents/ORION-SECURITY/",
+        "execution_mode": "local_process"
+      }
+    },
+    {
+      "agent_id": "ORION-SOFTWARE",
+      "agent_name": "ORION Software",
+      "agent_type": "specialized",
+      "description": "Agente especializado en programación e ingeniería de software.",
+      "agent_version": "0.0.0",
+      "registration_date": "2026-11-13T14:59:55Z",
+      "enabled": false,
+      "lifecycle_state": "REGISTERED",
+      "runtime": {
+        "agent_root": "Agents/ORION-SOFTWARE/",
+        "entry_point": null,
+        "working_directory": "Agents/ORION-SOFTWARE/",
+        "execution_mode": "local_process"
+      }
+    }
+  ]
+}

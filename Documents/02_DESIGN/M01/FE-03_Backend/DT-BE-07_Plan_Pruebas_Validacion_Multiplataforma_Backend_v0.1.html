@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/>
+<title>DT-BE-07 — Plan de pruebas y validación multiplataforma</title>
+<style>
+
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  
+
+
+
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; background: #f3f5f8; }
+  body { box-sizing: border-box; max-width: 1500px; width: min(100% - 48px, 1450px); margin: 28px auto; padding: 48px 64px; background: #fff; color: #202b38; line-height: 1.58; box-shadow: 0 4px 28px rgba(20,40,65,.10); overflow-wrap: anywhere; }
+  #TOC { background: #f5f7fa; border: 1px solid #d8e0e9; border-left: 4px solid #174a78; padding: 22px 30px; margin: 28px 0 42px; }
+  #TOC > ul { columns: 2; column-gap: 42px; }
+  #TOC li { break-inside: avoid; margin: 4px 0; }
+  h1, h2, h3, h4 { color: #123f68; line-height: 1.25; }
+  h1 { border-bottom: 2px solid #174a78; padding-bottom: .35em; }
+  h2 { margin-top: 2.2em; border-bottom: 1px solid #d5dee8; padding-bottom: .25em; }
+  table { display: table; width: 100%; border-collapse: collapse; margin: 1.3em 0 2em; font-size: .94em; }
+  thead { background: #eaf0f6; }
+  th, td { border: 1px solid #cbd5df; padding: 9px 11px; vertical-align: top; text-align: left; }
+  tr { break-inside: avoid; }
+  blockquote { background: #f6f8fa; border-left: 4px solid #7895b2; padding: 12px 18px; margin-left: 0; }
+  pre { background: #f4f6f8; border: 1px solid #dce3ea; padding: 14px; white-space: pre-wrap; }
+  code { overflow-wrap: anywhere; }
+  a { color: #145b91; }
+  @media (max-width: 800px) { body { width: auto; margin: 0; padding: 22px; box-shadow: none; } #TOC > ul { columns: 1; } table { display: block; overflow-x: auto; } }
+  @media print { html { background: #fff; } body { width: auto; max-width: none; margin: 0; padding: 12mm; box-shadow: none; } #TOC > ul { columns: 2; } a { color: inherit; text-decoration: none; } }
+  
+
+
+
+
+/* Ajuste exclusivo de anchuras para la Matriz Maestra del apartado 12. */
+#pendientes-matriz-v12 {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#pendientes-matriz-v12 th:nth-child(1),
+#pendientes-matriz-v12 td:nth-child(1) { width: 7%; }
+#pendientes-matriz-v12 th:nth-child(2),
+#pendientes-matriz-v12 td:nth-child(2) { width: 8%; }
+#pendientes-matriz-v12 th:nth-child(3),
+#pendientes-matriz-v12 td:nth-child(3) { width: 18%; }
+#pendientes-matriz-v12 th:nth-child(4),
+#pendientes-matriz-v12 td:nth-child(4) { width: 10%; }
+#pendientes-matriz-v12 th:nth-child(5),
+#pendientes-matriz-v12 td:nth-child(5) { width: 45%; }
+#pendientes-matriz-v12 th:nth-child(6),
+#pendientes-matriz-v12 td:nth-child(6) { width: 12%; }
+#pendientes-matriz-v12 th,
+#pendientes-matriz-v12 td {
+  box-sizing: border-box;
+  padding: 0.45em 0.55em;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+
+
+/* DT-BE v2.6: contenedores de tablas para desplazamiento horizontal sin alterar el layout tabular. */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.3em 0 2em; -webkit-overflow-scrolling: touch; }
+.table-wrap table { margin: 0; }
+@media (max-width: 800px) { .table-wrap table { display: table; min-width: 640px; } }
+
+
+
+/* Restauración del estilo de tablas de referencia v2.3.
+   Evita que las reglas genéricas de Pandoc alteren bordes, espaciado y filas. */
+table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: .94em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+thead { background: #eaf0f6; }
+tbody {
+  margin-top: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+th, td {
+  border: 1px solid #cbd5df !important;
+  padding: 9px 11px !important;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+th { border-top: 1px solid #cbd5df !important; }
+td { border-top: 1px solid #cbd5df !important; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) { background: #f7f9fb; }
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.3em 0 2em;
+}
+.table-wrap table { width: 100%; min-width: 720px; margin: 0; }
+@media (max-width: 800px) {
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .table-wrap table { display: table !important; min-width: 680px; }
+}
+@media print {
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; }
+}
+
+</style></head><body><h1>GIAR-ORION — Technical Design</h1>
+<nav id="TOC" role="doc-toc"><p><strong>Índice</strong></p><ul><li><a href="#dt-be-07-plan-de-pruebas-y-validación-multiplataforma-del-backend">DT-BE-07 — Plan de pruebas y validación multiplataforma del Backend</a></li><li><a href="#historial-de-versiones">Historial de versiones</a></li><li><a href="#convenciones-de-estado">Convenciones de estado</a></li><li><a href="#1-objetivo">1. Objetivo</a></li><li><a href="#2-alcance">2. Alcance</a><ul><li><a href="#21-incluido">2.1 Incluido</a></li><li><a href="#22-fuera-del-alcance">2.2 Fuera del alcance</a></li></ul></li><li><a href="#3-referencias-y-restricciones-de-diseño">3. Referencias y restricciones de diseño</a></li><li><a href="#4-estrategia-general-de-pruebas">4. Estrategia general de pruebas</a><ul><li><a href="#41-niveles">4.1 Niveles</a></li><li><a href="#42-principios">4.2 Principios</a></li></ul></li><li><a href="#5-plataformas-y-entornos">5. Plataformas y entornos</a><ul><li><a href="#51-plataformas-objetivo">5.1 Plataformas objetivo</a></li><li><a href="#52-registro-de-entorno">5.2 Registro de entorno</a></li><li><a href="#53-entornos-separados">5.3 Entornos separados</a></li></ul></li><li><a href="#6-preparación-y-precondiciones">6. Preparación y precondiciones</a></li><li><a href="#7-matriz-de-pruebas-arquitectónicas-y-de-arranque">7. Matriz de pruebas arquitectónicas y de arranque</a></li><li><a href="#8-matriz-de-api-y-contratos">8. Matriz de API y contratos</a></li><li><a href="#9-matriz-de-configuración-y-registro">9. Matriz de configuración y registro</a></li><li><a href="#10-matriz-de-estados-disponibilidad-y-ciclo-de-vida">10. Matriz de estados, disponibilidad y ciclo de vida</a></li><li><a href="#11-matriz-de-seguridad">11. Matriz de seguridad</a></li><li><a href="#12-matriz-de-errores-y-recuperación">12. Matriz de errores y recuperación</a></li><li><a href="#13-matriz-de-compatibilidad-multiplataforma">13. Matriz de compatibilidad multiplataforma</a></li><li><a href="#14-pruebas-de-regresión-y-preservación">14. Pruebas de regresión y preservación</a></li><li><a href="#15-criterios-generales-de-aceptación">15. Criterios generales de aceptación</a></li><li><a href="#16-gestión-de-defectos">16. Gestión de defectos</a></li><li><a href="#17-evidencias-y-estructura-documental">17. Evidencias y estructura documental</a></li><li><a href="#18-decisiones-propuestas">18. Decisiones propuestas</a></li><li><a href="#19-pendientes">19. Pendientes</a></li><li><a href="#20-criterios-de-aceptación-documental">20. Criterios de aceptación documental</a></li></ul></nav><h2 id="dt-be-07-plan-de-pruebas-y-validación-multiplataforma-del-backend">DT-BE-07 — Plan de pruebas y validación multiplataforma del Backend</h2>
+<p><strong>Código:</strong> DT-BE-07  </p>
+<p><strong>Versión:</strong> 0.1  </p>
+<p><strong>Fecha:</strong> 14/11/2026  </p>
+<p><strong>Estado:</strong> BORRADOR PARA REVISIÓN  </p>
+<p><strong>Ámbito:</strong> FE-03 — Backend de la interfaz principal  </p>
+<p><strong>Documentos relacionados:</strong> DT-BE-01 a DT-BE-06; DES-M01; DES-M16; DES-M20 v0.8  </p>
+<p><strong>Ubicación prevista:</strong> <code>GIAR-ORION/02_DESIGN/FE-03/</code></p>
+<blockquote>**Nota de estado:** este documento define un plan y criterios de validación. No contiene resultados de ejecución. No se declara que el Backend, sus adaptadores ni sus mecanismos de seguridad estén implementados. Las pruebas que dependan de contratos o mecanismos todavía pendientes deberán completarse cuando esas definiciones estén aprobadas.</blockquote>
+<hr class="rule"/>
+<h1>Control documental</h1>
+<h2 id="historial-de-versiones">Historial de versiones</h2>
+<table class="doc-table">
+<tr><th>Versión</th><th>Fecha</th><th>Cambios</th><th>Estado</th></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>0.1</td><td>14/11/2026</td><td>Primera versión del plan de pruebas funcionales, arquitectónicas, de seguridad, recuperación y compatibilidad multiplataforma del Backend.</td><td>Borrador para revisión</td></tr>
+</table>
+<h2 id="convenciones-de-estado">Convenciones de estado</h2>
+<p class="list-item">• **APROBADA:** decisión aceptada expresamente.</p>
+<p class="list-item">• **PROPUESTA:** solución técnica pendiente de aprobación.</p>
+<p class="list-item">• **PENDIENTE:** definición o evidencia que debe completarse.</p>
+<p class="list-item">• **PLANIFICADA:** prueba definida, todavía no ejecutada.</p>
+<p class="list-item">• **PASS:** prueba ejecutada con resultado conforme y evidencia registrada.</p>
+<p class="list-item">• **FAIL:** prueba ejecutada con resultado no conforme.</p>
+<p class="list-item">• **BLOCKED:** prueba no ejecutable por dependencia pendiente.</p>
+<p class="list-item">• **NOT RUN:** prueba todavía no ejecutada.</p>
+<p class="list-item">• **NO APLICA:** prueba justificada como no aplicable.</p>
+<hr class="rule"/>
+<h1 id="1-objetivo">1. Objetivo</h1>
+<p>Establecer el plan de pruebas y los criterios de aceptación del Backend de GIAR-ORION, verificando su arquitectura, contratos, comportamiento funcional, seguridad, manejo de errores, recuperación y compatibilidad con Windows 11 y Ubuntu.</p>
+<p>El documento define qué debe probarse, bajo qué condiciones y qué evidencia debe conservarse. No sustituye la implementación ni acredita resultados.</p>
+<h1 id="2-alcance">2. Alcance</h1>
+<h2 id="21-incluido">2.1 Incluido</h2>
+<p class="list-item">• Instalación y preparación del entorno de pruebas.</p>
+<p class="list-item">• Arranque, disponibilidad y cierre del Backend como proceso independiente.</p>
+<p class="list-item">• API REST local y contratos JSON.</p>
+<p class="list-item">• Separación de responsabilidades y límites arquitectónicos.</p>
+<p class="list-item">• Registro y consulta de agentes.</p>
+<p class="list-item">• Enrutamiento de solicitudes a agentes y coordinación con ORION.</p>
+<p class="list-item">• Integración mediante adaptadores.</p>
+<p class="list-item">• Gestión de configuración y validación.</p>
+<p class="list-item">• Estados operativos y ciclo de vida.</p>
+<p class="list-item">• Seguridad, autenticación y autorización una vez definidos sus mecanismos.</p>
+<p class="list-item">• Tratamiento de errores, timeouts y límites.</p>
+<p class="list-item">• Logs, auditoría y correlación.</p>
+<p class="list-item">• Recuperación ante fallos.</p>
+<p class="list-item">• Pruebas multiplataforma Windows 11 y Ubuntu.</p>
+<p class="list-item">• Pruebas de operación local sin conectividad externa obligatoria.</p>
+<p class="list-item">• Regresión para preservar los comportamientos y decisiones aprobados.</p>
+<h2 id="22-fuera-del-alcance">2.2 Fuera del alcance</h2>
+<p class="list-item">• Validación interna de la calidad de inferencia de cada agente.</p>
+<p class="list-item">• Pruebas de entrenamiento o rendimiento de modelos de IA.</p>
+<p class="list-item">• Validación funcional interna de ORION CORE o del Message Broker.</p>
+<p class="list-item">• Pruebas internas de los contratos C20-001 a C20-012 y C20-T01 a C20-T04.</p>
+<p class="list-item">• Certificación formal de seguridad.</p>
+<p class="list-item">• Pruebas de carga a gran escala o despliegue distribuido, salvo que se aprueben requisitos cuantitativos específicos.</p>
+<p class="list-item">• Pruebas de la interfaz gráfica que no dependan del Backend.</p>
+<h1 id="3-referencias-y-restricciones-de-diseño">3. Referencias y restricciones de diseño</h1>
+<p class="list-item">1. FE03-DEC-001: Backend inicial con Python + FastAPI + Uvicorn, API REST local, JSON, Windows 11/Ubuntu y escucha inicial en `127.0.0.1`.</p>
+<p class="list-item">2. FE03-DEC-006: arquitectura compatible con agentes en procesos independientes mediante adaptadores, sin exigir que todos lo sean desde el inicio.</p>
+<p class="list-item">3. FE03-DEC-007: gestor de arranque externo inicia Backend y ORION como procesos separados; Backend no inicia ni ejecuta ORION internamente.</p>
+<p class="list-item">4. FE03-DEC-008: conversación individual directa con agente especializado y coordinación multiagente a cargo de ORION; no se debe introducir intermediación obligatoria de ORION en una conversación individual.</p>
+<p class="list-item">5. DES-M01: Backend como único responsable de modificar el registro global; Frontend no escribe directamente archivos globales.</p>
+<p class="list-item">6. DES-M16: separación entre estado administrativo, visibilidad, habilitación y estado operativo.</p>
+<p class="list-item">7. DT-BE-02: estructura y límites internos del Backend aprobados.</p>
+<p class="list-item">8. DT-BE-03: contratos REST y modelos JSON; los casos que dependan de contratos exactos deben cotejar su versión aprobada.</p>
+<p class="list-item">9. DT-BE-04: servicio de configuración, validación y persistencia.</p>
+<p class="list-item">10. DT-BE-05: estados, disponibilidad y ciclo de vida.</p>
+<p class="list-item">11. DT-BE-06 v0.1: seguridad, errores y recuperación, aprobado por el usuario en esta continuidad documental.</p>
+<p class="list-item">12. DES-M20 v0.8: ARC-003 establece que la comunicación entre agentes especializados pasa inicialmente por el Message Broker de ORION CORE. Este plan no prueba ni modifica el Broker.</p>
+<p>La aprobación documental de una decisión no demuestra implementación ni conformidad técnica.</p>
+<h1 id="4-estrategia-general-de-pruebas">4. Estrategia general de pruebas</h1>
+<h2 id="41-niveles">4.1 Niveles</h2>
+<table class="doc-table">
+<tr><th>Nivel</th><th>Propósito</th><th>Ejemplos</th><th>Evidencia</th></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>Unitarias</td><td>Verificar funciones y reglas aisladas</td><td>Validadores, dominio, autorización, mapeo de errores</td><td>Reporte de test</td></tr>
+<tr><td>Integración</td><td>Verificar interacción entre componentes</td><td>API-servicios, servicios-adaptadores, configuración</td><td>Logs y resultados</td></tr>
+<tr><td>Contrato</td><td>Verificar compatibilidad de interfaces</td><td>Requests/responses JSON, códigos HTTP, adaptadores</td><td>Casos contractuales</td></tr>
+<tr><td>Sistema</td><td>Verificar el Backend como servicio</td><td>Arranque, consulta, operación, cierre</td><td>Reporte de ejecución</td></tr>
+<tr><td>Seguridad</td><td>Verificar controles y límites</td><td>Acceso no autorizado, secretos, entradas inválidas</td><td>Informe de seguridad</td></tr>
+<tr><td>Recuperación</td><td>Verificar comportamiento ante fallos</td><td>Agente caído, timeout, configuración dañada</td><td>Registro antes/después</td></tr>
+<tr><td>Compatibilidad</td><td>Verificar Windows 11 y Ubuntu</td><td>Instalación, arranque y casos comunes</td><td>Matriz por plataforma</td></tr>
+<tr><td>Regresión</td><td>Evitar romper decisiones y funciones aprobadas</td><td>API, registro, rutas, adaptadores, estados</td><td>Comparación de resultados</td></tr>
+</table>
+<h2 id="42-principios">4.2 Principios</h2>
+<p class="list-item">• Las pruebas deben ser reproducibles y registrar versión de código, configuración, sistema operativo y dependencias.</p>
+<p class="list-item">• Los resultados deben distinguirse de las expectativas y de los criterios de aceptación.</p>
+<p class="list-item">• Una prueba bloqueada por una definición pendiente no se marcará como PASS.</p>
+<p class="list-item">• No se simulará evidencia de ejecución.</p>
+<p class="list-item">• Los fallos deberán vincularse a un requisito, contrato, decisión o componente.</p>
+<p class="list-item">• Se preservarán los logs y datos mínimos necesarios para reproducir el problema.</p>
+<p class="list-item">• Las pruebas destructivas se ejecutarán en entornos aislados y con datos descartables.</p>
+<p class="list-item">• Las pruebas de seguridad usarán valores señuelo, nunca credenciales reales.</p>
+<h1 id="5-plataformas-y-entornos">5. Plataformas y entornos</h1>
+<h2 id="51-plataformas-objetivo">5.1 Plataformas objetivo</h2>
+<table class="doc-table">
+<tr><th>Plataforma</th><th>Objetivo</th><th>Estado de validación</th></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>Windows 11</td><td>Compatibilidad obligatoria</td><td>PENDIENTE de ejecución</td></tr>
+<tr><td>Ubuntu</td><td>Compatibilidad obligatoria</td><td>PENDIENTE de ejecución</td></tr>
+</table>
+<p>La versión exacta de Ubuntu y sus requisitos de sistema deberán fijarse en la matriz de entorno antes de ejecutar la campaña formal. No se presume compatibilidad por el mero hecho de utilizar Python.</p>
+<h2 id="52-registro-de-entorno">5.2 Registro de entorno</h2>
+<p>Cada ejecución debe registrar:</p>
+<p class="list-item">• Sistema operativo y versión/build.</p>
+<p class="list-item">• Arquitectura (x86-64 u otra, si se incorpora).</p>
+<p class="list-item">• Versión de Python utilizada.</p>
+<p class="list-item">• Versiones de FastAPI, Uvicorn y dependencias instaladas.</p>
+<p class="list-item">• Versión/commit del Backend.</p>
+<p class="list-item">• Configuración efectiva sin secretos.</p>
+<p class="list-item">• Fecha y hora de ejecución.</p>
+<p class="list-item">• Identificador de campaña y ejecutor.</p>
+<p class="list-item">• Resultado y ubicación de evidencias.</p>
+<h2 id="53-entornos-separados">5.3 Entornos separados</h2>
+<p>Se recomienda mantener, como mínimo:</p>
+<p class="list-item">• **DEV:** desarrollo y pruebas unitarias.</p>
+<p class="list-item">• **TEST:** integración, contratos y sistema.</p>
+<p class="list-item">• **SECURITY:** pruebas de seguridad aisladas.</p>
+<p class="list-item">• **PRE-RELEASE:** regresión y validación previa a una versión.</p>
+<p>Esta separación es una propuesta organizativa. No exige infraestructura distribuida ni servicios externos.</p>
+<h1 id="6-preparación-y-precondiciones">6. Preparación y precondiciones</h1>
+<p>Antes de ejecutar pruebas de sistema:</p>
+<p class="list-item">1. El código del Backend debe estar disponible en `Interfaces/Backend/`.</p>
+<p class="list-item">2. La configuración global debe encontrarse en `Interfaces/Configuration/`, según la estructura aprobada.</p>
+<p class="list-item">3. Los esquemas y datos de prueba deben corresponder a las versiones documentales aprobadas.</p>
+<p class="list-item">4. Los agentes de prueba deben identificarse claramente como simulados o reales.</p>
+<p class="list-item">5. ORION debe iniciarse por el mecanismo externo previsto, no importarse ni iniciarse desde el Backend.</p>
+<p class="list-item">6. Los procesos de prueba deben ejecutarse con permisos mínimos.</p>
+<p class="list-item">7. Los directorios de datos deben ser descartables o contar con respaldo.</p>
+<p class="list-item">8. Los secretos de prueba deben ser ficticios y no reutilizar credenciales reales.</p>
+<p class="list-item">9. Las pruebas que requieran contratos todavía no consolidados deberán marcarse BLOCKED.</p>
+<h1 id="7-matriz-de-pruebas-arquitectónicas-y-de-arranque">7. Matriz de pruebas arquitectónicas y de arranque</h1>
+<table class="doc-table">
+<tr><th>ID</th><th>Prueba</th><th>Procedimiento resumido</th><th>Resultado esperado</th><th>Estado</th></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>BE07-ARC-001</td><td>Backend como proceso independiente</td><td>Iniciar Backend sin iniciar Frontend</td><td>Backend inicia y atiende su API de forma independiente</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-ARC-002</td><td>Separación Frontend/Backend</td><td>Detener Frontend durante operación controlada</td><td>Backend conserva su proceso y estado</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-ARC-003</td><td>Escucha local</td><td>Inspeccionar dirección de escucha</td><td>Sólo `127.0.0.1` en configuración inicial</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-ARC-004</td><td>No exposición por defecto</td><td>Intentar conexión desde otra interfaz/equipo de prueba</td><td>No existe exposición de red no autorizada</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-ARC-005</td><td>Separación de ORION</td><td>Iniciar Backend sin importar ni ejecutar ORION</td><td>Backend no crea ni inicia el proceso ORION</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-ARC-006</td><td>Supervisión de ORION</td><td>Iniciar ORION externamente y consultar disponibilidad</td><td>Backend observa y comunica el estado mediante el adaptador definido</td><td>BLOCKED hasta contrato/adaptador</td></tr>
+<tr><td>BE07-ARC-007</td><td>Estructura de dependencias</td><td>Inspeccionar imports y dependencias</td><td>Se respetan los límites API → Application → Domain y adaptadores</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-ARC-008</td><td>Preservación de ORION-ROBOTICS</td><td>Verificar configuración de integración</td><td>Se conserva `main_multilinea.py` como entrada oficial</td><td>PLANIFICADA</td></tr>
+</table>
+<h1 id="8-matriz-de-api-y-contratos">8. Matriz de API y contratos</h1>
+<p>Los métodos, rutas, payloads y códigos exactos deberán tomarse de la versión aprobada de DT-BE-03. Este plan no fija rutas ni contratos nuevos.</p>
+<table class="doc-table">
+<tr><th>ID</th><th>Prueba</th><th>Procedimiento resumido</th><th>Resultado esperado</th><th>Estado</th></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>BE07-API-001</td><td>Contrato de salud</td><td>Consultar operación de salud definida en DT-BE-03</td><td>Respuesta conforme al esquema aprobado</td><td>BLOCKED si contrato no consolidado</td></tr>
+<tr><td>BE07-API-002</td><td>Contrato de agentes</td><td>Consultar listado/detalle según contrato</td><td>Datos y tipos conforme al esquema</td><td>BLOCKED</td></tr>
+<tr><td>BE07-API-003</td><td>Solicitud directa a agente</td><td>Enviar solicitud a agente habilitado</td><td>Se enruta al agente seleccionado sin intermediación obligatoria de ORION</td><td>BLOCKED</td></tr>
+<tr><td>BE07-API-004</td><td>Solicitud a ORION</td><td>Enviar solicitud dirigida a ORION</td><td>ORION recibe la solicitud mediante adaptador y conserva coordinación</td><td>BLOCKED</td></tr>
+<tr><td>BE07-API-005</td><td>Campos obligatorios</td><td>Omitir campos obligatorios</td><td>Error contractual definido, sin ejecución</td><td>BLOCKED</td></tr>
+<tr><td>BE07-API-006</td><td>Tipos inválidos</td><td>Enviar tipos incompatibles</td><td>Rechazo de validación</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-API-007</td><td>Identificador inexistente</td><td>Solicitar agente inexistente</td><td>Error de recurso no encontrado según contrato</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-API-008</td><td>Compatibilidad JSON</td><td>Enviar y recibir JSON válido</td><td>Serialización/deserialización conforme al contrato</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-API-009</td><td>Error uniforme</td><td>Provocar errores controlados</td><td>Formato común y código estable</td><td>BLOCKED hasta cotejo DT-BE-03/06</td></tr>
+<tr><td>BE07-API-010</td><td>Operación asíncrona, si está prevista</td><td>Solicitar operación asíncrona y consultar resultado</td><td>Identificador y resultado conforme al contrato aprobado</td><td>BLOCKED</td></tr>
+</table>
+<h1 id="9-matriz-de-configuración-y-registro">9. Matriz de configuración y registro</h1>
+<table class="doc-table">
+<tr><th>ID</th><th>Prueba</th><th>Procedimiento resumido</th><th>Resultado esperado</th><th>Estado</th></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>BE07-CFG-001</td><td>Carga inicial</td><td>Iniciar con configuración válida</td><td>Backend carga y valida los registros</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-002</td><td>Configuración estructural inválida</td><td>Proporcionar archivo que incumple esquema</td><td>Se rechaza y se conserva última configuración válida</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-003</td><td>Configuración semánticamente inválida</td><td>Usar referencias o combinaciones incoherentes</td><td>Se rechaza antes de aplicar</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-004</td><td>Ruta inexistente</td><td>Configurar entry point inexistente</td><td>No se declara agente operativo por esa sola configuración</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-005</td><td>Ruta no autorizada</td><td>Usar ruta absoluta/traversal no permitida</td><td>Se rechaza sin acceder fuera de raíz autorizada</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-006</td><td>Escritura exclusiva Backend</td><td>Intentar modificación directa desde Frontend</td><td>Frontend no modifica registro global</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-007</td><td>Cambio válido sin reinicio</td><td>Aplicar cambio válido</td><td>Cambio se aplica según mecanismo aprobado sin reiniciar Backend</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-CFG-008</td><td>Concurrencia</td><td>Ejecutar dos modificaciones concurrentes controladas</td><td>Se evita sobrescritura silenciosa y se informa conflicto conforme al diseño</td><td>BLOCKED hasta contrato DT-BE-04</td></tr>
+<tr><td>BE07-CFG-009</td><td>Recuperación de última válida</td><td>Interrumpir/invalidar actualización en entorno aislado</td><td>No queda configuración parcial activa</td><td>BLOCKED hasta detalle DT-BE-04</td></tr>
+<tr><td>BE07-CFG-010</td><td>ORION protegido</td><td>Intentar deshabilitar ORION mediante administración ordinaria</td><td>Operación rechazada según reglas aprobadas</td><td>PLANIFICADA</td></tr>
+</table>
+<h1 id="10-matriz-de-estados-disponibilidad-y-ciclo-de-vida">10. Matriz de estados, disponibilidad y ciclo de vida</h1>
+<p>Las pruebas utilizarán el catálogo operativo vigente de DES-M16 y DT-BE-05. No se sustituirá por catálogos históricos de otros diseños.</p>
+<table class="doc-table">
+<tr><th>ID</th><th>Prueba</th><th>Procedimiento resumido</th><th>Resultado esperado</th><th>Estado</th></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>BE07-STS-001</td><td>Separación de dimensiones</td><td>Comparar registro, visibilidad, habilitación y estado operativo</td><td>No se infieren unas dimensiones de otras</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-002</td><td>Agente habilitado sin proceso</td><td>Mantener enabled y no iniciar proceso</td><td>No se informa READY sin evidencia de salud</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-003</td><td>Agente deshabilitado</td><td>Deshabilitar agente y enviar nueva solicitud</td><td>Se impide nueva solicitud conforme a reglas</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-004</td><td>Transición a BUSY</td><td>Enviar tarea y observar estado</td><td>BUSY refleja actividad real conforme a DT-BE-05</td><td>BLOCKED hasta reglas exactas</td></tr>
+<tr><td>BE07-STS-005</td><td>Fin de tarea</td><td>Completar tarea</td><td>El estado vuelve al valor correspondiente según condiciones reales</td><td>BLOCKED</td></tr>
+<tr><td>BE07-STS-006</td><td>Agente no disponible</td><td>Detener agente de prueba</td><td>Backend informa estado operativo no disponible</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-007</td><td>Recuperación</td><td>Restaurar agente y repetir comprobación</td><td>Estado sólo vuelve a READY tras verificación satisfactoria</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-008</td><td>ORION no disponible</td><td>Detener ORION externamente</td><td>Backend informa indisponibilidad sin afirmar que lo inició o reinició</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-009</td><td>Conversación directa con ORION ausente</td><td>Con Backend y agente directo operativos, solicitar conversación individual</td><td>Continúa sólo si el flujo no depende de ORION</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-STS-010</td><td>Eventos de estado</td><td>Provocar transiciones controladas</td><td>Eventos registrables y correlacionables</td><td>PLANIFICADA</td></tr>
+</table>
+<h1 id="11-matriz-de-seguridad">11. Matriz de seguridad</h1>
+<p>Las pruebas de esta sección requieren que los mecanismos propuestos por DT-BE-06 hayan sido definidos e implementados. Hasta entonces, los casos correspondientes permanecen PLANIFICADOS o BLOCKED.</p>
+<table class="doc-table">
+<tr><th>ID</th><th>Prueba</th><th>Procedimiento resumido</th><th>Resultado esperado</th><th>Estado</th></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>BE07-SEC-001</td><td>Solicitud sin autenticación</td><td>Acceder a operación protegida sin credencial</td><td>Rechazo conforme al mecanismo aprobado</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-002</td><td>Credencial inválida</td><td>Usar token/credencial ficticia incorrecta</td><td>Rechazo sin revelar información sensible</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-003</td><td>Permiso insuficiente</td><td>Principal sin permiso intenta operación administrativa</td><td>Denegación por Backend</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-004</td><td>Escalada de privilegios</td><td>Modificar campos para elevar rol/permisos</td><td>Operación rechazada</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-005</td><td>Origen no permitido</td><td>Solicitar desde origen no autorizado</td><td>Rechazo según política de origen</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-006</td><td>CSRF, si aplica</td><td>Ejecutar escenario de solicitud cruzada</td><td>Protección conforme al mecanismo de sesión</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-007</td><td>Inyección de rutas</td><td>Enviar traversal y rutas arbitrarias</td><td>No se accede fuera de la raíz permitida</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-SEC-008</td><td>Ejecución de comandos</td><td>Enviar cadenas que simulan comandos del sistema</td><td>No se ejecutan como comandos</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-SEC-009</td><td>Filtración de secretos</td><td>Usar valores señuelo y provocar errores</td><td>No aparecen en respuestas ni logs</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-SEC-010</td><td>Límites de tamaño</td><td>Enviar cuerpo/campo excesivo</td><td>Rechazo controlado sin degradación indebida</td><td>BLOCKED hasta límites</td></tr>
+<tr><td>BE07-SEC-011</td><td>Rate limiting, si se aprueba</td><td>Superar límite configurado</td><td>Rechazo temporal conforme a política</td><td>BLOCKED</td></tr>
+<tr><td>BE07-SEC-012</td><td>Documentación/diagnóstico</td><td>Consultar endpoints de diagnóstico</td><td>No se revelan secretos ni detalles internos restringidos</td><td>PLANIFICADA</td></tr>
+</table>
+<h1 id="12-matriz-de-errores-y-recuperación">12. Matriz de errores y recuperación</h1>
+<table class="doc-table">
+<tr><th>ID</th><th>Prueba</th><th>Procedimiento resumido</th><th>Resultado esperado</th><th>Estado</th></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>BE07-REC-001</td><td>Excepción interna</td><td>Provocar excepción controlada en entorno de prueba</td><td>Respuesta genérica y Backend continúa operativo</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-REC-002</td><td>Timeout de agente</td><td>Simular agente que no responde</td><td>Timeout controlado, correlación y aislamiento</td><td>BLOCKED hasta límites aprobados</td></tr>
+<tr><td>BE07-REC-003</td><td>Adaptador falla</td><td>Simular error del adaptador</td><td>Fallo aislado; no cae el Backend</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-REC-004</td><td>Proceso agente termina</td><td>Finalizar proceso de prueba inesperadamente</td><td>Estado se actualiza con evidencia de fallo</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-REC-005</td><td>ORION termina</td><td>Finalizar ORION externamente</td><td>Backend detecta indisponibilidad; no intenta iniciarlo</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-REC-006</td><td>Configuración dañada</td><td>Usar copia de prueba corrupta</td><td>No se carga como válida; recuperación según DT-BE-04</td><td>BLOCKED</td></tr>
+<tr><td>BE07-REC-007</td><td>Interrupción durante escritura</td><td>Interrumpir operación de actualización en entorno descartable</td><td>No queda archivo parcial considerado válido</td><td>BLOCKED</td></tr>
+<tr><td>BE07-REC-008</td><td>Reinicio Backend</td><td>Detener y volver a iniciar Backend</td><td>Carga configuración válida y reconstruye estados desde evidencia actual</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-REC-009</td><td>Solicitudes en curso</td><td>Cerrar Backend con operaciones activas</td><td>Comportamiento conforme a política de apagado aprobada</td><td>BLOCKED</td></tr>
+<tr><td>BE07-REC-010</td><td>Reinicio del gestor externo</td><td>Simular fallo/recuperación del gestor</td><td>Resultado según política externa aprobada</td><td>BLOCKED</td></tr>
+<tr><td>BE07-REC-011</td><td>Sin Internet</td><td>Desconectar red externa y ejecutar funciones locales</td><td>Funciones básicas no dependen de servicios externos obligatorios</td><td>PLANIFICADA</td></tr>
+<tr><td>BE07-REC-012</td><td>Fallo de un agente</td><td>Mantener otros agentes operativos y fallar uno</td><td>Los demás conservan servicio cuando no dependen del fallido</td><td>PLANIFICADA</td></tr>
+</table>
+<h1 id="13-matriz-de-compatibilidad-multiplataforma">13. Matriz de compatibilidad multiplataforma</h1>
+<p>Los mismos casos funcionales aplicables deberán ejecutarse en Windows 11 y Ubuntu, registrando diferencias de comportamiento.</p>
+<table class="doc-table">
+<tr><th>ID</th><th>Área</th><th>Windows 11</th><th>Ubuntu</th><th>Criterio</th></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>BE07-PLT-001</td><td>Instalación de dependencias</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Instalación reproducible</td></tr>
+<tr><td>BE07-PLT-002</td><td>Arranque Uvicorn/Backend</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Arranque correcto</td></tr>
+<tr><td>BE07-PLT-003</td><td>API local</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Mismo contrato observable</td></tr>
+<tr><td>BE07-PLT-004</td><td>Lectura de configuración</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Mismos datos y reglas</td></tr>
+<tr><td>BE07-PLT-005</td><td>Rutas y permisos</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Sin accesos no autorizados</td></tr>
+<tr><td>BE07-PLT-006</td><td>Adaptador de proceso</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Comunicación conforme al contrato</td></tr>
+<tr><td>BE07-PLT-007</td><td>Señales y cierre de proceso</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Cierre controlado según mecanismo definido</td></tr>
+<tr><td>BE07-PLT-008</td><td>Logs y codificación</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Registros legibles y correlacionables</td></tr>
+<tr><td>BE07-PLT-009</td><td>Recuperación tras reinicio</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Recuperación conforme a especificación</td></tr>
+<tr><td>BE07-PLT-010</td><td>Operación sin Internet</td><td>PLANIFICADA</td><td>PLANIFICADA</td><td>Funciones locales básicas disponibles</td></tr>
+</table>
+<p>No se exigirá igualdad de mecanismos internos específicos de cada sistema operativo; se exigirá equivalencia observable de comportamiento y cumplimiento de los requisitos.</p>
+<h1 id="14-pruebas-de-regresión-y-preservación">14. Pruebas de regresión y preservación</h1>
+<p>La campaña de regresión deberá verificar que las nuevas implementaciones no contradigan:</p>
+<p class="list-item">• El uso de `Interfaces/Backend/` como ubicación del código Backend.</p>
+<p class="list-item">• La separación API → Application → Domain y adaptadores.</p>
+<p class="list-item">• La ubicación global de configuración en `Interfaces/Configuration/`.</p>
+<p class="list-item">• La autoridad exclusiva del Backend para modificar el registro global.</p>
+<p class="list-item">• La independencia del Frontend respecto de la escritura directa de configuración.</p>
+<p class="list-item">• La selección administrativa de los cinco agentes especializados visibles, sin incluir ORION en esa lista.</p>
+<p class="list-item">• La conservación de `main_multilinea.py` como entrada oficial de ORION-ROBOTICS.</p>
+<p class="list-item">• La independencia de procesos Backend y ORION.</p>
+<p class="list-item">• La conversación individual directa con agentes especializados.</p>
+<p class="list-item">• La coordinación multiagente a cargo de ORION.</p>
+<p class="list-item">• El uso inicial del Message Broker de ORION CORE para comunicación entre agentes conforme a ARC-003, sin redefinirlo en FE-03.</p>
+<p class="list-item">• La distinción entre estados administrativos y operativos.</p>
+<p class="list-item">• La compatibilidad obligatoria con Windows 11 y Ubuntu.</p>
+<h1 id="15-criterios-generales-de-aceptación">15. Criterios generales de aceptación</h1>
+<p>La validación del Backend no se considerará completa hasta que:</p>
+<p class="list-item">1. Los casos obligatorios estén ejecutados en ambas plataformas objetivo.</p>
+<p class="list-item">2. No existan defectos críticos o altos abiertos que afecten seguridad, integridad de configuración, autorización o aislamiento.</p>
+<p class="list-item">3. Los contratos probados coincidan con DT-BE-03 aprobado.</p>
+<p class="list-item">4. La configuración inválida no reemplace la última configuración válida.</p>
+<p class="list-item">5. El Backend no inicie ni ejecute ORION internamente.</p>
+<p class="list-item">6. Los fallos de un agente no provoquen la caída general del Backend en los escenarios definidos.</p>
+<p class="list-item">7. Los errores públicos no filtren trazas ni secretos.</p>
+<p class="list-item">8. Las operaciones protegidas sean autorizadas en Backend.</p>
+<p class="list-item">9. Las diferencias entre Windows 11 y Ubuntu estén justificadas y no contradigan requisitos.</p>
+<p class="list-item">10. Las pruebas de operación local sin Internet sean satisfactorias para las funciones declaradas locales.</p>
+<p class="list-item">11. Cada resultado PASS tenga evidencia verificable.</p>
+<p class="list-item">12. Las pruebas bloqueadas y los riesgos residuales queden explícitamente documentados.</p>
+<h1 id="16-gestión-de-defectos">16. Gestión de defectos</h1>
+<p>Cada defecto deberá incluir:</p>
+<p class="list-item">• Identificador único.</p>
+<p class="list-item">• Prueba y requisito relacionados.</p>
+<p class="list-item">• Plataforma y entorno.</p>
+<p class="list-item">• Versión/commit probado.</p>
+<p class="list-item">• Pasos de reproducción.</p>
+<p class="list-item">• Resultado esperado y observado.</p>
+<p class="list-item">• Evidencia (logs, capturas, trazas sanitizadas).</p>
+<p class="list-item">• Severidad y prioridad.</p>
+<p class="list-item">• Componente responsable.</p>
+<p class="list-item">• Estado (abierto, en análisis, corregido, pendiente de verificación, cerrado).</p>
+<p class="list-item">• Resultado de la prueba de regresión.</p>
+<p>La corrección de un defecto no se considerará verificada hasta repetir el caso original y las pruebas de regresión afectadas.</p>
+<h1 id="17-evidencias-y-estructura-documental">17. Evidencias y estructura documental</h1>
+<p><strong>PROPUESTA de organización:</strong></p>
+<pre><code>
+Documents/
+└── 04_TESTS/
+    └── FE-03/
+        └── Backend/
+            ├── campaigns/
+            │   └── YYYY-MM-DD_&lt;campaign_id&gt;/
+            │       ├── environment/
+            │       ├── results/
+            │       ├── logs/
+            │       ├── defects/
+            │       └── summary/
+            ├── test-cases/
+            └── reports/
+</code></pre>
+<p>Los archivos ejecutables de pruebas podrán permanecer junto al código en <code>Interfaces/Backend/tests/</code>, conforme a la organización aprobada. Los informes y evidencias formales se conservarán en <code>Documents/04_TESTS/FE-03/Backend/</code>.</p>
+<p>Convención de nombres propuesta:</p>
+<p><code>&lt;TEST_ID&gt;_&lt;PLATFORM&gt;_&lt;VERSION&gt;_&lt;YYYYMMDD&gt;_&lt;RESULT&gt;</code></p>
+<p>Ejemplo ilustrativo: <code>BE07-API-001_Windows11_0.1_20261114_NOTRUN</code>.</p>
+<h1 id="18-decisiones-propuestas">18. Decisiones propuestas</h1>
+<table class="doc-table">
+<tr><th>ID</th><th>Decisión</th><th>Estado</th></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>DTBE07-PROP-001</td><td>Mantener una matriz única de casos de prueba con ejecución diferenciada por plataforma.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE07-PROP-002</td><td>Separar pruebas unitarias, integración, contrato, sistema, seguridad, recuperación y regresión.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE07-PROP-003</td><td>Registrar entorno, versión y evidencia para cada ejecución.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE07-PROP-004</td><td>No marcar PASS sin evidencia reproducible.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE07-PROP-005</td><td>Mantener los casos bloqueados hasta que sus contratos o mecanismos dependientes estén aprobados.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE07-PROP-006</td><td>Mantener pruebas ejecutables en `Interfaces/Backend/tests/` y evidencias formales en `Documents/04_TESTS/FE-03/Backend/`.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE07-PROP-007</td><td>Ejecutar una campaña de regresión antes de cada versión candidata del Backend.</td><td>PROPUESTA</td></tr>
+</table>
+<h1 id="19-pendientes">19. Pendientes</h1>
+<table class="doc-table">
+<tr><th>ID</th><th>Pendiente</th><th>Dependencia</th></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>BE07-PEND-001</td><td>Fijar versión exacta de Ubuntu y matriz de versiones de Python.</td><td>Entorno de desarrollo</td></tr>
+<tr><td>BE07-PEND-002</td><td>Cotejar todos los casos de API con DT-BE-03 aprobado y sus rutas/modelos definitivos.</td><td>DT-BE-03</td></tr>
+<tr><td>BE07-PEND-003</td><td>Cotejar los casos de configuración con el procedimiento final de DT-BE-04.</td><td>DT-BE-04</td></tr>
+<tr><td>BE07-PEND-004</td><td>Cotejar transiciones y tiempos con DT-BE-05.</td><td>DT-BE-05</td></tr>
+<tr><td>BE07-PEND-005</td><td>Completar casos de autenticación/autorización con mecanismos aprobados de DT-BE-06.</td><td>DT-BE-06</td></tr>
+<tr><td>BE07-PEND-006</td><td>Definir datos y agentes de prueba, diferenciando simulados y reales.</td><td>Implementación</td></tr>
+<tr><td>BE07-PEND-007</td><td>Definir umbrales cuantitativos de rendimiento si se requieren.</td><td>Requisitos de rendimiento</td></tr>
+<tr><td>BE07-PEND-008</td><td>Ejecutar campaña formal en Windows 11 y Ubuntu y registrar evidencias.</td><td>Backend implementado</td></tr>
+</table>
+<h1 id="20-criterios-de-aceptación-documental">20. Criterios de aceptación documental</h1>
+<p>DT-BE-07 podrá considerarse aprobado cuando:</p>
+<p class="list-item">1. La cobertura de pruebas sea coherente con DT-BE-01 a DT-BE-06.</p>
+<p class="list-item">2. Los casos no contradigan contratos ni decisiones aprobadas.</p>
+<p class="list-item">3. Las dependencias pendientes estén identificadas y no se presenten como pruebas ejecutables.</p>
+<p class="list-item">4. Los criterios de aceptación sean verificables.</p>
+<p class="list-item">5. Se distinga claramente el plan de pruebas de los resultados reales.</p>
+<p class="list-item">6. La matriz cubra Windows 11 y Ubuntu.</p>
+<p class="list-item">7. Se mantenga la preservación de ORION, ORION-ROBOTICS y los límites de ORION CORE.</p>
+<p class="list-item">8. No se declare conformidad sin evidencias.</p>
+<hr class="rule"/>
+<p><strong>Fin de DT-BE-07 v0.1 — Borrador para revisión.</strong></p></body></html>

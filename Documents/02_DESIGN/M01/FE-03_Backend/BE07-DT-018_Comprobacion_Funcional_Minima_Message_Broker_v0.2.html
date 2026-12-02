@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>BE07-DT-018 — Comprobación funcional mínima del Message Broker — v0.2</title>
+
+<style>
+
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  
+
+
+
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; background: #f3f5f8; }
+  body { box-sizing: border-box; max-width: 1500px; width: min(100% - 48px, 1450px); margin: 28px auto; padding: 48px 64px; background: #fff; color: #202b38; line-height: 1.58; box-shadow: 0 4px 28px rgba(20,40,65,.10); overflow-wrap: anywhere; }
+  #TOC { background: #f5f7fa; border: 1px solid #d8e0e9; border-left: 4px solid #174a78; padding: 22px 30px; margin: 28px 0 42px; }
+  #TOC > ul { columns: 2; column-gap: 42px; }
+  #TOC li { break-inside: avoid; margin: 4px 0; }
+  h1, h2, h3, h4 { color: #123f68; line-height: 1.25; }
+  h1 { border-bottom: 2px solid #174a78; padding-bottom: .35em; }
+  h2 { margin-top: 2.2em; border-bottom: 1px solid #d5dee8; padding-bottom: .25em; }
+  table { display: table; width: 100%; border-collapse: collapse; margin: 1.3em 0 2em; font-size: .94em; }
+  thead { background: #eaf0f6; }
+  th, td { border: 1px solid #cbd5df; padding: 9px 11px; vertical-align: top; text-align: left; }
+  tr { break-inside: avoid; }
+  blockquote { background: #f6f8fa; border-left: 4px solid #7895b2; padding: 12px 18px; margin-left: 0; }
+  pre { background: #f4f6f8; border: 1px solid #dce3ea; padding: 14px; white-space: pre-wrap; }
+  code { overflow-wrap: anywhere; }
+  a { color: #145b91; }
+  @media (max-width: 800px) { body { width: auto; margin: 0; padding: 22px; box-shadow: none; } #TOC > ul { columns: 1; } table { display: block; overflow-x: auto; } }
+  @media print { html { background: #fff; } body { width: auto; max-width: none; margin: 0; padding: 12mm; box-shadow: none; } #TOC > ul { columns: 2; } a { color: inherit; text-decoration: none; } }
+  
+
+
+
+
+/* Ajuste exclusivo de anchuras para la Matriz Maestra del apartado 12. */
+#pendientes-matriz-v12 {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#pendientes-matriz-v12 th:nth-child(1),
+#pendientes-matriz-v12 td:nth-child(1) { width: 7%; }
+#pendientes-matriz-v12 th:nth-child(2),
+#pendientes-matriz-v12 td:nth-child(2) { width: 8%; }
+#pendientes-matriz-v12 th:nth-child(3),
+#pendientes-matriz-v12 td:nth-child(3) { width: 18%; }
+#pendientes-matriz-v12 th:nth-child(4),
+#pendientes-matriz-v12 td:nth-child(4) { width: 10%; }
+#pendientes-matriz-v12 th:nth-child(5),
+#pendientes-matriz-v12 td:nth-child(5) { width: 45%; }
+#pendientes-matriz-v12 th:nth-child(6),
+#pendientes-matriz-v12 td:nth-child(6) { width: 12%; }
+#pendientes-matriz-v12 th,
+#pendientes-matriz-v12 td {
+  box-sizing: border-box;
+  padding: 0.45em 0.55em;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+
+
+/* DT-BE v2.6: contenedores de tablas para desplazamiento horizontal sin alterar el layout tabular. */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.3em 0 2em; -webkit-overflow-scrolling: touch; }
+.table-wrap table { margin: 0; }
+@media (max-width: 800px) { .table-wrap table { display: table; min-width: 640px; } }
+
+
+
+/* Restauración del estilo de tablas de referencia v2.3.
+   Evita que las reglas genéricas de Pandoc alteren bordes, espaciado y filas. */
+table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: .94em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+thead { background: #eaf0f6; }
+tbody {
+  margin-top: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+th, td {
+  border: 1px solid #cbd5df !important;
+  padding: 9px 11px !important;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+th { border-top: 1px solid #cbd5df !important; }
+td { border-top: 1px solid #cbd5df !important; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) { background: #f7f9fb; }
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.3em 0 2em;
+}
+.table-wrap table { width: 100%; min-width: 720px; margin: 0; }
+@media (max-width: 800px) {
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .table-wrap table { display: table !important; min-width: 680px; }
+}
+@media print {
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; }
+}
+
+</style></head>
+<body>
+<main>
+<h1>BE07-DT-018 — Formalización técnica conceptual de la comprobación funcional mínima del Message Broker</h1>
+<p><strong>Proyecto:</strong> GIAR-ORION<br/>
+<strong>Documento de origen:</strong> BE-PEND-007 — Supervisión Runtime y Contrato de Salud Funcional de ORION CORE y Message Broker<br/>
+<strong>Versión:</strong> 0.2<br/>
+<strong>Estado:</strong> VERSIÓN ACTUALIZADA PARA APROBACIÓN DOCUMENTAL — incorpora los ajustes de evidencia, temporalidad y delimitación de transferencias aprobados para consolidar BP7-P-003<br/>
+<strong>Fecha de elaboración:</strong> 29/11/2026</p>
+<hr/>
+<nav id="TOC" role="doc-toc"><p><strong>Índice</strong></p><ul><li><a href="#control-documental">Control documental</a></li><li><a href="#historial-de-versiones">Historial de versiones</a></li><li><a href="#1-propósito">1. Propósito</a></li><li><a href="#2-alcance">2. Alcance</a><ul><li><a href="#21-incluido">2.1 Incluido</a></li><li><a href="#22-fuera-de-alcance">2.2 Fuera de alcance</a></li></ul></li><li><a href="#3-referencias-y-decisiones-de-base">3. Referencias y decisiones de base</a><ul><li><a href="#31-decisiones-funcionales">3.1 Decisiones funcionales</a></li><li><a href="#32-decisiones-de-diseño-técnico-conceptual-relacionadas">3.2 Decisiones de diseño técnico conceptual relacionadas</a></li></ul></li><li><a href="#4-modelo-lógico-del-mensaje-de-prueba">4. Modelo lógico del mensaje de prueba</a><ul><li><a href="#41-bloque-a-identificación">4.1 Bloque A — Identificación</a></li><li><a href="#42-bloque-b-propósito-y-contexto-de-prueba">4.2 Bloque B — Propósito y contexto de prueba</a></li><li><a href="#43-bloque-c-contenido-verificable">4.3 Bloque C — Contenido verificable</a></li><li><a href="#44-valores-conceptuales-de-referencia-de-cp-01">4.4 Valores conceptuales de referencia de CP-01</a></li></ul></li><li><a href="#5-reglas-funcionales-de-validación">5. Reglas funcionales de validación</a><ul><li><a href="#51-separación-de-niveles">5.1 Separación de niveles</a></li></ul></li><li><a href="#6-secuencia-funcional-de-comprobación">6. Secuencia funcional de comprobación</a><ul><li><a href="#61-reglas-rectoras">6.1 Reglas rectoras</a></li></ul></li><li><a href="#7-casos-funcionales-de-prueba">7. Casos funcionales de prueba</a><ul><li><a href="#71-cp-01-mensaje-válido">7.1 CP-01 — Mensaje válido</a></li><li><a href="#72-cp-02-mensaje-con-estructura-inválida">7.2 CP-02 — Mensaje con estructura inválida</a></li><li><a href="#73-cp-03-mensaje-con-contenido-inválido">7.3 CP-03 — Mensaje con contenido inválido</a></li><li><a href="#74-interpretación-de-los-casos-negativos">7.4 Interpretación de los casos negativos</a></li></ul></li><li><a href="#8-respuesta-y-evidencia-producida-por-el-broker">8. Respuesta y evidencia producida por el Broker</a><ul><li><a href="#81-grupos-de-información-que-la-evidencia-debe-permitir-acreditar">8.1 Grupos de información que la evidencia debe permitir acreditar</a></li><li><a href="#82-evidencia-esperada-por-caso">8.2 Evidencia esperada por caso</a></li><li><a href="#83-reglas-de-producción-y-preservación">8.3 Reglas de producción y preservación</a></li><li><a href="#84-evidencias-incompletas-contradictorias-o-no-verificables">8.4 Evidencias incompletas, contradictorias o no verificables</a></li></ul></li><li><a href="#9-semántica-funcional-del-resultado-observado">9. Semántica funcional del resultado observado</a></li><li><a href="#10-trazabilidad-de-extremo-a-extremo">10. Trazabilidad de extremo a extremo</a></li><li><a href="#11-aislamiento-y-contexto-controlado">11. Aislamiento y contexto controlado</a><ul><li><a href="#111-principios-aplicables">11.1 Principios aplicables</a></li><li><a href="#112-ciclo-funcional">11.2 Ciclo funcional</a></li><li><a href="#113-responsabilidades-conceptuales">11.3 Responsabilidades conceptuales</a></li><li><a href="#114-límite-de-responsabilidad-de-este-documento">11.4 Límite de responsabilidad de este documento</a></li></ul></li><li><a href="#12-matriz-de-responsabilidades">12. Matriz de responsabilidades</a></li><li><a href="#13-matriz-de-transferencia-y-límites-de-especificación">13. Matriz de transferencia y límites de especificación</a></li><li><a href="#14-criterios-de-aceptación-conceptual">14. Criterios de aceptación conceptual</a></li><li><a href="#15-aspectos-expresamente-no-aprobados-por-este-documento">15. Aspectos expresamente no aprobados por este documento</a></li><li><a href="#16-estado-y-relación-con-bp7-p-003">16. Estado y relación con BP7-P-003</a></li></ul></nav><h2 id="control-documental">Control documental</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificador</td>
+<td>BE07-DT-018</td>
+</tr>
+<tr>
+<td>Título</td>
+<td>Formalización técnica conceptual de la comprobación funcional mínima del Message Broker</td>
+</tr>
+<tr>
+<td>Versión</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Documento rector</td>
+<td>BE-PEND-007</td>
+</tr>
+<tr>
+<td>Ámbito</td>
+<td>Comprobación funcional mínima del Message Broker</td>
+</tr>
+<tr>
+<td>Naturaleza</td>
+<td>Diseño técnico conceptual</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>Versión actualizada para aprobación documental</td>
+</tr>
+<tr>
+<td>Dependencias principales</td>
+<td>BE07-DEC-019 a BE07-DEC-024; BE07-DT-001 a BE07-DT-016</td>
+</tr>
+<tr>
+<td>Pendientes relacionados</td>
+<td>BP7-P-003; BP7-P-004; BP7-P-007; BP7-P-009; BP7-P-011</td>
+</tr>
+</tbody>
+</table>
+<h2 id="historial-de-versiones">Historial de versiones</h2>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Descripción</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>Primera consolidación del diseño técnico conceptual de la comprobación funcional mínima del Message Broker.</td>
+<td>Antecedente</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>Incorpora evidencia explícita de aislamiento y cierre, diferenciación temporal de recepción y procesamiento, y delimitación de transferencias entre pendientes.</td>
+<td>Actualizada para aprobación documental</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-propósito">1. Propósito</h2>
+<p>Este documento consolida el diseño técnico conceptual de la comprobación funcional mínima del Message Broker de GIAR-ORION. Define la organización lógica del mensaje de prueba, la secuencia funcional de validación y procesamiento, los resultados observables, el contenido conceptual de la evidencia, las relaciones de trazabilidad y los límites de responsabilidad de los componentes participantes.</p>
+<p>El documento desarrolla y organiza decisiones ya aprobadas en BE-PEND-007. No introduce por sí mismo una implementación ni reemplaza los contratos, responsabilidades o mecanismos definidos en DES-M20 y en los documentos rectores del Backend.</p>
+<h2 id="2-alcance">2. Alcance</h2>
+<h3 id="21-incluido">2.1 Incluido</h3>
+<ul>
+<li>Organización lógica del mensaje de prueba en tres bloques.</li>
+<li>Reglas funcionales RV-01 a RV-09.</li>
+<li>Casos de prueba CP-01, CP-02 y CP-03.</li>
+<li>Secuencia funcional de recepción, identificación, validación, procesamiento y producción de evidencia.</li>
+<li>Semántica del resultado observado por el Broker.</li>
+<li>Contenido funcional de la evidencia y tratamiento de evidencia incompleta, contradictoria o no verificable.</li>
+<li>Relaciones de trazabilidad entre solicitud, contexto, mensaje, eventos, evidencias, respuesta y evaluación.</li>
+<li>Responsabilidades funcionales de Backend, adaptador, ORION CORE y Message Broker.</li>
+<li>Delimitación de los aspectos que deben especificarse o implementarse en documentos y pendientes relacionados.</li>
+</ul>
+<h3 id="22-fuera-de-alcance">2.2 Fuera de alcance</h3>
+<p>Este documento no define:</p>
+<ul>
+<li>Esquema JSON, nombres o tipos de campos, obligatoriedad técnica ni payload ejecutable.</li>
+<li>Endpoints, operaciones ejecutables, protocolo, transporte, colas o topología.</li>
+<li>Algoritmos de generación de identificadores, formatos de correlación, secuenciación o timestamps.</li>
+<li>Catálogo técnico de errores, <code>reason_codes</code> ni estructuras ejecutables de respuesta.</li>
+<li>Mecanismos internos concretos de aislamiento, asociación recepción-contexto, enrutamiento, concurrencia, bloqueo o interrupción.</li>
+<li>Tecnología, estructura física, retención o recuperación de persistencia.</li>
+<li>Parámetros temporales cuantitativos.</li>
+<li>Evidencia de implementación, integración o ejecución satisfactoria de pruebas.</li>
+</ul>
+<p>La definición de estos aspectos corresponde a los documentos y pendientes indicados en la matriz de transferencia.</p>
+<h2 id="3-referencias-y-decisiones-de-base">3. Referencias y decisiones de base</h2>
+<h3 id="31-decisiones-funcionales">3.1 Decisiones funcionales</h3>
+<table>
+<thead>
+<tr>
+<th>Referencia</th>
+<th>Alcance aplicado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BE07-DEC-019</td>
+<td>Requisitos funcionales del mensaje de prueba: identidad propia, naturaleza no productiva, contenido conocido, reglas previas, procesamiento controlado y evidencia atribuible.</td>
+</tr>
+<tr>
+<td>BE07-DEC-020</td>
+<td>Modelo funcional del mensaje en tres bloques, separación entre validación estructural y de contenido, y casos CP-01 a CP-03.</td>
+</tr>
+<tr>
+<td>BE07-DEC-021</td>
+<td>Valores conceptuales de referencia y reglas RV-01 a RV-09.</td>
+</tr>
+<tr>
+<td>BE07-DEC-022</td>
+<td>Aislamiento independiente de estructura, contenido e identificación; bloqueo o interrupción ante pérdida o incertidumbre del aislamiento.</td>
+</tr>
+<tr>
+<td>BE07-DEC-023</td>
+<td>Ciclo funcional del contexto: establecimiento, confirmación, ejecución, finalización y cierre; requisitos RC-01 a RC-20.</td>
+</tr>
+<tr>
+<td>BE07-DEC-024</td>
+<td>Distribución funcional de responsabilidades entre Backend, adaptador, ORION CORE, Message Broker y agentes especializados.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-decisiones-de-diseño-técnico-conceptual-relacionadas">3.2 Decisiones de diseño técnico conceptual relacionadas</h3>
+<table>
+<thead>
+<tr>
+<th>Referencia</th>
+<th>Alcance aplicado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BE07-DT-001</td>
+<td>Aislamiento lógico administrado por el Message Broker existente.</td>
+</tr>
+<tr>
+<td>BE07-DT-002</td>
+<td>Identidad y autoridad del contexto controlado.</td>
+</tr>
+<tr>
+<td>BE07-DT-003</td>
+<td>Registro y nueve estados internos del contexto.</td>
+</tr>
+<tr>
+<td>BE07-DT-004</td>
+<td>Transiciones y autoridad sobre los estados.</td>
+</tr>
+<tr>
+<td>BE07-DT-005 / DT-006</td>
+<td>Autorización temporal renovable, vigencia, renovación y vencimiento.</td>
+</tr>
+<tr>
+<td>BE07-DT-007</td>
+<td>Protección de recepción y garantía de aislamiento.</td>
+</tr>
+<tr>
+<td>BE07-DT-008</td>
+<td>Establecimiento, mantenimiento y liberación del contexto.</td>
+</tr>
+<tr>
+<td>BE07-DT-009</td>
+<td>Diez operaciones contractuales conceptuales CORE–Broker; no se amplían ni se sustituyen en este documento.</td>
+</tr>
+<tr>
+<td>BE07-DT-010</td>
+<td>Reconciliación y recuperación después de fallos.</td>
+</tr>
+<tr>
+<td>BE07-DT-011</td>
+<td>Seguridad, autenticación, autorización técnica e integridad.</td>
+</tr>
+<tr>
+<td>BE07-DT-012</td>
+<td>Persistencia, almacenamiento y conservación.</td>
+</tr>
+<tr>
+<td>BE07-DT-013</td>
+<td>Observabilidad, supervisión y diagnóstico.</td>
+</tr>
+<tr>
+<td>BE07-DT-014</td>
+<td>Identidad, correlación, secuenciación y marcas temporales.</td>
+</tr>
+<tr>
+<td>BE07-DT-015</td>
+<td>Modelo de eventos y evidencias.</td>
+</tr>
+<tr>
+<td>BE07-DT-016</td>
+<td>Errores, excepciones, resultados y evaluaciones.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-modelo-lógico-del-mensaje-de-prueba">4. Modelo lógico del mensaje de prueba</h2>
+<p>El mensaje de prueba se organiza en tres bloques conceptuales. Esta organización define el contenido funcional y no constituye un esquema de serialización ni un contrato de campos ejecutables.</p>
+<h3 id="41-bloque-a-identificación">4.1 Bloque A — Identificación</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento conceptual</th>
+<th>Función</th>
+<th>Condición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identidad del mensaje</td>
+<td>Distinguir inequívocamente el mensaje concreto.</td>
+<td>Obligatorio</td>
+</tr>
+<tr>
+<td>Identificación de la prueba</td>
+<td>Reconocer la comprobación funcional a la que corresponde.</td>
+<td>Obligatorio</td>
+</tr>
+<tr>
+<td>Identificación de origen</td>
+<td>Reconocer el origen funcional de la comprobación.</td>
+<td>Obligatorio</td>
+</tr>
+</tbody>
+</table>
+<p>La identidad del mensaje es diferente de la identidad de la solicitud de Backend, la identidad del contexto y la correlación solicitud-respuesta del adaptador.</p>
+<h3 id="42-bloque-b-propósito-y-contexto-de-prueba">4.2 Bloque B — Propósito y contexto de prueba</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento conceptual</th>
+<th>Función</th>
+<th>Condición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naturaleza del mensaje</td>
+<td>Declarar su carácter no productivo.</td>
+<td>Obligatorio</td>
+</tr>
+<tr>
+<td>Propósito</td>
+<td>Identificar que se comprueba el funcionamiento del Message Broker.</td>
+<td>Obligatorio</td>
+</tr>
+<tr>
+<td>Contexto de ejecución</td>
+<td>Referenciar la comprobación controlada.</td>
+<td>Obligatorio</td>
+</tr>
+</tbody>
+</table>
+<p>La declaración contenida en el mensaje no garantiza el aislamiento. La condición de prueba debe estar establecida y protegida por el contexto controlado antes de admitir el mensaje, y debe mantenerse independientemente de su estructura, contenido o capacidad de identificación.</p>
+<h3 id="43-bloque-c-contenido-verificable">4.3 Bloque C — Contenido verificable</h3>
+<table>
+<thead>
+<tr>
+<th>Elemento conceptual</th>
+<th>Función</th>
+<th>Condición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estructura esperada</td>
+<td>Permitir verificar los elementos conceptuales obligatorios y su organización.</td>
+<td>Definida antes de la prueba</td>
+</tr>
+<tr>
+<td>Contenido de referencia</td>
+<td>Proporcionar información de prueba conocida y controlada.</td>
+<td>Conocido y controlado</td>
+</tr>
+<tr>
+<td>Condiciones de validez</td>
+<td>Permitir determinar el cumplimiento de las reglas del caso.</td>
+<td>Definidas antes de la prueba</td>
+</tr>
+<tr>
+<td>Resultado esperado</td>
+<td>Permitir contrastar el comportamiento observado con el previsto.</td>
+<td>Definido para el caso válido</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-valores-conceptuales-de-referencia-de-cp-01">4.4 Valores conceptuales de referencia de CP-01</h3>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Elemento</th>
+<th>Valor de referencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificación</td>
+<td>Identidad del mensaje</td>
+<td><code>GIAR-MB-TEST-001</code></td>
+</tr>
+<tr>
+<td>Identificación</td>
+<td>Identificación de la prueba</td>
+<td><code>BE07-MB-CP01</code></td>
+</tr>
+<tr>
+<td>Identificación</td>
+<td>Identificación de origen</td>
+<td>Comprobación funcional solicitada por Backend</td>
+</tr>
+<tr>
+<td>Propósito y contexto</td>
+<td>Naturaleza</td>
+<td>Prueba no productiva</td>
+</tr>
+<tr>
+<td>Propósito y contexto</td>
+<td>Propósito</td>
+<td>Comprobar el funcionamiento del Message Broker</td>
+</tr>
+<tr>
+<td>Propósito y contexto</td>
+<td>Contexto</td>
+<td>Entorno controlado de comprobación funcional</td>
+</tr>
+<tr>
+<td>Contenido verificable</td>
+<td>Contenido de referencia</td>
+<td><code>MENSAJE_DE_REFERENCIA_VALIDO</code></td>
+</tr>
+<tr>
+<td>Contenido verificable</td>
+<td>Condición de validez</td>
+<td>Coincidencia con el contenido de referencia establecido</td>
+</tr>
+<tr>
+<td>Contenido verificable</td>
+<td>Resultado esperado</td>
+<td>Recepción, identificación, validación y procesamiento controlado con evidencia verificable</td>
+</tr>
+</tbody>
+</table>
+<p>Estos valores son referencias funcionales aprobadas; no son nombres de campos, tipos, payload ni un esquema técnico.</p>
+<h2 id="5-reglas-funcionales-de-validación">5. Reglas funcionales de validación</h2>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Regla</th>
+<th>Condición de cumplimiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RV-01</td>
+<td>Identidad del mensaje</td>
+<td>El mensaje posee una identidad que permite distinguirlo de otros mensajes.</td>
+</tr>
+<tr>
+<td>RV-02</td>
+<td>Identificación de la prueba</td>
+<td>Puede reconocerse que corresponde a la comprobación funcional del Broker.</td>
+</tr>
+<tr>
+<td>RV-03</td>
+<td>Identificación de origen</td>
+<td>Puede determinarse que la comprobación fue solicitada desde el contexto de supervisión del Backend.</td>
+</tr>
+<tr>
+<td>RV-04</td>
+<td>Naturaleza no productiva</td>
+<td>El mensaje corresponde a una prueba y no a una solicitud productiva.</td>
+</tr>
+<tr>
+<td>RV-05</td>
+<td>Propósito</td>
+<td>El propósito corresponde a comprobar el funcionamiento del Message Broker.</td>
+</tr>
+<tr>
+<td>RV-06</td>
+<td>Contexto controlado</td>
+<td>La comprobación se ejecuta dentro del contexto aislado previsto.</td>
+</tr>
+<tr>
+<td>RV-07</td>
+<td>Estructura</td>
+<td>Están presentes y organizados correctamente todos los elementos conceptuales obligatorios.</td>
+</tr>
+<tr>
+<td>RV-08</td>
+<td>Contenido</td>
+<td>El contenido coincide con los valores de referencia establecidos para el caso.</td>
+</tr>
+<tr>
+<td>RV-09</td>
+<td>Resultado esperado</td>
+<td>El Broker completa el procesamiento controlado previsto y genera evidencia verificable.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="51-separación-de-niveles">5.1 Separación de niveles</h3>
+<p><strong>Validación estructural:</strong> verifica la presencia, reconocimiento y organización de los elementos conceptuales obligatorios, la ausencia de inconsistencias y la correspondencia con la estructura de referencia.</p>
+<p><strong>Validación del contenido:</strong> solo se aplica cuando la estructura fue reconocida como válida. Verifica la correspondencia del contenido con el propósito y las condiciones de validez definidas para el caso.</p>
+<p>Si la estructura es inválida, el Broker no continúa interpretando el mensaje como si fuera estructuralmente válido. Si la estructura es válida pero el contenido incumple las condiciones, el Broker detecta el incumplimiento y no completa el procesamiento previsto para CP-01.</p>
+<h2 id="6-secuencia-funcional-de-comprobación">6. Secuencia funcional de comprobación</h2>
+<p>La secuencia aprobada es:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Orden</th>
+<th>Etapa</th>
+<th>Condición y comportamiento esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>Habilitación del contexto</td>
+<td>El aislamiento debe estar establecido y ser verificable. Si no puede confirmarse, no se inicia la comprobación.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Recepción</td>
+<td>El Broker recibe el mensaje dentro del contexto controlado y produce evidencia de recepción.</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>Identificación</td>
+<td>Intenta reconocer la identidad del mensaje y de la prueba; registra lo que pueda identificar.</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>Validación estructural</td>
+<td>Verifica la estructura. Si es inválida, registra el incumplimiento y no continúa como mensaje válido.</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>Validación del contenido</td>
+<td>Se ejecuta únicamente si la estructura es válida.</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>Procesamiento controlado</td>
+<td>Solo se completa cuando estructura y contenido son válidos. No se entrega a agentes reales ni produce efectos productivos.</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>Resultado y evidencia</td>
+<td>El Broker informa el comportamiento observado y produce evidencia atribuible. Backend evalúa esa evidencia.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="61-reglas-rectoras">6.1 Reglas rectoras</h3>
+<ol>
+<li>La validación estructural precede a la validación del contenido.</li>
+<li>El aislamiento precede y condiciona toda ejecución.</li>
+<li>La validez del mensaje no habilita procesamiento productivo.</li>
+<li>La condición de prueba no depende de información declarada en el mensaje.</li>
+<li>Si no puede confirmarse el aislamiento antes de iniciar, la comprobación no comienza.</li>
+<li>Si se pierde o no puede verificarse la continuidad del aislamiento, el procesamiento se interrumpe.</li>
+<li>Una comprobación interrumpida no se registra automáticamente como satisfactoria.</li>
+</ol>
+<h2 id="7-casos-funcionales-de-prueba">7. Casos funcionales de prueba</h2>
+<h3 id="71-cp-01-mensaje-válido">7.1 CP-01 — Mensaje válido</h3>
+<p><strong>Objetivo:</strong> demostrar que el Broker recibe, identifica, valida y procesa de forma controlada un mensaje que cumple las condiciones estructurales y de contenido.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Comportamiento esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recepción</td>
+<td>Mensaje recibido.</td>
+</tr>
+<tr>
+<td>Identificación</td>
+<td>Identidad y prueba reconocidas.</td>
+</tr>
+<tr>
+<td>Propósito y contexto</td>
+<td>Reconoce la comprobación no productiva.</td>
+</tr>
+<tr>
+<td>Validación estructural</td>
+<td>Estructura válida.</td>
+</tr>
+<tr>
+<td>Validación del contenido</td>
+<td>Contenido válido.</td>
+</tr>
+<tr>
+<td>Procesamiento</td>
+<td>Procesamiento controlado completado.</td>
+</tr>
+<tr>
+<td>Evidencia</td>
+<td>Evidencia verificable de las etapas obligatorias.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Criterio de aceptación:</strong> todas las etapas obligatorias se cumplen y quedan acreditadas mediante evidencia atribuible al mensaje.</p>
+<h3 id="72-cp-02-mensaje-con-estructura-inválida">7.2 CP-02 — Mensaje con estructura inválida</h3>
+<p><strong>Objetivo:</strong> demostrar que el Broker detecta un incumplimiento estructural.</p>
+<p>Se parte del mensaje de referencia y se omite la identificación de la prueba, elemento conceptual obligatorio.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Comportamiento esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recepción</td>
+<td>Mensaje recibido dentro del contexto controlado.</td>
+</tr>
+<tr>
+<td>Identificación</td>
+<td>Se reconoce la identidad si la alteración lo permite.</td>
+</tr>
+<tr>
+<td>Validación estructural</td>
+<td>Incumplimiento detectado.</td>
+</tr>
+<tr>
+<td>Validación del contenido</td>
+<td>No se continúa como si la estructura fuera válida.</td>
+</tr>
+<tr>
+<td>Procesamiento</td>
+<td>No completa el procesamiento previsto para un mensaje válido.</td>
+</tr>
+<tr>
+<td>Evidencia</td>
+<td>Evidencia de recepción y detección del incumplimiento; trazabilidad externa del caso si el mensaje no puede identificarse.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Criterio de aceptación:</strong> el Broker detecta el incumplimiento estructural y evita que el mensaje sea procesado como válido.</p>
+<h3 id="73-cp-03-mensaje-con-contenido-inválido">7.3 CP-03 — Mensaje con contenido inválido</h3>
+<p><strong>Objetivo:</strong> demostrar que el Broker distingue un mensaje estructuralmente válido cuyo contenido incumple las condiciones funcionales.</p>
+<p>Se conserva la estructura de referencia y se sustituye <code>MENSAJE_DE_REFERENCIA_VALIDO</code> por <code>MENSAJE_DE_REFERENCIA_INVALIDO</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Comportamiento esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recepción</td>
+<td>Mensaje recibido.</td>
+</tr>
+<tr>
+<td>Identificación</td>
+<td>Identidad reconocida.</td>
+</tr>
+<tr>
+<td>Validación estructural</td>
+<td>Estructura válida.</td>
+</tr>
+<tr>
+<td>Validación del contenido</td>
+<td>Incumplimiento detectado.</td>
+</tr>
+<tr>
+<td>Procesamiento</td>
+<td>No completa el procesamiento previsto para un mensaje válido.</td>
+</tr>
+<tr>
+<td>Evidencia</td>
+<td>Evidencia de la detección del contenido inválido.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Criterio de aceptación:</strong> el Broker demuestra que distingue estructura válida de contenido inválido y evita procesarlo como válido.</p>
+<h3 id="74-interpretación-de-los-casos-negativos">7.4 Interpretación de los casos negativos</h3>
+<p>La detección correcta de CP-02 o CP-03 es un resultado satisfactorio del caso negativo. No equivale a clasificar la salud funcional del Broker como <code>NO SATISFACTORIA</code>. Backend evalúa el comportamiento observado conforme a los criterios generales aprobados.</p>
+<h2 id="8-respuesta-y-evidencia-producida-por-el-broker">8. Respuesta y evidencia producida por el Broker</h2>
+<h3 id="81-grupos-de-información-que-la-evidencia-debe-permitir-acreditar">8.1 Grupos de información que la evidencia debe permitir acreditar</h3>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Contenido funcional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procedencia</td>
+<td>Identidad del Message Broker productor de la evidencia.</td>
+</tr>
+<tr>
+<td>Identificación</td>
+<td>Identidad del mensaje y de la comprobación, cuando puedan reconocerse.</td>
+</tr>
+<tr>
+<td>Recepción</td>
+<td>Confirmación de recepción del mensaje.</td>
+</tr>
+<tr>
+<td>Validaciones</td>
+<td>Resultado diferenciado de la validación estructural y de contenido.</td>
+</tr>
+<tr>
+<td>Procesamiento</td>
+<td>Si el procesamiento controlado se completó o se detuvo, y el motivo cuando pueda determinarse.</td>
+</tr>
+<tr>
+<td>Temporalidad y trazabilidad</td>
+<td>Acontecimientos observados y su relación con el caso CP-01, CP-02 o CP-03. Deben poder acreditarse por separado, cuando ocurran, la recepción y el procesamiento; sus momentos no se presumen coincidentes.</td>
+</tr>
+<tr>
+<td>Aislamiento y contexto</td>
+<td>Evidencia del establecimiento del contexto, confirmación del aislamiento antes de admitir la prueba y continuidad de las restricciones durante la comprobación.</td>
+</tr>
+<tr>
+<td>Entrega y contención</td>
+<td>Evidencia de que el mensaje de prueba no fue entregado a agentes especializados ni ingresó al procesamiento productivo.</td>
+</tr>
+<tr>
+<td>Interrupción</td>
+<td>Cuando corresponda, evidencia de pérdida o imposibilidad de verificar aislamiento, momento de interrupción y motivo observable.</td>
+</tr>
+<tr>
+<td>Finalización y cierre</td>
+<td>Evidencia de finalización normal o interrumpida, confirmación verificable del cierre del contexto y condición de no reutilización.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-evidencia-esperada-por-caso">8.2 Evidencia esperada por caso</h3>
+<table>
+<thead>
+<tr>
+<th>Evidencia</th>
+<th>CP-01</th>
+<th>CP-02</th>
+<th>CP-03</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identidad del componente productor</td>
+<td>Requerida</td>
+<td>Requerida</td>
+<td>Requerida</td>
+</tr>
+<tr>
+<td>Identidad del mensaje</td>
+<td>Requerida</td>
+<td>Si puede reconocerse</td>
+<td>Requerida</td>
+</tr>
+<tr>
+<td>Identificación de la prueba</td>
+<td>Requerida</td>
+<td>Si puede reconocerse; trazabilidad externa desde el contexto</td>
+<td>Requerida</td>
+</tr>
+<tr>
+<td>Recepción</td>
+<td>Confirmada</td>
+<td>Confirmada</td>
+<td>Confirmada</td>
+</tr>
+<tr>
+<td>Validación estructural</td>
+<td>Válida</td>
+<td>Incumplimiento detectado</td>
+<td>Válida</td>
+</tr>
+<tr>
+<td>Validación del contenido</td>
+<td>Válido</td>
+<td>No corresponde continuar como estructuralmente válido</td>
+<td>Incumplimiento detectado</td>
+</tr>
+<tr>
+<td>Procesamiento</td>
+<td>Completado según lo previsto</td>
+<td>No completado como mensaje válido</td>
+<td>No completado como mensaje válido</td>
+</tr>
+<tr>
+<td>Respuesta o evidencia</td>
+<td>Requerida</td>
+<td>Requerida</td>
+<td>Requerida</td>
+</tr>
+<tr>
+<td>Momento de recepción</td>
+<td>Requerido</td>
+<td>Requerido</td>
+<td>Requerido</td>
+</tr>
+<tr>
+<td>Momento de procesamiento o detención</td>
+<td>Requerido cuando exista procesamiento; si no se procesa, debe acreditarse la etapa de detención cuando sea observable</td>
+<td>Requerido cuando exista procesamiento; si no se procesa, debe acreditarse la etapa de detención cuando sea observable</td>
+<td>Requerido cuando exista procesamiento; si no se procesa, debe acreditarse la etapa de detención cuando sea observable</td>
+</tr>
+<tr>
+<td>Evidencia de aislamiento previo y continuidad</td>
+<td>Requerida</td>
+<td>Requerida</td>
+<td>Requerida</td>
+</tr>
+<tr>
+<td>No entrega a agentes reales/procesamiento productivo</td>
+<td>Requerida</td>
+<td>Requerida</td>
+<td>Requerida</td>
+</tr>
+<tr>
+<td>Finalización y cierre verificable del contexto</td>
+<td>Requerida</td>
+<td>Requerida</td>
+<td>Requerida</td>
+</tr>
+<tr>
+<td>No reutilización del contexto cerrado</td>
+<td>Requerida</td>
+<td>Requerida</td>
+<td>Requerida</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-reglas-de-producción-y-preservación">8.3 Reglas de producción y preservación</h3>
+<ol>
+<li>La evidencia debe ser producida por el Broker, no reconstruida ni inventada por CORE o Backend.</li>
+<li>CORE y el adaptador preservan identidad, procedencia y significado.</li>
+<li>La evidencia distingue validación estructural y validación de contenido.</li>
+<li>Un caso negativo correctamente detectado queda identificado como tal.</li>
+<li>La imposibilidad de identificar el mensaje en CP-02 no elimina la trazabilidad externa del caso.</li>
+<li>La falta de evidencia suficiente no se interpreta como éxito.</li>
+<li>La evidencia de aislamiento se mantiene diferenciada de la evidencia de validación del mensaje.</li>
+<li>Backend conserva la responsabilidad de evaluar la evidencia y determinar el resultado funcional.</li>
+<li>La evidencia de aislamiento debe permitir acreditar, de acuerdo con las etapas efectivamente alcanzadas: establecimiento del contexto; confirmación del aislamiento antes de admitir la prueba; aplicación y continuidad de las restricciones; ausencia de entrega a agentes especializados o al procesamiento productivo; y, si corresponde, pérdida de garantía e interrupción.</li>
+<li>La evidencia de finalización debe permitir acreditar la conclusión normal o la interrupción, la confirmación verificable del cierre del contexto y que el contexto cerrado no puede reutilizarse. La ausencia de una confirmación verificable de cierre no se presume como cierre satisfactorio.</li>
+</ol>
+<h3 id="84-evidencias-incompletas-contradictorias-o-no-verificables">8.4 Evidencias incompletas, contradictorias o no verificables</h3>
+<ol>
+<li><strong>Completa:</strong> informa los resultados observados y las evidencias correspondientes a las etapas ejecutadas.</li>
+<li><strong>Parcial:</strong> informa qué etapas pudo acreditar y cuáles quedaron sin evidencia suficiente; no completa información mediante suposiciones.</li>
+<li><strong>Contradictoria:</strong> conserva los registros originales e informa la discrepancia; no elige arbitrariamente cuál prevalece.</li>
+<li><strong>No verificable:</strong> informa que no pudo comprobarse su integridad, autenticidad o procedencia, según corresponda.</li>
+<li><strong>Interrupción:</strong> conserva la evidencia disponible hasta el momento de interrupción y el motivo cuando pueda determinarse.</li>
+<li><strong>Nueva evidencia:</strong> se incorpora sin modificar ni sobrescribir registros originales.</li>
+<li><strong>Evaluación:</strong> Backend determina si la evidencia permite clasificar la comprobación como <code>SATISFACTORIO</code>, <code>NO SATISFACTORIO</code> o <code>NO CONCLUYENTE</code>.</li>
+</ol>
+<h2 id="9-semántica-funcional-del-resultado-observado">9. Semántica funcional del resultado observado</h2>
+<p>El Broker informa los hechos que observa y los resultados de las operaciones que ejecuta. No determina la salud funcional global del componente ni sustituye la evaluación de Backend.</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Información que debe producir el Broker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procesamiento completado</td>
+<td>Recepción, validación estructural y de contenido y procesamiento controlado completado.</td>
+</tr>
+<tr>
+<td>Incumplimiento estructural</td>
+<td>Recepción, detección de estructura inválida y detención del procesamiento como mensaje válido.</td>
+</tr>
+<tr>
+<td>Incumplimiento de contenido</td>
+<td>Estructura válida, contenido inválido y ausencia de procesamiento completado previsto para CP-01.</td>
+</tr>
+<tr>
+<td>Interrupción por aislamiento</td>
+<td>Imposibilidad de confirmar o mantener aislamiento e impedimento o interrupción de la comprobación.</td>
+</tr>
+<tr>
+<td>Resultado no determinable</td>
+<td>Situación que impide acreditar suficientemente qué ocurrió, sin atribuir un incumplimiento no demostrado.</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas complementarias:</p>
+<ul>
+<li>La detección correcta de un mensaje inválido es el comportamiento esperado de un caso negativo.</li>
+<li>La interrupción por aislamiento no se confunde con una validación estructural o de contenido fallida.</li>
+<li>Un error técnico informa su naturaleza y procedencia cuando puedan determinarse.</li>
+<li>Un error técnico no equivale automáticamente a <code>NO SATISFACTORIO</code>.</li>
+<li>Backend mantiene la autoridad para clasificar la comprobación como <code>SATISFACTORIO</code>, <code>NO SATISFACTORIO</code> o <code>NO CONCLUYENTE</code>.</li>
+</ul>
+<p>Las cinco situaciones son categorías descriptivas del resultado observado, no códigos técnicos ni nuevos estados internos del Broker.</p>
+<h2 id="10-trazabilidad-de-extremo-a-extremo">10. Trazabilidad de extremo a extremo</h2>
+<p>La comprobación debe permitir reconstruir las relaciones funcionales siguientes:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Relación que debe poder reconstruirse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solicitud de Backend</td>
+<td>Identifica la comprobación solicitada.</td>
+</tr>
+<tr>
+<td>Contexto controlado</td>
+<td>Se asocia a esa comprobación concreta.</td>
+</tr>
+<tr>
+<td>Mensaje de prueba</td>
+<td>Se relaciona con el contexto y con CP-01, CP-02 o CP-03.</td>
+</tr>
+<tr>
+<td>Eventos del Broker</td>
+<td>Documentan los acontecimientos observados durante recepción y procesamiento como hechos diferenciados. Cuando ambos ocurran, sus momentos deben poder acreditarse separadamente; no se exige que sean campos del mensaje de prueba.</td>
+</tr>
+<tr>
+<td>Evidencia del Broker</td>
+<td>Acredita los resultados de las etapas observables.</td>
+</tr>
+<tr>
+<td>Respuesta del adaptador</td>
+<td>Transmite la información preservando identidad, procedencia y significado.</td>
+</tr>
+<tr>
+<td>Evaluación de Backend</td>
+<td>Referencia las evidencias utilizadas y contiene la clasificación funcional resultante.</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas:</p>
+<ol>
+<li>Las relaciones permiten reconstruir la comprobación de principio a fin.</li>
+<li>La identidad del mensaje no sustituye la identidad del contexto ni la de la solicitud.</li>
+<li>En CP-02, si el mensaje no puede identificarse, la trazabilidad se mantiene mediante el contexto controlado.</li>
+<li>Una evidencia puede respaldar más de un criterio y un criterio puede requerir más de una evidencia.</li>
+<li>La respuesta del adaptador no sustituye la evidencia original del Broker.</li>
+<li>La evaluación de Backend distingue hechos acreditados, inferencias e información no verificable.</li>
+</ol>
+<p>La definición de identificadores concretos, algoritmos, correlaciones técnicas, secuenciación y mecanismos o formatos de marcas temporales corresponde a BP7-P-004 y BE07-DT-014. La evidencia funcional debe distinguir recepción y procesamiento como acontecimientos diferentes, pero este documento no prescribe cómo representarlos técnicamente ni exige incorporarlos como campos del mensaje.</p>
+<h2 id="11-aislamiento-y-contexto-controlado">11. Aislamiento y contexto controlado</h2>
+<p>La comprobación se ejecuta dentro del contexto controlado aprobado en BE07-DEC-022, DEC-023 y DEC-024, y en BE07-DT-001 a DT-008.</p>
+<h3 id="111-principios-aplicables">11.1 Principios aplicables</h3>
+<ul>
+<li>El aislamiento es lógico y está administrado por el Message Broker existente.</li>
+<li>El aislamiento se asocia al contexto de recepción y no al contenido del mensaje.</li>
+<li>Se aplica en la frontera de recepción, antes de interpretar o procesar el mensaje.</li>
+<li>Los mensajes de prueba no ingresan al procesamiento productivo ni llegan a agentes especializados.</li>
+<li>La pérdida de aislamiento impide continuar.</li>
+<li>El contexto cerrado no puede reutilizarse.</li>
+<li>No se introduce un canal alternativo que evite el Message Broker.</li>
+</ul>
+<h3 id="112-ciclo-funcional">11.2 Ciclo funcional</h3>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Requisito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Establecimiento</td>
+<td>El contexto existe antes de admitir el mensaje y debe quedar evidencia atribuible de su establecimiento.</td>
+</tr>
+<tr>
+<td>Confirmación</td>
+<td>El aislamiento se verifica antes de comenzar; debe quedar evidencia de la confirmación.</td>
+</tr>
+<tr>
+<td>Ejecución</td>
+<td>Las restricciones se mantienen durante todo el procesamiento; debe poder acreditarse que la prueba no se entrega a agentes reales ni al procesamiento productivo.</td>
+</tr>
+<tr>
+<td>Finalización</td>
+<td>Se registra la conclusión normal o la interrupción, el momento y motivo cuando puedan determinarse, y se recopilan las evidencias disponibles.</td>
+</tr>
+<tr>
+<td>Cierre</td>
+<td>El Broker confirma de manera verificable el cierre; el contexto deja de estar habilitado y no puede reutilizarse.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="113-responsabilidades-conceptuales">11.3 Responsabilidades conceptuales</h3>
+<ul>
+<li><strong>ORION CORE:</strong> genera la identidad del contexto y coordina su ciclo de vida; autoriza el inicio solo tras confirmación satisfactoria del Broker.</li>
+<li><strong>Message Broker:</strong> verifica la legitimidad de la solicitud, registra el contexto, aplica y verifica el aislamiento, produce evidencia e interrumpe ante pérdida de la garantía.</li>
+<li><strong>Backend:</strong> solicita la comprobación, recibe y conserva evidencias y evalúa los resultados.</li>
+<li><strong>Adaptador:</strong> intermedia y preserva la identidad y el significado de la evidencia.</li>
+<li><strong>Agentes especializados:</strong> no participan ni reciben mensajes de prueba.</li>
+</ul>
+<p>El ciclo de cinco etapas funcionales no sustituye los nueve estados internos aprobados en BE07-DT-003 ni las transiciones de BE07-DT-004. No se agregan estados ni transiciones.</p>
+<h3 id="114-límite-de-responsabilidad-de-este-documento">11.4 Límite de responsabilidad de este documento</h3>
+<p>Este documento establece los requisitos y el comportamiento conceptual de la comprobación. No especifica el mecanismo técnico de asociación recepción-contexto, la frontera ejecutable, las restricciones concretas de enrutamiento y concurrencia, el bloqueo o interrupción seguros, ni la persistencia y verificación técnica del cierre. Esos aspectos se mantienen en BP7-P-011.</p>
+<h2 id="12-matriz-de-responsabilidades">12. Matriz de responsabilidades</h2>
+<table>
+<thead>
+<tr>
+<th>Actividad</th>
+<th>Backend</th>
+<th>Adaptador</th>
+<th>ORION CORE</th>
+<th>Message Broker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solicitar comprobación</td>
+<td>Responsable</td>
+<td>Intermedia</td>
+<td>Participa según coordinación</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Coordinar ciclo de vida del contexto</td>
+<td>—</td>
+<td>—</td>
+<td>Responsable</td>
+<td>Ejecuta controles bajo su autoridad</td>
+</tr>
+<tr>
+<td>Generar identidad del contexto</td>
+<td>—</td>
+<td>—</td>
+<td>Responsable</td>
+<td>Registra y reconoce conforme al modelo aprobado</td>
+</tr>
+<tr>
+<td>Confirmar aislamiento</td>
+<td>—</td>
+<td>—</td>
+<td>Recibe confirmación</td>
+<td>Responsable</td>
+</tr>
+<tr>
+<td>Admitir y recibir mensaje de prueba</td>
+<td>—</td>
+<td>—</td>
+<td>Coordina</td>
+<td>Responsable</td>
+</tr>
+<tr>
+<td>Validar estructura y contenido</td>
+<td>—</td>
+<td>—</td>
+<td>No sustituye al Broker</td>
+<td>Responsable</td>
+</tr>
+<tr>
+<td>Procesar controladamente</td>
+<td>—</td>
+<td>—</td>
+<td>Coordina</td>
+<td>Responsable</td>
+</tr>
+<tr>
+<td>Producir evidencia de Broker</td>
+<td>—</td>
+<td>—</td>
+<td>No sustituye al productor</td>
+<td>Responsable</td>
+</tr>
+<tr>
+<td>Preservar evidencia en tránsito</td>
+<td>Conserva al recibir</td>
+<td>Responsable de preservar significado</td>
+<td>Coordina disponibilidad</td>
+<td>Produce evidencia</td>
+</tr>
+<tr>
+<td>Evaluar y clasificar</td>
+<td>Responsable</td>
+<td>—</td>
+<td>—</td>
+<td>No determina salud global</td>
+</tr>
+<tr>
+<td>Interrumpir ante pérdida de aislamiento</td>
+<td>Recibe resultado</td>
+<td>Preserva información</td>
+<td>Coordina conforme al modelo</td>
+<td>Responsable de interrumpir procesamiento</td>
+</tr>
+<tr>
+<td>Cierre del contexto</td>
+<td>—</td>
+<td>—</td>
+<td>Coordina con confirmación del Broker</td>
+<td>Confirma cierre técnico</td>
+</tr>
+</tbody>
+</table>
+<p>Esta matriz expresa responsabilidades conceptuales y no define operaciones ejecutables ni interfaces.</p>
+<h2 id="13-matriz-de-transferencia-y-límites-de-especificación">13. Matriz de transferencia y límites de especificación</h2>
+<table>
+<thead>
+<tr>
+<th>Aspecto pendiente</th>
+<th>Documento o pendiente responsable</th>
+<th>Tratamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estructura ejecutable de solicitud y respuesta Backend–adaptador–ORION</td>
+<td>DT-BE-03 / BP7-P-001 y BP7-P-003</td>
+<td>Definir interfaces, esquemas, campos, tipos, obligatoriedad y versionado.</td>
+</tr>
+<tr>
+<td>Operaciones técnicas y modalidad de intercambio CORE–Broker</td>
+<td>DES-M20 / BP7-P-001</td>
+<td>Especificar respetando CT-01 a CT-10 y sin crear un canal alternativo.</td>
+</tr>
+<tr>
+<td>Mecanismo de asociación recepción-contexto, frontera, enrutamiento, concurrencia, bloqueo, interrupción y verificación ejecutable del cierre/no reutilización</td>
+<td>BP7-P-011 y DES-M20</td>
+<td>P003 fija qué evidencia y comportamiento funcional deben existir; P011 define el mecanismo técnico de contexto, aislamiento, asociación, contención, cierre y no reutilización.</td>
+</tr>
+<tr>
+<td>Identificadores, correlaciones, secuenciación y marcas temporales concretas, incluidos los mecanismos para acreditar por separado recepción y procesamiento</td>
+<td>BP7-P-004 / DT-BE-03 / BE07-DT-014</td>
+<td>P003 exige distinguir los acontecimientos y que sus momentos puedan acreditarse; P004 define identificadores, correlación, secuenciación y representación temporal técnica.</td>
+</tr>
+<tr>
+<td>Persistencia, conservación, integridad, recuperación, retención y preservación histórica de evidencias de cierre y evaluaciones</td>
+<td>BP7-P-007 / DT-BE-06 / BE07-DT-012 y DT-015</td>
+<td>P003 define el contenido funcional de evidencia; P007 determina qué se conserva, por cuánto tiempo y cómo se preserva/reconstruye históricamente, sin sustituir la reejecución.</td>
+</tr>
+<tr>
+<td>Autenticación, autorización técnica y protección de intercambios</td>
+<td>BP7-P-010 / DT-BE-06 / BE07-DT-011</td>
+<td>Definir mecanismos criptográficos y gestión de credenciales.</td>
+</tr>
+<tr>
+<td>Catálogo técnico de errores, códigos y estructuras de respuesta</td>
+<td>BP7-P-006 / DT-BE-03 / BE07-DT-016</td>
+<td>Especificar sin convertir las cinco situaciones descriptivas en códigos no aprobados.</td>
+</tr>
+<tr>
+<td>Pruebas contractuales, integración y verificación</td>
+<td>BP7-P-009 / DT-BE-07</td>
+<td>P003 define el comportamiento y los criterios conceptuales de aceptación; P009 desarrolla cobertura, casos técnicos reproducibles, entornos, datos y evidencia de ejecución. Este documento no declara pruebas ejecutadas.</td>
+</tr>
+<tr>
+<td>Observabilidad y diagnóstico técnico</td>
+<td>DT-BE-05/06 según responsabilidad / BE07-DT-013</td>
+<td>Especificar métricas, eventos, umbrales y herramientas sin confundir telemetría con evidencia funcional.</td>
+</tr>
+</tbody>
+</table>
+<p>Las transferencias no declaran resueltos esos trabajos ni acreditan implementación. La frontera de P003 es la definición funcional del mensaje, validaciones, CP-01/02/03, hechos observables, evidencia esperada, semántica y trazabilidad conceptual. P004 aborda la identidad/correlación/secuenciación/temporalidad técnica; P007 la persistencia y conservación; P009 la especificación de pruebas técnicas y de integración; P011 el mecanismo ejecutable de contexto, aislamiento, asociación, contención y cierre. Ninguno de esos pendientes queda absorbido ni resuelto por P003.</p>
+<h2 id="14-criterios-de-aceptación-conceptual">14. Criterios de aceptación conceptual</h2>
+<p>La formalización conceptual de la comprobación del Message Broker deberá poder verificarse contra los siguientes criterios:</p>
+<ol>
+<li>El mensaje se organiza en identificación, propósito/contexto y contenido verificable.</li>
+<li>La identidad del mensaje se diferencia de la solicitud, el contexto y la correlación del adaptador.</li>
+<li>La estructura esperada y las reglas de validación están definidas antes de ejecutar.</li>
+<li>La validación estructural precede a la validación del contenido.</li>
+<li>CP-01 demuestra procesamiento controlado de mensaje válido.</li>
+<li>CP-02 demuestra detección de estructura inválida sin procesamiento como mensaje válido.</li>
+<li>CP-03 demuestra detección de contenido inválido con estructura válida.</li>
+<li>Los tres casos permanecen aislados del procesamiento productivo.</li>
+<li>La evidencia identifica productor, recepción, validaciones y procesamiento como acontecimientos diferenciados; los momentos de recepción y procesamiento deben poder acreditarse por separado, sin exigir campos temporales en el mensaje.</li>
+<li>La evidencia permite acreditar establecimiento y confirmación del aislamiento, continuidad de las restricciones, no entrega a agentes reales/procesamiento productivo y, cuando corresponda, interrupción.</li>
+<li>La evidencia permite acreditar finalización, cierre verificable del contexto y no reutilización.</li>
+<li>La evidencia parcial, contradictoria o no verificable se conserva y no se completa por inferencia.</li>
+<li>El Broker informa hechos y resultados observados sin asumir la clasificación funcional global.</li>
+<li>La trazabilidad permite reconstruir la relación entre solicitud, contexto, mensaje, eventos, evidencias, respuesta y evaluación.</li>
+<li>Backend mantiene la responsabilidad de evaluar y clasificar.</li>
+<li>Los detalles ejecutables y mecanismos de implementación se transfieren a los documentos responsables sin presumir que están definidos.</li>
+</ol>
+<p>Estos criterios son conceptuales y documentales. No son resultados de pruebas ejecutadas ni equivalen a PASS de implementación o integración.</p>
+<h2 id="15-aspectos-expresamente-no-aprobados-por-este-documento">15. Aspectos expresamente no aprobados por este documento</h2>
+<p>Quedan fuera de aprobación en esta versión:</p>
+<ul>
+<li>Campos concretos, tipos, esquema JSON y payload.</li>
+<li>Endpoints, protocolo, transporte y topología.</li>
+<li>Operaciones ejecutables adicionales a las diez operaciones conceptuales CT-01 a CT-10.</li>
+<li>Mecanismos internos de aislamiento y asociación recepción-contexto.</li>
+<li>Algoritmos y formatos concretos de identidad, correlación, secuenciación y temporalidad.</li>
+<li>Catálogo técnico de errores y <code>reason_codes</code>.</li>
+<li>Persistencia física, retención y mecanismos criptográficos.</li>
+<li>Parámetros temporales cuantitativos.</li>
+<li>Implementación, integración y pruebas.</li>
+</ul>
+<p>Ninguna de estas definiciones debe inferirse a partir de los modelos conceptuales aprobados.</p>
+<h2 id="16-estado-y-relación-con-bp7-p-003">16. Estado y relación con BP7-P-003</h2>
+<p>BE07-DT-018 v0.2 incorpora los ajustes documentales aprobados para explicitar la evidencia de aislamiento y cierre, diferenciar los acontecimientos de recepción y procesamiento y delimitar las transferencias a BP7-P-004, BP7-P-007, BP7-P-009 y BP7-P-011.</p>
+<p>La presente versión se emite para aprobación documental como artefacto integrante de BE-PEND-007. Su aprobación permitirá proponer el cierre de BP7-P-003, sujeto a la auditoría de consistencia con el documento rector, DES-M20 y los documentos DT-BE relacionados.</p>
+<p><strong>Estado de BP7-P-003:</strong> decisiones conceptuales aprobadas; BE07-DT-018 v0.2 actualizado y presentado para aprobación documental.</p>
+<p><strong>Estado de BE-PEND-007:</strong> EN DEFINICIÓN.</p>
+<p>La aprobación de este documento no implica implementación, integración ni pruebas satisfactorias.</p>
+</main>
+</body>
+</html>

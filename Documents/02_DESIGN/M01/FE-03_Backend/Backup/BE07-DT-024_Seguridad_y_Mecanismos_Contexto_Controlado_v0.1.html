@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="" xml:lang="" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>BE07-DT-024 — Seguridad técnica y mecanismos del contexto controlado</title>
+<style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+
+</head>
+<body>
+
+<h1 id="be07-dt-024-seguridad-técnica-y-mecanismos-del-contexto-controlado">BE07-DT-024
+— Seguridad técnica y mecanismos del contexto controlado</h1>
+<p><strong>Proyecto:</strong> GIAR-ORION<br/>
+<strong>Documento de origen:</strong> BE-PEND-007 — Supervisión Runtime
+y Contrato de Salud Funcional de ORION CORE y Message Broker<br/>
+<strong>Versión:</strong> 0.1<br/>
+<strong>Fecha de aprobación:</strong> 29/11/2026<br/>
+<strong>Estado:</strong> APROBADO — DISEÑO TÉCNICO CONCEPTUAL Y
+TRANSFERENCIA DE ESPECIFICACIÓN</p>
+<h2 id="control-documental">Control documental</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>BE07-DT-024</td>
+</tr>
+<tr class="even">
+<td>Título</td>
+<td>Seguridad técnica y mecanismos del contexto controlado</td>
+</tr>
+<tr class="odd">
+<td>Versión</td>
+<td>0.1</td>
+</tr>
+<tr class="even">
+<td>Documento rector</td>
+<td>BE-PEND-007</td>
+</tr>
+<tr class="odd">
+<td>Ámbitos</td>
+<td>BP7-P-010 — especificación técnica de seguridad; BP7-P-011 —
+mecanismos de implementación del contexto controlado</td>
+</tr>
+<tr class="even">
+<td>Naturaleza</td>
+<td>Documento técnico complementario de formalización y
+transferencia</td>
+</tr>
+<tr class="odd">
+<td>Estado</td>
+<td>Aprobado expresamente por el usuario; pendiente de incorporación
+acumulativa al documento rector</td>
+</tr>
+<tr class="even">
+<td>Referencias principales</td>
+<td>BE07-DT-001 a BE07-DT-011; BE07-DEC-022/023/024; DT-BE-06;
+DES-M20</td>
+</tr>
+</tbody>
+</table>
+<h2 id="historial-de-versiones">Historial de versiones</h2>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Versión</th>
+<th>Fecha</th>
+<th>Descripción</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>29/11/2026</td>
+<td>Formaliza las ocho reglas P010-R01 a P010-R08 y las diez reglas
+P011-R01 a P011-R10 aprobadas para seguridad técnica y mecanismos del
+contexto controlado. Delimita responsabilidades, exclusiones y
+transferencias técnicas.</td>
+<td>APROBADO</td>
+</tr>
+</tbody>
+</table>
+<h2 id="propósito">1. Propósito</h2>
+<p>Formalizar el alcance documental aprobado para BP7-P-010 y BP7-P-011,
+preservar los requisitos conceptuales ya aprobados y establecer con
+precisión qué aspectos deben desarrollarse en los documentos técnicos
+responsables.</p>
+<p>Este documento no selecciona protocolos, algoritmos criptográficos,
+tecnologías, formatos, interfaces, parámetros ni mecanismos ejecutables.
+Tampoco acredita implementación, integración ni ejecución satisfactoria
+de pruebas.</p>
+<h2 id="alcance">2. Alcance</h2>
+<p>El documento comprende dos ámbitos diferenciados:</p>
+<ul>
+<li><strong>P010 — Seguridad técnica:</strong> identidad técnica,
+autenticación mutua, autorización técnica, integridad y autenticidad de
+intercambios, protección contra repetición, ciclo de vida de
+credenciales y recuperación de confianza.</li>
+<li><strong>P011 — Contexto controlado:</strong> identidad del contexto,
+responsabilidades de CORE y Broker, asociación entre recepción y
+contexto, aislamiento, enrutamiento, concurrencia, interrupción,
+persistencia y cierre verificable.</li>
+</ul>
+<p>La aprobación de este documento formaliza reglas y transferencias
+dentro del diseño documental de BE-PEND-007. No reemplaza los documentos
+técnicos responsables.</p>
+<h2 id="autoridad-documental-y-referencias">3. Autoridad documental y
+referencias</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Referencia</th>
+<th>Alcance utilizado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BE07-DT-011</td>
+<td>Catorce criterios aprobados de seguridad de contratos,
+autenticación, autorización técnica e integridad de intercambios.</td>
+</tr>
+<tr class="even">
+<td>BE07-DEC-022</td>
+<td>Requisitos funcionales de aislamiento de CP-01, CP-02 y CP-03.</td>
+</tr>
+<tr class="odd">
+<td>BE07-DEC-023</td>
+<td>Ciclo funcional del contexto controlado y requisitos RC-01 a
+RC-20.</td>
+</tr>
+<tr class="even">
+<td>BE07-DEC-024</td>
+<td>Distribución de responsabilidades funcionales sobre el contexto
+controlado.</td>
+</tr>
+<tr class="odd">
+<td>BE07-DT-001 a BE07-DT-008</td>
+<td>Modelo técnico conceptual de aislamiento, identidad, estados,
+transiciones, autorización temporal, protección de recepción y ciclo de
+vida.</td>
+</tr>
+<tr class="even">
+<td>BE07-DT-002</td>
+<td>Identidad y autoridad del contexto controlado. ORION CORE genera la
+identidad del contexto y coordina su ciclo de vida; Message Broker
+verifica la legitimidad de la solicitud, registra el contexto y
+aplica/verifica las restricciones de aislamiento.</td>
+</tr>
+<tr class="odd">
+<td>BE07-DT-004</td>
+<td>Autoridades sobre las transiciones de los estados internos del
+contexto.</td>
+</tr>
+<tr class="even">
+<td>BE07-DT-007/008</td>
+<td>Protección de recepción, garantía de aislamiento, establecimiento,
+mantenimiento y liberación del contexto.</td>
+</tr>
+<tr class="odd">
+<td>DT-BE-06</td>
+<td>Documento responsable de la especificación técnica de seguridad
+dentro del ámbito Backend.</td>
+</tr>
+<tr class="even">
+<td>DES-M20</td>
+<td>Arquitectura técnica de ORION CORE y Message Broker; debe respetarse
+su frontera de integración vigente.</td>
+</tr>
+</tbody>
+</table>
+<p>En caso de diferencia, prevalecen las decisiones aprobadas de mayor
+autoridad y alcance. Este documento no reinterpreta ni modifica las
+referencias.</p>
+<h2 id="bp7-p-010-especificación-técnica-de-seguridad">4. BP7-P-010 —
+Especificación técnica de seguridad</h2>
+<h3 id="línea-base-aprobada">4.1 Línea base aprobada</h3>
+<p>BE07-DT-011 aprobó catorce criterios. Se mantienen íntegros:
+identidades técnicas independientes de ORION CORE y Message Broker;
+autenticación mutua previa a la aceptación de operaciones contractuales;
+autorización técnica por identidad, operación y contexto; separación de
+atribuciones funcionales; protección contra suplantación, repetición y
+reutilización indebida; integridad y autenticidad de intercambios y
+evidencias; ciclo de vida verificable de credenciales; revocación y
+evaluación de contextos afectados ante compromiso; rechazo o
+interrupción cuando no puedan garantizarse condiciones de seguridad; y
+recuperación de confianza con reconciliación de registros, sin reactivar
+contextos invalidados.</p>
+<p>La autorización funcional de CORE permanece diferenciada de la
+autenticación y autorización técnica. La identidad técnica de los
+componentes es distinta de la identidad del contexto. La autenticidad de
+una evidencia no demuestra necesariamente su validez funcional.</p>
+<h3 id="reglas-aprobadas">4.2 Reglas aprobadas</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P010-R01</td>
+<td>La seguridad de los intercambios CORE–Broker debe respetar los
+catorce criterios aprobados en BE07-DT-011, sin reducir ni reinterpretar
+su alcance.</td>
+</tr>
+<tr class="even">
+<td>P010-R02</td>
+<td>La identidad técnica de cada componente debe mantenerse
+independiente tanto de la identidad técnica del otro componente como de
+la identidad del contexto controlado.</td>
+</tr>
+<tr class="odd">
+<td>P010-R03</td>
+<td>La autenticación mutua debe preceder a la aceptación de operaciones
+contractuales protegidas.</td>
+</tr>
+<tr class="even">
+<td>P010-R04</td>
+<td>La autorización técnica debe verificar la identidad, la operación
+solicitada y el contexto correspondiente.</td>
+</tr>
+<tr class="odd">
+<td>P010-R05</td>
+<td>La autorización funcional de ORION CORE y la autorización técnica de
+los intercambios deben permanecer diferenciadas; ninguna sustituye a la
+otra.</td>
+</tr>
+<tr class="even">
+<td>P010-R06</td>
+<td>La suplantación, la pérdida de confianza o la imposibilidad de
+verificar autenticidad e integridad deben dar lugar al rechazo o a la
+interrupción cuando no puedan garantizarse las condiciones de seguridad
+requeridas.</td>
+</tr>
+<tr class="odd">
+<td>P010-R07</td>
+<td>El compromiso de credenciales debe contemplar su revocación y la
+evaluación de los contextos afectados; la revocación no autoriza la
+reactivación automática de contextos invalidados.</td>
+</tr>
+<tr class="even">
+<td>P010-R08</td>
+<td>La recuperación debe restablecer la confianza y reconciliar los
+registros antes de reanudar operaciones protegidas, sin reactivar
+contextos invalidados.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="especificación-técnica-transferida">4.3 Especificación técnica
+transferida</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aspecto pendiente</th>
+<th>Documento responsable</th>
+<th>Límite de este documento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Protocolos y mecanismos de autenticación</td>
+<td>DT-BE-06 y diseño de seguridad de ORION CORE, según
+responsabilidad</td>
+<td>No selecciona protocolos ni modalidades.</td>
+</tr>
+<tr class="even">
+<td>Mecanismos criptográficos y algoritmos</td>
+<td>DT-BE-06 y diseño de seguridad de ORION CORE, según
+responsabilidad</td>
+<td>No selecciona algoritmos, suites ni parámetros.</td>
+</tr>
+<tr class="odd">
+<td>Certificados, tokens e infraestructura de credenciales</td>
+<td>Documentos técnicos de seguridad responsables</td>
+<td>No define formatos, proveedores ni infraestructura.</td>
+</tr>
+<tr class="even">
+<td>Almacenamiento, distribución, protección, rotación, vigencia y
+revocación técnica de credenciales</td>
+<td>DT-BE-06 y diseño de seguridad de ORION CORE, según
+responsabilidad</td>
+<td>No fija estructuras, procedimientos ni parámetros
+cuantitativos.</td>
+</tr>
+<tr class="odd">
+<td>Endpoints, transporte, formatos e interfaces ejecutables</td>
+<td>Documentos técnicos de integración responsables</td>
+<td>No define interfaces ni canales nuevos.</td>
+</tr>
+<tr class="even">
+<td>Implementación, integración y pruebas de seguridad</td>
+<td>Documentos de implementación y DT-BE-07, según alcance</td>
+<td>No declara pruebas ejecutadas ni resultados PASS.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bp7-p-011-mecanismos-de-implementación-del-contexto-controlado">5.
+BP7-P-011 — Mecanismos de implementación del contexto controlado</h2>
+<h3 id="línea-base-aprobada-1">5.1 Línea base aprobada</h3>
+<p>BE07-DEC-022/023/024 y BE07-DT-001 a BE07-DT-008 establecen los
+requisitos funcionales y el modelo técnico conceptual. El aislamiento es
+lógico y está administrado por el Message Broker existente. No se
+introduce una instancia separada ni un entorno de ejecución
+independiente como requisito inicial. La solución debe ser compatible
+con DES-M20.</p>
+<p>La identidad del contexto es distinta de la identidad técnica de CORE
+y Broker y del mensaje de prueba. Conforme a BE07-DT-002, ORION CORE
+genera la identidad del contexto y coordina su ciclo de vida; Message
+Broker verifica la legitimidad de la solicitud, registra el contexto,
+aplica y verifica las restricciones de aislamiento y produce las
+evidencias técnicas correspondientes. Las autoridades sobre transiciones
+se rigen por BE07-DT-004.</p>
+<p>Backend solicita la comprobación, conserva las evidencias y las
+evalúa. El adaptador intermedia y preserva su significado, sin asumir la
+creación del contexto ni la garantía técnica del aislamiento.</p>
+<h3 id="reglas-aprobadas-1">5.2 Reglas aprobadas</h3>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P011-R01</td>
+<td>El contexto controlado debe tener identidad propia, independiente
+del mensaje de prueba y de las identidades técnicas de ORION CORE y
+Message Broker.</td>
+</tr>
+<tr class="even">
+<td>P011-R02</td>
+<td>ORION CORE genera la identidad del contexto y coordina su
+establecimiento, autorización y ciclo de vida, conforme a las
+autoridades aprobadas.</td>
+</tr>
+<tr class="odd">
+<td>P011-R03</td>
+<td>Message Broker verifica la legitimidad de la solicitud, registra el
+contexto y es responsable de aplicar y verificar las restricciones de
+aislamiento.</td>
+</tr>
+<tr class="even">
+<td>P011-R04</td>
+<td>Toda recepción destinada a una comprobación controlada debe quedar
+asociada inequívocamente al contexto correspondiente.</td>
+</tr>
+<tr class="odd">
+<td>P011-R05</td>
+<td>La identidad del contexto, la legitimidad de la solicitud, la
+autorización temporal vigente y las condiciones de aislamiento deben
+verificarse antes de interpretar o procesar el mensaje, conforme a
+BE07-DT-005/006/007.</td>
+</tr>
+<tr class="even">
+<td>P011-R06</td>
+<td>Las restricciones de aislamiento deben mantenerse durante todo el
+ciclo de ejecución y no depender de la estructura, validez o contenido
+del mensaje de prueba.</td>
+</tr>
+<tr class="odd">
+<td>P011-R07</td>
+<td>La concurrencia de contextos no puede compartir, debilitar ni
+transferir indebidamente sus identidades, autorizaciones o restricciones
+de aislamiento.</td>
+</tr>
+<tr class="even">
+<td>P011-R08</td>
+<td>La imposibilidad de confirmar o mantener el aislamiento debe impedir
+el procesamiento o provocar su interrupción segura, preservando las
+evidencias disponibles y la trazabilidad.</td>
+</tr>
+<tr class="odd">
+<td>P011-R09</td>
+<td>La finalización, liberación y cierre deben conservar las
+responsabilidades diferenciadas y producir evidencia verificable, de
+acuerdo con BE07-DT-004/008 y las decisiones funcionales aprobadas.</td>
+</tr>
+<tr class="even">
+<td>P011-R10</td>
+<td>Los contextos cerrados o invalidados no pueden reutilizarse ni
+reactivarse automáticamente después de fallos, reinicios o procesos de
+recuperación.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="especificación-técnica-transferida-1">5.3 Especificación técnica
+transferida</h3>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aspecto pendiente</th>
+<th>Documento responsable</th>
+<th>Límite de este documento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mecanismo de creación y registro del contexto</td>
+<td>DES-M20 y arquitectura técnica de ORION CORE/Broker</td>
+<td>No define estructuras ni algoritmos.</td>
+</tr>
+<tr class="even">
+<td>Asociación técnica entre recepción y contexto</td>
+<td>DES-M20 y especificación técnica del Broker</td>
+<td>No define campos, claves ni formatos.</td>
+</tr>
+<tr class="odd">
+<td>Frontera técnica de aislamiento</td>
+<td>DES-M20 y especificación técnica del Broker</td>
+<td>No selecciona mecanismos internos.</td>
+</tr>
+<tr class="even">
+<td>Restricciones concretas de enrutamiento y concurrencia</td>
+<td>DES-M20 y arquitectura técnica del Broker</td>
+<td>No define topologías, colas, locks ni políticas ejecutables.</td>
+</tr>
+<tr class="odd">
+<td>Bloqueo e interrupción segura</td>
+<td>DES-M20 y especificación técnica del Broker</td>
+<td>No define procedimientos ni primitivas concretas.</td>
+</tr>
+<tr class="even">
+<td>Persistencia, recuperación y verificación técnica del cierre</td>
+<td>Documentos técnicos responsables, coordinados con DES-M20</td>
+<td>No selecciona tecnología ni política física de almacenamiento.</td>
+</tr>
+<tr class="odd">
+<td>Interfaces, parámetros e implementación</td>
+<td>Documentos técnicos responsables</td>
+<td>No crea interfaces ni parámetros nuevos.</td>
+</tr>
+<tr class="even">
+<td>Integración y pruebas</td>
+<td>Documentos técnicos responsables y DT-BE-07</td>
+<td>No acredita ejecución ni resultados PASS.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delimitación-entre-p010-y-p011">6. Delimitación entre P010 y
+P011</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aspecto</th>
+<th>P010 — Seguridad técnica</th>
+<th>P011 — Contexto controlado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identidad técnica de CORE y Broker</td>
+<td>Sí</td>
+<td>No la define</td>
+</tr>
+<tr class="even">
+<td>Autenticación mutua</td>
+<td>Sí</td>
+<td>No la define</td>
+</tr>
+<tr class="odd">
+<td>Autorización técnica</td>
+<td>Sí</td>
+<td>No la define</td>
+</tr>
+<tr class="even">
+<td>Integridad y autenticidad de intercambios</td>
+<td>Sí</td>
+<td>No la define</td>
+</tr>
+<tr class="odd">
+<td>Gestión y revocación de credenciales</td>
+<td>Sí</td>
+<td>No la define</td>
+</tr>
+<tr class="even">
+<td>Identidad y ciclo de vida del contexto</td>
+<td>No los define</td>
+<td>Sí</td>
+</tr>
+<tr class="odd">
+<td>Asociación recepción-contexto</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr class="even">
+<td>Frontera y restricciones de aislamiento</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr class="odd">
+<td>Enrutamiento y concurrencia de contextos</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr class="even">
+<td>Rechazo/interrupción ante pérdida de seguridad</td>
+<td>Condición de seguridad</td>
+<td>Consecuencia sobre recepción y ejecución aisladas</td>
+</tr>
+<tr class="odd">
+<td>Recuperación de confianza</td>
+<td>Sí</td>
+<td>Respeta la invalidez y no reactivación del contexto</td>
+</tr>
+</tbody>
+</table>
+<p>La separación no impide que las condiciones de seguridad sean
+precondiciones del funcionamiento del contexto controlado. Evita
+duplicar la autoridad sobre cada mecanismo.</p>
+<h2 id="responsabilidades">7. Responsabilidades</h2>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Componente/documento</th>
+<th>Responsabilidad dentro del alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Backend</td>
+<td>Solicita las comprobaciones, conserva las evidencias recibidas y
+evalúa sus resultados.</td>
+</tr>
+<tr class="even">
+<td>Adaptador Backend–ORION</td>
+<td>Intermedia y preserva identidad, correlación y significado; no crea
+el contexto ni garantiza técnicamente el aislamiento.</td>
+</tr>
+<tr class="odd">
+<td>ORION CORE</td>
+<td>Mantiene su identidad técnica; genera la identidad del contexto y
+coordina su ciclo de vida y las autorizaciones funcionales
+correspondientes.</td>
+</tr>
+<tr class="even">
+<td>Message Broker</td>
+<td>Mantiene su identidad técnica; verifica la legitimidad de la
+solicitud, registra el contexto, aplica y verifica el aislamiento y
+produce las evidencias técnicas bajo su responsabilidad.</td>
+</tr>
+<tr class="odd">
+<td>DT-BE-06</td>
+<td>Especifica los mecanismos técnicos de seguridad correspondientes al
+ámbito Backend.</td>
+</tr>
+<tr class="even">
+<td>DES-M20</td>
+<td>Define la arquitectura técnica de ORION CORE y Message Broker dentro
+de su alcance vigente.</td>
+</tr>
+<tr class="odd">
+<td>DT-BE-07</td>
+<td>Recibe los aspectos de pruebas contractuales, técnicas y de
+integración correspondientes al Backend.</td>
+</tr>
+</tbody>
+</table>
+<p>Las autoridades sobre transiciones del contexto se mantienen según
+BE07-DT-004. Esta tabla no las reemplaza ni introduce nuevas
+autoridades.</p>
+<h2 id="restricciones-y-exclusiones">8. Restricciones y exclusiones</h2>
+<p>Quedan expresamente fuera de alcance:</p>
+<ul>
+<li>seleccionar protocolos de autenticación o transporte;</li>
+<li>seleccionar algoritmos criptográficos, certificados, tokens o
+proveedores;</li>
+<li>fijar parámetros de vigencia, rotación, tolerancia o
+sincronización;</li>
+<li>definir formatos, endpoints, campos, estructuras físicas o
+interfaces ejecutables;</li>
+<li>elegir tecnologías de almacenamiento, mecanismos de concurrencia o
+primitivas de bloqueo;</li>
+<li>crear un segundo Message Broker, una instancia separada obligatoria
+o un canal alternativo Backend–Broker;</li>
+<li>modificar DES-M20 v0.8, DT-BE-06, BE-PEND-005, BE-PEND-006 u otros
+documentos rectores;</li>
+<li>declarar implementación, integración o pruebas satisfactorias.</li>
+</ul>
+<p>Cualquier modificación de esos documentos deberá tramitarse en su
+propio ámbito y proceso de aprobación. Este documento no autoriza
+cambios por referencia.</p>
+<h2 id="criterios-de-aceptación-documental">9. Criterios de aceptación
+documental</h2>
+<p>Se considera satisfecho el alcance documental de P010 y P011
+cuando:</p>
+<ol type="1">
+<li>se preservan los catorce criterios aprobados en BE07-DT-011;</li>
+<li>se formalizan las ocho reglas P010-R01 a P010-R08;</li>
+<li>se preservan las decisiones funcionales BE07-DEC-022/023/024 y el
+modelo conceptual BE07-DT-001 a BE07-DT-008;</li>
+<li>se formalizan las diez reglas P011-R01 a P011-R10 sin modificar
+autoridades ni transiciones aprobadas;</li>
+<li>quedan diferenciadas la identidad técnica de los componentes y la
+identidad del contexto;</li>
+<li>quedan delimitadas las responsabilidades de Backend, adaptador,
+ORION CORE y Message Broker;</li>
+<li>se identifican los aspectos técnicos transferidos a DT-BE-06,
+DES-M20 y documentos técnicos responsables;</li>
+<li>no se seleccionan mecanismos, protocolos, algoritmos, formatos,
+interfaces ni parámetros no aprobados;</li>
+<li>se mantiene la arquitectura existente, sin canal alternativo
+Backend–Broker;</li>
+<li>se distingue expresamente la resolución documental de la
+implementación, integración y validación mediante pruebas.</li>
+</ol>
+<h2 id="estado-de-bp7-p-010-y-bp7-p-011">10. Estado de BP7-P-010 y
+BP7-P-011</h2>
+<p><strong>BP7-P-010: RESUELTO EN DISEÑO DOCUMENTAL.</strong><br/>
+<strong>BP7-P-011: RESUELTO EN DISEÑO DOCUMENTAL.</strong></p>
+<p>Los alcances documentales quedan formalizados mediante las reglas
+aprobadas, la delimitación de responsabilidades, las exclusiones y las
+transferencias técnicas de este documento. La especificación concreta,
+implementación, integración y pruebas permanecen pendientes en los
+documentos responsables.</p>
+<p>La aprobación de BE07-DT-024 no acredita que los mecanismos de
+seguridad o aislamiento estén implementados ni que hayan superado
+pruebas funcionales o técnicas. La incorporación acumulativa al
+documento rector BE-PEND-007 y al documento maestro DT-BE se realizará
+en la etapa de consolidación final.</p>
+</body>
+</html>

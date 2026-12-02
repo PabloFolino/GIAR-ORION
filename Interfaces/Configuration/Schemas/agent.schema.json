@@ -1,0 +1,360 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://giar-orion.local/schemas/agent.schema.json",
+  "title": "GIAR-ORION Agent",
+  "description": "Esquema de validación estructural de un agente individual del registro GIAR-ORION.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "agent_id",
+    "agent_name",
+    "agent_type",
+    "description",
+    "agent_version",
+    "registration_date",
+    "enabled",
+    "lifecycle_state",
+    "runtime"
+  ],
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$",
+      "description": "Identificador único, estable e inmutable del agente."
+    },
+    "agent_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "agent_type": {
+      "type": "string",
+      "enum": [
+        "coordinator",
+        "specialized"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "agent_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "Versión MAJOR.MINOR.PATCH. Esta expresión valida la forma básica, sin sufijos prerelease ni build metadata."
+    },
+    "registration_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "lifecycle_state": {
+      "type": "string",
+      "enum": [
+        "REGISTERED",
+        "ACTIVE",
+        "DISABLED",
+        "DEPRECATED",
+        "RETIRED"
+      ]
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_root",
+        "entry_point",
+        "working_directory",
+        "execution_mode"
+      ],
+      "properties": {
+        "agent_root": {
+          "$ref": "#/$defs/relativeDirectoryPath"
+        },
+        "entry_point": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/relativeFilePath"
+            }
+          ],
+          "description": "Puede ser null mientras el agente no esté implementado. Para lifecycle_state ACTIVE debe contener una ruta relativa válida; el Backend comprobará su existencia y compatibilidad."
+        },
+        "working_directory": {
+          "$ref": "#/$defs/relativeDirectoryPath"
+        },
+        "execution_mode": {
+          "type": "string",
+          "enum": [
+            "local_process",
+            "local_embedded",
+            "remote",
+            "container"
+          ]
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capability"
+      },
+      "default": []
+    },
+    "requirements": {
+      "$ref": "#/$defs/requirements"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dependency"
+      },
+      "default": []
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lifecycle_state": {
+            "const": "ACTIVE"
+          }
+        },
+        "required": [
+          "lifecycle_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "enabled": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lifecycle_state": {
+            "enum": [
+              "REGISTERED",
+              "DISABLED",
+              "DEPRECATED",
+              "RETIRED"
+            ]
+          }
+        },
+        "required": [
+          "lifecycle_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "enabled": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lifecycle_state": {
+            "const": "ACTIVE"
+          }
+        },
+        "required": [
+          "lifecycle_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "properties": {
+              "entry_point": {
+                "$ref": "#/$defs/relativeFilePath"
+              }
+            },
+            "required": [
+              "entry_point"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "relativeDirectoryPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+/$",
+      "description": "Ruta relativa a la raíz de GIAR-ORION, sin segmentos '..', sin unidad de disco y terminada en '/'. Se normalizará y verificará también en el Backend."
+    },
+    "relativeFilePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+\\.[A-Za-z0-9]{1,12}$",
+      "description": "Ruta relativa con separador '/', sin segmentos '..' ni unidad de disco. El Backend comprobará existencia y compatibilidad real."
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capability_id",
+        "name",
+        "description",
+        "operation_type"
+      ],
+      "properties": {
+        "capability_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "operation_type": {
+          "type": "string",
+          "enum": [
+            "inference",
+            "execution",
+            "analysis",
+            "research",
+            "management",
+            "communication"
+          ]
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "software": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "python_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "packages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "version_constraint": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hardware": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cpu_cores_min": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ram_gb_min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "gpu_required": {
+              "type": "boolean"
+            },
+            "vram_gb_min": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "platforms": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "windows",
+              "ubuntu"
+            ]
+          }
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dependency_id",
+        "dependency_type",
+        "required"
+      ],
+      "properties": {
+        "dependency_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "dependency_type": {
+          "type": "string",
+          "enum": [
+            "component",
+            "agent",
+            "service",
+            "software"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "version_constraint": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

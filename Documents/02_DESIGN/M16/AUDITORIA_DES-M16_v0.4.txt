@@ -1,0 +1,38 @@
+AUDITORÍA DOCUMENTAL — DES-M16 v0.4
+Fecha documental: 13/11/2026
+Estado: GENERADA — pendiente de revisión y aprobación del usuario
+
+DOCUMENTO MAESTRO
+DES-M16_Agent_Register_Configuration_Management_v0.4.md / .html
+
+ARCHIVOS CONTRASTADOS
+- DES-M16_Agent_Register_Configuration_Management_v0.3.html
+- DES-M16.1_Agent_Management_Interface_v0.3.html
+- DES-M16.1_Consolidacion_Funcional_v0.1.html
+- REG-001-GIAR-ORION_Especificacion_Funcional_Maestra_v1.0
+
+CORRECCIONES APLICADAS
+1. Se adoptó DES-M16 como documento maestro funcional de M16, conforme a la instrucción del usuario.
+2. Se corrigió la numeración duplicada: la Parte I conserva sus apartados 1–18 y la Parte II continúa de forma correlativa con los apartados 19–33.
+3. Se actualizaron metadatos, nombre de archivo, versión y dictamen final a v0.4.
+4. Se integraron los contenidos de la consolidación M16-DEC-001 a M16-DEC-047.
+5. Se integró el contenido funcional de DES-M16.1 v0.3 sin sustituir el registro ni los contratos ya definidos.
+6. Se incluyeron expresamente las ocho acciones administrativas aprobadas.
+7. Se mantuvieron las nueve pestañas aprobadas y se ubicaron Avatar y Voz como apartados diferenciados dentro de Configuración, sin convertirlos en nuevas pestañas principales sin aprobación.
+8. Se aclaró que búsqueda por descripción es una ampliación opcional, no parte del mínimo aprobado en M16-DEC-010.
+9. Se documentó M16-DEC-037 RECHAZADA: no hay permisos temporales ni vencimiento automático.
+10. Se conservaron como pendientes los contratos API, protocolos, mecanismos técnicos, pruebas y decisiones no aprobadas.
+11. Se mantuvo la distinción entre mockups/datos ilustrativos e información operativa real.
+12. Se conservaron los contenidos previos de registro, runtime, estados, validación, integridad, configuración visual y referencias gráficas.
+
+HALLAZGOS RESIDUALES / PENDIENTES
+- REG-001 v1.0 sigue conteniendo una referencia heredada a permisos temporales; debe actualizarse en una versión posterior del documento maestro REG-001.
+- La matriz de trazabilidad completa decisión–requisito–pantalla–API–prueba todavía no está desarrollada.
+- Los contratos Backend–Frontend y el mecanismo técnico de eventos/consultas no están definidos.
+- La ubicación visual exacta de cada acción entre listado y ficha requiere revisión del mockup/wireframe antes de implementación.
+- Los detalles de M16.2, M16.3 y M16.5 siguen pendientes.
+- No se ha validado la implementación del Backend/Frontend ni se han ejecutado pruebas de integración.
+- La auditoría de esta entrega es documental y de coherencia funcional; no es una certificación técnica de ejecución.
+
+DICTAMEN
+La versión v0.4 corrige las desprolijidades de estructura y metadatos identificadas y reúne en un único documento maestro los contenidos funcionales disponibles. La coherencia interna mejora sustancialmente, pero la documentación todavía requiere aprobación del usuario y actualización coordinada de REG-001.

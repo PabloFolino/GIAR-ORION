@@ -1,0 +1,526 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>
+body{font:15px/1.55 Segoe UI,Arial,sans-serif;max-width:1120px;margin:36px auto;padding:0 26px;color:#202a35}
+h1,h2,h3{color:#153e5d}h1{border-bottom:3px solid #16a6bf;padding-bottom:12px}h2{margin-top:32px;border-bottom:1px solid #cbd9e3;padding-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:14px 0 22px}td,th{border:1px solid #c9d5df;padding:8px;text-align:left;vertical-align:top}th{background:#eaf2f7}
+pre{background:#f2f6f8;border-left:4px solid #14a7bf;padding:14px;overflow:auto;font:13px/1.35 Consolas,monospace}
+code{background:#eef2f5;padding:2px 4px;border-radius:3px}.bullet{margin-left:16px}
+</style></head><body><h1>GIAR-ORION — Diseño funcional de la interfaz de gestión de agentes</h1>
+<p><strong>Código:</strong> DES-M16.1</p>
+<p><strong>Título:</strong> Agent Management Interface</p>
+<p><strong>Versión:</strong> 0.3</p>
+<p><strong>Fecha:</strong> 13/11/2026</p>
+<p><strong>Estado:</strong> DRAFT — Diseño funcional inicial elaborado sobre decisiones aprobadas</p>
+<p><strong>Módulo:</strong> M16 — Administration &amp; Configuration Manager</p>
+<p><strong>Alcance:</strong> Sección AGENTES del Administration Center.</p>
+<p><strong>Naturaleza:</strong> Especificación funcional. No constituye diseño técnico, contrato API ni evidencia de implementación.</p>
+<p>---</p>
+<h2>1. Control de versiones</h2>
+<table>
+<tr><th>Versión</th><th>Fecha</th><th>Cambios</th><th>Estado</th></tr>
+<tr><td>0.1</td><td>13/11/2026</td><td>Primera consolidación formal de la sección AGENTES: listado, búsqueda, filtros, ficha individual, separación Core/Avatar/Voz, asistente de alta, validaciones y restricciones administrativas.</td><td>DRAFT — pendiente de revisión</td></tr>
+<tr><td>0.2</td><td>13/11/2026</td><td>Se incorporan diagramas funcionales, wireframes de listado, ficha y asistente de alta, y el criterio de mockups de alta fidelidad alineados con la identidad visual de la interfaz principal GIAR-ORION.</td><td>DRAFT — pendiente de revisión</td></tr>
+<tr><td>0.3</td><td>13/11/2026</td><td>Se incorpora el mockup integral M16 v0.4 como referencia visual de alta fidelidad, incluyendo listado, ficha, asistente y separación Core/Avatar/Voz. Se añade el criterio de uso del logotipo triangular GIAR-ORION mejorado y la advertencia sobre datos ilustrativos.</td><td>DRAFT — pendiente de revisión</td></tr>
+</table>
+<h2>2. Referencias y decisiones aplicables</h2>
+<p>Este documento desarrolla la sección AGENTES de M16 y debe interpretarse junto con:</p>
+<p class='bullet'>• REG-001 — Especificación funcional maestra de GIAR-ORION.</p>
+<p class='bullet'>• M01-DEC-001 a M01-DEC-005: administración del registro general, selección de agentes visibles, ubicación de configuración y conservación de configuraciones individuales de avatar y voz.</p>
+<p class='bullet'>• REG-DEC-001 a REG-DEC-024: identidad, runtime, estados, capacidades, requisitos, dependencias, validación y recuperación del registro.</p>
+<p class='bullet'>• M16-DEC-001 a M16-DEC-008: acceso y navegación del Administration Center, Dashboard y actualización de información.</p>
+<p class='bullet'>• M16-DEC-009 a M16-DEC-015: decisiones aprobadas para la sección AGENTES.</p>
+<p>Las decisiones anteriores se consideran aprobadas en el alcance indicado. Los detalles que este documento identifica como pendientes no adquieren aprobación por aparecer aquí.</p>
+<h2>3. Objetivo</h2>
+<p>Proporcionar una interfaz administrativa centralizada para consultar, registrar, inspeccionar y administrar los agentes de GIAR-ORION, manteniendo la separación entre:</p>
+<p class='bullet'>1. Identidad y registro administrativo del agente.</p>
+<p class='bullet'>2. Estado operativo informado por el Backend.</p>
+<p class='bullet'>3. Configuración de ejecución del Core.</p>
+<p class='bullet'>4. Configuración visual del avatar.</p>
+<p class='bullet'>5. Configuración de voz.</p>
+<p class='bullet'>6. Capacidades, dependencias y requisitos declarados.</p>
+<p>La interfaz no ejecutará directamente código de agentes ni editará archivos de registro por su cuenta. Las operaciones se solicitarán al Backend, que será el único responsable de validar y modificar el registro general.</p>
+<h2>4. Alcance funcional</h2>
+<h3>4.1 Incluido</h3>
+<p class='bullet'>• Listado centralizado de agentes registrados.</p>
+<p class='bullet'>• Búsqueda, filtros y ordenación.</p>
+<p class='bullet'>• Visualización de estados administrativos y operativos.</p>
+<p class='bullet'>• Acceso a la ficha individual.</p>
+<p class='bullet'>• Consulta de identidad, runtime, capacidades, requisitos y dependencias.</p>
+<p class='bullet'>• Consulta y configuración diferenciada de Core, avatar y voz.</p>
+<p class='bullet'>• Alta de agentes previamente desarrollados y existentes en `Agents/&lt;AGENT_ID&gt;/`.</p>
+<p class='bullet'>• Asistente de alta en cuatro pasos.</p>
+<p class='bullet'>• Validación de datos y ubicación por parte del Backend.</p>
+<p class='bullet'>• Acciones administrativas sujetas a estado, permisos y reglas de protección.</p>
+<p class='bullet'>• Consulta de actividad del agente.</p>
+<h3>4.2 Fuera de alcance de esta especificación</h3>
+<p class='bullet'>• Creación automática del código fuente o del esqueleto interno de un agente.</p>
+<p class='bullet'>• Implementación del ciclo técnico de arranque, parada o supervisión de procesos.</p>
+<p class='bullet'>• Definición de contratos API, endpoints, eventos, payloads o protocolos.</p>
+<p class='bullet'>• Definición del sistema completo de permisos de M16.4.</p>
+<p class='bullet'>• Administración detallada de modelos, herramientas, recursos o secretos.</p>
+<p class='bullet'>• Implementación del Core de ORION o de los agentes especializados.</p>
+<p class='bullet'>• Diseño visual pixel-perfect.</p>
+<h2>5. Organización de la pantalla</h2>
+<p>La sección AGENTES se presenta dentro de <code>ADMINISTRATION CENTER</code>.</p>
+<p>Se conserva la estructura aprobada del centro administrativo:</p>
+<p class='bullet'>• Menú lateral administrativo persistente.</p>
+<p class='bullet'>• Área central de trabajo.</p>
+<p class='bullet'>• Identificación visible de la sección activa.</p>
+<p class='bullet'>• Navegación a otras áreas administrativas sin abandonar el centro.</p>
+<p class='bullet'>• Acceso permanente para regresar a la interfaz principal de GIAR-ORION.</p>
+<p>La sección AGENTES contiene dos vistas principales:</p>
+<p class='bullet'>1. **Listado de agentes:** vista inicial de la sección.</p>
+<p class='bullet'>2. **Ficha del agente:** vista de detalle seleccionada desde el listado.</p>
+<p>El menú lateral administrativo permanece visible al entrar en una ficha.</p>
+<h2>6. Vista A — Listado de agentes</h2>
+<h3>6.1 Propósito</h3>
+<p>Mostrar en una única vista los agentes conocidos por el registro general, permitiendo localizar uno, consultar su situación y acceder a su ficha.</p>
+<h3>6.2 Contenido</h3>
+<p>La vista incluye:</p>
+<p class='bullet'>• Título: `AGENTES`.</p>
+<p class='bullet'>• Acción principal: `Registrar agente`.</p>
+<p class='bullet'>• Campo de búsqueda.</p>
+<p class='bullet'>• Controles de filtrado.</p>
+<p class='bullet'>• Control de ordenación.</p>
+<p class='bullet'>• Tabla o lista de agentes.</p>
+<p class='bullet'>• Indicadores de carga, ausencia de resultados y errores.</p>
+<p class='bullet'>• Fecha/hora de última actualización, cuando el Backend la proporcione.</p>
+<h3>6.3 Columnas</h3>
+<table>
+<tr><th>Columna</th><th>Contenido</th></tr>
+<tr><td>ID</td><td>Identificador único (`agent_id`).</td></tr>
+<tr><td>Nombre</td><td>Nombre visible (`agent_name`).</td></tr>
+<tr><td>Tipo</td><td>Coordinator o specialized (`agent_type`).</td></tr>
+<tr><td>Versión</td><td>Versión declarada (`agent_version`).</td></tr>
+<tr><td>Estado administrativo</td><td>`lifecycle_state` y, cuando corresponda, `enabled`.</td></tr>
+<tr><td>Estado operativo</td><td>Estado dinámico informado por el Backend.</td></tr>
+<tr><td>Modo de ejecución</td><td>`execution_mode`.</td></tr>
+<tr><td>Acciones</td><td>Operaciones disponibles según agente, estado y permisos.</td></tr>
+</table>
+<p>No se debe inferir el estado operativo a partir de <code>enabled</code> o <code>lifecycle_state</code>. Son dimensiones diferentes.</p>
+<h3>6.4 Agentes contemplados inicialmente</h3>
+<p>El registro inicial contempla seis identidades:</p>
+<table>
+<tr><th>ID</th><th>Tipo</th><th>Función</th></tr>
+<tr><td>ORION</td><td>coordinator</td><td>Coordinador central de la plataforma.</td></tr>
+<tr><td>ORION-ROBOTICS</td><td>specialized</td><td>Agente especializado en robótica.</td></tr>
+<tr><td>ORION-SOFTWARE</td><td>specialized</td><td>Agente especializado en software.</td></tr>
+<tr><td>ORION-SECURITY</td><td>specialized</td><td>Agente especializado en seguridad.</td></tr>
+<tr><td>ORION-LANGUAGES</td><td>specialized</td><td>Agente especializado en lenguajes.</td></tr>
+<tr><td>ORION-MARKETING</td><td>specialized</td><td>Agente especializado en marketing.</td></tr>
+</table>
+<p>La lista refleja las identidades iniciales previstas en el registro. No implica que los seis agentes estén implementados o en ejecución.</p>
+<p>ORION se muestra en el listado administrativo para consulta y supervisión, pero no forma parte de la selección de cinco agentes especializados que se presenta en la interfaz principal.</p>
+<h3>6.5 Búsqueda, filtros y ordenación</h3>
+<p>La búsqueda permite localizar agentes por, al menos:</p>
+<p class='bullet'>• `agent_id`.</p>
+<p class='bullet'>• `agent_name`.</p>
+<p class='bullet'>• Descripción.</p>
+<p>Filtros funcionales:</p>
+<p class='bullet'>• Tipo de agente.</p>
+<p class='bullet'>• Estado administrativo.</p>
+<p class='bullet'>• Estado operativo.</p>
+<p class='bullet'>• Modo de ejecución.</p>
+<p>Ordenación funcional:</p>
+<p class='bullet'>• Identificador.</p>
+<p class='bullet'>• Nombre.</p>
+<p class='bullet'>• Versión.</p>
+<p class='bullet'>• Estado administrativo.</p>
+<p class='bullet'>• Estado operativo.</p>
+<p>La búsqueda y los filtros afectan únicamente a la presentación del listado; no modifican el registro.</p>
+<h3>6.6 Acciones del listado</h3>
+<p>Acciones previstas:</p>
+<p class='bullet'>• **Ver:** abrir la ficha del agente.</p>
+<p class='bullet'>• **Configurar:** abrir la ficha en el área de configuración correspondiente, si el usuario tiene autorización.</p>
+<p class='bullet'>• **Habilitar / Deshabilitar:** solicitar al Backend el cambio permitido por las reglas de ciclo de vida y autorización.</p>
+<p class='bullet'>• **Consultar actividad:** abrir el historial o vista de actividad disponible.</p>
+<p class='bullet'>• **Dependencias:** acceder a la información de dependencias del agente.</p>
+<p>Las acciones disponibles deben depender del agente seleccionado, su estado, las reglas de integridad y los permisos del usuario. El Frontend no debe decidir unilateralmente que una operación es válida.</p>
+<p>Para ORION, las operaciones ordinarias de deshabilitación o eliminación deben estar protegidas. La interfaz no ofrecerá una acción ordinaria que permita deshabilitar o eliminar al coordinador central.</p>
+<h2>7. Vista B — Ficha individual del agente</h2>
+<h3>7.1 Estructura general</h3>
+<p>La ficha muestra en su encabezado:</p>
+<p class='bullet'>• Nombre e identificador.</p>
+<p class='bullet'>• Tipo de agente.</p>
+<p class='bullet'>• Versión.</p>
+<p class='bullet'>• Estado administrativo.</p>
+<p class='bullet'>• Estado operativo.</p>
+<p class='bullet'>• Modo de ejecución.</p>
+<p class='bullet'>• Acciones autorizadas.</p>
+<p>La ficha se organiza mediante las siguientes pestañas:</p>
+<table>
+<tr><th>Pestaña</th><th>Contenido funcional</th></tr>
+<tr><td>General</td><td>Identidad, descripción, tipo, versión, fecha de registro y estados.</td></tr>
+<tr><td>Ejecución</td><td>Directorio raíz, punto de entrada, directorio de trabajo y modalidad de ejecución.</td></tr>
+<tr><td>Capacidades</td><td>Capacidades y tipos de operación declarados.</td></tr>
+<tr><td>Modelos</td><td>Modelos asociados o asignados al agente; el detalle de administración corresponde a la sección Modelos.</td></tr>
+<tr><td>Herramientas</td><td>Herramientas disponibles o declaradas; la administración detallada queda fuera de este documento.</td></tr>
+<tr><td>Dependencias</td><td>Dependencias, tipo, obligatoriedad y restricción de versión.</td></tr>
+<tr><td>Recursos</td><td>Requisitos de hardware, software y plataforma; detalle de asignación en Recursos.</td></tr>
+<tr><td>Actividad</td><td>Actividad e información de ejecución disponible a través del Backend.</td></tr>
+<tr><td>Configuración</td><td>Parámetros generales del agente que estén dentro del alcance administrativo y de los permisos del usuario.</td></tr>
+</table>
+<h3>7.2 Pestaña General</h3>
+<p>Presenta los campos de identidad y registro definidos para cada agente:</p>
+<p class='bullet'>• `agent_id`</p>
+<p class='bullet'>• `agent_name`</p>
+<p class='bullet'>• `agent_version`</p>
+<p class='bullet'>• `agent_type`</p>
+<p class='bullet'>• `description`</p>
+<p class='bullet'>• `registration_date`</p>
+<p class='bullet'>• `enabled`</p>
+<p class='bullet'>• `lifecycle_state`</p>
+<p>Los campos se muestran como información de registro. La edición se habilitará únicamente para los atributos que el Backend declare modificables y que el usuario esté autorizado a cambiar.</p>
+<h3>7.3 Pestaña Ejecución — Core</h3>
+<p>Presenta la configuración <code>runtime</code>:</p>
+<p class='bullet'>• `agent_root`</p>
+<p class='bullet'>• `entry_point`</p>
+<p class='bullet'>• `working_directory`</p>
+<p class='bullet'>• `execution_mode`</p>
+<p>El campo <code>entry_point</code> identifica el archivo o módulo que inicia el Core del agente. No representa el avatar ni el sistema de voz.</p>
+<p>Reglas relevantes:</p>
+<p class='bullet'>• Las rutas se expresan respecto de la raíz del proyecto GIAR-ORION, según las reglas del registro.</p>
+<p class='bullet'>• El Backend comprueba la seguridad de las rutas y su existencia física.</p>
+<p class='bullet'>• `entry_point` puede ser `null` para un agente aún no implementado o registrado sin punto de entrada.</p>
+<p class='bullet'>• Un agente en estado `ACTIVE` debe disponer de un `entry_point` válido, conforme a REG-DEC-023.</p>
+<p class='bullet'>• La interfaz debe distinguir claramente entre dato no configurado, ruta inválida y archivo inexistente.</p>
+<p class='bullet'>• La modalidad inicial prevista para los seis agentes es `local_process`, conforme a REG-DEC-024. Esta previsión no acredita que los procesos estén implementados o probados.</p>
+<p><strong>Precaución de configuración:</strong> no se debe registrar una ruta de ejemplo como ruta real. En particular, <code>Core/main_multilinea.py</code> solo podrá utilizarse si se verifica que ese archivo existe en la ubicación declarada y que efectivamente inicia el Core del agente correspondiente.</p>
+<h3>7.4 Pestaña Apariencia — Avatar</h3>
+<p>La configuración del avatar es independiente del runtime del Core.</p>
+<p>Se conserva el criterio M01-DEC-005 de mantener <code>avatar_config.json</code> y la configuración/recursos visuales propios del agente en su ubicación correspondiente dentro de <code>Interfaces/Avatars/</code>.</p>
+<p>La ficha permitirá consultar la configuración visual disponible, por ejemplo:</p>
+<p class='bullet'>• Configuración del avatar.</p>
+<p class='bullet'>• Modelo visual.</p>
+<p class='bullet'>• Texturas.</p>
+<p class='bullet'>• Animaciones.</p>
+<p>La estructura concreta de archivos, formatos y recursos será especificada en el diseño correspondiente a avatares. Esta ficha no debe interpretar un avatar como punto de entrada ejecutable del agente.</p>
+<h3>7.5 Pestaña Voz</h3>
+<p>La configuración de voz también es independiente del runtime del Core y de la apariencia.</p>
+<p>Se conserva <code>voice_config.json</code> como archivo de configuración individual. La ficha permitirá consultar los parámetros de voz disponibles, por ejemplo:</p>
+<p class='bullet'>• Motor o proveedor de voz.</p>
+<p class='bullet'>• Modelo vocal.</p>
+<p class='bullet'>• Idioma.</p>
+<p class='bullet'>• Parámetros de voz.</p>
+<p>La selección de motores, modelos, licencias y recursos de voz se detallará en el diseño funcional/técnico correspondiente. No se debe asumir que un agente tiene voz configurada por el solo hecho de estar registrado.</p>
+<h3>7.6 Pestañas Modelos, Herramientas, Dependencias y Recursos</h3>
+<p>Estas pestañas ofrecen una vista contextual de la relación del agente con otros componentes.</p>
+<p>La sección AGENTES no sustituye a las áreas administrativas especializadas de M16. Su responsabilidad es presentar el contexto y permitir la navegación hacia la sección propietaria de cada configuración.</p>
+<p>Las dependencias deben distinguir, conforme al registro:</p>
+<p class='bullet'>• `component`</p>
+<p class='bullet'>• `agent`</p>
+<p class='bullet'>• `service`</p>
+<p class='bullet'>• `software`</p>
+<p>También deben mostrar si son obligatorias y la restricción de versión declarada, cuando exista.</p>
+<h2>8. Alta de un agente — Asistente de cuatro pasos</h2>
+<h3>8.1 Principio</h3>
+<p>El alta administrativa registra un agente previamente desarrollado. No crea código, no genera automáticamente el Core y no construye por sí sola la estructura de carpetas.</p>
+<p>El agente debe existir previamente dentro de <code>Agents/&lt;AGENT_ID&gt;/</code>. El Backend verifica la ubicación y los componentes requeridos antes de aceptar el registro.</p>
+<h3>8.2 Paso 1 — Identificación</h3>
+<p>Datos:</p>
+<p class='bullet'>• ID del agente.</p>
+<p class='bullet'>• Nombre visible.</p>
+<p class='bullet'>• Tipo.</p>
+<p class='bullet'>• Versión.</p>
+<p class='bullet'>• Descripción.</p>
+<p>Validaciones:</p>
+<p class='bullet'>• Campos obligatorios.</p>
+<p class='bullet'>• Formato permitido del identificador.</p>
+<p class='bullet'>• Unicidad del `agent_id`.</p>
+<p class='bullet'>• Coherencia entre identidad y tipo.</p>
+<p class='bullet'>• Reglas especiales para el coordinador ORION.</p>
+<p>El identificador no puede colisionar con otro agente ya registrado.</p>
+<h3>8.3 Paso 2 — Ubicación e integración</h3>
+<p>Datos:</p>
+<p class='bullet'>• `agent_root`.</p>
+<p class='bullet'>• `entry_point`.</p>
+<p class='bullet'>• `working_directory`.</p>
+<p class='bullet'>• `execution_mode`.</p>
+<p>Comportamiento:</p>
+<p class='bullet'>• El usuario selecciona o indica la ubicación relativa del agente dentro del proyecto.</p>
+<p class='bullet'>• El Backend comprueba que la ruta es relativa y segura.</p>
+<p class='bullet'>• El Backend verifica la existencia del directorio y de los elementos declarados.</p>
+<p class='bullet'>• El Backend verifica el punto de entrada cuando se proporciona.</p>
+<p class='bullet'>• Si el agente todavía no está implementado, `entry_point` podrá permanecer en `null` y el agente no podrá activarse hasta cumplir las condiciones correspondientes.</p>
+<p>El asistente no debe completar rutas por suposición ni aceptar como válida una ruta solo porque tenga formato de texto correcto.</p>
+<h3>8.4 Paso 3 — Capacidades y dependencias</h3>
+<p>Datos:</p>
+<p class='bullet'>• Capacidades declaradas.</p>
+<p class='bullet'>• Tipos de operación.</p>
+<p class='bullet'>• Requisitos de software, hardware y plataforma, cuando correspondan.</p>
+<p class='bullet'>• Dependencias y sus atributos.</p>
+<p>Tipos de operación admitidos por el registro:</p>
+<p class='bullet'>• `inference`</p>
+<p class='bullet'>• `execution`</p>
+<p class='bullet'>• `analysis`</p>
+<p class='bullet'>• `research`</p>
+<p class='bullet'>• `management`</p>
+<p class='bullet'>• `communication`</p>
+<p>El Backend comprueba la estructura, la resolución de dependencias y la ausencia de ciclos en dependencias obligatorias, de acuerdo con las reglas del registro.</p>
+<h3>8.5 Paso 4 — Validación y registro</h3>
+<p>Antes de confirmar, se presenta un resumen de los datos ingresados y el resultado de las validaciones.</p>
+<p>El Backend realiza, como mínimo, las comprobaciones aplicables de:</p>
+<p class='bullet'>• Integridad del documento de registro.</p>
+<p class='bullet'>• Conformidad con los esquemas.</p>
+<p class='bullet'>• Identidad única.</p>
+<p class='bullet'>• Coherencia entre `enabled` y `lifecycle_state`.</p>
+<p class='bullet'>• Seguridad y existencia de rutas.</p>
+<p class='bullet'>• Existencia de directorios y archivos declarados.</p>
+<p class='bullet'>• Consistencia de dependencias.</p>
+<p class='bullet'>• Reglas específicas del coordinador ORION.</p>
+<p class='bullet'>• Compatibilidad con el registro general existente.</p>
+<p>El usuario confirma el envío del alta. El Backend es el único componente que escribe el registro general.</p>
+<p>Si la validación falla, el asistente informa los errores y permite regresar al paso correspondiente. No debe dejar un registro parcial o inconsistente.</p>
+<h2>9. Estados y presentación</h2>
+<p>La interfaz debe presentar por separado:</p>
+<h3>9.1 Estado administrativo / ciclo de vida</h3>
+<p>Valores definidos por el registro:</p>
+<p class='bullet'>• `REGISTERED`</p>
+<p class='bullet'>• `ACTIVE`</p>
+<p class='bullet'>• `DISABLED`</p>
+<p class='bullet'>• `DEPRECATED`</p>
+<p class='bullet'>• `RETIRED`</p>
+<h3>9.2 Estado operativo</h3>
+<p>Valores dinámicos informados por el Backend:</p>
+<p class='bullet'>• `INITIALIZING`</p>
+<p class='bullet'>• `READY`</p>
+<p class='bullet'>• `BUSY`</p>
+<p class='bullet'>• `DEGRADED`</p>
+<p class='bullet'>• `UNAVAILABLE`</p>
+<p class='bullet'>• `ERROR`</p>
+<p>El estado operativo no se deduce del estado administrativo. Un agente registrado puede no estar implementado ni disponible para ejecución. Un agente administrativamente activo puede atravesar estados operativos distintos.</p>
+<p>La traducción visual, colores, iconografía y textos de ayuda de cada estado quedan pendientes de especificación visual.</p>
+<h2>10. Reglas de protección e integridad</h2>
+<p class='bullet'>1. El Frontend no modifica directamente `agents_registry.json`.</p>
+<p class='bullet'>2. El Backend es el único responsable de modificar el registro general.</p>
+<p class='bullet'>3. La interfaz no debe presentar como exitoso un cambio hasta recibir confirmación del Backend.</p>
+<p class='bullet'>4. No se deben mostrar estados operativos ficticios ni inferidos localmente.</p>
+<p class='bullet'>5. ORION debe permanecer protegido frente a deshabilitación o eliminación mediante las operaciones administrativas ordinarias.</p>
+<p class='bullet'>6. Las operaciones deben respetar las reglas de ciclo de vida y coherencia de `enabled`.</p>
+<p class='bullet'>7. Las rutas deben ser relativas, seguras y verificadas físicamente por el Backend.</p>
+<p class='bullet'>8. El alta no debe crear ni alterar código fuente del agente.</p>
+<p class='bullet'>9. Los cambios de configuración inválidos no deben dejar el registro general en un estado parcial.</p>
+<p class='bullet'>10. Los errores deben identificar el agente y el campo o regla afectados, sin ocultar la causa.</p>
+<p class='bullet'>11. Las acciones visibles deben corresponder a permisos y capacidades confirmados por el Backend.</p>
+<p class='bullet'>12. La consulta de una ficha no debe modificar datos.</p>
+<h2>11. Actualización de información</h2>
+<p>La sección AGENTES consume información suministrada por el Backend.</p>
+<p>Se aplica el criterio híbrido aprobado para el Dashboard administrativo: actualización basada en eventos y consultas periódicas de respaldo. La frecuencia, el protocolo y los contratos concretos quedan pendientes del diseño técnico.</p>
+<p>La interfaz debe:</p>
+<p class='bullet'>• Reflejar cambios confirmados por el Backend.</p>
+<p class='bullet'>• Distinguir datos actualizados de datos cuya actualización haya fallado.</p>
+<p class='bullet'>• Informar pérdida de conexión o indisponibilidad del servicio.</p>
+<p class='bullet'>• Evitar sobrescribir información nueva con respuestas atrasadas.</p>
+<p class='bullet'>• No simular actividad ni disponibilidad.</p>
+<h2>12. Errores y situaciones excepcionales</h2>
+<p>La interfaz debe contemplar, al menos:</p>
+<p class='bullet'>• Registro general no disponible.</p>
+<p class='bullet'>• Error al cargar el listado.</p>
+<p class='bullet'>• Agente no encontrado.</p>
+<p class='bullet'>• Ficha incompleta o no disponible.</p>
+<p class='bullet'>• Error de validación de esquema.</p>
+<p class='bullet'>• Ruta insegura o fuera del directorio permitido.</p>
+<p class='bullet'>• Directorio o archivo inexistente.</p>
+<p class='bullet'>• `entry_point` no configurado.</p>
+<p class='bullet'>• Dependencia no resuelta.</p>
+<p class='bullet'>• Dependencia obligatoria cíclica.</p>
+<p class='bullet'>• Conflicto por ID duplicado.</p>
+<p class='bullet'>• Operación no autorizada.</p>
+<p class='bullet'>• Operación protegida por tratarse de ORION.</p>
+<p class='bullet'>• Fallo al guardar o confirmar un cambio.</p>
+<p class='bullet'>• Pérdida de conexión con el Backend.</p>
+<p>Los mensajes deben ser claros y accionables. El detalle técnico puede quedar disponible en una vista de diagnóstico o registro, respetando permisos.</p>
+<h2>13. Requisitos funcionales</h2>
+<table>
+<tr><th>ID</th><th>Requisito</th></tr>
+<tr><td>M16.1-FR-001</td><td>El sistema mostrará un listado centralizado de los agentes del registro general.</td></tr>
+<tr><td>M16.1-FR-002</td><td>El listado mostrará identidad, tipo, versión, estado administrativo, estado operativo y modo de ejecución.</td></tr>
+<tr><td>M16.1-FR-003</td><td>El usuario podrá buscar agentes por identificador, nombre y descripción.</td></tr>
+<tr><td>M16.1-FR-004</td><td>El usuario podrá filtrar por tipo, estado administrativo, estado operativo y modo de ejecución.</td></tr>
+<tr><td>M16.1-FR-005</td><td>El usuario podrá ordenar el listado por los campos definidos en esta especificación.</td></tr>
+<tr><td>M16.1-FR-006</td><td>El usuario podrá abrir la ficha individual de un agente.</td></tr>
+<tr><td>M16.1-FR-007</td><td>La ficha separará General, Ejecución, Capacidades, Modelos, Herramientas, Dependencias, Recursos, Actividad y Configuración.</td></tr>
+<tr><td>M16.1-FR-008</td><td>La configuración de Core se presentará separada de Avatar y Voz.</td></tr>
+<tr><td>M16.1-FR-009</td><td>Se conservarán `avatar_config.json` y `voice_config.json` como configuraciones individuales.</td></tr>
+<tr><td>M16.1-FR-010</td><td>El sistema permitirá iniciar el asistente de alta de un agente previamente desarrollado.</td></tr>
+<tr><td>M16.1-FR-011</td><td>El asistente organizará el alta en cuatro pasos.</td></tr>
+<tr><td>M16.1-FR-012</td><td>El Backend validará identidad, rutas, archivos, dependencias e integridad antes de registrar.</td></tr>
+<tr><td>M16.1-FR-013</td><td>El Frontend no escribirá directamente el registro general.</td></tr>
+<tr><td>M16.1-FR-014</td><td>La interfaz presentará separadamente estado administrativo y operativo.</td></tr>
+<tr><td>M16.1-FR-015</td><td>La interfaz protegerá a ORION frente a deshabilitación o eliminación ordinarias.</td></tr>
+<tr><td>M16.1-FR-016</td><td>La interfaz informará errores de carga, validación y operación.</td></tr>
+<tr><td>M16.1-FR-017</td><td>La interfaz reflejará los cambios confirmados por el Backend sin inventar estados.</td></tr>
+<tr><td>M16.1-FR-018</td><td>La consulta de datos no modificará el registro.</td></tr>
+</table>
+<h2>14. Criterios de aceptación funcional</h2>
+<p>La sección podrá considerarse funcionalmente conforme cuando se compruebe que:</p>
+<p class='bullet'>1. Se visualizan los agentes presentes en el registro, sin duplicarlos ni inventar agentes.</p>
+<p class='bullet'>2. Los seis agentes iniciales se representan con sus identidades y tipos correctos.</p>
+<p class='bullet'>3. ORION se distingue como coordinador central y no aparece como uno de los cinco especializados visibles en la interfaz principal.</p>
+<p class='bullet'>4. Búsqueda, filtros y ordenación actúan sobre los datos recibidos.</p>
+<p class='bullet'>5. La ficha muestra por separado los datos de identidad, ejecución, avatar y voz.</p>
+<p class='bullet'>6. `entry_point` se presenta como punto de entrada del Core, no como recurso visual o vocal.</p>
+<p class='bullet'>7. El alta solo permite registrar agentes existentes en la ubicación admitida.</p>
+<p class='bullet'>8. El asistente ejecuta los cuatro pasos definidos y muestra el resultado de validación.</p>
+<p class='bullet'>9. El Backend es el único responsable de escribir el registro.</p>
+<p class='bullet'>10. La interfaz no permite deshabilitar ni eliminar ORION mediante acciones ordinarias.</p>
+<p class='bullet'>11. Estados administrativos y operativos se muestran como dimensiones distintas.</p>
+<p class='bullet'>12. Los fallos se comunican sin presentar operaciones no confirmadas como exitosas.</p>
+<h2>15. Pendientes para diseño técnico</h2>
+<p>No se resuelven en esta especificación:</p>
+<p class='bullet'>• Contratos API entre Frontend y Backend.</p>
+<p class='bullet'>• Endpoints, métodos, esquemas de solicitud/respuesta y códigos de error.</p>
+<p class='bullet'>• Modelo de eventos y estrategia de actualización.</p>
+<p class='bullet'>• Frecuencia de consultas periódicas de respaldo.</p>
+<p class='bullet'>• Modelo de permisos detallado y autorización por operación.</p>
+<p class='bullet'>• Definición exacta de acciones de arranque, parada, reinicio y recuperación.</p>
+<p class='bullet'>• Diseño visual detallado, iconos, colores y estados responsive.</p>
+<p class='bullet'>• Formatos y estructura definitiva de recursos de avatar y voz.</p>
+<p class='bullet'>• Administración detallada de modelos, herramientas y recursos.</p>
+<p class='bullet'>• Política de versionado y actualización de agentes.</p>
+<p class='bullet'>• Política de auditoría específica de cada acción administrativa.</p>
+<h2>16. Estado del documento</h2>
+<p><strong>DES-M16.1 v0.1 — DRAFT.</strong></p>
+<p>El documento formaliza las decisiones M16-DEC-009 a M16-DEC-015, aprobadas por el usuario, y desarrolla su comportamiento funcional. La especificación aquí elaborada queda pendiente de revisión y aprobación documental.</p>
+<p>La aprobación de este diseño funcional no implica que el Backend, las API, las pantallas o las operaciones estén implementados.</p>
+<p>---</p>
+<h2>17. Representación gráfica de la sección AGENTES</h2>
+<p>La sección se documenta mediante diagramas funcionales y wireframes. Los mockups de alta fidelidad se producirán como artefactos visuales posteriores, respetando la referencia gráfica de la interfaz principal de GIAR-ORION.</p>
+<h3>17.1 Diagrama funcional — Backend y Frontend de AGENTES</h3>
+<pre><code>
+                  BACKEND GIAR-ORION
+                          |
+               +----------+----------+
+               |                     |
+        EVENTOS DEL SISTEMA   CONSULTAS PERIODICAS
+               |                     |
+               +----------+----------+
+                          |
+                          v
+                   FRONTEND M16
+                          |
+                   SECCION AGENTES
+                          |
+          +---------------+----------------+
+          |               |                |
+          v               v                v
+       LISTADO          FICHA           ASISTENTE
+       AGENTES          AGENTE          DE ALTA
+          |               |                |
+          +---------------+----------------+
+                          |
+                          v
+                SOLICITUDES AL BACKEND
+                          |
+                          v
+              VALIDACION / REGISTRO
+</code></pre>
+<p>El diagrama es funcional y conceptual. No define endpoints, protocolos ni una arquitectura de eventos concreta. El Backend mantiene la responsabilidad exclusiva de validar y modificar el registro general.</p>
+<h3>17.2 Wireframe A — Listado de agentes</h3>
+<pre><code>
++---------------------------------------------------------------------+
+| GIAR-ORION / ADMINISTRATION CENTER                [Volver] [Estado] |
++------------------+--------------------------------------------------+
+| ADMINISTRATION   | AGENTES                         [+ Registrar]   |
+|                  |                                                  |
+| &gt; Dashboard      | Buscar: [____________________________]          |
+|                  |                                                  |
+| &gt; Agentes        | Tipo: [Todos v] Estado: [Todos v]                |
+|                  | Operativo: [Todos v] Ejecucion: [Todos v]       |
+|                  |                                                  |
+|                  | +------------------------------------------------+
+|                  | | ID              TIPO          ESTADO   ACCION  |
+|                  | +------------------------------------------------+
+|                  | | ORION           Coordinator   ...      [Ver]   |
+|                  | | ORION-ROBOTICS  Specialized   ...      [Ver]   |
+|                  | | ORION-SOFTWARE  Specialized   ...      [Ver]   |
+|                  | | ORION-SECURITY  Specialized   ...      [Ver]   |
+|                  | | ORION-LANGUAGES Specialized   ...      [Ver]   |
+|                  | | ORION-MARKETING Specialized   ...      [Ver]   |
+|                  | +------------------------------------------------+
+|                  |                                                  |
++------------------+--------------------------------------------------+
+</code></pre>
+<p>Los puntos suspensivos indican valores suministrados por el Backend. El wireframe no asigna estados de ejemplo como si fueran estados reales.</p>
+<h3>17.3 Wireframe B — Ficha individual</h3>
+<pre><code>
++---------------------------------------------------------------------+
+| GIAR-ORION / ADMINISTRATION CENTER                [Volver] [Estado] |
++------------------+--------------------------------------------------+
+| ADMINISTRATION   | AGENTE: [AGENT_ID]                               |
+|                  |                                                  |
+| &gt; Dashboard      | [General] [Ejecucion] [Capacidades] [Modelos]   |
+|                  | [Herramientas] [Dependencias] [Recursos]         |
+| &gt; Agentes        | [Actividad] [Configuracion]                      |
+|                  |                                                  |
+|                  | IDENTIDAD / CONTENIDO DE LA PESTAÑA ACTIVA       |
+|                  | +----------------------------------------------+ |
+|                  | | Campos y datos suministrados por Backend     | |
+|                  | |                                              | |
+|                  | |                                              | |
+|                  | +----------------------------------------------+ |
+|                  |                                                  |
+|                  | [Acciones habilitadas según permisos y estado]  |
++------------------+--------------------------------------------------+
+</code></pre>
+<p>La pestaña Apariencia/Avatar y la pestaña Voz se mantienen diferenciadas de Ejecución. Su inclusión en la navegación de la ficha se expresa como apartados de configuración separados; la organización visual definitiva de estas pestañas queda pendiente de revisión del wireframe.</p>
+<h3>17.4 Wireframe C — Asistente de alta</h3>
+<pre><code>
++---------------------------------------------------------------------+
+| GIAR-ORION / ADMINISTRATION CENTER                [Cancelar]        |
++------------------+--------------------------------------------------+
+| ADMINISTRATION   | REGISTRAR AGENTE                                 |
+|                  |                                                  |
+| &gt; Dashboard      | (1) Identificacion                               |
+|                  | (2) Ubicacion e integracion                      |
+| &gt; Agentes        | (3) Capacidades y dependencias                   |
+|                  | (4) Validacion y registro                        |
+|                  |                                                  |
+|                  | DATOS DEL PASO ACTUAL                            |
+|                  | +----------------------------------------------+ |
+|                  | | Campos correspondientes al paso              | |
+|                  | |                                              | |
+|                  | +----------------------------------------------+ |
+|                  |                                                  |
+|                  | [Anterior]                     [Continuar]      |
++------------------+--------------------------------------------------+
+</code></pre>
+<p>El Backend valida cada conjunto de datos y realiza la validación integral antes de registrar. El asistente no crea código ni estructura interna del agente.</p>
+<h3>17.5 Separación funcional Core, Avatar y Voz</h3>
+<pre><code>
+                         AGENTE
+                            |
+              +-------------+-------------+
+              |             |             |
+              v             v             v
+             CORE         AVATAR          VOZ
+              |             |             |
+              v             v             v
+          EJECUCION     APARIENCIA    COMUNICACION
+              |             |             |
+         entry_point    Modelo visual  voice_config
+         runtime        Texturas       Motor/modelo
+                        Animaciones    Idioma
+</code></pre>
+<p>El diagrama expresa separación de responsabilidades y configuración. No presupone que sean procesos independientes ni define sus mecanismos internos de integración.</p>
+<h3>17.6 Mockups de alta fidelidad</h3>
+<p>Los mockups administrativos deberán respetar la identidad visual de la interfaz principal de GIAR-ORION:</p>
+<p class='bullet'>• Fondo oscuro grafito/azul.</p>
+<p class='bullet'>• Paneles y divisiones con acentos cian.</p>
+<p class='bullet'>• Tipografía clara y jerarquía visual tecnológica.</p>
+<p class='bullet'>• Iconografía coherente con la interfaz principal.</p>
+<p class='bullet'>• Indicadores de estado diferenciados.</p>
+<p class='bullet'>• Diseño adaptable a distintas resoluciones.</p>
+<p>La captura de la interfaz principal se utiliza como <strong>referencia visual</strong>, no como mockup de la sección AGENTES. Los mockups específicos del listado, ficha y asistente quedan pendientes de producción y aprobación.</p>
+<h3>17.7 Criterio de lectura de los gráficos</h3>
+<p>Los diagramas describen responsabilidades y relaciones funcionales; los wireframes describen la distribución estructural; los mockups representan una propuesta estética. Ninguno de estos artefactos acredita por sí mismo que la pantalla esté implementada o conectada al Backend.</p>
+<h2>18. Referencia visual integral y logotipo</h2>
+<p>Se incorpora la lámina <code>GIAR-ORION_M16_Mockup_Alta_Fidelidad_v0.4.png</code> como referencia visual de conjunto para el Administration Center y la sección AGENTES.</p>
+<p>Para la sección AGENTES, la lámina permite visualizar conjuntamente:</p>
+<p class='bullet'>• El listado y sus controles de búsqueda y filtrado.</p>
+<p class='bullet'>• La ficha individual y sus pestañas.</p>
+<p class='bullet'>• La separación entre Ejecución (Core), Apariencia (Avatar) y Voz.</p>
+<p class='bullet'>• El asistente de alta.</p>
+<p class='bullet'>• La navegación lateral compartida del Administration Center.</p>
+<p>El logotipo triangular luminoso de la esquina superior izquierda se toma como referencia de calidad y estilo para el activo de marca que se utilice en los futuros mockups. Debe conservarse la identidad del símbolo y mejorar su definición, bordes, brillo y legibilidad. La lámina no reemplaza el archivo maestro del logotipo.</p>
+<p>Los valores de ejemplo que aparecen en el mockup —estados, versiones, modelos, recursos, métricas y actividad— son ilustrativos. La interfaz implementada deberá mostrar exclusivamente datos confirmados por el Backend.</p>
+<p>La incorporación de esta lámina no significa que todas las pantallas o funciones estén implementadas ni que todos los detalles visuales hayan sido aprobados individualmente.</p></body></html>

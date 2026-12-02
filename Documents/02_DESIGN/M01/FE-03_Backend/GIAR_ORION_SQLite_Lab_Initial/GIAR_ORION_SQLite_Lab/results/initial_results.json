@@ -1,0 +1,207 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-11-17T14:25:06.014112+00:00",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python_version": "3.13.5",
+    "sqlite_library_version": "3.46.1",
+    "sqlite_threadsafety": 3
+  },
+  "write_benchmarks": [
+    {
+      "synchronous": "FULL",
+      "journal_mode": "WAL",
+      "processes": 4,
+      "writes_per_process": 300,
+      "expected_rows": 1200,
+      "persisted_rows": 1200,
+      "errors": 0,
+      "elapsed_seconds": 0.4275,
+      "throughput_events_per_second": 2806.91,
+      "latency_mean_ms": 0.841,
+      "latency_median_ms": 0.2314,
+      "latency_p95_ms": 0.4914,
+      "latency_p99_ms": 0.7037,
+      "integrity_check": "ok"
+    },
+    {
+      "synchronous": "NORMAL",
+      "journal_mode": "WAL",
+      "processes": 4,
+      "writes_per_process": 300,
+      "expected_rows": 1200,
+      "persisted_rows": 1200,
+      "errors": 0,
+      "elapsed_seconds": 0.0773,
+      "throughput_events_per_second": 15518.09,
+      "latency_mean_ms": 0.0817,
+      "latency_median_ms": 0.0158,
+      "latency_p95_ms": 0.0419,
+      "latency_p99_ms": 0.2679,
+      "integrity_check": "ok"
+    }
+  ],
+  "idempotency_same_payload": {
+    "case": "same_payload",
+    "workers": 12,
+    "outcomes": [
+      {
+        "worker": 0,
+        "result": "CREATED",
+        "operation_id": "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876"
+      },
+      {
+        "worker": 1,
+        "result": "REUSED",
+        "operation_id": "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876"
+      },
+      {
+        "worker": 2,
+        "result": "REUSED",
+        "operation_id": "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876"
+      },
+      {
+        "worker": 3,
+        "result": "REUSED",
+        "operation_id": "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876"
+      },
+      {
+        "worker": 4,
+        "result": "REUSED",
+        "operation_id": "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876"
+      },
+      {
+        "worker": 5,
+        "result": "REUSED",
+        "operation_id": "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876"
+      },
+      {
+        "worker": 6,
+        "result": "REUSED",
+        "operation_id": "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876"
+      },
+      {
+        "worker": 7,
+        "result": "REUSED",
+        "operation_id": "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876"
+      },
+      {
+        "worker": 8,
+        "result": "REUSED",
+        "operation_id": "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876"
+      },
+      {
+        "worker": 9,
+        "result": "REUSED",
+        "operation_id": "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876"
+      },
+      {
+        "worker": 10,
+        "result": "REUSED",
+        "operation_id": "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876"
+      },
+      {
+        "worker": 11,
+        "result": "REUSED",
+        "operation_id": "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876"
+      }
+    ],
+    "stored_records": [
+      [
+        "same-key",
+        "fp-A",
+        "op-2f4f928e-400f-4c8d-a79c-9bffa95ef876",
+        "REGISTERED"
+      ]
+    ],
+    "record_count": 1,
+    "distinct_operation_ids_returned": 1
+  },
+  "idempotency_different_payload": {
+    "case": "different_payload",
+    "workers": 12,
+    "outcomes": [
+      {
+        "worker": 0,
+        "result": "REUSED",
+        "operation_id": "op-77dad797-7696-4c5c-8f57-305391ae5ea6"
+      },
+      {
+        "worker": 1,
+        "result": "REUSED",
+        "operation_id": "op-77dad797-7696-4c5c-8f57-305391ae5ea6"
+      },
+      {
+        "worker": 2,
+        "result": "REUSED",
+        "operation_id": "op-77dad797-7696-4c5c-8f57-305391ae5ea6"
+      },
+      {
+        "worker": 3,
+        "result": "CREATED",
+        "operation_id": "op-77dad797-7696-4c5c-8f57-305391ae5ea6"
+      },
+      {
+        "worker": 4,
+        "result": "REUSED",
+        "operation_id": "op-77dad797-7696-4c5c-8f57-305391ae5ea6"
+      },
+      {
+        "worker": 5,
+        "result": "REUSED",
+        "operation_id": "op-77dad797-7696-4c5c-8f57-305391ae5ea6"
+      },
+      {
+        "worker": 6,
+        "result": "CONFLICT",
+        "operation_id": "op-77dad797-7696-4c5c-8f57-305391ae5ea6"
+      },
+      {
+        "worker": 7,
+        "result": "CONFLICT",
+        "operation_id": "op-77dad797-7696-4c5c-8f57-305391ae5ea6"
+      },
+      {
+        "worker": 8,
+        "result": "CONFLICT",
+        "operation_id": "op-77dad797-7696-4c5c-8f57-305391ae5ea6"
+      },
+      {
+        "worker": 9,
+        "result": "CONFLICT",
+        "operation_id": "op-77dad797-7696-4c5c-8f57-305391ae5ea6"
+      },
+      {
+        "worker": 10,
+        "result": "CONFLICT",
+        "operation_id": "op-77dad797-7696-4c5c-8f57-305391ae5ea6"
+      },
+      {
+        "worker": 11,
+        "result": "CONFLICT",
+        "operation_id": "op-77dad797-7696-4c5c-8f57-305391ae5ea6"
+      }
+    ],
+    "stored_records": [
+      [
+        "same-key",
+        "fp-A",
+        "op-77dad797-7696-4c5c-8f57-305391ae5ea6",
+        "REGISTERED"
+      ]
+    ],
+    "record_count": 1,
+    "distinct_operation_ids_returned": 1
+  },
+  "a3_integrity_initial": {
+    "duplicate_event_id_rejected": true,
+    "duplicate_operation_sequence_rejected": true,
+    "scope_note": "Only uniqueness constraints tested; sequence-gap detection and out-of-order policy are not yet implemented."
+  },
+  "limitations": [
+    "Hosted environment results do not represent the user's Windows 11 or Ubuntu hardware.",
+    "Process termination, OS crash, power loss and storage corruption were not tested.",
+    "FULL/NORMAL comparison covers this workload only and does not establish every durability guarantee.",
+    "PERSIST-03 validates a SQLite transaction pattern, not the production Backend.",
+    "PERSIST-04 tests uniqueness constraints only, not sequence reconciliation."
+  ]
+}

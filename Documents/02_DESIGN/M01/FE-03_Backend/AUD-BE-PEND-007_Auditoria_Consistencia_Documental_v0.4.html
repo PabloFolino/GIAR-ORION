@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>AUD-BE-PEND-007 v0.4</title><style>
+
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  
+
+
+
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; background: #f3f5f8; }
+  body { box-sizing: border-box; max-width: 1500px; width: min(100% - 48px, 1450px); margin: 28px auto; padding: 48px 64px; background: #fff; color: #202b38; line-height: 1.58; box-shadow: 0 4px 28px rgba(20,40,65,.10); overflow-wrap: anywhere; }
+  #TOC { background: #f5f7fa; border: 1px solid #d8e0e9; border-left: 4px solid #174a78; padding: 22px 30px; margin: 28px 0 42px; }
+  #TOC > ul { columns: 2; column-gap: 42px; }
+  #TOC li { break-inside: avoid; margin: 4px 0; }
+  h1, h2, h3, h4 { color: #123f68; line-height: 1.25; }
+  h1 { border-bottom: 2px solid #174a78; padding-bottom: .35em; }
+  h2 { margin-top: 2.2em; border-bottom: 1px solid #d5dee8; padding-bottom: .25em; }
+  table { display: table; width: 100%; border-collapse: collapse; margin: 1.3em 0 2em; font-size: .94em; }
+  thead { background: #eaf0f6; }
+  th, td { border: 1px solid #cbd5df; padding: 9px 11px; vertical-align: top; text-align: left; }
+  tr { break-inside: avoid; }
+  blockquote { background: #f6f8fa; border-left: 4px solid #7895b2; padding: 12px 18px; margin-left: 0; }
+  pre { background: #f4f6f8; border: 1px solid #dce3ea; padding: 14px; white-space: pre-wrap; }
+  code { overflow-wrap: anywhere; }
+  a { color: #145b91; }
+  @media (max-width: 800px) { body { width: auto; margin: 0; padding: 22px; box-shadow: none; } #TOC > ul { columns: 1; } table { display: block; overflow-x: auto; } }
+  @media print { html { background: #fff; } body { width: auto; max-width: none; margin: 0; padding: 12mm; box-shadow: none; } #TOC > ul { columns: 2; } a { color: inherit; text-decoration: none; } }
+  
+
+
+
+
+/* Ajuste exclusivo de anchuras para la Matriz Maestra del apartado 12. */
+#pendientes-matriz-v12 {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#pendientes-matriz-v12 th:nth-child(1),
+#pendientes-matriz-v12 td:nth-child(1) { width: 7%; }
+#pendientes-matriz-v12 th:nth-child(2),
+#pendientes-matriz-v12 td:nth-child(2) { width: 8%; }
+#pendientes-matriz-v12 th:nth-child(3),
+#pendientes-matriz-v12 td:nth-child(3) { width: 18%; }
+#pendientes-matriz-v12 th:nth-child(4),
+#pendientes-matriz-v12 td:nth-child(4) { width: 10%; }
+#pendientes-matriz-v12 th:nth-child(5),
+#pendientes-matriz-v12 td:nth-child(5) { width: 45%; }
+#pendientes-matriz-v12 th:nth-child(6),
+#pendientes-matriz-v12 td:nth-child(6) { width: 12%; }
+#pendientes-matriz-v12 th,
+#pendientes-matriz-v12 td {
+  box-sizing: border-box;
+  padding: 0.45em 0.55em;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+
+
+/* DT-BE v2.6: contenedores de tablas para desplazamiento horizontal sin alterar el layout tabular. */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.3em 0 2em; -webkit-overflow-scrolling: touch; }
+.table-wrap table { margin: 0; }
+@media (max-width: 800px) { .table-wrap table { display: table; min-width: 640px; } }
+
+
+
+/* Restauración del estilo de tablas de referencia v2.3.
+   Evita que las reglas genéricas de Pandoc alteren bordes, espaciado y filas. */
+table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: .94em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+thead { background: #eaf0f6; }
+tbody {
+  margin-top: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+th, td {
+  border: 1px solid #cbd5df !important;
+  padding: 9px 11px !important;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+th { border-top: 1px solid #cbd5df !important; }
+td { border-top: 1px solid #cbd5df !important; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) { background: #f7f9fb; }
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.3em 0 2em;
+}
+.table-wrap table { width: 100%; min-width: 720px; margin: 0; }
+@media (max-width: 800px) {
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .table-wrap table { display: table !important; min-width: 680px; }
+}
+@media print {
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; }
+}
+
+</style></head><body><header><div class="eyebrow">GIAR-ORION · FE-03 Backend</div><h1>AUD-BE-PEND-007</h1><p>Auditoría de consistencia documental · Versión 0.4 · 26/11/2026</p></header><nav id="TOC" role="doc-toc"><p><strong>Índice</strong></p><ul><li><a href="#auditoría-de-consistencia-documental-de-be-pend-007">Auditoría de consistencia documental de BE-PEND-007</a></li><li><a href="#1-objetivo-y-alcance">1. Objetivo y alcance</a></li><li><a href="#2-documentación-examinada-y-vigencia-encontrada">2. Documentación examinada y vigencia encontrada</a></li><li><a href="#3-criterios-de-clasificación">3. Criterios de clasificación</a></li><li><a href="#4-matriz-de-consistencia-actualizada">4. Matriz de consistencia actualizada</a></li><li><a href="#5-hallazgos-principales-de-la-cuarta-actualización-de-auditoría">5. Hallazgos principales de la cuarta actualización de auditoría</a><ul><li><a href="#51-la-separación-funcional-está-bien-delimitada">5.1 La separación funcional está bien delimitada</a></li><li><a href="#52-health_check-no-puede-utilizarse-como-sinónimo-de-salud-funcional">5.2 health_check no puede utilizarse como sinónimo de salud funcional</a></li><li><a href="#53-la-evidencia-de-be-pend-007-alimenta-el-modelo-de-estados-pero-no-lo-reemplaza">5.3 La evidencia de BE-PEND-007 alimenta el modelo de estados, pero no lo reemplaza</a></li><li><a href="#54-autoridad-documental-de-los-diseños-especializados-discrepancia-resuelta">5.4 Autoridad documental de los diseños especializados: discrepancia resuelta</a></li><li><a href="#55-la-cobertura-de-pruebas-está-identificada-pero-bloqueada">5.5 La cobertura de pruebas está identificada, pero bloqueada</a></li><li><a href="#56-la-sincronización-maestra-de-be-pend-007-sigue-pendiente">5.6 La sincronización maestra de BE-PEND-007 sigue pendiente</a></li><li><a href="#57-se-detecta-una-diferencia-documental-posterior-en-be-pend-006">5.7 Se detecta una diferencia documental posterior en BE-PEND-006</a></li><li><a href="#58-des-m20-v08-confirma-arquitectura-no-el-contrato-de-salud">5.8 DES-M20 v0.8 confirma arquitectura, no el contrato de salud</a></li><li><a href="#59-dt-02-y-dt-03-de-des-m20-no-pueden-tratarse-como-contratos-cerrados">5.9 DT-02 y DT-03 de DES-M20 no pueden tratarse como contratos cerrados</a></li><li><a href="#510-el-criterio-mínimo-del-broker-no-certifica-todas-sus-capacidades">5.10 El criterio mínimo del Broker no certifica todas sus capacidades</a></li><li><a href="#511-la-relación-administrativaoperativa-está-definida-en-su-fuente-propietaria">5.11 La relación administrativa/operativa está definida en su fuente propietaria</a></li><li><a href="#512-seguridad-frontera-backend-y-seguridad-interna-de-orion">5.12 Seguridad: frontera Backend y seguridad interna de ORION</a></li><li><a href="#513-la-estrategia-de-pruebas-necesita-dos-niveles">5.13 La estrategia de pruebas necesita dos niveles</a></li><li><a href="#514-el-alcance-original-de-be-pend-007-está-cubierto-sólo-parcialmente">5.14 El alcance original de BE-PEND-007 está cubierto sólo parcialmente</a></li><li><a href="#515-la-pausa-de-m20-limita-el-modo-de-coordinación">5.15 La pausa de M20 limita el modo de coordinación</a></li></ul></li><li><a href="#6-pendientes-técnicos-concretos-que-permanecen-en-be-pend-007">6. Pendientes técnicos concretos que permanecen en BE-PEND-007</a></li><li><a href="#7-tratamiento-recomendado">7. Tratamiento recomendado</a></li><li><a href="#8-conclusión-de-la-cuarta-actualización-de-auditoría">8. Conclusión de la cuarta actualización de auditoría</a></li><li><a href="#9-control-de-versiones">9. Control de versiones</a></li></ul></nav><main><h1>GIAR-ORION — AUD-BE-PEND-007</h1>
+<h2 id="auditoría-de-consistencia-documental-de-be-pend-007">Auditoría de consistencia documental de BE-PEND-007</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Código</strong></td>
+<td>AUD-BE-PEND-007</td>
+</tr>
+<tr>
+<td><strong>Versión</strong></td>
+<td>0.4</td>
+</tr>
+<tr>
+<td><strong>Fecha</strong></td>
+<td>26/11/2026</td>
+</tr>
+<tr>
+<td><strong>Estado</strong></td>
+<td><strong>CUARTA ACTUALIZACIÓN — COTEJO DES-M20 COMPLETADO; CONTRATO TÉCNICO DE SALUD AÚN NO DEFINIDO</strong></td>
+</tr>
+<tr>
+<td><strong>Objeto</strong></td>
+<td>Consistencia documental de BE-PEND-007 v0.3 y sus dependencias</td>
+</tr>
+<tr>
+<td><strong>Documento maestro examinado</strong></td>
+<td>DT-BE — Diseño Técnico Integral del Backend v3.1</td>
+</tr>
+<tr>
+<td><strong>Base documental</strong></td>
+<td>Paquete <code>FE-03_Backend.zip</code> aportado por el usuario</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="1-objetivo-y-alcance">1. Objetivo y alcance</h2>
+<p>Esta versión amplía acumulativamente las auditorías v0.1, v0.2 y v0.3. Reexamina la autoridad documental de DT-BE-03/05/06/07 a partir de la matriz maestra de DT-BE v3.1 y vuelve a comprobar la disponibilidad de DES-M20 en el paquete FE-03_Backend.zip, con especial atención a:</p>
+<ul>
+<li>vigencia, autoridad y estado de aprobación de DT-BE-03, DT-BE-05, DT-BE-06 y DT-BE-07;</li>
+<li>relación entre las evidencias funcionales de ORION CORE/Message Broker y el modelo de estados;</li>
+<li>separación entre <code>health_check</code> básico y comprobaciones funcionales;</li>
+<li>responsabilidades de seguridad, errores, timeouts y recuperación;</li>
+<li>cobertura prevista en el plan de pruebas;</li>
+<li>sincronización con DT-BE v3.1 y BE-PEND-006 v1.1;</li>
+<li>compatibilidad de BE-PEND-007 con ARC-003/ARC-005 y con los diseños DT-02/DT-03 de DES-M20;</li>
+<li>delimitación entre el contrato de Backend/adaptador y los contratos internos de ORION CORE/Message Broker;</li>
+<li>separación de estados administrativos, estado operativo y evidencia de ejecución;</li>
+<li>asignación de las pruebas de Backend frente a las pruebas internas de ORION CORE/Message Broker.</li>
+</ul>
+<p>La auditoría es documental. No acredita implementación, integración ejecutable, despliegue ni pruebas realizadas. Tampoco aprueba contratos técnicos ni modifica decisiones de los documentos fuente.</p>
+<p><strong>Alcance específico de esta actualización v0.4:</strong> incorpora el cotejo directo de DES-M20 v0.8, adjuntado posteriormente al paquete FE-03. Se verifica su estado STAND-BY, la vigencia de ARC-001 a ARC-006, los límites de DT-01 a DT-05 y la ausencia de un contrato técnico específico de salud/health check para ORION CORE y Message Broker. También se revisa la separación entre estados administrativos y operativos, el alcance de seguridad y la cobertura real del plan de pruebas. Esta actualización no aprueba contratos técnicos ni modifica decisiones de los documentos fuente.</p>
+<h2 id="2-documentación-examinada-y-vigencia-encontrada">2. Documentación examinada y vigencia encontrada</h2>
+<table>
+<thead>
+<tr>
+<th>Documento</th>
+<th style="text-align:right">Última versión examinada</th>
+<th>Estado declarado en la fuente</th>
+<th>Resultado de vigencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DT-BE — Diseño Técnico Integral</td>
+<td style="text-align:right"><strong>v3.1</strong> (24/11/2026)</td>
+<td>Actualizaciones v2.0–v3.1 integradas; BE-PEND-006 v1.1 incorporado como Anexo P y sincronizado</td>
+<td>Documento maestro más reciente localizado en el paquete.</td>
+</tr>
+<tr>
+<td>DT-BE-03 — Contratos REST y modelos JSON</td>
+<td style="text-align:right"><strong>v0.1</strong> (14/11/2026)</td>
+<td>La cabecera del archivo fuente conserva “BORRADOR PARA REVISIÓN”; DT-BE v3.1 §2 registra aprobación expresa posterior del documento y de DTBE03-PROP-001 a 009, con pendientes.</td>
+<td>No se encontró versión especializada posterior. La aprobación general no convierte automáticamente cada endpoint, payload, interfaz o pendiente en contrato cerrado; rigen los estados particulares y las precisiones posteriores de DT-BE v3.1.</td>
+</tr>
+<tr>
+<td>DT-BE-03 — Inserción contractual BE-PEND-003</td>
+<td style="text-align:right"><strong>v0.1</strong></td>
+<td>Artefacto complementario de inserción</td>
+<td>No constituye una nueva versión integral de DT-BE-03 ni desarrolla el contrato de salud BE-PEND-007.</td>
+</tr>
+<tr>
+<td>DT-BE-05 — Estados, disponibilidad y ciclo de vida</td>
+<td style="text-align:right"><strong>v0.1</strong> (14/11/2026)</td>
+<td>La cabecera del archivo fuente conserva “BORRADOR PARA REVISIÓN”; DT-BE v3.1 §2 registra aprobación expresa posterior del documento y de las propuestas aceptadas en el alcance confirmado, con pendientes.</td>
+<td>No se encontró versión especializada posterior. BE05-PEND-009 continúa expresamente ABIERTO en la matriz maestra.</td>
+</tr>
+<tr>
+<td>DT-BE-06 — Seguridad, errores y recuperación</td>
+<td style="text-align:right"><strong>v0.1</strong> (14/11/2026)</td>
+<td>La cabecera del archivo fuente conserva “BORRADOR PARA REVISIÓN”; DT-BE v3.1 §2 registra aprobación expresa posterior del diseño y de las propuestas aceptadas, con pendientes.</td>
+<td>No se encontró versión especializada posterior. Los pendientes cuantitativos y técnicos permanecen abiertos; la aprobación no los resuelve automáticamente.</td>
+</tr>
+<tr>
+<td>DT-BE-07 — Plan de pruebas</td>
+<td style="text-align:right"><strong>v0.2</strong> (19/11/2026); plan base v0.1</td>
+<td>DT-BE v3.1 §2 registra DT-BE-07 v0.1 como APROBADO — PLAN DE PRUEBAS. El archivo v0.2 declara “PLAN DE PRUEBAS APROBADO — ACTUALIZACIÓN v0.2 PREPARADA PARA APROBACIÓN”.</td>
+<td>El plan base v0.1 está aprobado; la actualización v0.2 no consta aprobada en el maestro examinado. Ninguna versión contiene resultados de ejecución.</td>
+</tr>
+<tr>
+<td>BE-PEND-006 — Estados y transiciones formales</td>
+<td style="text-align:right"><strong>v1.1</strong> (24/11/2026)</td>
+<td>Líneas A y B completadas en diseño documental; estado global parcialmente resuelto por C-11, según su §39.3</td>
+<td>Última versión localizada. Sus decisiones operativas son una referencia obligatoria para la interpretación de estados.</td>
+</tr>
+<tr>
+<td>BE-PEND-007 — Salud funcional de ORION CORE y Message Broker</td>
+<td style="text-align:right"><strong>v0.3</strong> (25/11/2026)</td>
+<td>EN DEFINICIÓN</td>
+<td>Documento auditado; no se encontró una versión posterior.</td>
+</tr>
+<tr>
+<td>DES-M20 — Technical Design</td>
+<td style="text-align:right"><strong>v0.8</strong> (14/11/2026)</td>
+<td>STAND-BY — diseño técnico preservado; continuidad suspendida temporalmente</td>
+<td>Última versión aportada. Actualiza únicamente la referencia a REG-001 v1.4; preserva DT-01 a DT-05 y ARC-001 a ARC-006. DT-02 y DT-03 continúan como borradores para revisión. No contiene un contrato específico de health/health_check ni una interfaz técnica de salud CORE/Broker.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resultado del cotejo DES-M20:</strong> la fuente v0.8 fue aportada por separado y examinada íntegramente. No se encontró una versión posterior en los materiales disponibles. Su contenido confirma ARC-003 (comunicación inicial entre agentes especializados a través del Message Broker) y ARC-005 (JSON como formato común, sin seleccionar transporte), pero no define operaciones de salud, <code>health_check</code>, endpoints, payloads ni un mecanismo de consulta funcional de CORE/Broker. DT-02 y DT-03 siguen identificados como borradores para revisión y M20 permanece en STAND-BY. Por ello, DES-M20 queda cotejado como fuente arquitectónica, pero no proporciona el contrato técnico faltante ni autoriza a inferirlo.</p>
+<h2 id="3-criterios-de-clasificación">3. Criterios de clasificación</h2>
+<ul>
+<li><strong>CONSISTENTE:</strong> no se observa contradicción dentro del alcance documental efectivamente cotejado.</li>
+<li><strong>CONSISTENTE CON CONDICIÓN:</strong> la compatibilidad depende de mantener una distinción o límite explícito.</li>
+<li><strong>PENDIENTE DE COORDINACIÓN:</strong> requiere definición conjunta o transferencia a otro documento responsable.</li>
+<li><strong>RESERVA DOCUMENTAL:</strong> hay una diferencia de versión, estado o sincronización que debe aclararse.</li>
+<li><strong>SIN EVIDENCIA:</strong> la documentación no acredita implementación, integración o ejecución satisfactoria de pruebas.</li>
+<li><strong>NO VERIFICABLE CON EL PAQUETE:</strong> falta una fuente necesaria para comprobar el punto completo.</li>
+<li><strong>COTEJADO SIN CONTRATO DEFINIDO:</strong> la fuente se examinó, pero no contiene la especificación técnica que se necesita.</li>
+<li><strong>COBERTURA PARCIAL / TRAZABILIDAD PENDIENTE:</strong> el principio está definido en otra fuente, pero falta su referencia explícita o su correspondencia técnica en el documento auditado.</li>
+</ul>
+<h2 id="4-matriz-de-consistencia-actualizada">4. Matriz de consistencia actualizada</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Aspecto revisado</th>
+<th>Resultado</th>
+<th>Hallazgo y tratamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AUD-007-01</td>
+<td>Separación entre ejecución del proceso ORION y salud funcional de CORE/Broker</td>
+<td><strong>CONSISTENTE</strong></td>
+<td>BE-PEND-007 v0.3 separa la evidencia de ejecución del proceso ORION, responsabilidad del gestor independiente, de las evidencias funcionales CORE/Broker que obtiene Backend mediante adaptador. DT-BE v3.1 mantiene esa separación y no concede autoridad de reinicio por detectar indisponibilidad funcional.</td>
+</tr>
+<tr>
+<td>AUD-007-02</td>
+<td>Responsabilidad del Backend y del adaptador</td>
+<td><strong>CONSISTENTE</strong></td>
+<td>Backend obtiene, conserva y comunica evidencias funcionales independientes de CORE y Broker. El gestor aporta información de ejecución del proceso, pero no sustituye las comprobaciones funcionales.</td>
+</tr>
+<tr>
+<td>AUD-007-03</td>
+<td>Contrato Backend–ORION CORE / adaptador</td>
+<td><strong>PENDIENTE DE COORDINACIÓN</strong></td>
+<td>DT-BE-03 v0.1 §9 define operaciones conceptuales del adaptador y §10.4 exige traducir los modelos de aplicación al contrato que ORION CORE exponga, sin redefinir envelope, tipos de mensaje ni esquema del Broker. No define el contrato de salud BE-PEND-007. Coordinar con DES-M20.</td>
+</tr>
+<tr>
+<td>AUD-007-04</td>
+<td>Correspondencia con estados operativos y transiciones</td>
+<td><strong>CONSISTENTE CON CONDICIÓN</strong></td>
+<td>BE-PEND-007 v0.3 no asigna estados globales ni transiciones. DT-BE-05 y BE-PEND-006 v1.1 conservan la autoridad sobre estados. La evidencia satisfactoria de una comprobación aislada no debe convertirse por sí sola en <code>READY</code>; para <code>READY</code> deben estar acreditadas satisfactoriamente todas las capacidades esperadas para la configuración y cumplirse las demás condiciones aplicables.</td>
+</tr>
+<tr>
+<td>AUD-007-05</td>
+<td>Seguridad, errores, timeouts y recuperación</td>
+<td><strong>CONSISTENTE CON CONDICIÓN</strong></td>
+<td>DT-BE-06 v0.1 asigna estos mecanismos al diseño especializado, pero mantiene propuestas y pendientes. BE-PEND-007 debe aportar los requisitos de seguridad y los resultados funcionales necesarios sin duplicar catálogos, políticas de reintento, timeouts ni recuperación.</td>
+</tr>
+<tr>
+<td>AUD-007-06</td>
+<td>Pruebas y evidencia de conformidad</td>
+<td><strong>SIN EVIDENCIA</strong></td>
+<td>DT-BE-07 v0.2 incluye BE07-API-001 (contrato de salud) y BE07-ARC-006 (supervisión de ORION mediante adaptador), ambos bloqueados hasta que se consolide el contrato/adaptador. El documento es un plan; no acredita pruebas ejecutadas.</td>
+</tr>
+<tr>
+<td>AUD-007-07</td>
+<td>Sincronización de BE-PEND-007 con DT-BE v3.1</td>
+<td><strong>RESERVA DOCUMENTAL</strong></td>
+<td>DT-BE v3.1, fechado 24/11/2026, precede a BE-PEND-007 v0.3, fechado 25/11/2026. La matriz maestra mantiene BE-PEND-007 ABIERTO y conserva una descripción anterior, más amplia. Debe sincronizarse tras la aprobación de la integración de v0.3; no corresponde cerrarlo automáticamente.</td>
+</tr>
+<tr>
+<td>AUD-007-08</td>
+<td>Vigencia y autoridad de DT-BE-03/05/06/07</td>
+<td><strong>AUTORIDAD DOCUMENTAL ACLARADA; PENDIENTES PARTICULARES VIGENTES</strong></td>
+<td>No aparecen versiones especializadas posteriores a DT-BE-03/05/06 v0.1. DT-BE v3.1 §2 registra aprobación posterior expresa de DT-BE-03, DT-BE-05 y DT-BE-06, cada uno con pendientes. DT-BE-07 v0.1 figura aprobado; v0.2 está preparada para aprobación. La aprobación de un documento no cierra automáticamente sus pendientes ni convierte todas sus propuestas o contratos individuales en decisiones aprobadas.</td>
+</tr>
+<tr>
+<td>AUD-007-09</td>
+<td>Distinción entre <code>health_check</code> básico y salud funcional</td>
+<td><strong>CONSISTENTE CON CONDICIÓN</strong></td>
+<td>DT-BE-03 v0.1 §9.2 describe <code>health_check</code> como verificación de conectividad básica del adaptador/destino. BE-PEND-007 DEC-008 establece que esa comprobación no acredita salud funcional CORE/Broker. El contrato futuro debe mantener ambas evidencias diferenciadas y no reutilizar el resultado básico como prueba funcional.</td>
+</tr>
+<tr>
+<td>AUD-007-10</td>
+<td>Criterios funcionales mínimos CORE y Broker</td>
+<td><strong>CONSISTENTE; DETALLE TÉCNICO PENDIENTE</strong></td>
+<td>BE-PEND-007 v0.3 §7 establece una respuesta funcional mínima del núcleo CORE y, para Broker, respuesta funcional, recepción y procesamiento de mensaje de prueba, e identificación/validación de elementos básicos. La operación concreta, solicitud/respuesta y validación técnica siguen pendientes. No se exige entrega a agente real para el criterio mínimo Broker.</td>
+</tr>
+<tr>
+<td>AUD-007-11</td>
+<td>Tratamiento de <code>NO CONCLUYENTE</code> y efectos sobre estados</td>
+<td><strong>CONSISTENTE CON CONDICIÓN</strong></td>
+<td>BE-PEND-007 §8 impide equiparar <code>NO CONCLUYENTE</code> con fallo o indisponibilidad. BE-PEND-006 v1.1 incluye INT-E06: una comprobación no concluyente o sin evidencia suficiente mantiene <code>INITIALIZING</code>; no demuestra recuperación ni pérdida funcional. No debe mapearse automáticamente a <code>ERROR</code>, <code>UNAVAILABLE</code> ni a <code>READY</code>.</td>
+</tr>
+<tr>
+<td>AUD-007-12</td>
+<td>Independencia CORE/Broker y ausencia de inferencia global</td>
+<td><strong>CONSISTENTE</strong></td>
+<td>BE-PEND-007 DEC-002, DEC-007 y DEC-009 preservan resultados individuales. La respuesta satisfactoria de un componente no demuestra la del otro ni autoriza inferir disponibilidad global o coordinación multiagente. No se detectó una regla posterior que contradiga este límite.</td>
+</tr>
+<tr>
+<td>AUD-007-13</td>
+<td>Timeouts, periodicidad, reintentos y pérdida de comunicación</td>
+<td><strong>PENDIENTE DE COORDINACIÓN</strong></td>
+<td>DT-BE-05 §10.3 y §10.4 deja intervalos, timeouts, umbrales y tolerancia pendientes; DT-BE-06 §10 también deja parámetros cuantitativos y política de backoff pendientes. BE-PEND-007 los registra como aspectos abiertos. Deben definirse en los documentos responsables, sin introducir valores en esta auditoría.</td>
+</tr>
+<tr>
+<td>AUD-007-14</td>
+<td>Pruebas específicas de BE-PEND-007</td>
+<td><strong>PLANIFICADAS / BLOQUEADAS; SIN EVIDENCIA DE EJECUCIÓN</strong></td>
+<td>DT-BE-07 v0.2 §7 marca BE07-ARC-006 como BLOCKED hasta contrato/adaptador; §8 marca BE07-API-001 como bloqueada si el contrato no está consolidado. No se debe declarar PASS. La actualización v0.2 del plan figura preparada para aprobación.</td>
+</tr>
+<tr>
+<td>AUD-007-15</td>
+<td>Sincronización de BE-PEND-006 v1.1 con DT-BE v3.1</td>
+<td><strong>RESERVA DOCUMENTAL</strong></td>
+<td>BE-PEND-006 v1.1 §39.3 declara C-11 PARCIAL y sincronización pendiente con DT-BE. DT-BE v3.1, posterior, declara en su encabezado e historial que BE-PEND-006 v1.1 fue incorporado como Anexo P y sincronizado en §11.37 y matriz maestra. La diferencia parece temporal/documental: el maestro registra una actualización posterior que no fue reflejada en el texto de BE-PEND-006 v1.1. No altera las decisiones de las líneas A/B, pero conviene armonizar el estado de C-11 en una revisión futura de BE-PEND-006.</td>
+</tr>
+<tr>
+<td>AUD-007-16</td>
+<td>Autoridad/estado de DT-BE-03 v0.1</td>
+<td><strong>ACLARADO POR REGISTRO MAESTRO POSTERIOR</strong></td>
+<td>La cabecera de DT-BE-03 v0.1 conserva “BORRADOR PARA REVISIÓN”, pero DT-BE v3.1 §2 registra aprobación expresa posterior del documento y de DTBE03-PROP-001 a 009. Prevalece el registro posterior del maestro para el estado general. Se mantienen los estados particulares de cada contrato y pendiente: la aprobación no significa que BE03-PEND-007 esté totalmente resuelto ni que los contratos de salud de BE-PEND-007 estén definidos.</td>
+</tr>
+<tr>
+<td>AUD-007-17</td>
+<td>Fuente DES-M20 para el contrato de CORE/Broker</td>
+<td><strong>COTEJADO; CONTRATO TÉCNICO NO DEFINIDO</strong></td>
+<td>DES-M20 v0.8 fue examinada directamente. Confirma ARC-003 y ARC-005, pero DT-02/DT-03 siguen como borradores y no contienen operación, endpoint, payload ni mecanismo de salud funcional CORE/Broker. El cotejo de fuente queda completado; el contrato continúa pendiente.</td>
+</tr>
+<tr>
+<td>AUD-007-18</td>
+<td>Alcance normativo de ARC-003 y relación Backend–ORION</td>
+<td><strong>CONSISTENTE CON LÍMITE</strong></td>
+<td>ARC-003 regula inicialmente la comunicación entre agentes especializados mediante el Message Broker. No especifica que las consultas de salud que realiza Backend deban circular por el Broker ni define el canal Backend–CORE/Broker. La ruta y dirección de las comprobaciones siguen pendientes; no debe inferirse un flujo directo ni uno mediado por el Broker.</td>
+</tr>
+<tr>
+<td>AUD-007-19</td>
+<td>Modelo técnico del Message Broker en DES-M20 DT-02</td>
+<td><strong>COHERENTE; CONTRATO DE SALUD PENDIENTE</strong></td>
+<td>DT-02 describe al Broker como componente lógico integrado inicialmente en ORION CORE, con recepción, identificación, validación, enrutamiento, entrega, respuestas/confirmaciones, errores, trazabilidad y colas en memoria con persistencia selectiva. No define una operación de health check. El criterio mínimo de BE-PEND-007 no debe presentarse como certificación de todas las capacidades del Broker.</td>
+</tr>
+<tr>
+<td>AUD-007-20</td>
+<td>Criterio mínimo Broker frente a entrega/enrutamiento</td>
+<td><strong>COMPATIBLE CON PRECISIÓN PENDIENTE</strong></td>
+<td>BE-PEND-007 exige recepción, procesamiento, identificación y validación de un mensaje de prueba, sin exigir entrega a un agente real. DT-02 describe además responsabilidades generales de enrutamiento y entrega. No se detecta contradicción si la comprobación mínima se limita expresamente a su alcance aprobado; debe definirse técnicamente cómo se demuestra el procesamiento sin depender de un agente real y sin afirmar que se probaron todas las funciones de entrega.</td>
+</tr>
+<tr>
+<td>AUD-007-21</td>
+<td>Contratos C20 y alcance M20</td>
+<td><strong>FUERA DE ALCANCE; LÍMITE CONFIRMADO</strong></td>
+<td>DES-M20 §51 establece que C20-001 a C20-012 y C20-T01 a C20-T04 pertenecen a M20 y no son API ni contratos técnicos de ORION CORE. No deben utilizarse para completar BE-PEND-007. M20 permanece STAND-BY y su formalización técnica corresponde a DT-11.</td>
+</tr>
+<tr>
+<td>AUD-007-22</td>
+<td>Relación entre estado administrativo y operativo de ORION</td>
+<td><strong>PRINCIPIO DEFINIDO Y REFERENCIADO</strong></td>
+<td>BE-PEND-007 v0.3 §4 incluye DES-M16 como fuente de la separación entre ciclo de vida administrativo y estado operativo. DES-M16 v0.6 y DT-BE-05 precisan que <code>ACTIVE</code> significa habilitación administrativa y no prueba disponibilidad operativa; <code>ACTIVE</code> no implica <code>READY</code>. El principio ya tiene trazabilidad: debe conservarse como regla externa, sin duplicar estados ni transiciones. La sincronización maestra debe reflejar que esta parte del alcance está cubierta por DES-M16/DT-BE-05, mientras el contrato de salud CORE/Broker sigue abierto.</td>
+</tr>
+<tr>
+<td>AUD-007-23</td>
+<td>Seguridad del adaptador frente a seguridad interna del Broker</td>
+<td><strong>RESPONSABILIDADES SEPARADAS; DEPENDENCIA ABIERTA</strong></td>
+<td>DT-BE-06 excluye expresamente la seguridad interna del Message Broker y los contratos internos M20. DES-M20 DT-02 asigna al Broker la verificación de identidad mediante Security Core y remite los detalles a los diseños de seguridad. BE-PEND-007 debe definir las exigencias de la frontera Backend/adaptador, pero no apropiarse del diseño de seguridad interno del Broker. El contrato de seguridad de ORION no está contenido en DES-M20 v0.8.</td>
+</tr>
+<tr>
+<td>AUD-007-24</td>
+<td>Cobertura de pruebas del contrato de salud</td>
+<td><strong>COBERTURA INCOMPLETA; SIN EVIDENCIA DE EJECUCIÓN</strong></td>
+<td>DT-BE-07 v0.2 excluye la validación funcional interna de ORION CORE/Broker y los contratos C20. BE07-API-001 cubre un contrato de salud genérico y BE07-ARC-006 la supervisión de disponibilidad de ORION mediante adaptador; ninguno detalla las dos comprobaciones funcionales independientes ni el mensaje de prueba del Broker. Se requiere separar pruebas de integración Backend/adaptador (DT-BE-07) de pruebas internas CORE/Broker (plan de ORION correspondiente). DES-M20 v0.8 no aporta ese plan de ejecución y M20 está STAND-BY.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-hallazgos-principales-de-la-cuarta-actualización-de-auditoría">5. Hallazgos principales de la cuarta actualización de auditoría</h2>
+<h3 id="51-la-separación-funcional-está-bien-delimitada">5.1 La separación funcional está bien delimitada</h3>
+<p>No se detecta contradicción entre BE-PEND-007 v0.3 y la arquitectura maestra respecto de quién observa el proceso y quién determina la salud funcional. El gestor independiente observa la ejecución de los procesos Backend/ORION; Backend obtiene por adaptador las evidencias funcionales de CORE y Broker. Ninguna de estas evidencias concede por sí sola autoridad para reiniciar ORION.</p>
+<h3 id="52-health_check-no-puede-utilizarse-como-sinónimo-de-salud-funcional">5.2 <code>health_check</code> no puede utilizarse como sinónimo de salud funcional</h3>
+<p>DT-BE-03 v0.1 presenta <code>health_check</code> como comprobación básica de conectividad. BE-PEND-007 DEC-008 confirma que esa evidencia no demuestra el funcionamiento del núcleo CORE ni el procesamiento funcional del Broker. El contrato técnico debe diferenciar expresamente:</p>
+<ol>
+<li>conectividad/respuesta básica;</li>
+<li>comprobación funcional mínima de ORION CORE;</li>
+<li>comprobación funcional mínima de Message Broker.</li>
+</ol>
+<p>Las tres no son intercambiables y CORE/Broker deben conservar resultados independientes.</p>
+<h3 id="53-la-evidencia-de-be-pend-007-alimenta-el-modelo-de-estados-pero-no-lo-reemplaza">5.3 La evidencia de BE-PEND-007 alimenta el modelo de estados, pero no lo reemplaza</h3>
+<p>BE-PEND-007 define resultados de comprobación, no estados operativos. DT-BE-05 y BE-PEND-006 v1.1 gobiernan la interpretación. En particular, <code>NO CONCLUYENTE</code> no equivale a indisponibilidad ni error; INT-E06 conserva <code>INITIALIZING</code> cuando no hay evidencia concluyente para clasificar recuperación o pérdida funcional. La transición a <code>READY</code> requiere evidencia funcional satisfactoria de todas las capacidades esperadas para la configuración, además de las condiciones operativas aplicables.</p>
+<h3 id="54-autoridad-documental-de-los-diseños-especializados-discrepancia-resuelta">5.4 Autoridad documental de los diseños especializados: discrepancia resuelta</h3>
+<p>La lectura aislada de las cabeceras de DT-BE-03 v0.1, DT-BE-05 v0.1 y DT-BE-06 v0.1 podría llevar a tratarlos como borradores. Sin embargo, DT-BE v3.1 §2 —documento maestro posterior— registra expresamente la aprobación de los tres diseños, cada uno con pendientes y con un alcance de aprobación delimitado. Por tanto, para el estado general debe prevalecer el registro posterior del maestro; las cabeceras originales se conservan como metadatos históricos y no se reescriben retroactivamente.</p>
+<p>Esta aprobación general no convierte automáticamente todas las propuestas, endpoints, payloads, mecanismos o pendientes en contratos cerrados. Deben respetarse los estados particulares de cada elemento y las consolidaciones normativas posteriores incorporadas en DT-BE v3.1. En particular, BE03-PEND-007 figura parcialmente resuelto, mientras que BE05-PEND-009 —contrato de salud de ORION CORE y Message Broker— continúa ABIERTO.</p>
+<p>DT-BE-07 v0.1 figura aprobado como plan de pruebas; DT-BE-07 v0.2 está preparada para aprobación y no se debe presentar como actualización aprobada. Ninguna de las dos versiones acredita ejecución ni resultados PASS.</p>
+<h3 id="55-la-cobertura-de-pruebas-está-identificada-pero-bloqueada">5.5 La cobertura de pruebas está identificada, pero bloqueada</h3>
+<p>DT-BE-07 v0.2 ya contiene pruebas pertinentes para supervisión de ORION y contrato de salud. Las pruebas relevantes están bloqueadas hasta que se consoliden el contrato y el adaptador. No hay evidencia de ejecución satisfactoria.</p>
+<h3 id="56-la-sincronización-maestra-de-be-pend-007-sigue-pendiente">5.6 La sincronización maestra de BE-PEND-007 sigue pendiente</h3>
+<p>DT-BE v3.1 fue emitido el 24/11/2026 y BE-PEND-007 v0.3 el 25/11/2026. El maestro no puede reflejar una versión posterior a su fecha de emisión. Una vez aprobada la integración de BE-PEND-007 v0.3, deberán actualizarse su fila de matriz, referencias y trazabilidad. El estado ABIERTO se conserva mientras falte resolver el contrato técnico y los criterios de cierre.</p>
+<h3 id="57-se-detecta-una-diferencia-documental-posterior-en-be-pend-006">5.7 Se detecta una diferencia documental posterior en BE-PEND-006</h3>
+<p>BE-PEND-006 v1.1 conserva en §39.3 un estado C-11 PARCIAL que refiere a una sincronización todavía pendiente con DT-BE. DT-BE v3.1 declara posteriormente que incorporó y sincronizó BE-PEND-006 v1.1. Debe armonizarse esa descripción histórica en una revisión futura, sin reabrir las decisiones ya completadas de las líneas A y B.</p>
+<h3 id="58-des-m20-v08-confirma-arquitectura-no-el-contrato-de-salud">5.8 DES-M20 v0.8 confirma arquitectura, no el contrato de salud</h3>
+<p>DES-M20 v0.8 declara STAND-BY y preserva el diseño técnico DT-01 a DT-05 y las decisiones ARC-001 a ARC-006. Su historial indica que esta versión actualiza la referencia documental a REG-001 v1.4, sin ampliar el diseño. El documento no contiene las expresiones <code>health_check</code> ni <code>health check</code>, ni define una operación de salud funcional de ORION CORE o Message Broker.</p>
+<p>ARC-003 sí está aprobada: la comunicación entre agentes especializados pasa inicialmente por el Message Broker de ORION CORE. ARC-005 aprueba JSON como formato común, pero no selecciona transporte. Ninguna de estas decisiones define el canal que Backend debe utilizar para solicitar las comprobaciones de BE-PEND-007.</p>
+<h3 id="59-dt-02-y-dt-03-de-des-m20-no-pueden-tratarse-como-contratos-cerrados">5.9 DT-02 y DT-03 de DES-M20 no pueden tratarse como contratos cerrados</h3>
+<p>DES-M20 §1612–§1620 mantiene DT-01 a DT-04 como borradores para revisión. DT-02 describe responsabilidades del Broker —recepción, identificación, validación, enrutamiento, entrega, respuestas/confirmaciones, errores y trazabilidad— y establece colas iniciales en memoria con persistencia selectiva. DT-03 presenta estructuras comunes de mensajes y <code>STATUS</code>, pero deja pendientes los esquemas JSON definitivos, campos, validaciones, transporte y contratos detallados.</p>
+<p>Por tanto, estas secciones son referencias arquitectónicas útiles, no una interfaz normativa terminada. No corresponde copiar de ellas endpoints, payloads ni protocolos como si estuvieran aprobados.</p>
+<h3 id="510-el-criterio-mínimo-del-broker-no-certifica-todas-sus-capacidades">5.10 El criterio mínimo del Broker no certifica todas sus capacidades</h3>
+<p>El criterio aprobado en BE-PEND-007 v0.3 §7.2 no exige entregar el mensaje de prueba a un agente real. DES-M20 DT-02 describe, para el Broker en general, enrutamiento y entrega a destinatarios. Ambas definiciones pueden coexistir si se mantiene explícito que la comprobación de BE-PEND-007 acredita únicamente el alcance mínimo aprobado y no certifica todas las funciones del Broker.</p>
+<p>En la definición técnica deberá precisarse cómo se acredita recepción, procesamiento e identificación/validación del mensaje de prueba sin depender de un agente real. No se presupone un destino de prueba, un mecanismo de loopback ni una entrega sintética: esas alternativas requieren definición y aprobación.</p>
+<h3 id="511-la-relación-administrativaoperativa-está-definida-en-su-fuente-propietaria">5.11 La relación administrativa/operativa está definida en su fuente propietaria</h3>
+<p>DES-M16 v0.6 distingue el ciclo de vida administrativo (<code>lifecycle_state</code> y <code>enabled</code>) del estado operativo dinámico determinado por Backend. En particular, <code>ACTIVE</code> significa habilitación administrativa y no equivale a <code>READY</code>. DT-BE-05 desarrolla esta separación.</p>
+<p>BE-PEND-007 v0.3 §4 ya incluye DES-M16 entre sus referencias y señala su aplicación para separar ciclo de vida administrativo y estado operativo. Por tanto, no existe una ausencia de referencia que deba corregirse en BE-PEND-007. La sincronización futura de DT-BE maestro debe reflejar que esta parte del alcance está cubierta por DES-M16/DT-BE-05, mientras que BE-PEND-007 aporta las evidencias de proceso y salud funcional de CORE/Broker. No debe duplicar la regla administrativa ni crear una correspondencia automática.</p>
+<h3 id="512-seguridad-frontera-backend-y-seguridad-interna-de-orion">5.12 Seguridad: frontera Backend y seguridad interna de ORION</h3>
+<p>DT-BE-06 delimita su responsabilidad a la seguridad del Backend y sus adaptadores, y excluye la seguridad interna del Message Broker y los contratos internos de M20. DES-M20 DT-02 asigna al Broker la verificación de identidad mediante Security Core y establece que la autorización corresponde al sistema de seguridad.</p>
+<p>La definición técnica de BE-PEND-007 debe cubrir autenticación/autorización en la frontera Backend–adaptador y la protección de las evidencias que se exponen al Backend. No debe definir credenciales, permisos internos ni mecanismos de seguridad del Broker. Esa parte requiere la fuente técnica propietaria de Security Core, no incluida en DES-M20 v0.8.</p>
+<h3 id="513-la-estrategia-de-pruebas-necesita-dos-niveles">5.13 La estrategia de pruebas necesita dos niveles</h3>
+<p>DT-BE-07 v0.2 excluye expresamente la validación funcional interna de ORION CORE/Message Broker y las pruebas internas de contratos C20. Sus casos BE07-API-001 y BE07-ARC-006 no cubren por sí solos las comprobaciones independientes de CORE y Broker definidas en BE-PEND-007.</p>
+<p>Se deberán distinguir:</p>
+<ol>
+<li><strong>Pruebas FE-03/Backend:</strong> el adaptador solicita/recibe las dos evidencias, preserva su identidad e independencia, clasifica resultados y comunica información al Backend sin inferencias indebidas.</li>
+<li><strong>Pruebas internas ORION CORE/Broker:</strong> cada componente demuestra su propia respuesta funcional mínima; para Broker, recepción, procesamiento e identificación/validación del mensaje de prueba.</li>
+</ol>
+<p>El segundo nivel no está especificado en DES-M20 v0.8. Como M20 permanece STAND-BY, su desarrollo o incorporación a un plan de pruebas de ORION requiere una decisión explícita de continuidad; no se debe asumir que DT-BE-07 puede sustituirlo.</p>
+<h3 id="514-el-alcance-original-de-be-pend-007-está-cubierto-sólo-parcialmente">5.14 El alcance original de BE-PEND-007 está cubierto sólo parcialmente</h3>
+<p>DT-BE v3.1 conserva una descripción amplia de BE-PEND-007: regla de runtime específica para ORION, relación con indicadores administrativos y supervisión de disponibilidad por Backend. DES-M16 v0.6 ya establece la separación administrativa/operativa; DT-BE-05 y BE-PEND-006 desarrollan la dimensión operativa; BE-PEND-007 v0.3 formaliza la separación de evidencias de proceso y salud funcional CORE/Broker.</p>
+<p>La cobertura documental se distribuye entre fuentes. No se ha cerrado el pendiente general porque el contrato técnico de salud sigue abierto, la relación con DES-M16 debe quedar trazada y no está resuelta la interfaz Backend–ORION. El estado global debe permanecer ABIERTO.</p>
+<h3 id="515-la-pausa-de-m20-limita-el-modo-de-coordinación">5.15 La pausa de M20 limita el modo de coordinación</h3>
+<p>DES-M20 v0.8 dispone que M20 permanezca en STAND-BY y que no se continúe con DT-06 a DT-12 ni se inicie su implementación. Las decisiones ARC aprobadas y el diseño preservado pueden utilizarse como línea base, pero no equivalen a autorización para reactivar M20 ni para avanzar unilateralmente sus documentos técnicos.</p>
+<p>El trabajo de FE-03 puede continuar delimitando su propio contrato de integración, pero cualquier cambio en DT-02/DT-03, en el diseño interno del Broker o en los contratos propios de ORION debe quedar sujeto a la decisión de reanudación y a la autoridad documental correspondiente.</p>
+<h2 id="6-pendientes-técnicos-concretos-que-permanecen-en-be-pend-007">6. Pendientes técnicos concretos que permanecen en BE-PEND-007</h2>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Pendiente</th>
+<th>Coordinación principal</th>
+<th>Restricción para avanzar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contrato del adaptador</td>
+<td>Operaciones, dirección de intercambio, protocolo y transporte</td>
+<td>DT-BE-03 + BE-PEND-007; coordinación con DES-M20</td>
+<td>No inventar endpoints ni asumir que <code>health_check</code> básico es funcional. ARC-003 no determina la ruta Backend–CORE/Broker.</td>
+</tr>
+<tr>
+<td>Contrato interno ORION</td>
+<td>Confirmar cómo ORION expone las comprobaciones de CORE y Broker sin alterar ARC-003 ni duplicar el Broker</td>
+<td>Diseño propietario de ORION CORE / DES-M20</td>
+<td>DT-02/DT-03 están en borrador y M20 en STAND-BY; no reabrirlos sin decisión explícita.</td>
+</tr>
+<tr>
+<td>Alcance mínimo Broker</td>
+<td>Precisar qué significa procesar el mensaje de prueba sin exigir un agente real</td>
+<td>BE-PEND-007 + diseño propietario de ORION</td>
+<td>No inventar un test sink, loopback ni entrega sintética. La prueba no certifica todas las capacidades del Broker.</td>
+</tr>
+<tr>
+<td>CORE</td>
+<td>Solicitud/respuesta de comprobación funcional mínima y validación</td>
+<td>BE-PEND-007 + DES-M20</td>
+<td>No exigir coordinación multiagente real si no fue aprobada como criterio mínimo.</td>
+</tr>
+<tr>
+<td>Broker</td>
+<td>Mensaje de prueba, recepción, procesamiento e identificación/validación</td>
+<td>BE-PEND-007 + DES-M20</td>
+<td>No exigir entrega a agente real para la evidencia mínima ya aprobada.</td>
+</tr>
+<tr>
+<td>Identidad y temporalidad</td>
+<td>Identidad del componente/instancia, ID de comprobación, correlación y timestamps</td>
+<td>DT-BE-03 / DT-BE-06</td>
+<td>Diferenciar evidencia actual de respuesta tardía, duplicada o de instancia anterior.</td>
+</tr>
+<tr>
+<td>Errores y resultados</td>
+<td>Respuestas inválidas, ausencia de evidencia y <code>NO CONCLUYENTE</code></td>
+<td>DT-BE-03 / DT-BE-06 / BE-PEND-006</td>
+<td>No crear catálogo paralelo ni mapear automáticamente a estado operativo.</td>
+</tr>
+<tr>
+<td>Supervisión</td>
+<td>Modalidad puntual/periódica, frecuencia, timeout, reintentos y tolerancia</td>
+<td>DT-BE-05 / DT-BE-06</td>
+<td>No fijar valores cuantitativos sin decisión y fundamento.</td>
+</tr>
+<tr>
+<td>Seguridad</td>
+<td>Autenticación/autorización en frontera Backend-adaptador y protección diagnóstica</td>
+<td>DT-BE-06</td>
+<td>No asumir que DT-BE-06 define la seguridad interna del Broker.</td>
+</tr>
+<tr>
+<td>Seguridad interna del Broker</td>
+<td>Identidad, autorización y políticas propias del Message Broker</td>
+<td>Security Core / diseño técnico ORION correspondiente</td>
+<td>DT-BE-06 la excluye; DES-M20 DT-02 remite a Security Core, pero el contrato técnico no está incluido.</td>
+</tr>
+<tr>
+<td>Persistencia</td>
+<td>Evidencias conservadas, retención y trazabilidad</td>
+<td>DT-BE-06 / diseño de persistencia</td>
+<td>No presuponer retención o almacenamiento no definido.</td>
+</tr>
+<tr>
+<td>Estados</td>
+<td>Correspondencia de las evidencias individuales con estados operativos y administrativos</td>
+<td>DES-M16 v0.6 + DT-BE-05 + BE-PEND-006 v1.1</td>
+<td><code>ACTIVE</code> no implica <code>READY</code>; BE-PEND-007 no asigna estados ni crea transiciones.</td>
+</tr>
+<tr>
+<td>Pruebas Backend</td>
+<td>Intercambio del adaptador, independencia de resultados, tratamiento de discrepancias y comunicación</td>
+<td>DT-BE-07</td>
+<td>BE07-API-001 y BE07-ARC-006 no cubren por sí solos las dos comprobaciones funcionales.</td>
+</tr>
+<tr>
+<td>Pruebas internas CORE/Broker</td>
+<td>Evidencia funcional propia de cada componente y mensaje de prueba Broker</td>
+<td>Plan de pruebas propietario de ORION CORE</td>
+<td>DT-BE-07 excluye estas pruebas internas; DES-M20 v0.8 no contiene el plan y M20 está STAND-BY.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-tratamiento-recomendado">7. Tratamiento recomendado</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Orden</th>
+<th>Acción</th>
+<th>Documento receptor / responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>Mantener ARC-003/ARC-005 como límites arquitectónicos aprobados; no tratarlos como contrato de salud.</td>
+<td>DES-M20 v0.8</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Confirmar el alcance y autoridad para definir el contrato Backend–ORION sin reactivar unilateralmente M20 ni modificar DT-02/DT-03 en STAND-BY.</td>
+<td>Decisión de continuidad / DT-BE-03</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>Definir el contrato técnico del adaptador, su dirección de intercambio y la separación de <code>health_check</code> básico y comprobaciones funcionales.</td>
+<td>DT-BE-03 + BE-PEND-007</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>Formalizar solicitud/respuesta y validaciones mínimas independientes para CORE y Broker, respetando el alcance mínimo Broker aprobado.</td>
+<td>BE-PEND-007 + autoridad técnica ORION</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>Incorporar trazabilidad expresa a DES-M16 para la separación entre <code>ACTIVE</code> y estado operativo, y entregar evidencias a DT-BE-05/BE-PEND-006 sin duplicar reglas.</td>
+<td>DT-BE / DT-BE-05</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>Separar seguridad de la frontera Backend-adaptador de la seguridad interna del Broker.</td>
+<td>DT-BE-06 / Security Core</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>Definir la partición de pruebas: integración Backend en DT-BE-07 y pruebas funcionales internas CORE/Broker en el plan propietario de ORION.</td>
+<td>DT-BE-07 / ORION CORE</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>Resolver errores, tiempos, periodicidad, reintentos y persistencia en los documentos responsables, sin fijar valores por inferencia.</td>
+<td>DT-BE-05 / DT-BE-06</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>Sincronizar BE-PEND-007 v0.3 y el alcance residual del pendiente en DT-BE maestro, una vez aprobada la integración documental.</td>
+<td>DT-BE</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>Armonizar en una futura revisión de BE-PEND-006 la nota C-11 con la sincronización ya registrada por DT-BE v3.1.</td>
+<td>BE-PEND-006 / DT-BE</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-conclusión-de-la-cuarta-actualización-de-auditoría">8. Conclusión de la cuarta actualización de auditoría</h2>
+<p><strong>Resultado: CONSISTENCIA FUNCIONAL Y DE RESPONSABILIDADES CONFIRMADA; DES-M20 COTEJADO COMO FUENTE ARQUITECTÓNICA, PERO SIN CONTRATO TÉCNICO DE SALUD; PENDIENTES DE COORDINACIÓN, PRUEBAS Y SINCRONIZACIÓN.</strong></p>
+<p>El cotejo de DES-M20 v0.8 completa la reserva documental de la v0.3. La fuente confirma ARC-003 y ARC-005, pero no define <code>health_check</code>, operaciones de salud, endpoints, payloads, transporte ni pruebas funcionales de CORE/Broker. DT-02 y DT-03 siguen como borradores para revisión; M20 permanece en STAND-BY.</p>
+<p>No se detecta una contradicción que obligue a modificar las decisiones funcionales ya aprobadas en BE-PEND-007 v0.3. Sí quedan delimitados varios puntos que impiden avanzar directamente a un contrato técnico cerrado:</p>
+<ol>
+<li>ARC-003 no determina cómo Backend consulta la salud de CORE/Broker.</li>
+<li>El criterio mínimo Broker no certifica todas las funciones de enrutamiento y entrega del Broker; su alcance debe conservarse explícito.</li>
+<li>La separación administrativa/operativa ya está definida en DES-M16 y DT-BE-05, y BE-PEND-007 v0.3 la referencia; la matriz maestra debe reflejar esa cobertura distribuida.</li>
+<li>DT-BE-06 no es propietario de la seguridad interna del Broker.</li>
+<li>DT-BE-07 cubre la integración del Backend, no las pruebas internas funcionales de CORE/Broker; la estrategia de pruebas debe separar ambos niveles.</li>
+<li>DES-M20 está en STAND-BY; cualquier modificación de DT-02/DT-03 o del diseño interno de ORION requiere autorización de continuidad.</li>
+</ol>
+<p><strong>No se recomienda generar BE-PEND-007 v0.4 todavía.</strong> El documento funcional v0.3 puede mantenerse como línea base. El siguiente paso es resolver la autoridad y el alcance de la coordinación técnica: definir el contrato del adaptador desde FE-03 sin inventar interfaces internas de ORION, o autorizar expresamente la reanudación del diseño técnico de ORION CORE/Broker si se necesita modificar DES-M20.</p>
+<p>BE-PEND-007 continúa <strong>EN DEFINICIÓN</strong> y el pendiente maestro continúa <strong>ABIERTO</strong>. No se declara RESUELTO EN DISEÑO DOCUMENTAL. Esta auditoría no acredita implementación, integración, despliegue ni pruebas PASS.</p>
+<h2 id="9-control-de-versiones">9. Control de versiones</h2>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Fecha</th>
+<th>Cambios</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>25/11/2026</td>
+<td>Primera matriz rápida de consistencia documental de BE-PEND-007 v0.3 frente a DT-BE v3.1 y documentos especializados relacionados.</td>
+<td>Auditoría preliminar</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>25/11/2026</td>
+<td>Segunda auditoría acumulativa sobre el paquete FE-03_Backend.zip. Verifica versiones disponibles, autoridad documental, separación <code>health_check</code>/salud funcional, relación con BE-PEND-006 v1.1, cobertura DT-BE-07, discrepancias documentales y pendientes técnicos.</td>
+<td>Segunda auditoría documental</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>26/11/2026</td>
+<td>Reexamina la autoridad documental contra DT-BE v3.1 §2. Aclara que DT-BE-03/05/06 fueron aprobados posteriormente con pendientes; DT-BE-07 v0.1 es el plan aprobado y v0.2 está preparada para aprobación. Mantiene pendiente el cotejo íntegro de DES-M20, ausente del ZIP.</td>
+<td>Actualización de autoridad documental y dependencias</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>26/11/2026</td>
+<td>Incorpora el cotejo directo de DES-M20 v0.8. Confirma ARC-003/ARC-005, el estado STAND-BY de M20 y que DT-02/DT-03 no definen contrato de salud CORE/Broker. Amplía la matriz con límites del Broker, separación administrativa/operativa, frontera de seguridad y partición de pruebas. Mantiene BE-PEND-007 abierto y no modifica su v0.3.</td>
+<td>Cotejo DES-M20 completado; contrato técnico y coordinación pendientes</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<p><strong>Fin de AUD-BE-PEND-007 v0.4</strong></p>
+</main></body></html>

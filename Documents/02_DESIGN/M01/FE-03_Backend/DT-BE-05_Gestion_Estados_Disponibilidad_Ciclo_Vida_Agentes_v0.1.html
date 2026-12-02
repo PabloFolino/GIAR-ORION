@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>DT-BE-05 — Gestión de estados, disponibilidad y ciclo de vida de agentes v0.1</title><style>
+
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  
+
+
+
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; background: #f3f5f8; }
+  body { box-sizing: border-box; max-width: 1500px; width: min(100% - 48px, 1450px); margin: 28px auto; padding: 48px 64px; background: #fff; color: #202b38; line-height: 1.58; box-shadow: 0 4px 28px rgba(20,40,65,.10); overflow-wrap: anywhere; }
+  #TOC { background: #f5f7fa; border: 1px solid #d8e0e9; border-left: 4px solid #174a78; padding: 22px 30px; margin: 28px 0 42px; }
+  #TOC > ul { columns: 2; column-gap: 42px; }
+  #TOC li { break-inside: avoid; margin: 4px 0; }
+  h1, h2, h3, h4 { color: #123f68; line-height: 1.25; }
+  h1 { border-bottom: 2px solid #174a78; padding-bottom: .35em; }
+  h2 { margin-top: 2.2em; border-bottom: 1px solid #d5dee8; padding-bottom: .25em; }
+  table { display: table; width: 100%; border-collapse: collapse; margin: 1.3em 0 2em; font-size: .94em; }
+  thead { background: #eaf0f6; }
+  th, td { border: 1px solid #cbd5df; padding: 9px 11px; vertical-align: top; text-align: left; }
+  tr { break-inside: avoid; }
+  blockquote { background: #f6f8fa; border-left: 4px solid #7895b2; padding: 12px 18px; margin-left: 0; }
+  pre { background: #f4f6f8; border: 1px solid #dce3ea; padding: 14px; white-space: pre-wrap; }
+  code { overflow-wrap: anywhere; }
+  a { color: #145b91; }
+  @media (max-width: 800px) { body { width: auto; margin: 0; padding: 22px; box-shadow: none; } #TOC > ul { columns: 1; } table { display: block; overflow-x: auto; } }
+  @media print { html { background: #fff; } body { width: auto; max-width: none; margin: 0; padding: 12mm; box-shadow: none; } #TOC > ul { columns: 2; } a { color: inherit; text-decoration: none; } }
+  
+
+
+
+
+/* Ajuste exclusivo de anchuras para la Matriz Maestra del apartado 12. */
+#pendientes-matriz-v12 {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+#pendientes-matriz-v12 th:nth-child(1),
+#pendientes-matriz-v12 td:nth-child(1) { width: 7%; }
+#pendientes-matriz-v12 th:nth-child(2),
+#pendientes-matriz-v12 td:nth-child(2) { width: 8%; }
+#pendientes-matriz-v12 th:nth-child(3),
+#pendientes-matriz-v12 td:nth-child(3) { width: 18%; }
+#pendientes-matriz-v12 th:nth-child(4),
+#pendientes-matriz-v12 td:nth-child(4) { width: 10%; }
+#pendientes-matriz-v12 th:nth-child(5),
+#pendientes-matriz-v12 td:nth-child(5) { width: 45%; }
+#pendientes-matriz-v12 th:nth-child(6),
+#pendientes-matriz-v12 td:nth-child(6) { width: 12%; }
+#pendientes-matriz-v12 th,
+#pendientes-matriz-v12 td {
+  box-sizing: border-box;
+  padding: 0.45em 0.55em;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+
+
+/* DT-BE v2.6: contenedores de tablas para desplazamiento horizontal sin alterar el layout tabular. */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.3em 0 2em; -webkit-overflow-scrolling: touch; }
+.table-wrap table { margin: 0; }
+@media (max-width: 800px) { .table-wrap table { display: table; min-width: 640px; } }
+
+
+
+/* Restauración del estilo de tablas de referencia v2.3.
+   Evita que las reglas genéricas de Pandoc alteren bordes, espaciado y filas. */
+table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: .94em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+thead { background: #eaf0f6; }
+tbody {
+  margin-top: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+th, td {
+  border: 1px solid #cbd5df !important;
+  padding: 9px 11px !important;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+th { border-top: 1px solid #cbd5df !important; }
+td { border-top: 1px solid #cbd5df !important; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) { background: #f7f9fb; }
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.3em 0 2em;
+}
+.table-wrap table { width: 100%; min-width: 720px; margin: 0; }
+@media (max-width: 800px) {
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .table-wrap table { display: table !important; min-width: 680px; }
+}
+@media print {
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; }
+}
+
+</style></head><body><div class="page"><article><h1>DT-BE-05 — Gestión de estados, disponibilidad y ciclo de vida de agentes</h1>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Código</strong></td>
+<td>DT-BE-05</td>
+</tr>
+<tr>
+<td><strong>Título</strong></td>
+<td>Gestión de estados, disponibilidad y ciclo de vida de agentes</td>
+</tr>
+<tr>
+<td><strong>Iniciativa</strong></td>
+<td>FE-03.1 — Backend</td>
+</tr>
+<tr>
+<td><strong>Versión</strong></td>
+<td>0.1</td>
+</tr>
+<tr>
+<td><strong>Fecha</strong></td>
+<td>14/11/2026</td>
+</tr>
+<tr>
+<td><strong>Estado</strong></td>
+<td><strong>BORRADOR PARA REVISIÓN</strong></td>
+</tr>
+<tr>
+<td><strong>Arquitectura de referencia</strong></td>
+<td>DT-BE-01 v0.3 — APROBADO</td>
+</tr>
+<tr>
+<td><strong>Organización del Backend</strong></td>
+<td>DT-BE-02 v0.1 — APROBADO</td>
+</tr>
+<tr>
+<td><strong>Contratos REST</strong></td>
+<td>DT-BE-03 v0.1 — APROBADO</td>
+</tr>
+<tr>
+<td><strong>Gestión de configuración</strong></td>
+<td>DT-BE-04 v0.1 — APROBADO</td>
+</tr>
+<tr>
+<td><strong>Referencias funcionales/técnicas</strong></td>
+<td>DES-M16 v0.4; DES-M20 v0.8; FE03-DEC-006, FE03-DEC-007 y FE03-DEC-008; ARC-002, ARC-003, ARC-005 y ARC-006</td>
+</tr>
+<tr>
+<td><strong>Ubicación documental</strong></td>
+<td><code>GIAR-ORION/Documents/02_DESIGN/M01/FE-03_Backend/</code></td>
+</tr>
+<tr>
+<td><strong>Artefacto fuente</strong></td>
+<td>Este archivo Markdown (<code>.md</code>)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Nota de estado:</strong> este documento formaliza una propuesta técnica a partir de los modelos funcionales y arquitectónicos de referencia. Los estados administrativos y operativos enumerados en DES-M16 v0.4 se preservan con sus nombres y significados. Los mecanismos de supervisión, detección, transición, arranque, parada, recuperación y publicación que no estén definidos expresamente en las referencias se identifican como propuestas. La aprobación de este documento no implicará implementación ni pruebas superadas.</p>
+</blockquote>
+<nav id="TOC" role="doc-toc"><p><strong>Índice</strong></p><ul><li><a href="#1-propósito">1. Propósito</a></li><li><a href="#2-alcance-y-exclusiones">2. Alcance y exclusiones</a><ul><li><a href="#21-incluido">2.1 Incluido</a></li><li><a href="#22-fuera-del-alcance">2.2 Fuera del alcance</a></li></ul></li><li><a href="#3-referencias-y-decisiones-aplicables">3. Referencias y decisiones aplicables</a><ul><li><a href="#31-decisiones-de-fe-03">3.1 Decisiones de FE-03</a></li><li><a href="#32-decisiones-de-des-m20">3.2 Decisiones de DES-M20</a></li><li><a href="#33-modelo-de-des-m16">3.3 Modelo de DES-M16</a></li></ul></li><li><a href="#4-modelo-conceptual-de-estados">4. Modelo conceptual de estados</a><ul><li><a href="#41-dimensiones-independientes">4.1 Dimensiones independientes</a></li><li><a href="#42-modelo-lógico">4.2 Modelo lógico</a></li></ul></li><li><a href="#5-ciclo-de-vida-administrativo">5. Ciclo de vida administrativo</a><ul><li><a href="#51-catálogo-normativo">5.1 Catálogo normativo</a></li><li><a href="#52-efectos-administrativos">5.2 Efectos administrativos</a></li><li><a href="#53-transiciones-administrativas">5.3 Transiciones administrativas</a></li></ul></li><li><a href="#6-estado-operativo">6. Estado operativo</a><ul><li><a href="#61-catálogo-de-des-m16">6.1 Catálogo de DES-M16</a></li><li><a href="#62-estado-inicial-desconocido">6.2 Estado inicial desconocido</a></li><li><a href="#63-evidencia-para-determinar-estado">6.3 Evidencia para determinar estado</a></li></ul></li><li><a href="#7-visibilidad-habilitación-y-elegibilidad">7. Visibilidad, habilitación y elegibilidad</a><ul><li><a href="#71-visibilidad">7.1 Visibilidad</a></li><li><a href="#72-regla-de-elegibilidad">7.2 Regla de elegibilidad</a></li><li><a href="#73-casos-no-elegibles">7.3 Casos no elegibles</a></li></ul></li><li><a href="#8-runtime-y-modalidad-de-ejecución">8. Runtime y modalidad de ejecución</a><ul><li><a href="#81-datos-declarados-en-el-registro">8.1 Datos declarados en el registro</a></li><li><a href="#82-modos-declarados">8.2 Modos declarados</a></li><li><a href="#83-independencia-entre-modalidad-y-estado">8.3 Independencia entre modalidad y estado</a></li></ul></li><li><a href="#9-responsabilidades-del-backend-y-límites-de-autoridad">9. Responsabilidades del Backend y límites de autoridad</a><ul><li><a href="#91-responsabilidades">9.1 Responsabilidades</a></li><li><a href="#92-límites">9.2 Límites</a></li></ul></li><li><a href="#10-supervisión-y-comprobación-de-salud">10. Supervisión y comprobación de salud</a><ul><li><a href="#101-objetivo">10.1 Objetivo</a></li><li><a href="#102-mecanismos-conceptuales">10.2 Mecanismos conceptuales</a></li><li><a href="#103-frecuencia-y-timeout">10.3 Frecuencia y timeout</a></li><li><a href="#104-pérdida-de-comunicación">10.4 Pérdida de comunicación</a></li></ul></li><li><a href="#11-ciclo-de-vida-operativo-observado">11. Ciclo de vida operativo observado</a><ul><li><a href="#111-secuencia-conceptual">11.1 Secuencia conceptual</a></li><li><a href="#112-transiciones-conceptuales">11.2 Transiciones conceptuales</a></li></ul></li><li><a href="#12-proceso-de-arranque-y-separación-de-procesos">12. Proceso de arranque y separación de procesos</a><ul><li><a href="#121-gestor-externo-de-arranque">12.1 Gestor externo de arranque</a></li><li><a href="#122-arranque-del-backend">12.2 Arranque del Backend</a></li><li><a href="#123-arranque-de-orion">12.3 Arranque de ORION</a></li><li><a href="#124-apagado-y-reinicio">12.4 Apagado y reinicio</a></li></ul></li><li><a href="#13-conversación-directa-y-coordinación-multiagente">13. Conversación directa y coordinación multiagente</a><ul><li><a href="#131-conversación-directa-con-agente-especializado">13.1 Conversación directa con agente especializado</a></li><li><a href="#132-coordinación-multiagente">13.2 Coordinación multiagente</a></li><li><a href="#133-comunicación-entre-agentes">13.3 Comunicación entre agentes</a></li><li><a href="#134-estados-de-orion">13.4 Estados de ORION</a></li></ul></li><li><a href="#14-adaptadores-y-contrato-común-de-estado">14. Adaptadores y contrato común de estado</a><ul><li><a href="#141-principio">14.1 Principio</a></li><li><a href="#142-operaciones-conceptuales">14.2 Operaciones conceptuales</a></li><li><a href="#143-modelo-normalizado-propuesto">14.3 Modelo normalizado propuesto</a></li></ul></li><li><a href="#15-publicación-y-consulta-de-estados-por-frontend">15. Publicación y consulta de estados por Frontend</a><ul><li><a href="#151-responsabilidad">15.1 Responsabilidad</a></li><li><a href="#152-mecanismo-de-actualización">15.2 Mecanismo de actualización</a></li><li><a href="#153-endpoints-candidatos">15.3 Endpoints candidatos</a></li></ul></li><li><a href="#16-fallos-degradación-y-recuperación">16. Fallos, degradación y recuperación</a><ul><li><a href="#161-principios">16.1 Principios</a></li><li><a href="#162-recuperación-de-un-agente">16.2 Recuperación de un agente</a></li><li><a href="#163-aislamiento">16.3 Aislamiento</a></li></ul></li><li><a href="#17-concurrencia-y-capacidad">17. Concurrencia y capacidad</a></li><li><a href="#18-registro-y-trazabilidad-de-estados">18. Registro y trazabilidad de estados</a></li><li><a href="#19-organización-del-código-backend">19. Organización del código Backend</a></li><li><a href="#20-decisiones-propuestas-para-revisión">20. Decisiones propuestas para revisión</a></li><li><a href="#21-pendientes-técnicos">21. Pendientes técnicos</a></li><li><a href="#22-criterios-de-aceptación">22. Criterios de aceptación</a></li><li><a href="#23-control-de-versiones">23. Control de versiones</a></li><li><a href="#24-relación-con-los-siguientes-documentos">24. Relación con los siguientes documentos</a></li></ul></nav><h2 id="1-propósito">1. Propósito</h2>
+<p>Definir cómo el Backend representa, consulta, supervisa y comunica el estado de los agentes de GIAR-ORION, manteniendo separadas las dimensiones siguientes:</p>
+<ol>
+<li>Registro administrativo.</li>
+<li>Visibilidad en la interfaz.</li>
+<li>Habilitación administrativa y ciclo de vida.</li>
+<li>Disponibilidad operativa.</li>
+<li>Estado de ejecución y actividad.</li>
+<li>Estado del proceso o mecanismo runtime, cuando corresponda.</li>
+</ol>
+<p>El documento establece responsabilidades, modelo de estados, reglas de elegibilidad para recibir solicitudes, detección de indisponibilidad, ciclo de vida observable, integración con los procesos externos y límites de autoridad del Backend.</p>
+<h2 id="2-alcance-y-exclusiones">2. Alcance y exclusiones</h2>
+<h3 id="21-incluido">2.1 Incluido</h3>
+<ul>
+<li>Modelo de estado administrativo definido por DES-M16.</li>
+<li>Modelo de estado operativo definido por DES-M16.</li>
+<li>Separación entre visibilidad, habilitación, disponibilidad y actividad.</li>
+<li>Representación de procesos y modalidades runtime.</li>
+<li>Supervisión y comprobación de disponibilidad.</li>
+<li>Detección de cambios de estado.</li>
+<li>Reglas de admisión y enrutamiento de solicitudes.</li>
+<li>Ciclo de vida operativo observado por Backend.</li>
+<li>Integración con ORION y agentes especializados.</li>
+<li>Gestión de fallos, recuperación y trazabilidad.</li>
+<li>Contratos conceptuales y relación con DT-BE-03.</li>
+</ul>
+<h3 id="22-fuera-del-alcance">2.2 Fuera del alcance</h3>
+<ul>
+<li>Modificar el registro general o la configuración de visualización: DT-BE-04 y DES-M16.</li>
+<li>Redefinir las transiciones de tareas e inferencias de Model Manager: DES-M20, DT-05.</li>
+<li>Implementar la coordinación multiagente: responsabilidad de ORION CORE.</li>
+<li>Definir el gestor externo de arranque: sólo se especifica su interacción con Backend.</li>
+<li>Establecer permisos completos, autenticación, secretos y políticas de seguridad: DT-BE-06.</li>
+<li>Definir persistencia, retención y auditoría integral: DT-BE-06.</li>
+<li>Implementar mecanismos concretos de supervisión o recuperación.</li>
+<li>Afirmar que todos los agentes ya están implementados o ejecutables.</li>
+</ul>
+<h2 id="3-referencias-y-decisiones-aplicables">3. Referencias y decisiones aplicables</h2>
+<h3 id="31-decisiones-de-fe-03">3.1 Decisiones de FE-03</h3>
+<table>
+<thead>
+<tr>
+<th>Referencia</th>
+<th>Disposición aplicable</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FE03-DEC-006</td>
+<td>El Backend debe admitir agentes ejecutados como procesos independientes mediante adaptadores; no se exige esa modalidad para todos desde el inicio.</td>
+<td>APROBADA</td>
+</tr>
+<tr>
+<td>FE03-DEC-007</td>
+<td>Un gestor de arranque independiente inicia Backend y ORION como procesos separados. Backend supervisa la disponibilidad de ORION y se comunica mediante adaptador; no inicia ORION.</td>
+<td>APROBADA</td>
+</tr>
+<tr>
+<td>FE03-DEC-008</td>
+<td>La conversación individual directa con un agente y la coordinación multiagente son flujos distintos.</td>
+<td>APROBADA</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-decisiones-de-des-m20">3.2 Decisiones de DES-M20</h3>
+<table>
+<thead>
+<tr>
+<th>Referencia</th>
+<th>Disposición aplicable</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARC-002</td>
+<td>ORION CORE se implementa inicialmente como aplicación modular. Los agentes pueden ejecutarse como procesos independientes cuando se justifique; la arquitectura permite distribución progresiva.</td>
+<td>APROBADA</td>
+</tr>
+<tr>
+<td>ARC-003</td>
+<td>La comunicación entre agentes especializados pasa inicialmente por el Message Broker de ORION CORE.</td>
+<td>APROBADA</td>
+</tr>
+<tr>
+<td>ARC-005</td>
+<td>JSON es el formato común de intercambio de mensajes; no determina transporte ni topología.</td>
+<td>APROBADA</td>
+</tr>
+<tr>
+<td>ARC-006</td>
+<td>Los agentes especializados implementan un contrato común mínimo de identidad, registro, capacidades, comunicación, estados y permisos, conservando libertad sobre su arquitectura interna.</td>
+<td>APROBADA</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-modelo-de-des-m16">3.3 Modelo de DES-M16</h3>
+<p>DES-M16 v0.4 distingue expresamente:</p>
+<ul>
+<li>ciclo de vida administrativo: <code>REGISTERED</code>, <code>ACTIVE</code>, <code>DISABLED</code>, <code>DEPRECATED</code>, <code>RETIRED</code>;</li>
+<li>estado operativo dinámico determinado por Backend: <code>INITIALIZING</code>, <code>READY</code>, <code>BUSY</code>, <code>DEGRADED</code>, <code>UNAVAILABLE</code>, <code>ERROR</code>;</li>
+<li>configuración de visualización separada del registro y de la habilitación.</li>
+</ul>
+<p>DT-BE-05 conserva esos catálogos. No incorpora en ellos estados procedentes de propuestas anteriores si no forman parte del catálogo funcional vigente.</p>
+<h2 id="4-modelo-conceptual-de-estados">4. Modelo conceptual de estados</h2>
+<h3 id="41-dimensiones-independientes">4.1 Dimensiones independientes</h3>
+<table>
+<thead>
+<tr>
+<th>Dimensión</th>
+<th>Fuente o responsable</th>
+<th>Naturaleza</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registro</td>
+<td><code>agents_registry.json</code></td>
+<td>Administrativa</td>
+<td>Agente reconocido por la plataforma.</td>
+</tr>
+<tr>
+<td>Visibilidad</td>
+<td><code>agents_display.json</code></td>
+<td>Presentación</td>
+<td>Incluido o no en la selección de agentes visibles.</td>
+</tr>
+<tr>
+<td>Ciclo de vida administrativo</td>
+<td>Registro validado</td>
+<td>Administrativa</td>
+<td><code>REGISTERED</code>, <code>ACTIVE</code>, <code>DISABLED</code>, <code>DEPRECATED</code>, <code>RETIRED</code>.</td>
+</tr>
+<tr>
+<td>Estado operativo</td>
+<td>Backend a partir de evidencias runtime</td>
+<td>Dinámica</td>
+<td><code>INITIALIZING</code>, <code>READY</code>, <code>BUSY</code>, <code>DEGRADED</code>, <code>UNAVAILABLE</code>, <code>ERROR</code>.</td>
+</tr>
+<tr>
+<td>Ejecución/runtime</td>
+<td>Mecanismo de ejecución y adaptador</td>
+<td>Técnica</td>
+<td>Proceso no observado, iniciado, activo, finalizando o finalizado.</td>
+</tr>
+<tr>
+<td>Actividad de tarea</td>
+<td>Agente / ORION CORE / Model Manager según el flujo</td>
+<td>Funcional</td>
+<td>Tarea aceptada o en ejecución; no equivale por sí sola al estado operativo del agente.</td>
+</tr>
+</tbody>
+</table>
+<p>La interfaz no debe inferir una dimensión a partir de otra. Por ejemplo:</p>
+<ul>
+<li>estar visible no significa estar habilitado;</li>
+<li>estar habilitado no significa estar disponible;</li>
+<li>estar disponible no significa estar libre de tareas;</li>
+<li>estar registrado no significa que exista una implementación ejecutable;</li>
+<li>un proceso activo no demuestra por sí solo que el agente esté listo para recibir solicitudes.</li>
+</ul>
+<h3 id="42-modelo-lógico">4.2 Modelo lógico</h3>
+<pre><code class="language-text">REGISTRO ADMINISTRATIVO
+        │
+        ├── IDENTIDAD / TIPO / RUNTIME DECLARADO
+        │
+        ▼
+CICLO DE VIDA ADMINISTRATIVO
+        │
+        ├── REGISTERED
+        ├── ACTIVE
+        ├── DISABLED
+        ├── DEPRECATED
+        └── RETIRED
+        │
+        ▼
+ELEGIBILIDAD PARA OPERAR
+        │
+        ├── Verificación de configuración
+        ├── Verificación de runtime
+        ├── Comprobación de disponibilidad
+        └── Comprobación de permisos/capacidades
+        │
+        ▼
+ESTADO OPERATIVO DINÁMICO
+        ├── INITIALIZING
+        ├── READY
+        ├── BUSY
+        ├── DEGRADED
+        ├── UNAVAILABLE
+        └── ERROR
+
+VISIBILIDAD EN UI: dimensión paralela determinada por agents_display.json.
+</code></pre>
+<h2 id="5-ciclo-de-vida-administrativo">5. Ciclo de vida administrativo</h2>
+<h3 id="51-catálogo-normativo">5.1 Catálogo normativo</h3>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+<th style="text-align:right"><code>enabled</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REGISTERED</code></td>
+<td>Agente registrado, aún no habilitado para operar.</td>
+<td style="text-align:right"><code>false</code></td>
+</tr>
+<tr>
+<td><code>ACTIVE</code></td>
+<td>Agente habilitado administrativamente.</td>
+<td style="text-align:right"><code>true</code></td>
+</tr>
+<tr>
+<td><code>DISABLED</code></td>
+<td>Agente deshabilitado.</td>
+<td style="text-align:right"><code>false</code></td>
+</tr>
+<tr>
+<td><code>DEPRECATED</code></td>
+<td>Agente obsoleto, en proceso de retirada.</td>
+<td style="text-align:right"><code>false</code></td>
+</tr>
+<tr>
+<td><code>RETIRED</code></td>
+<td>Agente retirado.</td>
+<td style="text-align:right"><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<p>La relación entre <code>lifecycle_state</code> y <code>enabled</code> es la establecida por DES-M16 v0.4. Backend debe validar su coherencia al cargar o actualizar el registro.</p>
+<h3 id="52-efectos-administrativos">5.2 Efectos administrativos</h3>
+<ul>
+<li><code>REGISTERED</code>: el agente forma parte del registro, pero no está habilitado para operar.</li>
+<li><code>ACTIVE</code>: está habilitado administrativamente. Esto no prueba disponibilidad operativa.</li>
+<li><code>DISABLED</code>: no debe recibir nuevas solicitudes de ejecución.</li>
+<li><code>DEPRECATED</code>: está en proceso de retirada y no debe tratarse como un agente normalmente elegible para nuevas asignaciones.</li>
+<li><code>RETIRED</code>: está retirado; no debe recibir nuevas solicitudes.</li>
+</ul>
+<p>Las restricciones de administración, aprobación y reversión de estos estados corresponden a M16 y a DT-BE-06. DT-BE-05 no habilita al Backend a modificar por sí mismo el estado administrativo.</p>
+<h3 id="53-transiciones-administrativas">5.3 Transiciones administrativas</h3>
+<p>DES-M16 v0.4 define los estados y su coherencia con <code>enabled</code>, pero no establece en el contenido revisado una matriz completa de transiciones permitidas. Por tanto:</p>
+<ul>
+<li>no se declara aquí una matriz de transiciones administrativas aprobada;</li>
+<li>las operaciones administrativas deberán validarse contra las reglas de M16;</li>
+<li>la autorización para cambiar el ciclo de vida no se deriva de la capacidad técnica del Backend;</li>
+<li>ORION está protegido frente a deshabilitación mediante administración ordinaria, conforme a DES-M16.</li>
+</ul>
+<p>La matriz detallada de transiciones administrativas permanece pendiente de especificación funcional de M16 si no existe una decisión posterior que la formalice.</p>
+<h2 id="6-estado-operativo">6. Estado operativo</h2>
+<h3 id="61-catálogo-de-des-m16">6.1 Catálogo de DES-M16</h3>
+<p>El estado operativo es dinámico y lo determina el Backend. No debe confundirse con <code>lifecycle_state</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Interpretación operativa propuesta para el Backend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INITIALIZING</code></td>
+<td>Se están preparando o verificando los componentes necesarios para que el agente opere.</td>
+</tr>
+<tr>
+<td><code>READY</code></td>
+<td>Hay evidencia suficiente de que el agente puede recibir una nueva solicitud compatible.</td>
+</tr>
+<tr>
+<td><code>BUSY</code></td>
+<td>El agente está ejecutando una o más operaciones y su capacidad disponible depende de sus límites declarados.</td>
+</tr>
+<tr>
+<td><code>DEGRADED</code></td>
+<td>El agente puede responder parcialmente, pero existe una condición que reduce sus capacidades o confiabilidad.</td>
+</tr>
+<tr>
+<td><code>UNAVAILABLE</code></td>
+<td>No existe evidencia suficiente de que pueda aceptar solicitudes en ese momento.</td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td>Se detectó una condición de error operativo que requiere tratamiento o diagnóstico.</td>
+</tr>
+</tbody>
+</table>
+<p>Los nombres del catálogo provienen de DES-M16 v0.4. Las interpretaciones operativas de la tabla desarrollan el significado técnico para Backend y deberán contrastarse con el contrato común de agentes.</p>
+<h3 id="62-estado-inicial-desconocido">6.2 Estado inicial desconocido</h3>
+<p>Se propone que el Backend mantenga internamente un valor de observación <code>UNKNOWN</code> antes de obtener evidencia suficiente, sin incorporarlo al catálogo operativo publicado de DES-M16. Este valor no debe confundirse con <code>UNAVAILABLE</code>:</p>
+<ul>
+<li><code>UNKNOWN</code>: todavía no se ha determinado el estado.</li>
+<li><code>UNAVAILABLE</code>: la comprobación ha concluido que el agente no está disponible.</li>
+</ul>
+<p>La publicación de <code>UNKNOWN</code> hacia el Frontend y su inclusión en el esquema de estado requieren aprobación específica. Hasta entonces es un estado interno propuesto.</p>
+<h3 id="63-evidencia-para-determinar-estado">6.3 Evidencia para determinar estado</h3>
+<p>El Backend no debe declarar <code>READY</code> sólo porque:</p>
+<ul>
+<li>el agente figure como <code>ACTIVE</code>;</li>
+<li>el punto de entrada exista;</li>
+<li>el proceso esté creado;</li>
+<li>el puerto esté abierto;</li>
+<li>haya respondido una comprobación superficial de proceso.</li>
+</ul>
+<p>La determinación debe basarse en una señal de salud o respuesta funcional del adaptador, con identidad del agente y evidencia temporal. El mecanismo exacto depende del contrato común de agentes y del transporte seleccionado.</p>
+<h2 id="7-visibilidad-habilitación-y-elegibilidad">7. Visibilidad, habilitación y elegibilidad</h2>
+<h3 id="71-visibilidad">7.1 Visibilidad</h3>
+<p><code>agents_display.json</code> determina la selección y orden de los cinco agentes especializados visibles. No controla la habilitación ni sustituye al registro.</p>
+<p>El Backend debe proporcionar al Frontend por separado:</p>
+<ul>
+<li>pertenencia a la lista visible;</li>
+<li>posición de visualización;</li>
+<li>ciclo de vida administrativo;</li>
+<li>estado operativo;</li>
+<li>capacidades declaradas pertinentes.</li>
+</ul>
+<p>ORION es el coordinador central y no forma parte de la selección administrativa de cinco agentes especializados visibles.</p>
+<h3 id="72-regla-de-elegibilidad">7.2 Regla de elegibilidad</h3>
+<p>Se propone considerar elegible para recibir una nueva solicitud directa a un agente cuando se cumplan todas las condiciones aplicables:</p>
+<ol>
+<li>Está registrado y su configuración es válida.</li>
+<li>Su <code>lifecycle_state</code> es <code>ACTIVE</code> y <code>enabled</code> es <code>true</code>.</li>
+<li>El runtime declarado es coherente y sus rutas requeridas han superado las validaciones físicas de M16.</li>
+<li>El adaptador identifica inequívocamente al agente.</li>
+<li>El estado operativo es <code>READY</code>, o <code>BUSY</code> cuando el contrato del agente admita concurrencia y exista capacidad.</li>
+<li>La solicitud corresponde a una capacidad declarada.</li>
+<li>La operación está autorizada.</li>
+<li>No existe una condición de seguridad o integridad que impida el despacho.</li>
+</ol>
+<p>La visibilidad en la interfaz no es requisito técnico de elegibilidad. Un agente puede no estar visible y, aun así, existir en el registro; el acceso a él seguirá sujeto a permisos y reglas de producto.</p>
+<h3 id="73-casos-no-elegibles">7.3 Casos no elegibles</h3>
+<table>
+<thead>
+<tr>
+<th>Condición</th>
+<th>Resultado propuesto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REGISTERED</code></td>
+<td>No admitir ejecución; requiere habilitación administrativa.</td>
+</tr>
+<tr>
+<td><code>DISABLED</code></td>
+<td>Rechazar nuevas solicitudes.</td>
+</tr>
+<tr>
+<td><code>DEPRECATED</code></td>
+<td>No admitir nuevas asignaciones ordinarias; permitir sólo acciones de retirada autorizadas.</td>
+</tr>
+<tr>
+<td><code>RETIRED</code></td>
+<td>Rechazar solicitudes.</td>
+</tr>
+<tr>
+<td><code>INITIALIZING</code></td>
+<td>No admitir nuevas solicitudes hasta disponer de estado operativo válido.</td>
+</tr>
+<tr>
+<td><code>UNAVAILABLE</code></td>
+<td>No despachar; informar indisponibilidad.</td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td>No despachar salvo operación de diagnóstico autorizada.</td>
+</tr>
+<tr>
+<td><code>DEGRADED</code></td>
+<td>Admitir sólo si la capacidad requerida sigue disponible y la política lo permite.</td>
+</tr>
+<tr>
+<td><code>BUSY</code></td>
+<td>Depende de límites de concurrencia/capacidad del agente.</td>
+</tr>
+</tbody>
+</table>
+<p>Los resultados HTTP concretos se resolverán en DT-BE-03/DT-BE-06.</p>
+<h2 id="8-runtime-y-modalidad-de-ejecución">8. Runtime y modalidad de ejecución</h2>
+<h3 id="81-datos-declarados-en-el-registro">8.1 Datos declarados en el registro</h3>
+<p>DES-M16 v0.4 define dentro de <code>runtime</code>:</p>
+<ul>
+<li><code>agent_root</code>;</li>
+<li><code>entry_point</code>;</li>
+<li><code>working_directory</code>;</li>
+<li><code>execution_mode</code>.</li>
+</ul>
+<p>Las rutas son relativas a la raíz <code>GIAR-ORION</code> y no deben permitir escapar del directorio raíz mediante rutas absolutas no autorizadas o traversal (<code>..</code>).</p>
+<p><code>entry_point</code> puede ser <code>null</code> para agentes todavía no implementados. Un agente <code>ACTIVE</code> debe tener un punto de entrada de tipo string y Backend debe verificar su existencia física.</p>
+<h3 id="82-modos-declarados">8.2 Modos declarados</h3>
+<table>
+<thead>
+<tr>
+<th><code>execution_mode</code></th>
+<th>Significado general</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>local_process</code></td>
+<td>Ejecución como proceso local independiente.</td>
+</tr>
+<tr>
+<td><code>local_embedded</code></td>
+<td>Ejecución integrada en el proceso anfitrión.</td>
+</tr>
+<tr>
+<td><code>remote</code></td>
+<td>Ejecución en un destino remoto.</td>
+</tr>
+<tr>
+<td><code>container</code></td>
+<td>Ejecución dentro de un contenedor.</td>
+</tr>
+</tbody>
+</table>
+<p>DES-M16 v0.4 indica que la modalidad inicial prevista para los seis agentes es <code>local_process</code>. Esto es una declaración de configuración, no evidencia de que los seis estén implementados o ejecutándose.</p>
+<h3 id="83-independencia-entre-modalidad-y-estado">8.3 Independencia entre modalidad y estado</h3>
+<p>El Backend no debe inferir el estado operativo sólo a partir de <code>execution_mode</code>. Cada modalidad requiere un adaptador capaz de obtener evidencia apropiada.</p>
+<p>La implementación de supervisión debe respetar ARC-002: no todos los agentes tienen que separarse en procesos independientes de forma permanente si la arquitectura justifica otra modalidad.</p>
+<h2 id="9-responsabilidades-del-backend-y-límites-de-autoridad">9. Responsabilidades del Backend y límites de autoridad</h2>
+<h3 id="91-responsabilidades">9.1 Responsabilidades</h3>
+<p>El Backend deberá:</p>
+<ul>
+<li>cargar la configuración validada desde <code>Interfaces/Configuration/</code>;</li>
+<li>mantener una representación en memoria de estado administrativo y operativo;</li>
+<li>comprobar la existencia y coherencia de runtime cuando corresponda;</li>
+<li>consultar los adaptadores para obtener evidencia operativa;</li>
+<li>normalizar la información de estado;</li>
+<li>decidir si una solicitud puede despacharse;</li>
+<li>exponer el estado al Frontend;</li>
+<li>registrar cambios, errores y transiciones relevantes;</li>
+<li>detectar pérdida de comunicación y condiciones de timeout;</li>
+<li>evitar declarar recuperación sin evidencia;</li>
+<li>preservar la separación entre el estado del agente y el estado de sus tareas.</li>
+</ul>
+<h3 id="92-límites">9.2 Límites</h3>
+<p>El Backend:</p>
+<ul>
+<li>no reemplaza la coordinación multiagente de ORION;</li>
+<li>no implementa un segundo Message Broker;</li>
+<li>no accede a detalles privados de la arquitectura de los agentes;</li>
+<li>no modifica directamente el ciclo de vida administrativo salvo mediante operaciones administrativas autorizadas;</li>
+<li>no inicia ORION;</li>
+<li>no asume el control del ciclo de vida interno de agentes integrados en ORION CORE;</li>
+<li>no declara que una tarea se completó sólo porque el agente volvió a estar disponible.</li>
+</ul>
+<h2 id="10-supervisión-y-comprobación-de-salud">10. Supervisión y comprobación de salud</h2>
+<h3 id="101-objetivo">10.1 Objetivo</h3>
+<p>Obtener evidencia actualizada para determinar el estado operativo y detectar condiciones de indisponibilidad, degradación o error.</p>
+<h3 id="102-mecanismos-conceptuales">10.2 Mecanismos conceptuales</h3>
+<p>Se contemplan, sin seleccionar todavía una implementación:</p>
+<ul>
+<li>consulta de salud mediante el adaptador;</li>
+<li>eventos de estado emitidos por el agente;</li>
+<li>respuesta a solicitudes de diagnóstico;</li>
+<li>supervisión de proceso cuando <code>execution_mode = local_process</code>;</li>
+<li>combinación de señales cuando una sola no sea suficiente.</li>
+</ul>
+<p>Un proceso vivo no equivale necesariamente a agente saludable. La comprobación de salud debe tener en cuenta la capacidad real de responder a la interfaz común.</p>
+<h3 id="103-frecuencia-y-timeout">10.3 Frecuencia y timeout</h3>
+<p>El intervalo de supervisión, timeout, umbral de fallos consecutivos, ventana de recuperación y tratamiento de comprobaciones tardías quedan pendientes de medición y definición. No se fijan valores arbitrarios en esta versión.</p>
+<h3 id="104-pérdida-de-comunicación">10.4 Pérdida de comunicación</h3>
+<p>Ante una falta de respuesta:</p>
+<ol>
+<li>El Backend registra el intento y el instante.</li>
+<li>Aplica el timeout configurado.</li>
+<li>Repite la comprobación sólo conforme a una política definida.</li>
+<li>No declara <code>UNAVAILABLE</code> por un único evento aislado sin considerar la política de tolerancia.</li>
+<li>Cuando se cumpla el criterio de indisponibilidad, actualiza el estado operativo y evita nuevas asignaciones.</li>
+<li>Registra la evidencia que motivó la transición.</li>
+</ol>
+<p>La cantidad de intentos y los umbrales concretos quedan pendientes.</p>
+<h2 id="11-ciclo-de-vida-operativo-observado">11. Ciclo de vida operativo observado</h2>
+<h3 id="111-secuencia-conceptual">11.1 Secuencia conceptual</h3>
+<pre><code class="language-text">Configuración cargada y validada
+              │
+              ▼
+       INITIALIZING
+              │
+       Comprobación de salud
+          ┌───┴────┐
+          │        │
+       Correcta   Fallida
+          │        │
+          ▼        ▼
+        READY    ERROR / UNAVAILABLE
+          │
+   Solicitud admitida
+          │
+          ▼
+         BUSY
+          │
+    Operación finaliza
+       ┌──┴───────┐
+       │          │
+    Salud OK   Degradación/error
+       │          │
+       ▼          ▼
+     READY     DEGRADED / ERROR
+</code></pre>
+<p>Este diagrama describe el estado operativo observado, no una máquina de estados normativa completa. Las transiciones exactas, eventos y condiciones deben cerrarse con el contrato común de agentes.</p>
+<h3 id="112-transiciones-conceptuales">11.2 Transiciones conceptuales</h3>
+<table>
+<thead>
+<tr>
+<th>Estado actual</th>
+<th>Evento/evidencia</th>
+<th>Estado siguiente posible</th>
+<th>Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INITIALIZING</code></td>
+<td>Comprobación funcional satisfactoria</td>
+<td><code>READY</code></td>
+<td>Requiere evidencia positiva.</td>
+</tr>
+<tr>
+<td><code>INITIALIZING</code></td>
+<td>Fallo de inicialización</td>
+<td><code>ERROR</code></td>
+<td>Debe registrarse la causa.</td>
+</tr>
+<tr>
+<td><code>INITIALIZING</code></td>
+<td>Timeout de inicialización</td>
+<td><code>UNAVAILABLE</code> o <code>ERROR</code></td>
+<td>Diferenciación pendiente según evidencia.</td>
+</tr>
+<tr>
+<td><code>READY</code></td>
+<td>Se admite una operación</td>
+<td><code>BUSY</code></td>
+<td>Depende del modelo de concurrencia.</td>
+</tr>
+<tr>
+<td><code>BUSY</code></td>
+<td>Finalizan operaciones y salud satisfactoria</td>
+<td><code>READY</code></td>
+<td>No implica que todas las tareas hayan sido exitosas.</td>
+</tr>
+<tr>
+<td><code>BUSY</code></td>
+<td>Capacidad parcial o dependencia degradada</td>
+<td><code>DEGRADED</code></td>
+<td>Debe identificarse la capacidad afectada.</td>
+</tr>
+<tr>
+<td><code>READY</code> / <code>BUSY</code></td>
+<td>Pérdida confirmada de comunicación</td>
+<td><code>UNAVAILABLE</code></td>
+<td>Aplicar umbrales definidos.</td>
+</tr>
+<tr>
+<td>Cualquier estado operativo</td>
+<td>Error recuperable/no recuperable</td>
+<td><code>DEGRADED</code> o <code>ERROR</code></td>
+<td>Clasificación pendiente del contrato de agente.</td>
+</tr>
+<tr>
+<td><code>UNAVAILABLE</code></td>
+<td>Recuperación confirmada</td>
+<td><code>INITIALIZING</code></td>
+<td>Revalidar antes de volver a <code>READY</code>.</td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td>Recuperación o reinicialización autorizada</td>
+<td><code>INITIALIZING</code></td>
+<td>No borrar el registro del error.</td>
+</tr>
+</tbody>
+</table>
+<p>Esta tabla es una propuesta de transiciones operativas. No modifica el catálogo administrativo de DES-M16.</p>
+<h2 id="12-proceso-de-arranque-y-separación-de-procesos">12. Proceso de arranque y separación de procesos</h2>
+<h3 id="121-gestor-externo-de-arranque">12.1 Gestor externo de arranque</h3>
+<p>FE03-DEC-007 establece que un gestor de arranque independiente inicia Backend y ORION como procesos separados. El Backend no inicia ORION ni incorpora su código. Esta separación tampoco modifica los puntos de entrada de los agentes: <code>main_multilinea.py</code> continúa siendo la entrada oficial vigente de ORION-ROBOTICS; el <code>main.py</code> de ese agente es una versión anterior.</p>
+<pre><code class="language-text">             GESTOR DE ARRANQUE EXTERNO
+                    │          │
+                    ▼          ▼
+              BACKEND        ORION
+                    │          │
+                    │          └── ORION CORE
+                    │                │
+                    │                └── Message Broker
+                    │
+                    └── Adaptador de integración/supervisión
+</code></pre>
+<h3 id="122-arranque-del-backend">12.2 Arranque del Backend</h3>
+<p>El Backend deberá:</p>
+<ol>
+<li>iniciar su aplicación;</li>
+<li>cargar y validar la configuración global;</li>
+<li>ensamblar adaptadores;</li>
+<li>comprobar las dependencias necesarias para prestar servicio;</li>
+<li>comenzar la supervisión de agentes conforme a su configuración;</li>
+<li>publicar su propio estado de salud.</li>
+</ol>
+<p>La secuencia exacta y el comportamiento ante fallos de configuración se rigen por DT-BE-04 y DT-BE-06.</p>
+<h3 id="123-arranque-de-orion">12.3 Arranque de ORION</h3>
+<p>El gestor externo inicia ORION de forma independiente. Backend puede consultar su disponibilidad mediante el adaptador correspondiente.</p>
+<p>Si ORION no está disponible, Backend no debe intentar iniciarlo automáticamente bajo el diseño aprobado. Las políticas de degradación de servicios y continuidad de conversaciones individuales se rigen por FE03-DEC-008 y DT-BE-06.</p>
+<h3 id="124-apagado-y-reinicio">12.4 Apagado y reinicio</h3>
+<p>La autoridad para detener o reiniciar Backend y ORION, el orden de apagado, los tiempos de espera, el tratamiento de tareas en curso y la recuperación tras reinicio no quedan definidos por FE03-DEC-007. Deben especificarse en DT-BE-06 y en el diseño del gestor externo.</p>
+<h2 id="13-conversación-directa-y-coordinación-multiagente">13. Conversación directa y coordinación multiagente</h2>
+<h3 id="131-conversación-directa-con-agente-especializado">13.1 Conversación directa con agente especializado</h3>
+<p>El Backend puede enrutar una conversación individual al agente especializado seleccionado mediante su adaptador, sin requerir que ORION actúe como interlocutor de esa conversación.</p>
+<p>Para ello, el agente debe ser elegible según la sección 7 y el flujo no debe depender de un servicio que esté indisponible.</p>
+<h3 id="132-coordinación-multiagente">13.2 Coordinación multiagente</h3>
+<p>Cuando el destino es ORION, éste decide si resuelve la solicitud o coordina la participación de otros agentes. La coordinación multiagente corresponde a ORION CORE.</p>
+<h3 id="133-comunicación-entre-agentes">13.3 Comunicación entre agentes</h3>
+<p>La comunicación entre agentes especializados pasa inicialmente por el Message Broker de ORION CORE, conforme a ARC-003. El Backend no crea un canal punto a punto alternativo ni reemplaza el Broker.</p>
+<h3 id="134-estados-de-orion">13.4 Estados de ORION</h3>
+<p>ORION es el coordinador central y no forma parte de los cinco agentes especializados visibles. Su disponibilidad debe ser supervisada separadamente mediante el adaptador, sin confundir:</p>
+<ul>
+<li>proceso ORION iniciado;</li>
+<li>ORION CORE disponible;</li>
+<li>Message Broker operativo;</li>
+<li>ORION listo para aceptar solicitudes;</li>
+<li>capacidad de coordinación multiagente disponible.</li>
+</ul>
+<p>Los indicadores exactos y las dependencias que componen la salud de ORION CORE requieren contrato específico con M20.</p>
+<h2 id="14-adaptadores-y-contrato-común-de-estado">14. Adaptadores y contrato común de estado</h2>
+<h3 id="141-principio">14.1 Principio</h3>
+<p>El Backend utiliza adaptadores para consultar y normalizar la información de agentes. La arquitectura interna de un agente no debe ser visible para la capa de aplicación.</p>
+<h3 id="142-operaciones-conceptuales">14.2 Operaciones conceptuales</h3>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_status</code></td>
+<td>Obtener el estado operativo declarado/observado por el agente.</td>
+</tr>
+<tr>
+<td><code>health_check</code></td>
+<td>Comprobar la capacidad de respuesta del agente.</td>
+</tr>
+<tr>
+<td><code>get_capabilities</code></td>
+<td>Consultar capacidades declaradas y disponibles.</td>
+</tr>
+<tr>
+<td><code>get_runtime_info</code></td>
+<td>Obtener información del mecanismo de ejecución cuando esté soportado.</td>
+</tr>
+<tr>
+<td><code>submit_message</code></td>
+<td>Entregar una solicitud conforme al contrato de DT-BE-03.</td>
+</tr>
+<tr>
+<td><code>get_operation</code></td>
+<td>Consultar el estado de una operación enviada.</td>
+</tr>
+<tr>
+<td><code>cancel_operation</code></td>
+<td>Solicitar cancelación cuando el destino la soporte.</td>
+</tr>
+</tbody>
+</table>
+<p>Los nombres son operaciones conceptuales, no una obligación de nombres de métodos Python.</p>
+<h3 id="143-modelo-normalizado-propuesto">14.3 Modelo normalizado propuesto</h3>
+<pre><code class="language-json">{
+  "agent_id": "ORION-ROBOTICS",
+  "lifecycle_state": "ACTIVE",
+  "enabled": true,
+  "visible": true,
+  "operational_state": "READY",
+  "execution_mode": "local_process",
+  "runtime_observation": {
+    "process_observed": true,
+    "last_health_check": "2026-11-14T12:00:00Z",
+    "last_successful_response": "2026-11-14T12:00:00Z"
+  },
+  "capabilities": [],
+  "status_reason": null
+}
+</code></pre>
+<p>Este modelo es ilustrativo. Los campos definitivos, valores opcionales, seguridad y contrato REST se consolidarán con DT-BE-03 y DT-BE-06. <code>process_observed</code> sólo tiene sentido para modalidades que utilicen procesos supervisables.</p>
+<h2 id="15-publicación-y-consulta-de-estados-por-frontend">15. Publicación y consulta de estados por Frontend</h2>
+<h3 id="151-responsabilidad">15.1 Responsabilidad</h3>
+<p>El Backend es la fuente de estado operativo para el Frontend. El Frontend consulta o recibe la información y la presenta; no calcula por su cuenta la salud del agente.</p>
+<h3 id="152-mecanismo-de-actualización">15.2 Mecanismo de actualización</h3>
+<p>DES-M16 contempla que el Frontend consulte y presente agentes y estados. La parte general del Administration Center de DES-M16 establece un mecanismo híbrido de eventos del sistema y consultas periódicas de respaldo, pero los contratos técnicos, frecuencia y transporte quedan pendientes.</p>
+<p>DT-BE-05 adopta ese principio funcional sin seleccionar todavía SSE, WebSocket ni otro transporte. La consulta REST definida en DT-BE-03 puede utilizarse para obtener una instantánea; la entrega de eventos requiere contrato complementario.</p>
+<h3 id="153-endpoints-candidatos">15.3 Endpoints candidatos</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Método</th>
+<th>Ruta candidata</th>
+<th>Finalidad</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AG-API-001</td>
+<td><code>GET</code></td>
+<td><code>/api/v1/agents</code></td>
+<td>Consultar agentes y resumen de estados según permisos.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr>
+<td>AG-API-002</td>
+<td><code>GET</code></td>
+<td><code>/api/v1/agents/{agent_id}</code></td>
+<td>Consultar detalle administrativo/operativo del agente.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr>
+<td>AG-API-003</td>
+<td><code>GET</code></td>
+<td><code>/api/v1/agents/{agent_id}/status</code></td>
+<td>Consultar estado operativo actual y su evidencia temporal.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr>
+<td>AG-API-004</td>
+<td><code>GET</code></td>
+<td><code>/api/v1/agents/{agent_id}/health</code></td>
+<td>Consultar el último resultado de comprobación de salud.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr>
+<td>AG-API-005</td>
+<td><code>POST</code></td>
+<td><code>/api/v1/agents/{agent_id}/diagnostics</code></td>
+<td>Solicitar diagnóstico autorizado, si el contrato del agente lo soporta.</td>
+<td>PENDIENTE</td>
+</tr>
+</tbody>
+</table>
+<p>Estos endpoints no deben considerarse definitivos hasta armonizarse con DT-BE-03, M01 y M16. No se definen aquí operaciones administrativas de habilitación/deshabilitación.</p>
+<h2 id="16-fallos-degradación-y-recuperación">16. Fallos, degradación y recuperación</h2>
+<h3 id="161-principios">16.1 Principios</h3>
+<ul>
+<li>Un fallo de un agente no debe provocar automáticamente el fallo de todos los demás.</li>
+<li>La indisponibilidad de un agente no modifica su registro administrativo.</li>
+<li>La pérdida de comunicación no equivale a retirada o deshabilitación.</li>
+<li>La recuperación sólo se declara después de obtener evidencia positiva.</li>
+<li>No se repite automáticamente una tarea sin verificar si la repetición es segura.</li>
+<li>La reanudación de una tarea no se deduce de que el agente vuelva a <code>READY</code>.</li>
+<li>Las causas y efectos de un fallo deben conservarse para diagnóstico.</li>
+</ul>
+<h3 id="162-recuperación-de-un-agente">16.2 Recuperación de un agente</h3>
+<p>Se propone la siguiente secuencia lógica, sujeta a permisos y soporte del runtime:</p>
+<ol>
+<li>Detectar y registrar la condición de error/indisponibilidad.</li>
+<li>Evitar nuevas asignaciones mientras no sea elegible.</li>
+<li>Consultar el estado del runtime y del adaptador.</li>
+<li>Determinar si la recuperación está permitida y qué componente tiene autoridad para ejecutarla.</li>
+<li>Si se realiza una acción de recuperación autorizada, observar el resultado.</li>
+<li>Revalidar la salud funcional.</li>
+<li>Pasar por <code>INITIALIZING</code> antes de volver a <code>READY</code>.</li>
+<li>Mantener las tareas previas en estado independiente hasta conocer su resultado.</li>
+</ol>
+<p>No se establece que Backend deba reiniciar automáticamente un proceso de agente. La política, autoridad y límites de recuperación quedan pendientes de DT-BE-06 y de los contratos de runtime.</p>
+<h3 id="163-aislamiento">16.3 Aislamiento</h3>
+<p>Si un agente presenta un error, Backend deberá poder marcarlo como no elegible sin modificar <code>lifecycle_state</code> ni <code>enabled</code>. El aislamiento operativo no equivale a deshabilitación administrativa.</p>
+<h2 id="17-concurrencia-y-capacidad">17. Concurrencia y capacidad</h2>
+<p><code>BUSY</code> no implica necesariamente que el agente esté completamente ocupado. La admisión de solicitudes concurrentes depende de:</p>
+<ul>
+<li>capacidades declaradas;</li>
+<li>límites de concurrencia del agente;</li>
+<li>recursos disponibles;</li>
+<li>modalidad de ejecución;</li>
+<li>permisos y prioridad de la solicitud.</li>
+</ul>
+<p>DES-M16 v0.4 define la declaración estructurada de capacidades, requisitos y dependencias, pero no fija en el contenido revisado límites uniformes de concurrencia. Por ello:</p>
+<ul>
+<li>no se impone un máximo global de tareas por agente;</li>
+<li>el Backend debe consultar o aplicar los límites definidos por el contrato específico;</li>
+<li>si no existe información suficiente, no debe asumir concurrencia ilimitada;</li>
+<li>la política de colas y backpressure se definirá en el diseño operativo correspondiente.</li>
+</ul>
+<h2 id="18-registro-y-trazabilidad-de-estados">18. Registro y trazabilidad de estados</h2>
+<p>Se propone registrar cada transición relevante con:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent_id</code></td>
+<td>Identidad canónica del agente.</td>
+</tr>
+<tr>
+<td><code>previous_state</code></td>
+<td>Estado operativo anterior.</td>
+</tr>
+<tr>
+<td><code>new_state</code></td>
+<td>Nuevo estado operativo.</td>
+</tr>
+<tr>
+<td><code>timestamp</code></td>
+<td>Instante de observación/transición.</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>Adaptador, evento, comprobación de salud o proceso.</td>
+</tr>
+<tr>
+<td><code>reason_code</code></td>
+<td>Motivo estructurado, cuando esté definido.</td>
+</tr>
+<tr>
+<td><code>correlation_id</code></td>
+<td>Relación con conversación, operación o tarea, si corresponde.</td>
+</tr>
+<tr>
+<td><code>evidence</code></td>
+<td>Referencia a la evidencia que justifica el cambio.</td>
+</tr>
+</tbody>
+</table>
+<p>El destino físico, retención, integridad, protección y consulta de estos registros se especificarán en DT-BE-06. No se deben guardar secretos ni payloads completos innecesarios.</p>
+<h2 id="19-organización-del-código-backend">19. Organización del código Backend</h2>
+<p>Conforme a DT-BE-02 v0.1 aprobado, la implementación pertenece a <code>Interfaces/Backend/</code>. La siguiente distribución es orientativa:</p>
+<pre><code class="language-text">Interfaces/
+└── Backend/
+    ├── application/
+    │   ├── services/
+    │   │   └── agent_status_service.py
+    │   └── use_cases/
+    │       ├── get_agent_status.py
+    │       ├── evaluate_agent_eligibility.py
+    │       └── process_agent_state_change.py
+    ├── domain/
+    │   ├── entities/
+    │   │   └── agent_runtime_state.py
+    │   ├── value_objects/
+    │   │   └── operational_state.py
+    │   └── ports/
+    │       └── agent_monitoring_port.py
+    ├── infrastructure/
+    │   ├── adapters/
+    │   │   └── agents/
+    │   ├── runtime/
+    │   └── observability/
+    └── api/
+        ├── routes/
+        └── schemas/
+</code></pre>
+<p>Los nombres de módulos son propuestas de organización; no implican que los archivos existan. La configuración global permanece en <code>Interfaces/Configuration/</code> y el código de agentes permanece fuera del Backend.</p>
+<h2 id="20-decisiones-propuestas-para-revisión">20. Decisiones propuestas para revisión</h2>
+<table>
+<thead>
+<tr>
+<th>ID propuesto</th>
+<th>Decisión</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DTBE05-PROP-001</td>
+<td>Mantener dimensiones independientes para registro, visibilidad, ciclo de vida administrativo, estado operativo, runtime y actividad de tareas.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr>
+<td>DTBE05-PROP-002</td>
+<td>Conservar exactamente el catálogo administrativo y el catálogo operativo de DES-M16 v0.4.</td>
+<td>DERIVADA de la referencia funcional; formalización técnica</td>
+</tr>
+<tr>
+<td>DTBE05-PROP-003</td>
+<td>Utilizar <code>UNKNOWN</code> sólo como estado interno de observación hasta contar con evidencia suficiente, sin añadirlo al catálogo publicado.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr>
+<td>DTBE05-PROP-004</td>
+<td>Establecer reglas de elegibilidad que exijan habilitación administrativa, validación, disponibilidad, capacidad y autorización.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr>
+<td>DTBE05-PROP-005</td>
+<td>No inferir <code>READY</code> únicamente por existencia de proceso, punto de entrada o puerto.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr>
+<td>DTBE05-PROP-006</td>
+<td>Utilizar adaptadores para normalizar supervisión y estado de agentes.</td>
+<td>DERIVADA de DT-BE-01/02/03 y ARC-006; formalización técnica</td>
+</tr>
+<tr>
+<td>DTBE05-PROP-007</td>
+<td>Separar aislamiento operativo de deshabilitación administrativa.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr>
+<td>DTBE05-PROP-008</td>
+<td>Exigir evidencia positiva y paso por <code>INITIALIZING</code> antes de declarar recuperación a <code>READY</code>.</td>
+<td>PROPUESTA</td>
+</tr>
+<tr>
+<td>DTBE05-PROP-009</td>
+<td>Mantener el ciclo de vida de Backend y ORION bajo el gestor externo; Backend no inicia ORION.</td>
+<td>DERIVADA de FE03-DEC-007</td>
+</tr>
+<tr>
+<td>DTBE05-PROP-010</td>
+<td>No seleccionar todavía protocolo de eventos ni mecanismo de health check.</td>
+<td>PROPUESTA</td>
+</tr>
+</tbody>
+</table>
+<h2 id="21-pendientes-técnicos">21. Pendientes técnicos</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Pendiente</th>
+<th>Asignación prevista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BE05-PEND-001</td>
+<td>Confirmar si el contrato común de agentes de DES-M20 dispone de una versión posterior que formalice estados y eventos.</td>
+<td>DES-M20 / integración</td>
+</tr>
+<tr>
+<td>BE05-PEND-002</td>
+<td>Definir matriz completa de transiciones operativas y condiciones de cada transición.</td>
+<td>Contrato común de agentes / DT-BE-05</td>
+</tr>
+<tr>
+<td>BE05-PEND-003</td>
+<td>Definir si <code>UNKNOWN</code> puede publicarse al Frontend o permanece interno.</td>
+<td>DT-BE-03 / DT-BE-05</td>
+</tr>
+<tr>
+<td>BE05-PEND-004</td>
+<td>Definir protocolo y payload de health check para cada modalidad runtime.</td>
+<td>Contrato de agentes</td>
+</tr>
+<tr>
+<td>BE05-PEND-005</td>
+<td>Definir intervalos, timeouts, reintentos y umbrales de indisponibilidad.</td>
+<td>DT-BE-06</td>
+</tr>
+<tr>
+<td>BE05-PEND-006</td>
+<td>Definir supervisión de <code>local_process</code>, <code>local_embedded</code>, <code>remote</code> y <code>container</code>.</td>
+<td>Diseño de runtime</td>
+</tr>
+<tr>
+<td>BE05-PEND-007</td>
+<td>Definir autoridad y mecanismo para iniciar, detener, reiniciar o recuperar agentes.</td>
+<td>DT-BE-06 / M16</td>
+</tr>
+<tr>
+<td>BE05-PEND-008</td>
+<td>Definir autoridad y ciclo de apagado/reinicio de Backend y ORION con el gestor externo.</td>
+<td>DT-BE-06</td>
+</tr>
+<tr>
+<td>BE05-PEND-009</td>
+<td>Definir contrato de salud de ORION CORE y Message Broker.</td>
+<td>Integración DES-M20</td>
+</tr>
+<tr>
+<td>BE05-PEND-010</td>
+<td>Definir concurrencia, capacidad, backpressure y tratamiento de <code>BUSY</code>.</td>
+<td>Contrato de agentes / DT-BE-06</td>
+</tr>
+<tr>
+<td>BE05-PEND-011</td>
+<td>Definir eventos de cambio de estado y transporte de publicación hacia Frontend.</td>
+<td>DT-BE-03 / DT-BE-06</td>
+</tr>
+<tr>
+<td>BE05-PEND-012</td>
+<td>Definir códigos de error, reason codes y traducción a API REST.</td>
+<td>DT-BE-03 / DT-BE-06</td>
+</tr>
+<tr>
+<td>BE05-PEND-013</td>
+<td>Definir persistencia y retención del historial de estados.</td>
+<td>DT-BE-06</td>
+</tr>
+<tr>
+<td>BE05-PEND-014</td>
+<td>Definir transiciones administrativas permitidas y protección de ORION en coordinación con M16.</td>
+<td>DES-M16</td>
+</tr>
+<tr>
+<td>BE05-PEND-015</td>
+<td>Definir política de reasignación/recuperación de tareas sin duplicar efectos.</td>
+<td>ORION CORE / DES-M20</td>
+</tr>
+</tbody>
+</table>
+<h2 id="22-criterios-de-aceptación">22. Criterios de aceptación</h2>
+<p>DT-BE-05 podrá considerarse aprobado cuando:</p>
+<ol>
+<li>Mantenga separados registro, visibilidad, ciclo de vida administrativo, estado operativo, runtime y actividad de tareas.</li>
+<li>Preserve sin alteración los estados definidos por DES-M16 v0.4.</li>
+<li>Defina con claridad las condiciones para considerar un agente elegible para nuevas solicitudes.</li>
+<li>No interprete <code>ACTIVE</code> como disponibilidad operativa garantizada.</li>
+<li>No interprete proceso activo como prueba suficiente de <code>READY</code>.</li>
+<li>Mantenga el aislamiento operativo separado de la deshabilitación administrativa.</li>
+<li>Respete ARC-002 y la posibilidad de modalidades runtime diferentes.</li>
+<li>Respete ARC-003 y no implemente comunicación agente–agente fuera del Message Broker como mecanismo inicial.</li>
+<li>Respete FE03-DEC-007: gestor externo inicia Backend y ORION como procesos separados; Backend no inicia ORION.</li>
+<li>Distinga conversación individual directa de coordinación multiagente conforme a FE03-DEC-008.</li>
+<li>Defina cómo se obtiene y publica evidencia de estado sin acoplar Backend a implementaciones privadas de agentes.</li>
+<li>Mantenga pendientes explícitos los mecanismos no definidos en las fuentes.</li>
+<li>No afirme implementación ni pruebas inexistentes.</li>
+</ol>
+<h2 id="23-control-de-versiones">23. Control de versiones</h2>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Fecha</th>
+<th>Cambios</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>14/11/2026</td>
+<td>Primera consolidación técnica de estados administrativos y operativos, elegibilidad, runtime, supervisión, ciclo de vida observado, integración con ORION, adaptadores, recuperación, trazabilidad y pendientes.</td>
+<td>Borrador para revisión</td>
+</tr>
+</tbody>
+</table>
+<h2 id="24-relación-con-los-siguientes-documentos">24. Relación con los siguientes documentos</h2>
+<ul>
+<li><strong>DT-BE-06:</strong> Seguridad, errores, recuperación y operación.</li>
+<li><strong>DT-BE-07:</strong> Pruebas y validación multiplataforma.</li>
+</ul>
+<p>DT-BE-05 define el modelo técnico de estado y supervisión del Backend. No reemplaza el registro administrativo de M16, la coordinación de ORION CORE ni los contratos de inferencia de Model Manager.</p>
+<hr/>
+<p><strong>Fin del documento — DT-BE-05 v0.1</strong></p>
+</article></div></body></html>

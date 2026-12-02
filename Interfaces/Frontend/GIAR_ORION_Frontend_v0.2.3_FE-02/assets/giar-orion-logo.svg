@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="GIAR-ORION">
+<defs>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#e6f7ff"/><stop offset=".48" stop-color="#38caff"/><stop offset="1" stop-color="#087cff"/>
+  </linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<path d="M50 7 L94 88 H6 Z" fill="#03172b" fill-opacity=".9" stroke="url(#edge)" stroke-width="5" stroke-linejoin="round" filter="url(#glow)"/>
+<path d="M50 23 L77 75 H23 Z" fill="none" stroke="#0a8ed7" stroke-width="1.8" opacity=".85"/>
+<path d="M50 36 C40 36 33 43 33 51 C33 60 41 66 50 66 C59 66 67 60 67 51 C67 43 60 36 50 36 Z" fill="#062440" stroke="#7edfff" stroke-width="2.2"/>
+<path d="M50 41 L58 51 L50 61 L42 51 Z" fill="#35caff" stroke="#e5faff" stroke-width="1.5"/>
+<circle cx="50" cy="51" r="3" fill="#fff"/>
+</svg>

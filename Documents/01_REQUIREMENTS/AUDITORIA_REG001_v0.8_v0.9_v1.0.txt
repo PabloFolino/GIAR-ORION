@@ -1,0 +1,47 @@
+AUDITORÍA DE INTEGRIDAD DOCUMENTAL — REG-001 v1.0
+
+# Anexo A — Auditoría de integridad y trazabilidad documental
+
+**Objeto:** revisión comparativa de las líneas base REG-001 v0.8, v0.9 y v1.0 (archivo aportado), frente a la consolidación v1.0 de trabajo.  
+**Criterio:** conservar el contenido funcional previo; incorporar ampliaciones sin eliminar decisiones, módulos, referencias visuales ni pendientes; distinguir referencias conceptuales de implementaciones verificadas.
+
+## A.1 Archivos examinados
+
+- `REG-001-GIAR-ORION_Especificacion_Funcional_Maestra_v0.8(1).md` — 90.983 bytes.
+- `REG-001-GIAR-ORION_Especificacion_Funcional_Maestra_v0.9(1).md` — 99.324 bytes.
+- `REG-001-GIAR-ORION_Especificacion_Funcional_Maestra_v1.0(1).md` — 97.711 bytes.
+- `REG-001-GIAR-ORION_Especificacion_Funcional_Maestra_v1.0.md` — consolidación generada examinada, 102.609 bytes.
+- `REG-001-GIAR-ORION_Interfaz_Principal_Referencia.png` — imagen de la pantalla principal, 1898 × 932 px.
+- `GIAR-ORION_M16_Mockup_Alta_Fidelidad_v0.4.png` — referencia integral de M16, 1536 × 1024 px.
+
+## A.2 Hallazgos
+
+1. **La referencia a la imagen principal no se había eliminado del texto fuente.** La referencia ya figuraba en v0.8, v0.9 y v1.0 mediante una etiqueta HTML `<figure><img ...></figure>`. Por tanto, el problema no era la ausencia de la referencia textual, sino su tratamiento al generar/visualizar el HTML y la falta de garantía de que el PNG acompañara al documento.
+2. **El HTML anterior mostraba el marcado HTML como texto escapado.** La inspección encontró `&lt;figure&gt;` y `&lt;img ...&gt;` dentro del cuerpo. El navegador no podía interpretar ese bloque como una imagen. Se sustituyó por sintaxis de imagen Markdown reconocible por Pandoc y se verificó la salida HTML generada.
+3. **La imagen principal se incorpora ahora de forma efectiva al HTML.** La versión HTML nueva incrusta el PNG como URI `data:`; así no depende de que el PNG esté en una ruta relativa al abrir el HTML. También se incluye el PNG independiente en el paquete de entrega para conservar el recurso fuente.
+4. **Se incorpora también el mockup integral M16 v0.4 como imagen real.** En la versión anterior se lo mencionaba por nombre, pero no se garantizaba su visualización dentro del documento. Ahora queda insertado en Markdown y embebido en HTML.
+5. **La transición v0.9 → v1.0 aportada presenta una reestructuración importante de M16.** La comparación textual detecta un bloque reemplazado/eliminado en la v1.0 aportada, principalmente contenido de alcance general y desarrollo M16.1. La consolidación de trabajo ya contenía un apartado que preservaba literalmente el alcance general de M16 de la línea base anterior; se mantiene esa conservación y la ampliación M16.1, sin tratar las propuestas como decisiones aprobadas.
+6. **No se detectó desaparición de módulos numerados.** Las cuatro versiones examinadas mantienen la secuencia de módulos 1 a 24. La v1.0 consolidada conserva esa secuencia y el desarrollo específico de M16.1.
+7. **Se conserva la distinción entre estados documentales.** Aprobado funcionalmente no significa implementado ni probado; las propuestas pendientes, los esquemas generados y las validaciones de archivos no se presentan como integración operativa del Backend.
+8. **El HTML anterior tenía un ancho de lectura limitado.** Se corrige con un contenedor de aproximadamente 94% del ancho del viewport en escritorio y adaptación para pantallas pequeñas.
+
+## A.3 Resultado de la consolidación
+
+- Se parte del contenido completo de la consolidación v1.0 examinada, no de una reconstrucción abreviada.
+- Se conserva la estructura de módulos 1–24, el historial, las decisiones, los pendientes y el desarrollo M16.1.
+- Se corrige la inserción de la imagen principal.
+- Se inserta la referencia visual M16 v0.4.
+- Se agrega este anexo de auditoría para dejar trazabilidad de los hallazgos y correcciones.
+- La versión documental continúa siendo **v1.0**: se trata de una corrección de integridad/presentación y consolidación de la misma versión, no de una nueva ampliación funcional que justifique cambiar a v1.1.
+
+## A.4 Verificaciones técnicas realizadas
+
+- Los archivos PNG de referencia existen y se pudieron abrir; sus dimensiones son las indicadas en A.1.
+- El Markdown contiene ambas referencias de imagen.
+- El HTML final contiene ambas imágenes incrustadas como URI `data:image/png;base64,...`, sin depender de archivos externos para renderizarlas.
+- Se verificará que el HTML incluya los 24 módulos, el apartado M16.1 y este anexo.
+- El ancho de presentación del HTML se fija en 94vw para escritorio, con ajuste responsive en pantallas estrechas.
+
+## A.5 Límites de esta auditoría
+
+La comparación se realizó sobre los archivos disponibles en esta conversación y sobre su contenido textual extraíble. No constituye una certificación formal de equivalencia semántica línea por línea de cada versión, ni verifica archivos que no fueron aportados o que no estaban disponibles. Tampoco acredita implementación, ejecución o pruebas de la plataforma GIAR-ORION. La revisión se centra en integridad documental, continuidad de módulos, preservación del contenido de M16 y recuperación de referencias visuales.

@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>DT-BE-06 — Seguridad, errores y recuperación</title>
+<style>
+@page { size: A4; margin: 2.2cm; }
+body { font-family: Arial, Helvetica, sans-serif; color:#20252b; max-width: 1000px; margin: 36px auto; padding: 0 34px; line-height:1.48; }
+h1 { color:#17365d; font-size:25px; border-bottom:2px solid #4472c4; padding-bottom:9px; margin-top:30px; }
+h2 { color:#1f4e79; font-size:19px; margin-top:28px; }
+h3 { color:#2f5597; font-size:15px; margin-top:20px; }
+p { margin:8px 0; } blockquote { background:#f2f5f9; border-left:4px solid #4472c4; padding:12px 16px; margin:16px 0; }
+.doc-table { border-collapse:collapse; width:100%; margin:14px 0 20px; font-size:13px; }
+.doc-table th { background:#d9eaf7; color:#17365d; font-weight:bold; }
+.doc-table th,.doc-table td { border:1px solid #8796a5; padding:7px 9px; vertical-align:top; }
+pre { background:#f1f1f1; border:1px solid #d0d0d0; padding:13px; white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; }
+code { background:#f1f1f1; padding:1px 4px; border-radius:2px; }
+.list-item { margin:4px 0 4px 16px; }
+.rule { border:0; border-top:1px solid #b7c4d1; margin:24px 0; }
+</style></head><body><h1>GIAR-ORION — Technical Design</h1>
+<h2>DT-BE-06 — Seguridad, errores y recuperación del Backend</h2>
+<p><strong>Código:</strong> DT-BE-06  </p>
+<p><strong>Versión:</strong> 0.1  </p>
+<p><strong>Fecha:</strong> 14/11/2026  </p>
+<p><strong>Estado:</strong> BORRADOR PARA REVISIÓN  </p>
+<p><strong>Ámbito:</strong> FE-03 — Backend de la interfaz principal  </p>
+<p><strong>Documento funcional de referencia:</strong> REG-001 — GIAR-ORION, Especificación Funcional Maestra  </p>
+<p><strong>Documentos técnicos relacionados:</strong> DT-BE-01, DT-BE-02, DT-BE-03, DT-BE-04 y DT-BE-05; DES-M01; DES-M16; DES-M20 v0.8  </p>
+<p><strong>Ubicación prevista:</strong> <code>GIAR-ORION/02_DESIGN/FE-03/</code></p>
+<blockquote>**Nota de estado:** este documento desarrolla propuestas técnicas y registra definiciones pendientes. No acredita implementación ni pruebas. Las decisiones arquitectónicas y funcionales previamente aprobadas se conservan; ninguna propuesta de este documento se considera aprobada hasta su aceptación expresa.</blockquote>
+<hr class="rule">
+<h1>Control documental</h1>
+<h2>Historial de versiones</h2>
+<table class="doc-table">
+<tr><td>Versión</td><td>Fecha</td><td>Cambios</td><td>Estado</td></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>0.1</td><td>14/11/2026</td><td>Primera especificación de seguridad, autorización, protección de secretos, catálogo de errores y recuperación del Backend.</td><td>Borrador para revisión</td></tr>
+</table>
+<h2>Convenciones de estado</h2>
+<p class='list-item'>• **APROBADA:** decisión aceptada expresamente.</p>
+<p class='list-item'>• **PROPUESTA:** solución técnica planteada que requiere aprobación.</p>
+<p class='list-item'>• **PENDIENTE:** definición que debe resolverse.</p>
+<p class='list-item'>• **DERIVADA:** consecuencia técnica de una decisión o requisito aprobado.</p>
+<p class='list-item'>• **NO IMPLEMENTADO:** no debe interpretarse como funcionalidad existente.</p>
+<p class='list-item'>• **NO PROBADO:** no existen resultados de pruebas que permitan afirmar conformidad.</p>
+<h2>Referencias y restricciones aplicables</h2>
+<p class='list-item'>1. El Backend inicial utiliza Python + FastAPI + Uvicorn y API REST local, JSON y escucha inicial en `127.0.0.1` (FE03-DEC-001, APROBADA).</p>
+<p class='list-item'>2. El Backend admite agentes mediante adaptadores y procesos independientes cuando corresponda (FE03-DEC-006, APROBADA).</p>
+<p class='list-item'>3. Un gestor de arranque independiente inicia Backend y ORION como procesos separados. El Backend no inicia ni ejecuta internamente ORION (FE03-DEC-007, APROBADA).</p>
+<p class='list-item'>4. El Backend es el único responsable de modificar el registro global de agentes. El Frontend solicita operaciones al Backend y no escribe directamente esos archivos (DES-M01, decisión aprobada).</p>
+<p class='list-item'>5. Se debe preservar la última configuración válida ante cambios inválidos; el detalle de actualización y persistencia pertenece a DT-BE-04.</p>
+<p class='list-item'>6. Los estados administrativos y operativos son dimensiones distintas. El estado operativo de referencia es el definido en DES-M16 y desarrollado en DT-BE-05.</p>
+<p class='list-item'>7. ORION conserva su rol de coordinador multiagente; la conversación individual con un agente especializado no requiere intermediación obligatoria de ORION (FE03-DEC-008).</p>
+<p class='list-item'>8. La comunicación entre agentes especializados dentro de ORION CORE se rige por ARC-003 de DES-M20 v0.8. Este documento no modifica el Message Broker ni los contratos de M20.</p>
+<p class='list-item'>9. El diseño debe funcionar localmente, ser compatible con Windows 11 y Ubuntu y no depender obligatoriamente de servicios externos.</p>
+<hr class="rule">
+<h1>1. Objetivo</h1>
+<p>Definir el diseño técnico de seguridad, autorización, tratamiento de errores y recuperación aplicable al Backend de GIAR-ORION, estableciendo límites verificables que protejan la API local, las operaciones administrativas, la configuración, los adaptadores y la comunicación con agentes.</p>
+<p>El diseño busca reducir accesos no autorizados, exposición de información, ejecución de operaciones fuera de alcance, corrupción de configuración y fallos que impidan recuperar el servicio.</p>
+<h1>2. Alcance</h1>
+<h2>2.1 Incluido</h2>
+<p class='list-item'>• Seguridad de la API REST local.</p>
+<p class='list-item'>• Validación de origen y controles de acceso.</p>
+<p class='list-item'>• Autenticación y autorización de operaciones.</p>
+<p class='list-item'>• Separación de permisos por tipo de operación y recurso.</p>
+<p class='list-item'>• Protección y tratamiento de secretos.</p>
+<p class='list-item'>• Validación de entradas y límites de recursos.</p>
+<p class='list-item'>• Seguridad de adaptadores y procesos de agentes.</p>
+<p class='list-item'>• Registro de auditoría y protección de datos sensibles.</p>
+<p class='list-item'>• Catálogo inicial de errores.</p>
+<p class='list-item'>• Clasificación de fallos y estrategia de recuperación.</p>
+<p class='list-item'>• Aislamiento de fallos y degradación controlada.</p>
+<p class='list-item'>• Recuperación de configuración y continuidad del Backend.</p>
+<p class='list-item'>• Consideraciones de apagado y reinicio coordinados, sin asumir funciones del gestor de arranque que aún no estén aprobadas.</p>
+<h2>2.2 Fuera del alcance</h2>
+<p class='list-item'>• Implementación de mecanismos de seguridad.</p>
+<p class='list-item'>• Selección definitiva de bibliotecas, algoritmos criptográficos o almacenes de secretos.</p>
+<p class='list-item'>• Diseño de autenticación de usuarios finales del Frontend, si se resuelve en un documento específico.</p>
+<p class='list-item'>• Seguridad interna de ORION-ROBOTICS y de los demás agentes.</p>
+<p class='list-item'>• Seguridad del Message Broker de ORION CORE y contratos internos M20.</p>
+<p class='list-item'>• Política definitiva del gestor de arranque externo.</p>
+<p class='list-item'>• Pruebas de penetración, auditorías y resultados de compatibilidad, que deberán documentarse en DT-BE-07 o en el plan de pruebas correspondiente.</p>
+<h1>3. Principios de seguridad</h1>
+<p class='list-item'>1. **Mínimo privilegio:** cada componente y operación dispondrá únicamente de los permisos necesarios.</p>
+<p class='list-item'>2. **Denegación por defecto:** una operación no autorizada explícitamente no se ejecutará.</p>
+<p class='list-item'>3. **Validación en Backend:** el Frontend no constituye una frontera de seguridad ni puede imponer permisos.</p>
+<p class='list-item'>4. **Límites locales:** la API escucha inicialmente sólo en `127.0.0.1`; cualquier exposición de red requiere decisión específica.</p>
+<p class='list-item'>5. **Separación de responsabilidades:** API, aplicación, dominio e infraestructura conservan los límites de DT-BE-01/02.</p>
+<p class='list-item'>6. **No ejecución arbitraria:** no se aceptarán comandos de sistema, rutas arbitrarias ni fragmentos ejecutables enviados por el Frontend.</p>
+<p class='list-item'>7. **Protección de secretos:** credenciales, tokens y material sensible no se registrarán ni devolverán en respuestas.</p>
+<p class='list-item'>8. **Trazabilidad proporcionada:** las operaciones relevantes serán auditables sin registrar contenido sensible innecesario.</p>
+<p class='list-item'>9. **Recuperación segura:** recuperar disponibilidad no implica restaurar permisos, credenciales o autorizaciones obsoletas.</p>
+<p class='list-item'>10. **Aislamiento:** el fallo de un agente no debe derribar el Backend ni impedir el acceso a los demás agentes cuando sea técnicamente posible.</p>
+<p class='list-item'>11. **Multiplataforma:** los controles deberán ser realizables en Windows 11 y Ubuntu.</p>
+<p class='list-item'>12. **Evolución controlada:** no se incorporarán servicios externos de seguridad obligatorios para el funcionamiento local inicial.</p>
+<h1>4. Modelo de amenazas y superficies de exposición</h1>
+<p>Se consideran, como mínimo, las siguientes superficies:</p>
+<table class="doc-table">
+<tr><td>Superficie</td><td>Riesgo principal</td><td>Control requerido</td><td>Estado</td></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>API REST local</td><td>Solicitudes no autorizadas o malformadas</td><td>Autenticación/autorización y validación</td><td>PROPUESTA</td></tr>
+<tr><td>Navegador/Frontend</td><td>Origen no confiable, CSRF o solicitudes cruzadas</td><td>Política de origen y protección aplicable</td><td>PENDIENTE</td></tr>
+<tr><td>Archivos de configuración</td><td>Modificación indebida o contenido inválido</td><td>Escritura exclusiva del Backend, validación y permisos del sistema</td><td>DERIVADA</td></tr>
+<tr><td>Adaptadores</td><td>Entradas maliciosas, bloqueo o fuga de datos</td><td>Contratos validados, límites y aislamiento</td><td>PROPUESTA</td></tr>
+<tr><td>Procesos de agentes</td><td>Suplantación, terminación o acceso indebido</td><td>Identificación del proceso/canal y permisos mínimos</td><td>PENDIENTE</td></tr>
+<tr><td>Logs</td><td>Exposición de secretos o datos personales</td><td>Redacción, minimización y control de acceso</td><td>PROPUESTA</td></tr>
+<tr><td>Sistema operativo</td><td>Manipulación de archivos o procesos</td><td>Permisos del usuario y directorios restringidos</td><td>PENDIENTE</td></tr>
+<tr><td>Gestor de arranque</td><td>Inicio de binarios o argumentos manipulados</td><td>Integridad de configuración y permisos</td><td>PENDIENTE</td></tr>
+</table>
+<p>Este modelo es inicial y no equivale a un análisis de riesgos exhaustivo ni a una certificación de seguridad.</p>
+<h1>5. Seguridad de la API REST</h1>
+<h2>5.1 Interfaz y exposición</h2>
+<p class='list-item'>• El Backend escuchará inicialmente en `127.0.0.1`, conforme a FE03-DEC-001.</p>
+<p class='list-item'>• No se habilitará escucha en `0.0.0.0` ni en interfaces de red por defecto.</p>
+<p class='list-item'>• La habilitación futura de acceso desde otros equipos requerirá una decisión formal que incluya autenticación, transporte protegido, autorización y pruebas.</p>
+<p class='list-item'>• La documentación interactiva de API y los endpoints de diagnóstico no deberán exponer información sensible en un entorno operativo.</p>
+<p><strong>Estado:</strong> la escucha local está APROBADA; los controles detallados de autenticación y exposición son PROPUESTAS/PENDIENTES.</p>
+<h2>5.2 Validación de solicitudes</h2>
+<p>Toda solicitud deberá validar, según corresponda:</p>
+<p class='list-item'>• Método HTTP y ruta admitidos.</p>
+<p class='list-item'>• Tipo de contenido esperado.</p>
+<p class='list-item'>• Estructura y tipos de datos del cuerpo.</p>
+<p class='list-item'>• Longitud máxima de campos y tamaño máximo del cuerpo.</p>
+<p class='list-item'>• Identificadores de agente y de operación.</p>
+<p class='list-item'>• Parámetros permitidos y rangos válidos.</p>
+<p class='list-item'>• Valores enumerados contra catálogos definidos.</p>
+<p class='list-item'>• Codificación y formato JSON.</p>
+<p class='list-item'>• Coherencia semántica de la operación solicitada.</p>
+<p>La validación de entrada no reemplaza la autorización. Una solicitud bien formada puede igualmente estar prohibida.</p>
+<h2>5.3 CORS, CSRF y origen</h2>
+<p><strong>PROPUESTA:</strong></p>
+<p class='list-item'>• Mantener una lista explícita de orígenes permitidos para el Frontend.</p>
+<p class='list-item'>• No utilizar comodines de origen con credenciales.</p>
+<p class='list-item'>• Restringir métodos y cabeceras a los estrictamente necesarios.</p>
+<p class='list-item'>• Si el mecanismo de autenticación utiliza cookies, aplicar protección CSRF adecuada.</p>
+<p class='list-item'>• Si se utiliza un token enviado explícitamente por el cliente, documentar su almacenamiento y transmisión segura y evaluar igualmente los riesgos de XSS.</p>
+<p class='list-item'>• Rechazar solicitudes con origen no permitido cuando el contexto requiera validación de origen.</p>
+<p><strong>PENDIENTE:</strong> determinar el mecanismo de autenticación y el modo de entrega del Frontend para fijar la política exacta.</p>
+<h1>6. Autenticación y autorización</h1>
+<h2>6.1 Autenticación</h2>
+<p>La autenticación permite establecer qué cliente o principal realiza una solicitud. No concede por sí misma permiso para ejecutar cualquier operación.</p>
+<p><strong>PROPUESTA:</strong> utilizar un mecanismo local de autenticación de cliente entre Frontend y Backend, con credenciales generadas y protegidas localmente. El mecanismo concreto (token de sesión, token de acceso u otro) queda pendiente de evaluación.</p>
+<p>Requisitos mínimos:</p>
+<p class='list-item'>• No incluir credenciales en el código fuente ni en archivos versionados.</p>
+<p class='list-item'>• No transmitir secretos en URL o parámetros de consulta.</p>
+<p class='list-item'>• Evitar credenciales permanentes compartidas sin mecanismo de rotación.</p>
+<p class='list-item'>• Establecer expiración, revocación y renovación si el mecanismo elegido lo permite.</p>
+<p class='list-item'>• Proteger el almacenamiento local mediante permisos del sistema operativo.</p>
+<p class='list-item'>• No depender obligatoriamente de un proveedor remoto de identidad.</p>
+<h2>6.2 Autorización</h2>
+<p><strong>PROPUESTA:</strong> aplicar autorización basada en principal, acción y recurso, con denegación por defecto.</p>
+<p>La autorización deberá distinguir, como mínimo:</p>
+<table class="doc-table">
+<tr><td>Categoría</td><td>Ejemplos de acciones</td><td>Control</td></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>Lectura</td><td>Consultar agentes, estados y configuración visible</td><td>Permiso de lectura</td></tr>
+<tr><td>Conversación</td><td>Enviar solicitud a un agente</td><td>Permiso de uso del agente/capacidad</td></tr>
+<tr><td>Administración</td><td>Habilitar, deshabilitar o modificar registro</td><td>Permiso administrativo</td></tr>
+<tr><td>Runtime</td><td>Solicitar operaciones de ciclo de vida admitidas</td><td>Permiso específico y reglas de estado</td></tr>
+<tr><td>Diagnóstico</td><td>Consultar salud y registros técnicos</td><td>Permiso de diagnóstico</td></tr>
+<tr><td>Sistema</td><td>Operaciones internas de mantenimiento</td><td>Acceso restringido al proceso/administrador</td></tr>
+</table>
+<p>Las capacidades declaradas por un agente (<code>inference</code>, <code>execution</code>, <code>analysis</code>, <code>research</code>, <code>management</code>, <code>communication</code>) no constituyen permisos concedidos al usuario ni al propio agente.</p>
+<h2>6.3 Reglas especiales</h2>
+<p class='list-item'>• El Backend es la autoridad de escritura del registro global de agentes.</p>
+<p class='list-item'>• El Frontend no puede modificar archivos globales directamente.</p>
+<p class='list-item'>• La visibilidad en la interfaz no concede autorización.</p>
+<p class='list-item'>• Estar registrado o habilitado no implica estar disponible ni autorizado para toda operación.</p>
+<p class='list-item'>• ORION no podrá deshabilitarse mediante la administración ordinaria, conforme al diseño funcional vigente.</p>
+<p class='list-item'>• La autorización para una conversación directa con un agente no debe transformarse en autorización para administrar ese agente.</p>
+<p class='list-item'>• Los adaptadores no podrán ampliar los permisos concedidos por el Backend.</p>
+<p class='list-item'>• El Backend no debe ejecutar operaciones privilegiadas del sistema operativo a partir de parámetros arbitrarios del usuario.</p>
+<p><strong>PENDIENTE:</strong> catálogo definitivo de roles/principales, asignación de permisos y procedimiento de administración de credenciales.</p>
+<h1>7. Protección de secretos y datos sensibles</h1>
+<h2>7.1 Clasificación</h2>
+<p>Se consideran sensibles, al menos:</p>
+<p class='list-item'>• Contraseñas, tokens, claves y credenciales.</p>
+<p class='list-item'>• Datos de autenticación y sesión.</p>
+<p class='list-item'>• Rutas privadas o información del entorno que facilite ataques.</p>
+<p class='list-item'>• Contenido de conversaciones cuando su registro no sea necesario.</p>
+<p class='list-item'>• Datos personales o información confidencial que pueda circular por agentes.</p>
+<h2>7.2 Reglas</h2>
+<p class='list-item'>1. No almacenar secretos en el repositorio ni en archivos de configuración ordinarios en texto claro, salvo decisión documentada y control compensatorio explícito.</p>
+<p class='list-item'>2. No incluir secretos en logs, trazas, mensajes de error ni respuestas REST.</p>
+<p class='list-item'>3. No exponer variables de entorno completas ni volcados de configuración en endpoints de diagnóstico.</p>
+<p class='list-item'>4. Limitar el acceso a archivos y directorios sensibles mediante permisos del sistema operativo.</p>
+<p class='list-item'>5. Definir un procedimiento de generación, almacenamiento, rotación y revocación.</p>
+<p class='list-item'>6. No enviar secretos a agentes que no los necesiten para la tarea.</p>
+<p class='list-item'>7. Redactar valores sensibles antes de registrar eventos o excepciones.</p>
+<p><strong>PENDIENTE:</strong> selección del almacén local de secretos compatible con Windows 11 y Ubuntu y definición de su comportamiento cuando no esté disponible.</p>
+<h1>8. Seguridad de adaptadores y procesos</h1>
+<p>Los adaptadores constituyen una frontera entre el Backend y la implementación de cada agente.</p>
+<p><strong>PROPUESTA:</strong></p>
+<p class='list-item'>• Validar solicitudes antes de entregarlas al adaptador.</p>
+<p class='list-item'>• Validar identidad del agente y correspondencia con el adaptador registrado.</p>
+<p class='list-item'>• Aplicar límites de tiempo y tamaño de entrada/salida.</p>
+<p class='list-item'>• No aceptar rutas, comandos o ejecutables proporcionados libremente por el Frontend.</p>
+<p class='list-item'>• Resolver el punto de entrada desde la configuración validada, con rutas relativas a la raíz autorizada y controles contra traversal.</p>
+<p class='list-item'>• Restringir el directorio de trabajo y los permisos del proceso cuando la modalidad de ejecución lo permita.</p>
+<p class='list-item'>• Capturar stdout/stderr de forma controlada, evitando registrar secretos.</p>
+<p class='list-item'>• Tratar la salida del agente como dato no confiable: validar formato y contrato antes de devolverla al cliente.</p>
+<p class='list-item'>• Aislar fallos de un agente para que no comprometan el proceso Backend.</p>
+<p class='list-item'>• No importar ni manipular estructuras privadas de los agentes.</p>
+<p>La modalidad inicial prevista <code>local_process</code> no debe confundirse con evidencia de que todos los agentes ya se ejecuten de ese modo.</p>
+<h2>8.1 ORION y ORION-ROBOTICS</h2>
+<p class='list-item'>• El Backend se comunica con ORION mediante un adaptador y no inicia ni importa su lógica interna.</p>
+<p class='list-item'>• El gestor de arranque independiente inicia Backend y ORION como procesos separados.</p>
+<p class='list-item'>• La entrada oficial de ORION-ROBOTICS continúa siendo `main_multilinea.py`; DT-BE-06 no autoriza cambios en ese agente.</p>
+<p class='list-item'>• La seguridad interna de ORION CORE y del Message Broker se rige por sus propios diseños y no se redefine aquí.</p>
+<h1>9. Catálogo inicial de errores</h1>
+<p>El Backend deberá devolver errores consistentes, sin filtrar trazas internas ni secretos.</p>
+<p><strong>PROPUESTA de estructura lógica común:</strong></p>
+<pre><code>
+{
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;AGENT_UNAVAILABLE&quot;,
+    &quot;message&quot;: &quot;El agente solicitado no está disponible.&quot;,
+    &quot;details&quot;: null,
+    &quot;request_id&quot;: &quot;identificador-de-correlacion&quot;,
+    &quot;retryable&quot;: true
+  }
+}
+</code></pre>
+<p>El ejemplo es conceptual. Los nombres definitivos de campos deben cotejarse con DT-BE-03 antes de incorporarse a la API.</p>
+<h2>9.1 Clases de error</h2>
+<table class="doc-table">
+<tr><td>Código lógico propuesto</td><td>Significado</td><td>Tratamiento esperado</td><td>HTTP orientativo</td></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--:</td></tr>
+<tr><td>`INVALID_REQUEST`</td><td>Solicitud malformada o inválida</td><td>Rechazar sin ejecutar</td><td>400</td></tr>
+<tr><td>`VALIDATION_FAILED`</td><td>Error de validación de datos/configuración</td><td>Informar campos o reglas no sensibles</td><td>422</td></tr>
+<tr><td>`AUTHENTICATION_REQUIRED`</td><td>Falta autenticación válida</td><td>Rechazar</td><td>401</td></tr>
+<tr><td>`PERMISSION_DENIED`</td><td>Principal autenticado sin permiso</td><td>Rechazar y auditar</td><td>403</td></tr>
+<tr><td>`RESOURCE_NOT_FOUND`</td><td>Agente/recurso inexistente</td><td>Informar sin revelar datos internos</td><td>404</td></tr>
+<tr><td>`RESOURCE_CONFLICT`</td><td>Estado incompatible o conflicto de concurrencia</td><td>No aplicar operación; permitir resolver conflicto</td><td>409</td></tr>
+<tr><td>`AGENT_DISABLED`</td><td>Agente deshabilitado administrativamente</td><td>No enviar solicitud</td><td>409</td></tr>
+<tr><td>`AGENT_UNAVAILABLE`</td><td>Agente no disponible</td><td>Informar y permitir reintento según contexto</td><td>503</td></tr>
+<tr><td>`AGENT_TIMEOUT`</td><td>Tiempo de espera agotado</td><td>Cancelar/aislar según contrato</td><td>504</td></tr>
+<tr><td>`ADAPTER_FAILURE`</td><td>Fallo del adaptador</td><td>Aislar agente y registrar correlación</td><td>502/503</td></tr>
+<tr><td>`CONFIGURATION_INVALID`</td><td>Configuración inválida</td><td>Mantener última configuración válida</td><td>422</td></tr>
+<tr><td>`CONFIGURATION_CONFLICT`</td><td>Conflicto de actualización</td><td>Rechazar escritura concurrente</td><td>409</td></tr>
+<tr><td>`RATE_LIMITED`</td><td>Límite de solicitudes alcanzado</td><td>Rechazar temporalmente</td><td>429</td></tr>
+<tr><td>`INTERNAL_ERROR`</td><td>Error interno no clasificado</td><td>Respuesta genérica y registro interno</td><td>500</td></tr>
+</table>
+<p>Los códigos y correspondencias HTTP son propuestas y deberán reconciliarse con los contratos aprobados de DT-BE-03. No crear códigos duplicados si ya existe un catálogo normativo.</p>
+<h2>9.2 Reglas de exposición</h2>
+<p class='list-item'>• La respuesta pública no incluirá stack traces, rutas privadas, variables de entorno ni detalles de credenciales.</p>
+<p class='list-item'>• El detalle técnico completo quedará en logs internos protegidos, asociado a `request_id` o identificador de correlación.</p>
+<p class='list-item'>• Los errores previsibles deberán convertirse en códigos estables.</p>
+<p class='list-item'>• Una excepción inesperada no deberá finalizar el Backend.</p>
+<p class='list-item'>• El mensaje público será comprensible y no revelará información que facilite enumeración o explotación.</p>
+<h1>10. Timeouts, límites y reintentos</h1>
+<p><strong>PROPUESTA:</strong></p>
+<p class='list-item'>• Establecer límites configurables para solicitudes HTTP, operaciones de agente, lectura de archivos y cierre de procesos.</p>
+<p class='list-item'>• No permitir esperas ilimitadas.</p>
+<p class='list-item'>• Distinguir timeout de la API, timeout del adaptador y timeout propio del agente.</p>
+<p class='list-item'>• Aplicar reintentos sólo cuando la operación sea segura para repetir o exista idempotencia definida.</p>
+<p class='list-item'>• No reintentar automáticamente operaciones administrativas no idempotentes.</p>
+<p class='list-item'>• Evitar reintentos simultáneos ilimitados o en cascada.</p>
+<p class='list-item'>• Registrar número de intento y correlación sin duplicar contenido sensible.</p>
+<p class='list-item'>• La cancelación de una solicitud no debe asumirse equivalente a la terminación inmediata del proceso del agente.</p>
+<p><strong>PENDIENTE:</strong> valores cuantitativos, política de backoff, idempotencia y semántica de cancelación. Deben definirse en coordinación con DT-BE-03 y DT-BE-05, sin inventar umbrales en este documento.</p>
+<h1>11. Registro, auditoría y observabilidad</h1>
+<h2>11.1 Eventos que deben poder auditarse</h2>
+<p class='list-item'>• Inicio y cierre del Backend.</p>
+<p class='list-item'>• Fallos de autenticación y denegaciones de autorización.</p>
+<p class='list-item'>• Cambios administrativos de agentes.</p>
+<p class='list-item'>• Cambios de configuración aceptados o rechazados.</p>
+<p class='list-item'>• Cambios de estado operativo relevantes.</p>
+<p class='list-item'>• Fallos de adaptadores y agentes.</p>
+<p class='list-item'>• Operaciones de runtime autorizadas.</p>
+<p class='list-item'>• Inicio de recuperación y resultado.</p>
+<p class='list-item'>• Errores internos no clasificados.</p>
+<h2>11.2 Campos mínimos propuestos</h2>
+<p class='list-item'>• Fecha/hora con zona horaria o marca temporal normalizada.</p>
+<p class='list-item'>• Nivel y categoría del evento.</p>
+<p class='list-item'>• Identificador de evento.</p>
+<p class='list-item'>• `request_id` o correlación cuando exista.</p>
+<p class='list-item'>• Principal/componente emisor, cuando corresponda.</p>
+<p class='list-item'>• Acción y recurso afectados.</p>
+<p class='list-item'>• Resultado (permitido, rechazado, exitoso, fallido).</p>
+<p class='list-item'>• Código de error estable, si corresponde.</p>
+<p>No registrar contraseñas, tokens, claves, cabeceras de autenticación ni cuerpos completos de conversación por defecto.</p>
+<p><strong>PENDIENTE:</strong> formato, rotación, retención, ubicación, control de acceso y política de eliminación de logs.</p>
+<h1>12. Recuperación y continuidad</h1>
+<h2>12.1 Principios</h2>
+<p class='list-item'>• Recuperar el Backend no debe corromper la configuración.</p>
+<p class='list-item'>• Un agente fallido no debe provocar el reinicio del Backend salvo que exista una causa sistémica demostrada.</p>
+<p class='list-item'>• La recuperación debe distinguir fallos transitorios de fallos persistentes.</p>
+<p class='list-item'>• La última configuración válida debe conservarse conforme a DT-BE-04.</p>
+<p class='list-item'>• La restauración de estado operativo debe basarse en comprobaciones actuales, no en copiar ciegamente un estado previo.</p>
+<p class='list-item'>• La recuperación de datos históricos no restaura automáticamente permisos o autorizaciones anteriores.</p>
+<h2>12.2 Recuperación por clase de fallo</h2>
+<table class="doc-table">
+<tr><td>Fallo</td><td>Respuesta del Backend</td><td>Recuperación</td><td>Estado</td></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>Solicitud inválida</td><td>Rechazar solicitud</td><td>Ninguna; corregir solicitud</td><td>DERIVADA</td></tr>
+<tr><td>Configuración inválida</td><td>Rechazar cambio y conservar última válida</td><td>Corregir configuración</td><td>DERIVADA</td></tr>
+<tr><td>Agente no disponible</td><td>Marcar estado operativo según DT-BE-05 y rechazar/deferir nuevas solicitudes</td><td>Nueva comprobación según política</td><td>PROPUESTA</td></tr>
+<tr><td>Timeout de agente</td><td>Finalizar espera de la solicitud y registrar incidente</td><td>Reintento sólo si es seguro</td><td>PROPUESTA</td></tr>
+<tr><td>Adaptador defectuoso</td><td>Aislar adaptador/agente cuando sea posible</td><td>Reinicializar adaptador bajo política aprobada</td><td>PROPUESTA</td></tr>
+<tr><td>Backend pierde conexión con ORION</td><td>Informar indisponibilidad de ORION sin asumir que el proceso terminó</td><td>Reintentar comprobación/comunicación</td><td>DERIVADA</td></tr>
+<tr><td>Backend se cierra inesperadamente</td><td>No puede recuperarse por sí mismo</td><td>Responsabilidad potencial del gestor externo, pendiente</td><td>PENDIENTE</td></tr>
+<tr><td>Gestor de arranque falla</td><td>Backend no lo sustituye ni lo reinicia</td><td>Política del gestor externo pendiente</td><td>PENDIENTE</td></tr>
+<tr><td>Archivo de configuración dañado</td><td>No cargar contenido inválido como configuración activa</td><td>Recuperar última copia válida si el mecanismo existe</td><td>PENDIENTE</td></tr>
+<tr><td>Sistema operativo reinicia</td><td>Arranque según configuración y gestor externo</td><td>Verificar dependencias y estados reales</td><td>PENDIENTE</td></tr>
+</table>
+<h2>12.3 Aislamiento y degradación</h2>
+<p>El Backend deberá poder representar la indisponibilidad de un agente sin declarar caída toda la plataforma. La indisponibilidad de ORION tampoco debe confundirse automáticamente con indisponibilidad de los agentes especializados: la posibilidad de conversación directa se mantiene sólo si Backend, adaptador y agente seleccionado continúan operativos y el flujo no depende de ORION.</p>
+<p>Esta regla deriva de FE03-DEC-008 y no garantiza por sí sola que todos los flujos actuales puedan continuar.</p>
+<h2>12.4 Apagado y reinicio</h2>
+<p>El gestor de arranque independiente inicia Backend y ORION como procesos separados. Este documento no le atribuye todavía políticas de apagado coordinado, reinicio automático, supervisión de procesos huérfanos ni recuperación del propio gestor.</p>
+<p><strong>PENDIENTE:</strong> definir en conjunto con DT-BE-05 el protocolo de apagado del Backend, tratamiento de solicitudes activas y coordinación con ORION, y en DT-BE-06/DT-BE-07 los escenarios de recuperación y sus pruebas.</p>
+<h1>13. Integridad y recuperación de configuración</h1>
+<p>En coordinación con DT-BE-04:</p>
+<p class='list-item'>• El Backend será el único escritor autorizado del registro global.</p>
+<p class='list-item'>• Los cambios deberán validarse antes de aplicarse.</p>
+<p class='list-item'>• Una configuración inválida no reemplazará la última configuración válida.</p>
+<p class='list-item'>• Las operaciones de escritura deberán evitar estados parcialmente escritos.</p>
+<p class='list-item'>• La recuperación no debe convertir un archivo temporal o incompleto en configuración activa.</p>
+<p class='list-item'>• Las copias de seguridad, si se adoptan, deberán protegerse con los mismos controles de acceso.</p>
+<p class='list-item'>• No se restaurarán automáticamente permisos o credenciales obsoletos desde una copia histórica.</p>
+<p>La estrategia concreta de escritura atómica, control de versiones, concurrencia y backup corresponde a DT-BE-04 y no se redefine aquí.</p>
+<h1>14. Organización de responsabilidades</h1>
+<table class="doc-table">
+<tr><td>Componente</td><td>Responsabilidad de seguridad/recuperación</td><td>Límite</td></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>API</td><td>Validación HTTP, autenticación inicial, traducción segura de errores</td><td>No decide reglas de negocio</td></tr>
+<tr><td>Application</td><td>Autorización de casos de uso y coordinación de recuperación</td><td>No accede directamente a detalles del sistema operativo</td></tr>
+<tr><td>Domain</td><td>Invariantes y reglas de autorización del dominio</td><td>No depende de FastAPI ni filesystem</td></tr>
+<tr><td>Infrastructure</td><td>Implementar controles, adaptadores, logs y acceso a recursos</td><td>No define por sí sola políticas de dominio</td></tr>
+<tr><td>Adaptadores</td><td>Validar contrato y aislar fallos de agentes</td><td>No conceden permisos</td></tr>
+<tr><td>Backend</td><td>Autoridad de configuración global y estado que le corresponde</td><td>No inicia ORION</td></tr>
+<tr><td>Gestor de arranque externo</td><td>Inicio independiente de Backend y ORION</td><td>Política de recuperación aún pendiente</td></tr>
+<tr><td>Frontend</td><td>Presentar errores y solicitar operaciones</td><td>No aplica permisos ni escribe configuración global</td></tr>
+</table>
+<h1>15. Requisitos técnicos derivados</h1>
+<table class="doc-table">
+<tr><td>ID</td><td>Requisito</td><td>Criterio verificable</td><td>Estado</td></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>BE06-REQ-001</td><td>La API no se expondrá a la red por defecto</td><td>Verificar escucha en `127.0.0.1`</td><td>DERIVADO</td></tr>
+<tr><td>BE06-REQ-002</td><td>Toda operación protegida deberá autorizarse en Backend</td><td>Solicitud sin permiso es rechazada</td><td>PROPUESTA</td></tr>
+<tr><td>BE06-REQ-003</td><td>El Backend no expondrá secretos en respuestas ni logs</td><td>Pruebas con valores señuelo</td><td>PROPUESTA</td></tr>
+<tr><td>BE06-REQ-004</td><td>Las entradas se validarán antes de ejecutar operaciones</td><td>Solicitudes inválidas no alcanzan adaptadores</td><td>DERIVADO</td></tr>
+<tr><td>BE06-REQ-005</td><td>Los errores tendrán códigos estables</td><td>Pruebas de catálogo de errores</td><td>PROPUESTA</td></tr>
+<tr><td>BE06-REQ-006</td><td>Los errores internos no expondrán trazas al cliente</td><td>Respuesta pública genérica y detalle interno correlacionado</td><td>PROPUESTA</td></tr>
+<tr><td>BE06-REQ-007</td><td>Los fallos de agentes se aislarán del Backend</td><td>Simulación de fallo de un agente</td><td>PROPUESTA</td></tr>
+<tr><td>BE06-REQ-008</td><td>La recuperación conservará la última configuración válida</td><td>Prueba de configuración inválida/corrupta</td><td>DERIVADO; prueba pendiente</td></tr>
+<tr><td>BE06-REQ-009</td><td>Los eventos administrativos y de seguridad serán auditables</td><td>Verificar eventos y correlación</td><td>PROPUESTA</td></tr>
+<tr><td>BE06-REQ-010</td><td>Los reintentos respetarán idempotencia y límites</td><td>Pruebas de repetición y timeout</td><td>PENDIENTE</td></tr>
+<tr><td>BE06-REQ-011</td><td>Los controles serán compatibles con Windows 11 y Ubuntu</td><td>Ejecución de pruebas en ambos sistemas</td><td>PENDIENTE</td></tr>
+<tr><td>BE06-REQ-012</td><td>El Backend no iniciará ni ejecutará ORION internamente</td><td>Inspección de arquitectura y pruebas de proceso</td><td>DERIVADO</td></tr>
+</table>
+<h1>16. Decisiones propuestas</h1>
+<table class="doc-table">
+<tr><td>ID</td><td>Decisión</td><td>Estado</td></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>DTBE06-PROP-001</td><td>Adoptar denegación por defecto y mínimo privilegio para las operaciones del Backend.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE06-PROP-002</td><td>Mantener la API limitada a `127.0.0.1` en la configuración inicial.</td><td>DERIVADA de FE03-DEC-001</td></tr>
+<tr><td>DTBE06-PROP-003</td><td>Incorporar autenticación local entre Frontend y Backend sin dependencia obligatoria de proveedor remoto.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE06-PROP-004</td><td>Autorizar cada operación por principal, acción y recurso.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE06-PROP-005</td><td>No almacenar ni registrar secretos en texto claro en logs, respuestas o repositorio.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE06-PROP-006</td><td>Aplicar validación de entradas y límites antes de invocar adaptadores.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE06-PROP-007</td><td>Mantener un catálogo común de errores, reconciliado con DT-BE-03.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE06-PROP-008</td><td>Aislar fallos de agentes y adaptadores para preservar el Backend y los demás agentes.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE06-PROP-009</td><td>Aplicar reintentos sólo cuando la operación sea segura y su semántica esté definida.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE06-PROP-010</td><td>Registrar eventos de seguridad y operación con correlación, minimizando datos sensibles.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE06-PROP-011</td><td>No restaurar automáticamente permisos o autorizaciones históricas durante la recuperación.</td><td>PROPUESTA</td></tr>
+<tr><td>DTBE06-PROP-012</td><td>Mantener separada la recuperación del Backend de la política de recuperación del gestor de arranque externo.</td><td>DERIVADA de FE03-DEC-007</td></tr>
+</table>
+<h1>17. Definiciones pendientes</h1>
+<table class="doc-table">
+<tr><td>ID</td><td>Definición pendiente</td><td>Documento/ámbito</td></tr>
+<tr><td>:--</td><td>:--</td><td>:--</td></tr>
+<tr><td>BE06-PEND-001</td><td>Mecanismo concreto de autenticación local y ciclo de vida de credenciales.</td><td>DT-BE-06</td></tr>
+<tr><td>BE06-PEND-002</td><td>Roles/principales y matriz definitiva de permisos.</td><td>DT-BE-06</td></tr>
+<tr><td>BE06-PEND-003</td><td>Orígenes permitidos, CORS y protección CSRF según el mecanismo de sesión.</td><td>DT-BE-06</td></tr>
+<tr><td>BE06-PEND-004</td><td>Almacén local de secretos compatible con Windows 11 y Ubuntu.</td><td>DT-BE-06</td></tr>
+<tr><td>BE06-PEND-005</td><td>Catálogo definitivo de errores y correspondencia HTTP, cotejado con DT-BE-03.</td><td>DT-BE-03/06</td></tr>
+<tr><td>BE06-PEND-006</td><td>Límites cuantitativos, timeouts, reintentos y backoff.</td><td>DT-BE-03/05/06</td></tr>
+<tr><td>BE06-PEND-007</td><td>Idempotencia y cancelación para operaciones de agente y administración.</td><td>DT-BE-03/06</td></tr>
+<tr><td>BE06-PEND-008</td><td>Formato, ubicación, rotación y retención de logs.</td><td>DT-BE-06</td></tr>
+<tr><td>BE06-PEND-009</td><td>Procedimiento de backup y restauración de configuración, coordinado con DT-BE-04.</td><td>DT-BE-04/06</td></tr>
+<tr><td>BE06-PEND-010</td><td>Política de apagado, reinicio, procesos huérfanos y recuperación del gestor de arranque.</td><td>DT-BE-05/06</td></tr>
+<tr><td>BE06-PEND-011</td><td>Aislamiento de procesos y permisos efectivos por agente en Windows y Ubuntu.</td><td>DT-BE-06/07</td></tr>
+<tr><td>BE06-PEND-012</td><td>Pruebas de seguridad, fallos, recuperación y compatibilidad.</td><td>DT-BE-07</td></tr>
+</table>
+<h1>18. Criterios de aceptación</h1>
+<p>DT-BE-06 podrá considerarse consolidado cuando:</p>
+<p class='list-item'>1. Las políticas propuestas hayan sido revisadas y aprobadas o descartadas expresamente.</p>
+<p class='list-item'>2. La seguridad de la API respete la exposición local aprobada.</p>
+<p class='list-item'>3. Se haya definido autenticación y autorización sin confundir capacidades con permisos.</p>
+<p class='list-item'>4. Se hayan fijado las reglas de protección de secretos y datos sensibles.</p>
+<p class='list-item'>5. El catálogo de errores no contradiga ni duplique los contratos de DT-BE-03.</p>
+<p class='list-item'>6. La recuperación preserve la última configuración válida y no restaure autorizaciones obsoletas.</p>
+<p class='list-item'>7. Se mantenga el aislamiento entre Backend, ORION y agentes.</p>
+<p class='list-item'>8. La política del gestor de arranque no contradiga FE03-DEC-007.</p>
+<p class='list-item'>9. Los requisitos verificables estén vinculados a pruebas de DT-BE-07.</p>
+<p class='list-item'>10. No se declare implementación ni conformidad sin evidencia.</p>
+<h1>19. Relación con los siguientes documentos</h1>
+<p class='list-item'>• **DT-BE-03:** cotejar estructura de errores, códigos, respuestas HTTP, autenticación y operaciones de API.</p>
+<p class='list-item'>• **DT-BE-04:** coordinar integridad, escritura atómica, concurrencia, backup y recuperación de configuración.</p>
+<p class='list-item'>• **DT-BE-05:** coordinar estados operativos, timeouts, disponibilidad, ciclo de vida y apagado.</p>
+<p class='list-item'>• **DT-BE-07:** definir y ejecutar pruebas de seguridad, errores, recuperación y compatibilidad Windows 11/Ubuntu.</p>
+<p>DT-BE-06 no modifica DT-BE-01 a DT-BE-05 ni los diseños DES-M01, DES-M16 o DES-M20.</p>
+<hr class="rule">
+<p><strong>Fin de DT-BE-06 v0.1 — Borrador para revisión.</strong></p></body></html>
